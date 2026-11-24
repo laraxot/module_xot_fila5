@@ -1,5 +1,7 @@
 ---
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
 title: "Remediation PHPStan globale dei moduli"
 status: done
 qmd: "phpstan Modules errori 23 source-first swarm BMAD"
@@ -47,6 +49,7 @@ essere usato come evidenza del gate.
 - `laravel/Modules/Xot/docs/ecc/00-index.md`
 - `bashscripts/ai/wiki/memories/source-first-before-fix.md`
 =======
+>>>>>>> laraxot/dev
 id: 2026-10-09-phpstan-modules-remediation
 title: PHPStan Modules — remediation funzionale con swarm
 type: story
@@ -108,4 +111,7 @@ Verificare prima i caller e la responsabilità funzionale; correggere alla fonte
 non sopprimere l'errore. Non usare reset/restore/stash, baseline, ignore o
 migrazioni distruttive. La riorganizzazione massiva delle docs è fuori scope:
 si fanno solo correzioni documentali direttamente provate dal cluster.
+<<<<<<< HEAD
+=======
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

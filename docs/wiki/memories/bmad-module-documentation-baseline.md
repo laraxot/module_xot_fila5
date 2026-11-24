@@ -18,6 +18,9 @@ artefatti nei docs del modulo:
 - `docs/bmad/brainstorming/module-opportunities.md`;
 - `docs/bmad/epics/module-roadmap.md`;
 <<<<<<< HEAD
+- `docs/bmad/stories/module-bmad-audit-xot-baseline-analisi-completa.story.md`.
+=======
+<<<<<<< HEAD
 - `docs/bmad/stories/module-bmad-audit-20260928.story.md`.
 
 - `docs/bmad/stories/module-bmad-audit-xot-baseline-analisi-completa.story.md`.
@@ -27,6 +30,7 @@ artefatti nei docs del modulo:
 =======
 - `docs/bmad/stories/module-bmad-audit-xot-baseline-analisi-completa.story.md`.
 >>>>>>> .merge_file_bS4VhF
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 I conteggi PHP/test e le aree `app/` sono inventario statico verificato; le ipotesi

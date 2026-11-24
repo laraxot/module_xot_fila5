@@ -1,16 +1,25 @@
 ---
 title: "Xot — documentazione"
+<<<<<<< HEAD
+qmd: "xot readme md"
+type: note
+tags: [documentation]
+=======
 qmd: "xot readme indice documentazione XotBase asset symlink bmad wiki"
 type: index
 status: active
 module: Xot
 updated: 2026-11-19
 tags: [documentation, index, xot]
+>>>>>>> laraxot/dev
 ---
 
 # Xot — documentazione
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 Xot è il modulo fondazionale Laraxot. Questa è la sede canonica delle sue
 decisioni architetturali, regole e storie BMAD.
 
@@ -23,6 +32,8 @@ decisioni architetturali, regole e storie BMAD.
 
 Le directory storiche o duplicate vengono classificate progressivamente; non
 sono cancellate automaticamente.
+<<<<<<< HEAD
+=======
 =======
 Xot è il modulo fondazionale Laraxot: tutti gli altri moduli estendono le sue classi
 `XotBase*` (resource, pagine, tabelle, policy, service provider), leggono la
@@ -77,4 +88,5 @@ l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qui).
 
 Le directory storiche o duplicate (`consolidated/`, `parcheggio/`, `-integration/`, …) vengono
 classificate progressivamente; non sono fonte canonica e non vengono cancellate automaticamente.
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev

@@ -1,4 +1,17 @@
 ---
+<<<<<<< HEAD
+title: "Contratti"
+type: index
+tags: [contracts, actions, interfaces]
+created: 2026-11-18
+updated: 2026-11-18
+---
+
+# Contratti
+
+Cosa promette la superficie pubblica di questo pacchetto: le Action che scrivono dati, chiamano servizi esterni o hanno
+effetti collaterali, e le interfacce (`app/Contracts`). Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
+=======
 title: "Contratti — Xot"
 type: index
 tags: [contracts, actions, interfaces, xot]
@@ -35,6 +48,7 @@ Formato (6 sezioni, tabella invarianti con ID e group Pest, `@contract` nel docb
 - [Contratto delle classi XotBase](xotbase-classes.md) — cosa garantiscono a chi le estende, cosa pretendono in
   cambio, le due trappole note (`registerConfig()` non ricorsiva, `tableUpdate()` che crea la tabella) e come si
   verifica una modifica che le tocca.
+>>>>>>> laraxot/dev
 
 ## Contratto di comportamento di un'Action
 
@@ -50,6 +64,13 @@ Un file per Action, nome in kebab-case della classe (`create-ticket-action.md`),
 ## Non fa
 ```
 
+<<<<<<< HEAD
+Il docblock dell'Action rimanda al file con la riga `Contratto di comportamento: docs/contracts/<file>.md`.
+Chi cambia il comportamento aggiorna il contratto nello stesso commit.
+
+## Contratti
+
+=======
 Il docblock dell'Action rimanda al file con il marker machine-readable
 `@contract docs/contracts/<file>.md`. La frase descrittiva legacy può restare,
 ma il marker è il collegamento verificato dai test.
@@ -80,3 +101,4 @@ contiene la tabella minima di mapping fra regola, group e test.
 - [INDEX.md](INDEX.md) — inventario machine-readable dei contratti Xot, con classe e ID delle invarianti.
 - [0000-template.md](0000-template.md) — template inglese del contratto (owner, input, output, invarianti, effetti, errori, non-goals).
 - [_template.md](_template.md) — template minimo `type: contract` con `action: <FQCN>` e le sei sezioni italiane.
+>>>>>>> laraxot/dev

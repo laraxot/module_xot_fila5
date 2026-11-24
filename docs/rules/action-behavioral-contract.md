@@ -1,5 +1,8 @@
 ---
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 qmd: "contratto di comportamento action behavioral contract input output invarianti effetti collaterali errori non fa"
 title: "Regola — Contratto di comportamento delle Action"
 type: rule
@@ -9,6 +12,8 @@ created: 2026-11-18
 updated: 2026-11-18
 status: active
 related:
+<<<<<<< HEAD
+=======
 =======
 qmd: "contratto di comportamento action behavioral contract input output invarianti effetti collaterali errori non fa adr verifica harness group pest INV"
 title: "Regola — ADR e contratti di comportamento in ogni modulo e tema (harness)"
@@ -22,11 +27,15 @@ related:
   - ../adr/agent-harness.md
   - ../concepts/agent-harness-guide.md
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
   - ../../tests/Unit/Docs/ActionContractsAreCompleteTest.php
   - ../../tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php
 ---
 
 <<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> laraxot/dev
 # Contratto di comportamento delle Action
 
 La logica di business sta nelle Action (`Modules/<Modulo>/app/Actions`). Il nome dice *cosa* fa un'Action; il contratto dice
@@ -37,6 +46,8 @@ casi limite. Il contratto e' la regola **scritta**; il test sotto la rende **ver
 
 Ogni modulo e tema ha `docs/contracts/` (e `docs/adr/` per il perche' delle scelte). Un file per Action, nome in kebab-case
 della classe (`create-ticket-action.md`), frontmatter `type: contract` e `action: "<FQCN>"`, sei sezioni nell'ordine:
+<<<<<<< HEAD
+=======
 =======
 # ADR e contratti di comportamento
 
@@ -83,6 +94,7 @@ vecchio `status: superseded` con `superseded_by:`.
 Un file per Action, nome in kebab-case della classe (`create-ticket-action.md`), frontmatter `type: contract` e
 `action: "<FQCN>"`, sei sezioni nell'ordine:
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 
 ```markdown
 ## Input
@@ -93,6 +105,9 @@ Un file per Action, nome in kebab-case della classe (`create-ticket-action.md`),
 ## Non fa
 ```
 
+<<<<<<< HEAD
+Il docblock dell'Action rimanda al file, cosi' chi legge il codice lo trova:
+=======
 <<<<<<< HEAD
 Il docblock dell'Action contiene il marker machine-readable `@contract`, cosi'
 chi legge il codice e gli strumenti del progetto trovano il file:
@@ -116,14 +131,19 @@ un agente non deve aggiungere "per completezza".
 
 Il docblock dell'Action rimanda al file, così chi legge il codice lo trova (`@contract` è il marcatore cercato dagli strumenti):
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 
 ```php
 /**
  * Unico punto di creazione di una segnalazione.
  *
+<<<<<<< HEAD
+ * Contratto di comportamento: docs/contracts/create-ticket-action.md (sei sezioni: input, output, invarianti, effetti
+=======
  * @contract docs/contracts/create-ticket-action.md
 <<<<<<< HEAD
  * Contratto di comportamento (sei sezioni: input, output, invarianti, effetti
+>>>>>>> laraxot/dev
  * collaterali, errori, non fa).
  */
 ```
@@ -138,13 +158,19 @@ Il docblock dell'Action rimanda al file, così chi legge il codice lo trova (`@c
 ## Verifica
 
 - `Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php`: ogni `docs/contracts/*.md` con `type: contract` ha le sei
+<<<<<<< HEAD
+  sezioni nell'ordine, la sua `action` esiste e il docblock dell'Action rimanda al file; le Action dei moduli condivisi
+=======
   sezioni nell'ordine, la sua `action` esiste e il docblock dell'Action contiene `@contract`; le Action dei moduli condivisi
+>>>>>>> laraxot/dev
   nell'elenco `REQUIRED` hanno il contratto.
 - Il modulo del progetto elenca le proprie Action obbligatorie nel suo test (es. `tests/Unit/ActionContractsTest.php`).
 - `Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`: ogni modulo e tema ha `docs/contracts/` e `docs/adr/`;
   ogni ADR ha Contesto, Decisione, Alternative scartate, Conseguenze.
 
 Un contratto che non corrisponde piu' al codice e' peggio di nessun contratto: chi cambia il comportamento aggiorna il
+<<<<<<< HEAD
+=======
 =======
  */
 ```
@@ -174,5 +200,6 @@ cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/PackagesHaveContractsA
   le Action dell'elenco `REQUIRED` hanno il contratto.
 
 Un contratto che non corrisponde più al codice è peggio di nessun contratto: chi cambia il comportamento aggiorna il
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 contratto nello stesso commit, e il test dell'Action prova le righe del contratto.

@@ -196,6 +196,8 @@ PHP);
             $empty->getBrandLogoBase64();
         } catch (\Throwable) {
         }
+<<<<<<< HEAD
+=======
 
         // Il logo finto va rimosso.
         //
@@ -206,6 +208,7 @@ PHP);
         // repository. Non e' il posto di un residuo di prova
         // (base_quaeris_fila5#244).
         File::deleteDirectory(dirname($logoPath));
+>>>>>>> laraxot/dev
     });
 
     test('SecurityMiddleware rami privati rate limit input CSRF suspicious', function (): void {

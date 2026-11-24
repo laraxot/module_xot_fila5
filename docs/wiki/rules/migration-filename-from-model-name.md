@@ -11,7 +11,11 @@ related:
 <<<<<<< HEAD
   - ../../migration-standards.md
 =======
+<<<<<<< HEAD
+  - ../../migration-standards.md
+=======
   - ../../migrations-consolidated.md
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
   - ../../../../Lang/docs/migrations.md
   - ../../bmad/decision-log.md

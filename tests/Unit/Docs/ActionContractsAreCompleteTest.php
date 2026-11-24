@@ -13,8 +13,12 @@ use function Safe\preg_match_all;
 
 /*
  * Regola: Modules/Xot/docs/rules/action-behavioral-contract.md. Source-level (nessuna app).
+<<<<<<< HEAD
+ * I contratti stanno in docs/contracts/ di ogni modulo e tema; il docblock dell'Action rimanda al file.
+=======
  * I contratti stanno in docs/contracts/ di ogni modulo e tema; il docblock dell'Action
  * contiene il riferimento machine-readable `@contract`.
+>>>>>>> laraxot/dev
  */
 
 const ACTION_CONTRACT_SECTIONS = ['Input', 'Output', 'Invarianti', 'Effetti collaterali', 'Errori', 'Non fa'];
@@ -60,6 +64,10 @@ function behavioralContractProblems(string $contractPath): array
     if (! is_file($classPath)) {
         return [...$problems, 'l\'Action '.$match[1].' non esiste'];
     }
+<<<<<<< HEAD
+    if (! str_contains(file_get_contents($classPath), 'Contratto di comportamento: docs/contracts/'.basename($contractPath))) {
+        $problems[] = 'il docblock di '.$parts[count($parts) - 1].' non rimanda a docs/contracts/'.basename($contractPath);
+=======
     $classSource = file_get_contents($classPath);
     $reference = 'docs/contracts/'.basename($contractPath);
     if (! str_contains($classSource, '@contract '.$reference) && ! str_contains($classSource, 'Contratto di comportamento: '.$reference)) {
@@ -106,11 +114,14 @@ function invariantProblems(string $contract, string $packageDir): array
         if (! packageTestsDeclareGroup($packageDir, $group)) {
             $problems[] = 'nessun test in '.basename($packageDir).'/tests con ->group(\''.$group.'\')';
         }
+>>>>>>> laraxot/dev
     }
 
     return $problems;
 }
 
+<<<<<<< HEAD
+=======
 function packageTestsDeclareGroup(string $packageDir, string $group): bool
 {
     if (! is_dir($packageDir.'/tests')) {
@@ -126,6 +137,7 @@ function packageTestsDeclareGroup(string $packageDir, string $group): bool
 
     return false;
 }
+>>>>>>> laraxot/dev
 it('gives a behavioral contract to every shared-module Action that handles personal data or external services', function (): void {
     $problems = [];
     foreach (ACTION_CONTRACT_REQUIRED as $relative) {
@@ -147,8 +159,12 @@ it('keeps every behavioral contract complete and linked from its Action', functi
     $root = laravelRootForContracts();
     $problems = [];
     foreach ([...glob($root.'/Modules/*/docs/contracts/*.md'), ...glob($root.'/Themes/*/docs/contracts/*.md')] as $path) {
+<<<<<<< HEAD
+        if (! is_string($path) || ! str_contains(file_get_contents($path), "\ntype: contract\n")) {
+=======
         if (! is_string($path) || in_array(basename($path), ['README.md', '_template.md'], true)
             || ! str_contains(file_get_contents($path), "\ntype: contract\n")) {
+>>>>>>> laraxot/dev
             continue;
         }
         foreach (behavioralContractProblems($path) as $problem) {

@@ -1,5 +1,7 @@
 ---
 title: "Module BMAD audit — Xot"
+<<<<<<< HEAD
+=======
 <<<<<<< .merge_file_fE0IOP
 status: review
 updated: 2026-11-16
@@ -29,6 +31,7 @@ qmd: "story BMAD audit modulo Xot inventario gate"
 Baseline audit aggiornata. PHPStan tree `Modules` a 0. Pest e chiusura P0/P1 aperti.
 =======
 >>>>>>> .merge_file_al7Bvk
+>>>>>>> laraxot/dev
 type: story
 status: review
 updated: 2026-11-16

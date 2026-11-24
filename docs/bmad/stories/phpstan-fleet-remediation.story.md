@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 <<<<<<< .merge_file_2oHWxL
 ---
 title: "PHPStan fleet remediation — 2026-10-06"
@@ -10,13 +12,17 @@ status: active
 ---
 
 =======
+>>>>>>> laraxot/dev
 =======
 ---
 title: "Xot - phpstan-fleet-remediation-2026-10-06.story.md"
 module: Xot
 bmad: true
 status: active
+<<<<<<< HEAD
+=======
 >>>>>>> .merge_file_zXCJ1F
+>>>>>>> laraxot/dev
 # PHPStan fleet remediation — 2026-10-06
 
 ## Epic

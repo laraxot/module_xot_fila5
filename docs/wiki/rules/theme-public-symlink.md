@@ -1,9 +1,18 @@
 ---
+<<<<<<< HEAD
+title: "Asset dei temi: symlink relativo public_html/themes/<Tema> → Themes/<Tema>/public"
+=======
 title: "Asset di temi e moduli nella document root: symlink relativi, mai copie, mai versionati"
+>>>>>>> laraxot/dev
 type: rule
 module: Xot
 status: active
 created: 2026-11-11
+<<<<<<< HEAD
+updated: 2026-11-11
+tags: [themes, vite, public_html, symlink, deploy, assets]
+qmd: "public_html themes symlink ln -s relativo Themes public vite build manifest npm run copy obsoleto hot info.php"
+=======
 <<<<<<< HEAD
 updated: 2026-11-19
 tags: [themes, modules, vite, public_html, symlink, deploy, assets, gitignore]
@@ -15,10 +24,13 @@ updated: 2026-11-11
 tags: [themes, vite, public_html, symlink, deploy, assets]
 qmd: "public_html themes symlink ln -s relativo Themes public vite build manifest npm run copy obsoleto hot info.php"
 >>>>>>> laraxot/dev
+>>>>>>> laraxot/dev
 related:
   - ../../../../../../docs/wiki/concepts/public-path-public-html.md
   - ../../bmad/stories/5.302-release-readiness-asset-temi-document-root.story.md
 ---
+<<<<<<< HEAD
+=======
 <<<<<<< HEAD
 # Asset di temi e moduli: symlink relativi, mai copie
 
@@ -86,6 +98,7 @@ segnala una cartella reale al posto del link: `--force` la sposta in `<nome>.bak
 Quella cartella è sotto la document root, quindi va spostata fuori da `public_html` o
 cancellata dopo il controllo.
 =======
+>>>>>>> laraxot/dev
 # Asset dei temi: symlink, mai copie
 
 ## Regola
@@ -127,6 +140,9 @@ ln -s ../../laravel/Themes/<Tema>/public <Tema>
 - `info.php` con `phpinfo()`: espone configurazione e segreti del server.
 
 Entrambi sono in `.gitignore`.
+<<<<<<< HEAD
+=======
+>>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
 
 ## Verifica

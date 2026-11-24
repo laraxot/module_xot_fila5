@@ -5,7 +5,11 @@ type: decision
 module: Xot
 tags: [adr, pest, test, testcase, phpstan]
 created: 2026-11-19
+<<<<<<< HEAD
+updated: 2026-11-19
+=======
 updated: 2026-11-24
+>>>>>>> laraxot/dev
 status: accepted
 related:
   - ../../tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php
@@ -46,6 +50,8 @@ nulla. Tolto il binding dal `Pest.php` e aggiunto ai file, 110 test che non part
 - Segnale in PHPStan: `Call to an undefined method PHPUnit\Framework\TestCase::<helper>()` in un test
   vuol dire che il file non lega il proprio TestCase.
 
+<<<<<<< HEAD
+=======
 ## Driver della decisione
 
 - runner root e runner locale devono produrre lo stesso bootstrap e lo stesso risultato;
@@ -53,12 +59,20 @@ nulla. Tolto il binding dal `Pest.php` e aggiunto ai file, 110 test che non part
 - il controllo statico deve risolvere il TestCase corretto, con una diagnosi PHPStan affidabile sui metodi del
   TestCase, senza configurazione globale implicita.
 
+>>>>>>> laraxot/dev
 ## Alternative scartate
 
 - **Binding solo nel `Pest.php` del modulo**: non gira col runner di root, che è quello usato da CI e
   dagli agenti.
 - **Binding nel `laravel/tests/Pest.php` per cartella** (`uses(...)->in('../Modules/Cms/tests')`):
   un file di root che conosce ogni modulo, e torna il doppio binding con `--test-directory`.
+<<<<<<< HEAD
+
+## Guardia
+
+`Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php` fallisce se un `Pest.php` di
+modulo o tema torna a legare un TestCase.
+=======
 - **Test che dipendono implicitamente da un bootstrap non visibile nel file**: il contesto del test non si legge
   e cambia a seconda del runner.
 
@@ -81,3 +95,4 @@ nulla. Tolto il binding dal `Pest.php` e aggiunto ai file, 110 test che non part
 
 `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php` fallisce se un
 `Pest.php` di modulo o tema torna a legare un TestCase (`Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php`).
+>>>>>>> laraxot/dev
