@@ -202,17 +202,12 @@ xot.code-workspace
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
-<<<<<<< .merge_file_vue12y
-<<<<<<< .merge_file_FDV5Zw
 
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
-=======
 tests/coverage-*.*
 docs/screenshots/
->>>>>>> .merge_file_3ox3FV
-=======
 tests/coverage-*.*
 docs/screenshots/
 # screenshot di comparazione visiva (artefatti locali)
@@ -242,4 +237,3 @@ docs/**/backups/
 .docs-archive/
 # Indice vettoriale locale (non versionare)
 ruvector.db
->>>>>>> .merge_file_MxObe2

@@ -111,10 +111,7 @@ test('redirect if authenticated sends an authenticated user home', function (): 
     );
 
     Assert::assertInstanceOf(RedirectResponse::class, $response);
-<<<<<<< .merge_file_nARPFm
-=======
     // RouteServiceProvider::HOME e' const string '/home' nell'host app: gia' tipizzata, nessun assertIsString.
->>>>>>> .merge_file_bpJr9y
     Assert::assertSame(url(RouteServiceProvider::HOME), $response->getTargetUrl());
 });
 
