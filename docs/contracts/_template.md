@@ -2,6 +2,10 @@
 type: contract
 status: proposed
 action: <FQCN>
+<<<<<<< .merge_file_oNXojH
+=======
+qmd: "template operazione contratto comportamentale"
+>>>>>>> .merge_file_fauM1k
 ---
 
 # <operazione> — contratto comportamentale

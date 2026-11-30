@@ -3,6 +3,7 @@ title: "BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wik
 qmd: "xot bmad stories swarm phpstan modular docs org story md"
 type: note
 tags: [documentation]
+<<<<<<< .merge_file_J1ExBa
 ---
 
 <<<<<<< HEAD
@@ -11,9 +12,13 @@ tags: [documentation]
 >>>>>>> laraxot/dev
 ---
 title: "Xot - swarm-phpstan-modular-docs-org.story.md"
+=======
+>>>>>>> .merge_file_9x1U3J
 module: Xot
 bmad: true
 status: active
+---
+
 # BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
 
 ## Epic

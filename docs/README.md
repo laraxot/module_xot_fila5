@@ -1,35 +1,44 @@
 ---
 title: "Xot — documentazione"
+<<<<<<< .merge_file_CWgxTD
 <<<<<<< HEAD
 qmd: "xot readme md"
 type: note
 tags: [documentation]
 =======
+=======
+>>>>>>> .merge_file_wOIkNg
 qmd: "xot readme indice documentazione XotBase asset symlink bmad wiki"
 type: index
 status: active
 module: Xot
 updated: 2026-11-19
 tags: [documentation, index, xot]
+<<<<<<< .merge_file_CWgxTD
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_wOIkNg
 ---
 
 # Xot — documentazione
 
+<<<<<<< .merge_file_CWgxTD
 <<<<<<< HEAD
 =======
 <<<<<<< HEAD
 >>>>>>> laraxot/dev
 Xot è il modulo fondazionale Laraxot. Questa è la sede canonica delle sue
 decisioni architetturali, regole e storie BMAD.
+=======
+Xot è il modulo fondazionale Laraxot: tutti gli altri moduli estendono le sue classi
+`XotBase*` (resource, pagine, tabelle, policy, service provider), leggono la
+configurazione da `XotData` e risolvono gli asset con `AssetAction`. Questo file è
+l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qui).
+>>>>>>> .merge_file_wOIkNg
 
-- [Governance docs](governance/docs-structure.md)
-- [BMAD](bmad/)
-- [Architecture](architecture/)
-- [Wiki](wiki/)
-- [Standards](standards/)
-- [Indice generale](../../../../docs/README.md)
+## Da dove partire
 
+<<<<<<< .merge_file_CWgxTD
 Le directory storiche o duplicate vengono classificate progressivamente; non
 sono cancellate automaticamente.
 <<<<<<< HEAD
@@ -42,6 +51,8 @@ l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qui).
 
 ## Da dove partire
 
+=======
+>>>>>>> .merge_file_wOIkNg
 - [Scopo e confini del modulo](purpose.md) — cosa sta in Xot e cosa no.
 - [Architettura](architecture/) — XotBase, struttura dei moduli, regole Laraxot.
 - [Standard](standards/) — naming, namespace, coding standard.
@@ -88,5 +99,8 @@ l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qui).
 
 Le directory storiche o duplicate (`consolidated/`, `parcheggio/`, `-integration/`, …) vengono
 classificate progressivamente; non sono fonte canonica e non vengono cancellate automaticamente.
+<<<<<<< .merge_file_CWgxTD
 >>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_wOIkNg

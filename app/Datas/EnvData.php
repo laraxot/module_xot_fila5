@@ -114,6 +114,10 @@ class EnvData extends Data implements Wireable
             // le variabili vere (base_quaeris_fila5#244).
             throw new \RuntimeException(sprintf('Nessun file di ambiente da modificare in %s.', $env_path));
         }
+<<<<<<< .merge_file_nD8Ous
+=======
+
+>>>>>>> .merge_file_fMNDRj
         $env_content = File::get($env_path);
 
         foreach (array_intersect_key($data, get_object_vars($this)) as $k => $v) {

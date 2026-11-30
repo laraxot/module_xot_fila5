@@ -36,8 +36,6 @@ Tutte le modifiche significative al modulo Xot sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 e questo progetto aderisce a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-All notable changes to `:package_name` will be documented in this file.
-
 ## [Unreleased]
 
 ### Added
@@ -174,6 +172,7 @@ All notable changes to `:package_name` will be documented in this file.
 **Versioning:** [Semantic Versioning](https://semver.org/)
 
 ---
+<<<<<<< .merge_file_veDFGC
 
 <<<<<<< HEAD
 ## Contenuto assorbito da `CHANGELOG.md`
@@ -332,3 +331,5 @@ All notable changes to `:package_name` will be documented in this file.
 **Maintained by:** Team Laraxot PTVX
 **Format:** [Keep a Changelog](https://keepachangelog.com/)
 **Versioning:** [Semantic Versioning](https://semver.org/)
+=======
+>>>>>>> .merge_file_xo0v0r

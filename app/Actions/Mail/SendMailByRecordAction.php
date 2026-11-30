@@ -12,7 +12,11 @@ use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
+<<<<<<< .merge_file_YFCRJ5
  * Invia al record il suo PDF via SMTP e registra l'invio nei suoi log.
+=======
+ * @see docs/contracts/send-mail-by-record-action.md
+>>>>>>> .merge_file_v3XMty
  *
  * @contract docs/contracts/send-mail-by-record-action.md
  */

@@ -2,15 +2,20 @@
 title: "Xot module documentation index"
 type: index
 status: active
+<<<<<<< .merge_file_Wm4VXw
 <<<<<<< HEAD
 updated: 2026-10-13
 =======
 updated: 2026-11-19
 >>>>>>> laraxot/dev
+=======
+updated: 2026-11-19
+>>>>>>> .merge_file_mgjDNU
 tags: [xot, foundation, module, documentation]
 qmd: "Xot foundation module documentation index"
 ---
 
+<<<<<<< .merge_file_Wm4VXw
 <<<<<<< HEAD
 # Xot — indice canonico
 
@@ -46,3 +51,12 @@ Questo file resta solo perché altri moduli e temi lo linkano (es. `Themes/Zero/
 - [DCP-45 isolamento del DB nei test con pest-scratch-db.sh](stories/dcp-45-isolamento-db-test-pest-scratch.story.md)
 >>>>>>> laraxot/dev
 >>>>>>> laraxot/dev
+=======
+# Xot — indice
+
+L'indice canonico della documentazione Xot è **[README.md](README.md)**.
+Questo file resta solo perché altri moduli e temi lo linkano (es. `Themes/Zero/docs/`).
+
+- [README — indice canonico](README.md)
+- [DCP-45 isolamento del DB nei test con pest-scratch-db.sh](stories/dcp-45-isolamento-db-test-pest-scratch.story.md)
+>>>>>>> .merge_file_mgjDNU

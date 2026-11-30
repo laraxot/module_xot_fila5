@@ -19,9 +19,12 @@ qmd: "ECC audit Xot verification security testing laravel security-review clean-
 
 ## Contratto PTVX
 
+<<<<<<< .merge_file_Cwj1A9
 <<<<<<< HEAD
 =======
 <<<<<<< .merge_file_05zmnp
+=======
+>>>>>>> .merge_file_RZF9t4
 ECC non sostituisce AGENTS.md/BMAD. Ogni finding: story BMAD, lock, fix causa,
 PHPStan + Pest, aggiornamento docs/QMD.
 
@@ -34,9 +37,12 @@ PHPStan + Pest, aggiornamento docs/QMD.
 - [ ] `tdd-workflow`: regressione sui finding P0
 - [ ] `documentation-sync`: story + indici + qmd
 - [ ] `context-engineering`: QMD/graphify prima; registrare il perché dopo
+<<<<<<< .merge_file_Cwj1A9
 =======
 >>>>>>> .merge_file_ZAWZVf
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_RZF9t4
 ECC non sostituisce `AGENTS.md`/BMAD: ogni finding diventa story in [epics.md](../bmad/epics.md), con lock,
 fix alla causa, PHPStan + Pest, aggiornamento docs/QMD. Le abilità ECC sono scelte on-demand
 (`ecc-ptvx-workflow`); qui è registrato **l'esito**, non la checklist vuota.
@@ -57,9 +63,12 @@ fix alla causa, PHPStan + Pest, aggiornamento docs/QMD. Le abilità ECC sono sce
 
 | Voce | N |
 |---|---:|
+<<<<<<< .merge_file_Cwj1A9
 <<<<<<< HEAD
 =======
 <<<<<<< .merge_file_05zmnp
+=======
+>>>>>>> .merge_file_RZF9t4
 | app PHP | 602 |
 | test | 329 |
 | resources | 7 |
@@ -84,9 +93,12 @@ fix alla causa, PHPStan + Pest, aggiornamento docs/QMD. Le abilità ECC sono sce
 
 - [00-index](./00-index.md)
 - [BMAD audit](../bmad/audit.md)
+<<<<<<< .merge_file_Cwj1A9
 =======
 >>>>>>> .merge_file_ZAWZVf
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_RZF9t4
 | PHP `app/` | 602 |
 | Test PHP | 329 |
 | Models | 51 |

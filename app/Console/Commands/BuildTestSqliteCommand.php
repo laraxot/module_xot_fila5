@@ -8,11 +8,14 @@ use Illuminate\Console\Command;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+<<<<<<< .merge_file_ZqLlAz
 use Modules\Xot\Actions\Testing\ResolveSharedSqlitePathAction;
+=======
+use Modules\Xot\Actions\Testing\GetSharedSqlitePathAction;
+>>>>>>> .merge_file_CQ2Jff
 use Throwable;
 
 use function Safe\glob;
-use function Safe\preg_replace;
 use function Safe\touch;
 use function Safe\unlink;
 
@@ -50,7 +53,7 @@ class BuildTestSqliteCommand extends Command
 
     public function handle(Repository $config): int
     {
-        $target = $this->stringOption('path') ?? app(ResolveSharedSqlitePathAction::class)->execute();
+        $target = $this->stringOption('path') ?? app(GetSharedSqlitePathAction::class)->execute();
 
         if ($this->option('fresh') === true && file_exists($target)) {
             unlink($target);

@@ -2,6 +2,10 @@
 title: "Behavioral contract template"
 type: template
 status: proposed
+<<<<<<< .merge_file_XKirnr
+=======
+qmd: "0000 template behavioral contract"
+>>>>>>> .merge_file_PhV1T3
 ---
 
 # `<operation>`

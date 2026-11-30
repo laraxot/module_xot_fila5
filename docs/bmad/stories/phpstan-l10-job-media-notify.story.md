@@ -1,3 +1,4 @@
+<<<<<<< .merge_file_HDkZnK
 <<<<<<< HEAD
 =======
 <<<<<<< .merge_file_70Nugv
@@ -14,15 +15,24 @@ status: active
 =======
 >>>>>>> laraxot/dev
 =======
+=======
+>>>>>>> .merge_file_11sA4E
 ---
-title: "Xot - phpstan-l10-job-media-notify.story.md"
+title: "BMAD Story: PHPStan L10 Job, Media, Notify"
+qmd: "xot bmad stories phpstan l10 job media notify story md"
+type: note
+tags: [documentation]
 module: Xot
 bmad: true
 status: active
+<<<<<<< .merge_file_HDkZnK
 <<<<<<< HEAD
 =======
 >>>>>>> .merge_file_CrOjVd
 >>>>>>> laraxot/dev
+=======
+---
+>>>>>>> .merge_file_11sA4E
 # BMAD Story: PHPStan L10 Job, Media, Notify
 
 **Epic**: 8.26  

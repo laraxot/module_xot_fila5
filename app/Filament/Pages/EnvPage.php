@@ -11,6 +11,12 @@ use Modules\Xot\Filament\Widgets\EnvWidget;
 /**
  * Impostazioni dell'ambiente (.env) per il super-admin: la pagina mostra EnvWidget.
  * Prima usava la vista della dashboard, che chiama getColumns()/getVisibleWidgets() dei Dashboard: errore 500.
+<<<<<<< .merge_file_JC7ULr
+=======
+ *
+ * @see docs/stories/superadmin-only-operational-pages.story.md
+ * @see docs/wiki/concepts/env-widget-no-ssh-env-editor.md
+>>>>>>> .merge_file_I8Hpdi
  */
 class EnvPage extends XotBasePage
 {

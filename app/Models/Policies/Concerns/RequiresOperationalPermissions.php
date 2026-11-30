@@ -13,7 +13,15 @@ namespace Modules\Xot\Models\Policies\Concerns;
  * il ruolo del pannello per usare la pagina di scansione, poteva rettificare pesi ed eliminare
  * conferimenti. Il super-admin resta escluso dai controlli come sempre.
  *
+<<<<<<< .merge_file_wKONGg
  * @phpstan-ignore trait.unused (API del modulo condiviso: in laravelpizza nessuna classe lo usa, altri progetti sì. Si toglie solo se il trait viene ritirato.)
+=======
+ * Usato da `OperationalXotBasePolicy` (base per le policy dei moduli operativi, es. Roosko).
+ * Roosko lo usa in 33 policy: non va parcheggiato ne' cancellato.
+ *
+ * @see Modules/Xot/docs/xotbase-extension-rules.md perche' esiste (bypass `{modulo}::admin` in `XotBasePolicy::before()`)
+ * @see Modules/Xot/docs/bmad/stories/0148-phpstan-modules-zero-swarm-standing.story.md perche' non e' parcheggiato (censimento `trait.unused`)
+>>>>>>> .merge_file_DdoUOH
  */
 trait RequiresOperationalPermissions
 {

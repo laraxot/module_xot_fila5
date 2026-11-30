@@ -130,12 +130,15 @@ sintattici, non il criterio funzionale del lavoro.
 - 2026-10-06: risolto cluster Tenant SushiToJson.php: aggiunto return type array<array<string,mixed>> a getRows() e risolta variabile $schema
 - 2026-10-06: organizzate docs moduli e temi secondo BMAD.
 - 2026-10-06: completati Progressioni, Rating e Sigma; PHPStan globale finale verde.
+<<<<<<< .merge_file_Fhs3KA
 <<<<<<< HEAD
 =======
 =======
 
 ## Seguito in base_quaeris_fila5
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_mUcVhQ
 
 ## Seguito in base_<nome progetto>_fila5
 

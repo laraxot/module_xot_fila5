@@ -8,14 +8,14 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Nwidart\Modules\Facades\Module;
+use Nwidart\Modules\Contracts\RepositoryInterface as ModuleRepositoryContract;
 use Nwidart\Modules\Module as NwidartModule;
 use Webmozart\Assert\Assert;
 
 /**
  * @method string getId()
  * @method string getName()
- * @method NwidartModule getModule()
+ * @method NwidartModule|null getModule()
  * @method array<string, mixed> getConfig()
  * @method array<string, mixed> getModuleConfig()
  * @method string getNavigationLabel()
@@ -42,12 +42,15 @@ class PanelMixin
      */
     public function getModule()
     {
-        return function (): NwidartModule {
+        return function (): ?NwidartModule {
             $name = $this->getName();
+<<<<<<< .merge_file_dEOMNi
             $module = Module::find($name);
             Assert::isInstanceOf($module, NwidartModule::class, '['.__LINE__.']['.class_basename($this).']');
+=======
+>>>>>>> .merge_file_huIMNh
 
-            return $module;
+            return app(ModuleRepositoryContract::class)->find($name);
         };
     }
 

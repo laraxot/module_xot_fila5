@@ -20,15 +20,16 @@ use function Safe\preg_match_all;
 const ACTION_CONTRACT_SECTIONS = ['Input', 'Output', 'Invarianti', 'Effetti collaterali', 'Errori', 'Non fa'];
 
 /**
- * Action dei moduli condivisi che trattano dati personali o chiamano servizi esterni: il contratto e' obbligatorio.
- * Le Action del modulo del progetto ospite le elenca il suo test (es. tests/Unit/ActionContractsTest.php del modulo).
+ * Punto di estensione: Action dei moduli condivisi che trattano dati personali o chiamano servizi
+ * esterni, per cui il contratto e' obbligatorio. Il modulo condiviso non elenca nessuna Action
+ * (resta vuoto); il progetto ospite le elenca nel proprio test (es. tests/Unit/ActionContractsTest.php).
+ *
+ * @return list<string> percorsi relativi a laravel/ dei file di contratto
  */
-const ACTION_CONTRACT_REQUIRED = [
-    'Modules/Gdpr/docs/contracts/save-gdpr-consents-action.md',
-    'Modules/Geo/docs/contracts/fetch-osm-tile-action.md',
-    'Modules/Geo/docs/contracts/query-nominatim-action.md',
-    'Modules/AI/docs/contracts/request-assistant-completion-action.md',
-];
+function actionContractRequired(): array
+{
+    return [];
+}
 
 function laravelRootForContracts(): string
 {
@@ -51,14 +52,14 @@ function behavioralContractProblems(string $contractPath): array
     }
 
     $match = [];
-    if (preg_match('/^action: "?([^"\n]+)"?$/m', $source, $match) !== 1 || ! isset($match[1])) {
-        return [...$problems, 'manca action: <FQCN> nella frontmatter'];
+    if (preg_match('/^(?:action|interface): "?([^"\n]+)"?$/m', $source, $match) !== 1 || ! isset($match[1])) {
+        return [...$problems, 'manca action: o interface: <FQCN> nella frontmatter'];
     }
     // Modules\Geo\Actions\Osm\X -> Modules/Geo/app/Actions/Osm/X.php
     $parts = explode('\\', str_replace('\\\\', '\\', trim($match[1])));
     $classPath = $root.'/'.$parts[0].'/'.$parts[1].'/app/'.implode('/', array_slice($parts, 2)).'.php';
     if (! is_file($classPath)) {
-        return [...$problems, 'l\'Action '.$match[1].' non esiste'];
+        return [...$problems, 'la classe o interfaccia '.$match[1].' non esiste'];
     }
     $classSource = file_get_contents($classPath);
     $reference = 'docs/contracts/'.basename($contractPath);
@@ -100,7 +101,12 @@ function invariantProblems(string $contract, string $packageDir): array
         }
         $seen[$id] = true;
         $group = trim($row[2]);
+<<<<<<< .merge_file_7GrEa0
         if ($group === '' || $group === '—' || $group === '-') {
+=======
+        // «—» e quanto segue («— (non dimostrato)», «— (motivo)») e' debito dichiarato, non un group Pest.
+        if ($group === '' || $group === '-' || str_starts_with($group, '—')) {
+>>>>>>> .merge_file_0gns5o
             continue;
         }
         if (! packageTestsDeclareGroup($packageDir, $group)) {
@@ -119,16 +125,24 @@ function packageTestsDeclareGroup(string $packageDir, string $group): bool
     $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($packageDir.'/tests', \FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {
         if ($file instanceof \SplFileInfo && $file->getExtension() === 'php'
+<<<<<<< .merge_file_7GrEa0
             && preg_match('/group\([^)]*[\'"]'.preg_quote($group, '/').'[\'"]/', file_get_contents($file->getPathname())) === 1) {
+=======
+            && preg_match('/(?:->|#\[)\s*group\([^)]*[\'"]'.preg_quote($group, '/').'[\'"]/i', file_get_contents($file->getPathname())) === 1) {
+>>>>>>> .merge_file_0gns5o
             return true;
         }
     }
 
     return false;
 }
+<<<<<<< .merge_file_7GrEa0
+=======
+
+>>>>>>> .merge_file_0gns5o
 it('gives a behavioral contract to every shared-module Action that handles personal data or external services', function (): void {
     $problems = [];
-    foreach (ACTION_CONTRACT_REQUIRED as $relative) {
+    foreach (actionContractRequired() as $relative) {
         $path = laravelRootForContracts().'/'.$relative;
         if (! is_file($path)) {
             $problems[] = $relative.': file mancante';

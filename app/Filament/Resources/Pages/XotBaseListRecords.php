@@ -72,6 +72,8 @@ abstract class XotBaseListRecords extends FilamentListRecords
      * Get the header actions.
      *
      * @return array<string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/xotbase-extension-rules.md
      */
     protected function getHeaderActions(): array
     {
