@@ -111,8 +111,11 @@ test('redirect if authenticated sends an authenticated user home', function (): 
     );
 
     Assert::assertInstanceOf(RedirectResponse::class, $response);
-    // RouteServiceProvider::HOME e' const string '/home' nell'host app: gia' tipizzata, nessun assertIsString.
-    Assert::assertSame(url(RouteServiceProvider::HOME), $response->getTargetUrl());
+    // La classe esiste solo in alcuni host app: la costante si legge a runtime (sempre mixed per PHPStan, in ogni host)
+    // e si restringe con assertIsString, cosi' l'analisi e' identica con o senza RouteServiceProvider.
+    $home = constant(RouteServiceProvider::class.'::HOME');
+    Assert::assertIsString($home);
+    Assert::assertSame(url($home), $response->getTargetUrl());
 });
 
 test('logout action clears the web guard and the session', function (): void {
