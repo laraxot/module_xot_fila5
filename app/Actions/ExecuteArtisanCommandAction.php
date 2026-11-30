@@ -11,11 +11,8 @@ use Webmozart\Assert\Assert;
 /**
  * Classe per eseguire comandi Artisan in modo sicuro.
  *
-<<<<<<< .merge_file_RJ5x1O
-=======
  * @see docs/contracts/execute-artisan-command-action.md
  *
->>>>>>> .merge_file_WYsgGf
  * @contract docs/contracts/execute-artisan-command-action.md
  */
 class ExecuteArtisanCommandAction

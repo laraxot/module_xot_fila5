@@ -8,11 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-<<<<<<< .merge_file_ZqLlAz
-use Modules\Xot\Actions\Testing\ResolveSharedSqlitePathAction;
-=======
 use Modules\Xot\Actions\Testing\GetSharedSqlitePathAction;
->>>>>>> .merge_file_CQ2Jff
 use Throwable;
 
 use function Safe\glob;

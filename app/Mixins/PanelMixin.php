@@ -15,7 +15,7 @@ use Webmozart\Assert\Assert;
 /**
  * @method string getId()
  * @method string getName()
- * @method NwidartModule|null getModule()
+ * @method NwidartModule getModule()
  * @method array<string, mixed> getConfig()
  * @method array<string, mixed> getModuleConfig()
  * @method string getNavigationLabel()
@@ -42,15 +42,12 @@ class PanelMixin
      */
     public function getModule()
     {
-        return function (): ?NwidartModule {
+        return function (): NwidartModule {
             $name = $this->getName();
-<<<<<<< .merge_file_dEOMNi
-            $module = Module::find($name);
+            $module = app(ModuleRepositoryContract::class)->find($name);
             Assert::isInstanceOf($module, NwidartModule::class, '['.__LINE__.']['.class_basename($this).']');
-=======
->>>>>>> .merge_file_huIMNh
 
-            return app(ModuleRepositoryContract::class)->find($name);
+            return $module;
         };
     }
 

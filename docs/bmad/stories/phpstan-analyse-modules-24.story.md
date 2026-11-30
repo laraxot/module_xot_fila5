@@ -22,10 +22,7 @@ related:
   - ../../../../../docs/wiki/memories/phpstan-fleet-fix-2026-09-23.md
 references:
   sprint_status: "Xot/phpstan-analyse-modules-2026-09-24"
-<<<<<<< .merge_file_oujWRk
-=======
 ---
->>>>>>> .merge_file_Gia7E2
 
 # PHPStan `analyse Modules` — verifica corrente e remediation swarm
 

@@ -16,13 +16,6 @@ use PHPUnit\Framework\Assert;
  * XotBaseTestCase boots the application without DatabaseTransactions: these tests
  * only need the config repository, never the database.
  *
-<<<<<<< .merge_file_UGTAKg
- * App\Support\FeatureFlags exists only in host apps that ship the full skeleton
- * (ptvx, predict, ...). Slim hosts (restaurant, techplanner, ...) do not provide
- * it, so every test skips itself when the class is absent instead of failing.
- * Assert::assertIs* narrows FeatureFlags::get() (mixed); prefer Assert over Pest
- * expect() to avoid argument.templateType su PHPStan max.
-=======
  * App\Support\FeatureFlags exists only in the ptvx host app. Every other host
  * (restaurant, predict, techplanner, ...) does not provide it, so each test opens
  * with the same class_exists() guard and skips itself instead of failing. The guard
@@ -35,7 +28,6 @@ use PHPUnit\Framework\Assert;
  * types (bool, array) make it staticMethod.alreadyNarrowedType, where it is missing they
  * are plain mixed. So every assertion takes the value whole (assertSame, assertTrue,
  * assertFalse, assertNull) and never indexes or counts it.
->>>>>>> .merge_file_HrEPIO
  */
 
 /**
@@ -245,12 +237,9 @@ describe('FeatureFlags::all', function (): void {
         }
 
         $all = FeatureFlags::all();
-<<<<<<< .merge_file_UGTAKg
         if (! is_array($all)) {
             Assert::fail('FeatureFlags::all() deve restituire un array.');
         }
-=======
->>>>>>> .merge_file_HrEPIO
 
         Assert::assertSame(featureRegistryFixture(), $all);
     });

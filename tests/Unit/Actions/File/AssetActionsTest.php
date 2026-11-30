@@ -147,42 +147,6 @@ it('fails when a module asset exists neither in public nor in resources', functi
         ->toThrow(Exception::class, 'not Exists');
 });
 
-/**
- * Senza namespace `modulo::` l'asset appartiene al tema attivo (pub_theme fuori dal pannello admin):
- * l'URL passa dal symlink public_html/themes/<Tema>.
- */
-it('resolves an asset without namespace to the public theme url', function (): void {
-    $theme = XotData::make()->pub_theme;
-
-    $result = app(AssetAction::class)->execute('css/xot-theme-asset-'.uniqid().'.css');
-
-    Assert::assertStringContainsString('themes/'.$theme.'/css/xot-theme-asset-', $result);
-});
-
-it('fails when a module asset exists neither in public nor in resources', function (): void {
-    $moduleRoot = sys_get_temp_dir().'/xot_mod_missing_'.uniqid('', true);
-
-    app()->instance(GetModulePathAction::class, new class($moduleRoot) extends GetModulePathAction
-    {
-        public function __construct(private string $modulePath) {}
-
-        public function execute(string $module): string
-        {
-            return $this->modulePath;
-        }
-    });
-
-    $path = 'XotMissingTest::css/missing.css';
-
-    if (isRunningTestBench()) {
-        Assert::assertSame($path, app(AssetAction::class)->execute($path));
-
-        return;
-    }
-
-    expect(fn (): string => app(AssetAction::class)->execute($path))
-        ->toThrow(Exception::class, 'not Exists');
-});
 it('calculates asset path correctly in AssetPathAction', function (): void {
     Module::partialMock()
         ->shouldReceive('getModulePath')

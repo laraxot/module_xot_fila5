@@ -12,16 +12,6 @@ use function Safe\preg_match;
 use function Safe\preg_split;
 
 /*
-<<<<<<< .merge_file_Ydpect
- * Ogni modulo e tema ha docs/contracts/ (cosa promettono Action e interfacce) e docs/adr/ (il perche' delle scelte),
- * ciascuna con un README.md che spiega il formato ed elenca tutti i file. Regola:
- * Modules/Xot/docs/rules/action-behavioral-contract.md. Source-level (nessuna app).
- */
-
-const ADR_SECTIONS = ['## Contesto', '## Decisione', '## Alternative scartate', '## Conseguenze', '## Verifica'];
-
-const ADR_STATUSES = ['proposed', 'accepted', 'superseded', 'deprecated'];
-=======
  * Harness documentale source-level: nessun bootstrap Laravel, nessun DB, nessuna scrittura.
  * Standard: docs/adr/0018-agent-harness.md, docs/adr/0042-laravel-day-harness-adoption-boundary.md.
  *
@@ -37,7 +27,6 @@ const ADR_SECTIONS = [
     ['## Conseguenze', '### Consequences'],
     ['## Conferma', '## Verifica', '### Confirmation'],
 ];
->>>>>>> .merge_file_L50LAh
 
 const ADR_NON_DECISIONS = ['README.md', 'INDEX.md', 'index.md', '0000-template.md'];
 
@@ -72,22 +61,6 @@ function packageDirectories(): array
     return $packages;
 }
 
-<<<<<<< .merge_file_Ydpect
-/** @return list<string> i .md di una cartella docs del pacchetto, README escluso */
-function packageDocFiles(string $dir, string $folder): array
-{
-    $files = [];
-    foreach (glob($dir.'/docs/'.$folder.'/*.md') as $path) {
-        if (is_string($path) && basename($path) !== 'README.md') {
-            $files[] = $path;
-        }
-    }
-
-    return $files;
-}
-it('gives every module and theme a docs/contracts and a docs/adr folder with a README', function (): void {
-    $root = dirname(__DIR__, 5);
-=======
 /** @return list<string> */
 function packageDocFiles(string $directory, string $category): array
 {
@@ -105,7 +78,6 @@ function packageDocFiles(string $directory, string $category): array
 }
 
 it('provides owner-local ADR and contract indices for each module and theme', function (): void {
->>>>>>> .merge_file_L50LAh
     $missing = [];
     $packages = packageDirectories();
 
@@ -121,30 +93,6 @@ it('provides owner-local ADR and contract indices for each module and theme', fu
     Assert::assertSame([], $missing);
 });
 
-<<<<<<< .merge_file_Ydpect
-it('writes every ADR with frontmatter, the five sections and no date or number in its name', function (): void {
-    $root = dirname(__DIR__, 5);
-    $problems = [];
-    foreach (packageDirectories() as $dir) {
-        foreach (packageDocFiles($dir, 'adr') as $path) {
-            $relative = substr($path, strlen($root) + 1);
-            if (preg_match('/\d{4}-\d{2}-\d{2}|\d{8}|^\d+-/', basename($path)) === 1) {
-                $problems[] = $relative.': data o numero nel nome (la data va nella frontmatter, il nome dice l\'argomento)';
-            }
-            $source = file_get_contents($path);
-            if (! str_contains($source, "\ntype: decision\n")) {
-                $problems[] = $relative.': manca type: decision nella frontmatter';
-            }
-            $status = [];
-            if (preg_match('/^status: *"?([a-z]+)/m', $source, $status) !== 1 || ! in_array($status[1] ?? '', ADR_STATUSES, true)) {
-                $problems[] = $relative.': status mancante o non tra '.implode('|', ADR_STATUSES);
-            }
-            foreach (ADR_SECTIONS as $section) {
-                // «Alternative considerate» vale quando l'elenco comprende anche l'opzione scelta (tabella pro/contro)
-                $variants = $section === '## Alternative scartate' ? [$section, '## Alternative considerate'] : [$section];
-                if (array_filter($variants, static fn (string $variant): bool => str_contains($source, "\n".$variant."\n")) === []) {
-                    $problems[] = $relative.': manca «'.$section.'»';
-=======
 it('rejects unresolved Git merge markers in owner-local ADR and contract indices', function (): void {
     $problems = [];
 
@@ -263,7 +211,6 @@ it('requires a confirmation for each explicitly typed ADR decision', function ()
 
                 if (! $found) {
                     $problems[] = $path.': manca sezione '.$alternatives[0];
->>>>>>> .merge_file_L50LAh
                 }
             }
         }

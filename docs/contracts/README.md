@@ -1,10 +1,5 @@
 ---
-<<<<<<< .merge_file_NsU7Ey
-<<<<<<< HEAD
-title: "Contratti"
-=======
 title: "Contratti — Xot"
->>>>>>> .merge_file_HrTnE9
 type: index
 module: Xot
 status: active
@@ -12,19 +7,6 @@ tags: [contracts, actions, interfaces]
 created: 2026-11-18
 updated: 2026-11-26
 qmd: "xot contratti indice behavioral contract action invarianti group pest copertura backlog"
----
-
-# Contratti — Xot
-
-<<<<<<< .merge_file_NsU7Ey
-Cosa promette la superficie pubblica di questo pacchetto: le Action che scrivono dati, chiamano servizi esterni o hanno
-effetti collaterali, e le interfacce (`app/Contracts`). Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
-=======
-title: "Contratti — Xot"
-type: index
-tags: [contracts, actions, interfaces, xot]
-created: 2026-11-18
-updated: 2026-11-24
 ---
 
 # Contratti — Xot
@@ -56,10 +38,8 @@ Formato (6 sezioni, tabella invarianti con ID e group Pest, `@contract` nel docb
 - [Contratto delle classi XotBase](xotbase-classes.md) — cosa garantiscono a chi le estende, cosa pretendono in
   cambio, le due trappole note (`registerConfig()` non ricorsiva, `tableUpdate()` che crea la tabella) e come si
   verifica una modifica che le tocca.
->>>>>>> laraxot/dev
-=======
+
 Un contratto descrive cosa **promette** un'Action di Xot (input, output, invarianti con ID stabile, effetti collaterali, errori, cosa non fa) e distingue il **promesso** dal **dimostrato**: la colonna `Group Pest` contiene l'ID quando esiste un test con `->group('<ID>')`, altrimenti `— (non dimostrato)`. Xot è condiviso con altri progetti: i contratti descrivono comportamenti validi per ogni tenant che lo usa, salvo dove il testo dice il contrario.
->>>>>>> .merge_file_HrTnE9
 
 Regole e riferimenti: [standard di authoring](contract-authoring-standard.md), [regola Action Behavioral Contract](../rules/action-behavioral-contract.md), [ADR 0012 — governance dei contratti](../adr/0012-behavioral-contract-governance.md), [ADR 0011 — riferimento `@contract` nel docblock](../adr/0011-contract-docblock-reference.md), [template](behavioral-contract-template.md). [INDEX.md](INDEX.md) è l'elenco alfabetico per titolo (solo collegamenti). **Stato (2026-12, issue #151):** gli stub per-Action sono archiviati in [`archive/docs-legacy/contracts/`](../../archive/docs-legacy/contracts/) per il tetto di 100 file `.md` in `docs/`; i collegamenti di questo README e dell'INDEX puntano lì, tranne i cinque contratti locali `execute-artisan-command-action`, `save-array-action`, `save-json-array-action`, `save-php-array-action` e `send-mail-by-record-action`: i loro docblock `@contract` risolvono a `docs/contracts/` e portano gli ID dimostrati dai group Pest. Restano qui anche formato, template e standard.
 
@@ -73,11 +53,6 @@ vendor/bin/pest --group=<ID>                                                    
 rg -n "group\('<ID>'" Modules/Xot/tests                                          # il test di un'invariante
 ```
 
-<<<<<<< .merge_file_NsU7Ey
-<<<<<<< HEAD
-Il docblock dell'Action rimanda al file con la riga `Contratto di comportamento: docs/contracts/<file>.md`.
-Chi cambia il comportamento aggiorna il contratto nello stesso commit.
-=======
 ## Stato di copertura
 
 Misurato il 2026-11-26 leggendo i file (Pest non eseguito in questa passata: i test annotati esistono e asseriscono la regola, ma non sono stati lanciati).
@@ -779,12 +754,9 @@ I contratti di **module_xot_fila5** restano accanto alle Action, interfacce o su
 - **ECC**: i marker di merge rendono invalido l'indice; citare una suite non significa averla eseguita. Distingui `pass`, `fail`, `non eseguito` e registra il debito in [rollout #15](https://github.com/laraxot/base_ptvx_fila5/issues/15).
 
 ## Documenti del package da riconciliare nell'indice
->>>>>>> .merge_file_HrTnE9
 
 I seguenti file **esistono nel repository su `dev`** e non erano tutti collegati nel ramo d'indice più recente. Sono preservati come puntatori documentali; il loro stato di approvazione, la copertura e l'eventuale sostituzione con ADR numerati devono essere verificati nell'owner. Nessuna prova di esecuzione è implicita.
 
-<<<<<<< .merge_file_NsU7Ey
-=======
 Il docblock dell'Action rimanda al file con il marker machine-readable
 `@contract docs/contracts/<file>.md`. La frase descrittiva legacy può restare,
 ma il marker è il collegamento verificato dai test.
@@ -815,11 +787,3 @@ contiene la tabella minima di mapping fra regola, group e test.
 - [INDEX.md](INDEX.md) — inventario machine-readable dei contratti Xot, con classe e ID delle invarianti.
 - [0000-template.md](0000-template.md) — template inglese del contratto (owner, input, output, invarianti, effetti, errori, non-goals).
 - [_template.md](_template.md) — template minimo `type: contract` con `action: <FQCN>` e le sei sezioni italiane.
->>>>>>> laraxot/dev
-=======
-- [ExecuteArtisanCommandAction](./execute-artisan-command-action.md)
-- [SaveArrayAction](./save-array-action.md)
-- [SaveJsonArrayAction](./save-json-array-action.md)
-- [SavePhpArrayAction](./save-php-array-action.md)
-- [SendMailByRecordAction](./send-mail-by-record-action.md)
->>>>>>> .merge_file_HrTnE9

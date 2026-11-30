@@ -1,7 +1,3 @@
-<<<<<<< .merge_file_8108Jr
-<<<<<<< HEAD
-=======
-<<<<<<< .merge_file_2oHWxL
 ---
 title: "PHPStan fleet remediation — 2026-10-06"
 qmd: "xot bmad stories phpstan fleet remediation story md"
@@ -11,28 +7,6 @@ module: Xot
 bmad: true
 status: active
 ---
-
-=======
->>>>>>> laraxot/dev
-=======
-=======
->>>>>>> .merge_file_Eq988L
----
-title: "PHPStan fleet remediation — 2026-10-06"
-qmd: "xot bmad stories phpstan fleet remediation story md"
-type: note
-tags: [documentation]
-module: Xot
-bmad: true
-status: active
-<<<<<<< .merge_file_8108Jr
-<<<<<<< HEAD
-=======
->>>>>>> .merge_file_zXCJ1F
->>>>>>> laraxot/dev
-=======
----
->>>>>>> .merge_file_Eq988L
 # PHPStan fleet remediation — 2026-10-06
 
 ## Epic

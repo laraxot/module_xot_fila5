@@ -1,15 +1,5 @@
 ---
-<<<<<<< .merge_file_CH5Coh
-<<<<<<< HEAD
-=======
-<<<<<<< .merge_file_6XOrHS
 qmd: "xot bmad stories theme three docs index refresh story md"
-=======
->>>>>>> .merge_file_PhtRok
->>>>>>> laraxot/dev
-=======
-qmd: "xot bmad stories theme three docs index refresh story md"
->>>>>>> .merge_file_8OVEaD
 title: "Theme Three — indice docs completo e navigazione coerente"
 status: done
 epic: documentation-quality

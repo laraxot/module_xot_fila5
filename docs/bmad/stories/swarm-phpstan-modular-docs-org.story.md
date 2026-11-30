@@ -3,17 +3,6 @@ title: "BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wik
 qmd: "xot bmad stories swarm phpstan modular docs org story md"
 type: note
 tags: [documentation]
-<<<<<<< .merge_file_J1ExBa
----
-
-<<<<<<< HEAD
-=======
-=======
->>>>>>> laraxot/dev
----
-title: "Xot - swarm-phpstan-modular-docs-org.story.md"
-=======
->>>>>>> .merge_file_9x1U3J
 module: Xot
 bmad: true
 status: active
@@ -44,8 +33,6 @@ SWARM-PHPSTAN-001
 ## Status
 Todo
 
-<<<<<<< HEAD
-=======
 ## Checkpoint — ADR e gate documentali
 
 - [x] Consolidati gli ADR Xot canonici per Queueable Actions, Pest, una
@@ -65,7 +52,6 @@ Il lavoro globale di riorganizzazione dei docs resta aperto: i manuali
 duplicati `manuale-utente.md`/`user-manual.md` e i link storici vanno trattati
 con stub e indice owner, non con cancellazioni automatiche.
 
->>>>>>> laraxot/dev
 ## Passata swarm-docs 2026-10-06 (agente swarm-docs): indici di radice
 
 Claim: `README.md` di `Themes/Zero|One|Three` e `Modules/Rating|Ptv|Sigma` (lock `docs-index-org`, rilasciati). Nessun file spostato, rinominato, cancellato. Story esistenti non toccate.

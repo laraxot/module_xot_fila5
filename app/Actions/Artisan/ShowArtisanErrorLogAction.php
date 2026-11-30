@@ -10,11 +10,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
-<<<<<<< .merge_file_HjFblQ
 use function Safe\preg_match_all;
-=======
-
->>>>>>> .merge_file_KLrkB8
 /**
  * Replaces Modules\Xot\Services\ArtisanService::errorShow().
  *

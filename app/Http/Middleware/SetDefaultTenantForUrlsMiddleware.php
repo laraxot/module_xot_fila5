@@ -15,10 +15,6 @@ use Illuminate\Support\Facades\URL;
 
 use function Safe\parse_url;
 use function Safe\preg_match;
-<<<<<<< .merge_file_diAiER
-=======
-
->>>>>>> .merge_file_Z9s1VY
 /**
  * Class SetDefaultTenantForUrlsMiddleware.
  */
@@ -27,11 +23,7 @@ class SetDefaultTenantForUrlsMiddleware
     /**
      * Handle the incoming request.
      *
-<<<<<<< .merge_file_diAiER
-     * @see Modules/Xot/docs/adr/auth-register-livewire-tenant-url-defaults.md
-=======
      * @see Modules/Xot/docs/adr/0021-auth-register-livewire-tenant-url-defaults.md
->>>>>>> .merge_file_Z9s1VY
      */
     public function handle(
         Request $request,
@@ -48,10 +40,6 @@ class SetDefaultTenantForUrlsMiddleware
 
             return $response;
         }
-<<<<<<< .merge_file_diAiER
-=======
-
->>>>>>> .merge_file_Z9s1VY
         URL::defaults([
             'tenant' => Filament::getTenant(),
             // 'referrer' => url()->previous(),
@@ -64,11 +52,7 @@ class SetDefaultTenantForUrlsMiddleware
     }
 
     /**
-<<<<<<< .merge_file_diAiER
-     * @see Modules/Xot/docs/adr/auth-register-livewire-tenant-url-defaults.md
-=======
      * @see Modules/Xot/docs/adr/0021-auth-register-livewire-tenant-url-defaults.md
->>>>>>> .merge_file_Z9s1VY
      */
     private function isFrontOfficeRegistrationRequest(Request $request): bool
     {
@@ -87,11 +71,7 @@ class SetDefaultTenantForUrlsMiddleware
     }
 
     /**
-<<<<<<< .merge_file_diAiER
-     * @see Modules/Xot/docs/adr/auth-register-livewire-tenant-url-defaults.md
-=======
      * @see Modules/Xot/docs/adr/0021-auth-register-livewire-tenant-url-defaults.md
->>>>>>> .merge_file_Z9s1VY
      */
     private function isRegistrationPath(string $path): bool
     {

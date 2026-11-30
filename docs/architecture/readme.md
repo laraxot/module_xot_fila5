@@ -1,15 +1,6 @@
 ---
 qmd: "xot architecture readme md"
-<<<<<<< .merge_file_Y2144P
-<<<<<<< HEAD
-=======
 title: "Xot - readme.md"
-
->>>>>>> laraxot/dev
-title: "Xot - README.md"
-=======
-title: "Xot - readme.md"
->>>>>>> .merge_file_9UZDn5
 module: Xot
 bmad: true
 status: active

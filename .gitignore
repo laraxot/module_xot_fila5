@@ -202,23 +202,11 @@ xot.code-workspace
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
-<<<<<<< .merge_file_FpLV6G
-<<<<<<< HEAD
-=======
-tests/coverage-*.*
-docs/screenshots/
->>>>>>> laraxot/dev
-=======
->>>>>>> .merge_file_MfTzbv
-
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
-<<<<<<< .merge_file_FpLV6G
-=======
 tests/coverage-*.*
 docs/screenshots/
-# fila5-guard: mai nel repo di un modulo/tema
 /node_modules/
 /laravel/
 /tests/coverage/
@@ -226,12 +214,10 @@ docs/screenshots/
 /tests/*coverage*.xml
 docs/archivio/
 docs/**/archivio/
-# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
 docs/**/_archive/
 docs/**/*backup*/
 docs/**/wiki-archive/
 docs/**/historical/
-# No docs archive folders — restore via Git only (Xot ADR 0041)
 docs/_archive/
 docs/archived/
 docs/historical/
@@ -240,6 +226,4 @@ docs/**/backup/
 docs/backups/
 docs/**/backups/
 .docs-archive/
-# Indice vettoriale locale (non versionare)
 ruvector.db
->>>>>>> .merge_file_MfTzbv

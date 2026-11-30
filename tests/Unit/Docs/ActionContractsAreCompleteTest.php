@@ -101,12 +101,8 @@ function invariantProblems(string $contract, string $packageDir): array
         }
         $seen[$id] = true;
         $group = trim($row[2]);
-<<<<<<< .merge_file_7GrEa0
-        if ($group === '' || $group === '—' || $group === '-') {
-=======
         // «—» e quanto segue («— (non dimostrato)», «— (motivo)») e' debito dichiarato, non un group Pest.
         if ($group === '' || $group === '-' || str_starts_with($group, '—')) {
->>>>>>> .merge_file_0gns5o
             continue;
         }
         if (! packageTestsDeclareGroup($packageDir, $group)) {
@@ -125,21 +121,13 @@ function packageTestsDeclareGroup(string $packageDir, string $group): bool
     $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($packageDir.'/tests', \FilesystemIterator::SKIP_DOTS));
     foreach ($files as $file) {
         if ($file instanceof \SplFileInfo && $file->getExtension() === 'php'
-<<<<<<< .merge_file_7GrEa0
-            && preg_match('/group\([^)]*[\'"]'.preg_quote($group, '/').'[\'"]/', file_get_contents($file->getPathname())) === 1) {
-=======
             && preg_match('/(?:->|#\[)\s*group\([^)]*[\'"]'.preg_quote($group, '/').'[\'"]/i', file_get_contents($file->getPathname())) === 1) {
->>>>>>> .merge_file_0gns5o
             return true;
         }
     }
 
     return false;
 }
-<<<<<<< .merge_file_7GrEa0
-=======
-
->>>>>>> .merge_file_0gns5o
 it('gives a behavioral contract to every shared-module Action that handles personal data or external services', function (): void {
     $problems = [];
     foreach (actionContractRequired() as $relative) {

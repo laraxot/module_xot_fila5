@@ -1,7 +1,4 @@
 ---
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
 title: "Remediation PHPStan globale dei moduli"
 status: done
 qmd: "phpstan Modules errori 23 source-first swarm BMAD"
@@ -48,28 +45,22 @@ essere usato come evidenza del gate.
 - `bashscripts/lock/`
 - `laravel/Modules/Xot/docs/ecc/00-index.md`
 - `bashscripts/ai/wiki/memories/source-first-before-fix.md`
-=======
->>>>>>> laraxot/dev
-id: 2026-10-09-phpstan-modules-remediation
-title: PHPStan Modules — remediation funzionale con swarm
-type: story
-module: Xot
-epic: quality/phpstan
-status: review
-created: 2026-10-09
-updated: 2026-10-09
-related:
-  - ./5.260-phpstan-modules-current-remediation.story.md
+
 ---
 
-# Scopo
+## Versione precedente — 2026-10-09 (status: review)
+
+> Story originaria: id `2026-10-09-phpstan-modules-remediation`, type `story`,
+> module `Xot`, epic `quality/phpstan`, correlata: [5.260](./5.260-phpstan-modules-current-remediation.story.md).
+
+### Scopo
 
 Portare `cd laravel && ./vendor/bin/phpstan analyse Modules` a zero errori,
 correggendo la causa funzionale e mantenendo il comportamento dei moduli.
 Il lavoro è diviso solo su file disgiunti, con lock e subagent; non introduce
 nuovi Service né usa `mixed` come scorciatoia.
 
-## Acceptance criteria
+### Acceptance criteria
 
 - [ ] Bootstrap PHPStan funzionante.
 - [ ] Nessuna segnalazione PHPStan residua.
@@ -77,7 +68,7 @@ nuovi Service né usa `mixed` come scorciatoia.
 - [ ] Documentazione aggiornata solo nei moduli/temi realmente coinvolti.
 - [ ] Second brain/QMD aggiornati con le evidenze finali.
 
-## Evidenza iniziale 2026-10-09
+### Evidenza iniziale 2026-10-09
 
 - Primo run: bootstrap bloccato da autoload generato che puntava al rimosso
   `Modules\\Tenant\\Services\\TenantService`; `composer dump-autoload --no-scripts`
@@ -94,7 +85,7 @@ nuovi Service né usa `mixed` come scorciatoia.
 - Pest mirato non eseguito fino in fondo: il database testing
   `10.100.200.53:3306` è irraggiungibile; la limitazione è infrastrutturale.
 
-## Esito gate 2026-10-09
+### Esito gate 2026-10-09
 
 - `cd laravel && ./vendor/bin/phpstan analyse Modules --no-progress
   --error-format=raw`: **exit 0**, nessuna segnalazione residua.
@@ -105,13 +96,9 @@ nuovi Service né usa `mixed` come scorciatoia.
   risultano errori applicativi, ma il bootstrap/DB non ha risposto. Da ripetere
   in ambiente testing raggiungibile.
 
-## Regole operative
+### Regole operative
 
 Verificare prima i caller e la responsabilità funzionale; correggere alla fonte,
 non sopprimere l'errore. Non usare reset/restore/stash, baseline, ignore o
 migrazioni distruttive. La riorganizzazione massiva delle docs è fuori scope:
 si fanno solo correzioni documentali direttamente provate dal cluster.
-<<<<<<< HEAD
-=======
->>>>>>> laraxot/dev
->>>>>>> laraxot/dev

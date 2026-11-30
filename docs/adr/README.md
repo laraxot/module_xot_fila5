@@ -1,19 +1,10 @@
 ---
-<<<<<<< .merge_file_rJoyIZ
-<<<<<<< HEAD
-title: "Architecture Decision Records"
-=======
 title: "ADR — Xot"
->>>>>>> .merge_file_HmGM5i
 type: index
 tags: [adr, decisioni, harness]
 created: 2026-11-18
-<<<<<<< .merge_file_rJoyIZ
-updated: 2026-11-24
-=======
 updated: 2026-11-26
-qmd: "xot adr architecture decision records indice metodo harness decisioni"
->>>>>>> .merge_file_HmGM5i
+qmd: "xot adr indice decisioni formato standard actions services harness pest arch testcase"
 ---
 
 # ADR di Xot
@@ -22,7 +13,7 @@ qmd: "xot adr architecture decision records indice metodo harness decisioni"
 
 Scrivere un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Un ADR deve rendere leggibili contesto, driver, alternative, decisione, conseguenze e una conferma ripetibile; non è un diario né una spiegazione retroattiva inventata.
 
-Le decisioni vanno verificate contro codice e test correnti. Una modifica sostanziale crea un nuovo ADR e collega il precedente come superseded/deprecated.
+Le decisioni vanno verificate contro codice e test correnti. Una modifica sostanziale crea un nuovo ADR e collega il precedente come superseded/deprecated. Il lavoro di scrittura si traccia nella story BMAD del modulo owner (`docs/stories/`).
 
 Il **perche'** delle scelte di questo pacchetto: una decisione per file, con le
 alternative scartate. **Ogni ADR ha basename `NNNN-slug.md`** (harness MADR);
@@ -36,55 +27,6 @@ Eccezioni al prefisso numerico: `README.md`, `INDEX.md`/`index.md` e, se present
 
 ## Formato (MADR breve / harness)
 
-=======
-title: "ADR — Xot"
-type: index
-tags: [adr, decisioni, harness]
-created: 2026-11-18
-updated: 2026-11-24
-qmd: "xot adr indice decisioni formato standard actions services harness pest arch testcase"
----
-
-# ADR di Xot
-
-Il **perché** delle forme di codice che Xot impone a tutti i moduli: Actions invece di Services, basi `XotBase*`,
-regole di architettura eseguibili, binding del TestCase, harness degli agenti. Leggili **prima** di "semplificare"
-qualcosa che sembra strano o di scegliere tra due forme di codice.
-
-Questo README è l'**unico indice** della cartella e lo **standard ADR** richiamato dagli altri moduli e temi
-(`Xot/docs/adr/README.md`). Non esiste un `INDEX.md` né un template a parte: il formato è qui sotto. Perché esiste
-l'harness: [guida](../concepts/agent-harness-guide.md); regola completa su ADR e contratti:
-[action-behavioral-contract](../rules/action-behavioral-contract.md).
-
-## Quando scrivere un ADR
-
-Solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Non per un dettaglio di
-implementazione locale né per un'ipotesi non verificata. Un ADR non è un diario né una spiegazione retroattiva
-inventata: rende leggibili contesto, alternative, decisione, conseguenze e una verifica ripetibile.
-
-Le decisioni vanno confrontate con codice e test correnti. Una modifica sostanziale crea un nuovo ADR e segna il
-precedente `superseded` (con `superseded_by:`) o `deprecated`; la decisione vecchia non si riscrive in silenzio.
-Il lavoro di scrittura si traccia nella story BMAD del modulo owner (`docs/stories/`).
-
-## Formato
-
-- **Nome file**: argomento in kebab-case, minuscolo. Mai numeri iniziali (`0001-x.md`, `00010-x.md`), mai date
-  (`2026-11-24`), mai suffissi `-1`/`-2`. La data sta nella frontmatter. Una decisione, un file: niente copie
-  "alias" della stessa scelta.
-- **Frontmatter** con almeno `title`, `type: decision` (riga esatta), `status` (minuscolo: `proposed`,
-  `accepted`, `superseded`, `deprecated`), `created`, `updated`.
-- **Cinque sezioni obbligatorie**, come intestazioni `##` esatte: `## Contesto`, `## Decisione`,
-  `## Alternative scartate` (vale anche `## Alternative considerate` se l'elenco comprende l'opzione scelta),
-  `## Conseguenze`, `## Verifica`.
-- **ADR sostanziale**: ogni pacchetto ne ha almeno uno che aggiunge `## Driver della decisione` (o `## Driver`) e
-  `## Conferma` (criteri di accettazione in revisione) alle cinque sezioni.
-- **`## Verifica`** nomina il comando o il test che fallisce se il codice viola la decisione, con path reali: i file
-  `Modules/...php` e `Themes/...php` citati lì devono esistere (lo controlla `PackagesHaveContractsAndAdrTest`). Se
-  non esiste ancora un controllo automatico, lo dice ("solo revisione: …") invece di inventarlo.
-- **Indice**: ogni ADR compare in questo README con un link markdown (titolo e nome del file tra parentesi tonde);
-  nessun marker di conflitto.
-
->>>>>>> laraxot/dev
 ```markdown
 ---
 status: proposed | accepted | rejected | deprecated | superseded by NNNN
@@ -94,19 +36,9 @@ decision-makers:
 
 # <!-- problema + soluzione -->
 
-<<<<<<< .merge_file_rJoyIZ
 ## Contesto
-<<<<<<< HEAD
 Fatti e vincoli che hanno reso necessaria la scelta (misure, norme, policy, incidenti).
-=======
-## Context and Problem Statement
-## Decision Drivers
-## Considered Options
-## Decision Outcome
-### Consequences
-### Confirmation
 ```
->>>>>>> .merge_file_HmGM5i
 
 File: `docs/adr/NNNN-titolo-con-trattini.md` (NNNN a 4 cifre, prossimo libero).
 
@@ -206,37 +138,6 @@ ADR dove la conferma esiste ma è parziale (lo dice il file): `0001` (21 file in
 - module-admin-role-policy-bypass (riferimento non presente in questo checkout)
 - security-middleware-csrf-order (riferimento non presente in questo checkout)
 
-<<<<<<< .merge_file_rJoyIZ
-- [no-shared-empty-route-file](no-shared-empty-route-file.md) — vietato `require` di `Modules/Xot/routes/empty.php`; stub locale minimo se non ci sono rotte
-- [architecture-tests-pest-arch](architecture-tests-pest-arch.md) — regole di architettura con Pest arch(): ambito esplicito, debito dichiarato, cinque trappole chiuse
-- [architecture-rules-phparkitect](architecture-rules-phparkitect.md) — PHPArkitect con baseline (superseded dal precedente)
-- [0001-actions-over-services](0001-actions-over-services.md) — Actions al posto di Services per operazioni nuove
-- [pest-testcase-binding-per-file](pest-testcase-binding-per-file.md) — binding TestCase per file
-- [agent-harness](agent-harness.md) — harness agenti
-
-## Decisioni precedenti (formato libero, non ancora ADR)
-=======
-Fatti, misure, vincoli, incidenti; chiude con la domanda a cui la decisione risponde.
-
-## Driver della decisione
-Vincoli e forze che pesano sulla scelta.
-
-## Alternative scartate
-Ogni alternativa seria e il motivo per cui non è stata scelta.
-
-## Decisione
-Cosa si fa in concreto e dove sta nel codice (path reali).
-
-## Conseguenze
-Buono, cattivo, debito che resta, cosa misurare.
-
-## Conferma
-Criteri con cui una revisione accetta o respinge il lavoro.
-
-## Verifica
-Test, audit o comando ripetibile che dimostra il rispetto della decisione.
-```
-
 ## Decisioni in vigore
 
 Codice e architettura
@@ -271,13 +172,9 @@ Documentazione, contratti e harness
 - [architecture-rules-phparkitect](architecture-rules-phparkitect.md) — PHPArkitect con baseline (superseded da `architecture-tests-pest-arch`)
 - [route-entrypoints-canonical-empty](route-entrypoints-canonical-empty.md) — entrypoint no-op condiviso con `require` di `empty.php` (superseded dalla [story](../stories/module-route-files-exist-in-all-modules.story.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`)
 
-## Decisioni precedenti (formato libero, da portare ad ADR quando si toccano)
->>>>>>> laraxot/dev
-=======
 ## Harness minimo: ownership, evidenza e recupero (2026-11-27)
 
 Questo indice appartiene a **module_xot_fila5**: ogni decisione su codice, dominio o tema va nell'ADR del package owner; il root registra soltanto i vincoli di composizione. Un ADR richiede una scelta reale con alternative e conseguenze, più una **Conferma** ripetibile (oppure la dichiarazione esplicita che manca). Non creare ADR fittizi per riempire un indice.
->>>>>>> .merge_file_HmGM5i
 
 - [Confine LaravelDay/harness Xot](https://github.com/laraxot/module_xot_fila5/blob/dev/docs/adr/0042-laravel-day-harness-adoption-boundary.md); [ownership root](https://github.com/laraxot/base_ptvx_fila5/blob/dev/docs/adr/0001-harness-minimo-e-ownership.md).
 - **BMAD**: la story owner-local conserva `scope`, `must_not_change`, `evidence`, `approval_required` nei cambi rischiosi.

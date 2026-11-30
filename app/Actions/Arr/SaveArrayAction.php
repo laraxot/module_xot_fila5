@@ -7,11 +7,9 @@ namespace Modules\Xot\Actions\Arr;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
-<<<<<<< .merge_file_YagJbN
  * Scrive un array su file PHP o JSON (sovrascrive).
-=======
+ *
  * @see docs/contracts/save-array-action.md
->>>>>>> .merge_file_nTNINU
  *
  * @contract docs/contracts/save-array-action.md
  */

@@ -20,7 +20,10 @@ it('ignores node_modules/ and vendor/ at any depth in every module and theme rep
     $missing = [];
 
     foreach (['Modules', 'Themes'] as $group) {
-        foreach (glob($laravel.'/'.$group.'/*', GLOB_ONLYDIR) as $repository) {
+        /** @var list<string> $repositories */
+        $repositories = glob($laravel.'/'.$group.'/*', GLOB_ONLYDIR);
+
+        foreach ($repositories as $repository) {
             // Solo i pacchetti che sono un repo: gli stub senza .git non hanno un proprio .gitignore da governare.
             if (! file_exists($repository.'/.git')) {
                 continue;

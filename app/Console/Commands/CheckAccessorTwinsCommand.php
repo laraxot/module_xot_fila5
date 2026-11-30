@@ -261,10 +261,7 @@ class CheckAccessorTwinsCommand extends Command
      * (es. HasFactory::getUseFactoryAttribute, HasTranslations::getTranslatableColumnsFromAttribute).
      * I metodi ereditati da trait vendor non sono accessor di dominio e vanno esclusi.
      *
-<<<<<<< .merge_file_pYYkkM
      *
-=======
->>>>>>> .merge_file_bjVLhV
      * Risale trait e classi padre, quindi il tipo e' `ReflectionClass<object>`: non solo i Model.
      *
      * @param  \ReflectionClass<covariant object>  $reflection

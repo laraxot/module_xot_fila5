@@ -3,10 +3,6 @@ title: "Xot - phpstan-fleet-remediation-2026-10-06.story.md"
 module: Xot
 bmad: true
 status: active
-<<<<<<< .merge_file_8yR1CN
-# PHPStan fleet remediation — 2026-10-06
-
-=======
 type: story
 qmd: "xot phpstan fleet remediation 06 story phpstanfleetremediation20261006storymd"
 ---
@@ -30,7 +26,6 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 
 Scelta: **implementare**, perché i driver sopra.
 
->>>>>>> .merge_file_vZjypw
 ## Epic
 Qualità statica e manutenzione funzionale dei moduli PTVX.
 
@@ -189,8 +184,6 @@ cd laravel && ./vendor/bin/phpstan analyse Modules --no-progress --memory-limit=
 
 **Task status**: ✅ **DONE** — Fleet è clean, docs consolidated, learning loop captured, handoff stories created.
 
-<<<<<<< .merge_file_8yR1CN
-=======
 
 
 ### Consequences
@@ -201,4 +194,3 @@ cd laravel && ./vendor/bin/phpstan analyse Modules --no-progress --memory-limit=
 ### Confirmation
 
 Aggiungere prova ripetibile (Pest exit code + conteggio, PHPStan, o skip host documentato).
->>>>>>> .merge_file_vZjypw

@@ -220,10 +220,6 @@ abstract class XotBaseServiceProvider extends ServiceProvider
         if (File::isDirectory($destinationPath) && \Safe\realpath($destinationPath) === \Safe\realpath($sourcePath)) {
             return;
         }
-<<<<<<< .merge_file_0VVyoi
-=======
-
->>>>>>> .merge_file_H26d0o
         $this->publishes(
             [
                 $sourcePath => $destinationPath,

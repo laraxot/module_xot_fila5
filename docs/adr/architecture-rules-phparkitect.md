@@ -74,8 +74,6 @@ Proposta (da confermare, aggiunge una dipendenza di sviluppo):
 - **PHPat** (estensione di PHPStan): sfrutta PHPStan, gia' a zero in CI, ma lega le regole architetturali all'analisi piu'
   lenta del progetto (minuti su tutti i moduli) e non ha una baseline separata da quella di PHPStan.
 
-<<<<<<< HEAD
-=======
 ## Driver della decisione
 
 - evitare di perdere la motivazione storica della migrazione a Pest arch();
@@ -89,7 +87,6 @@ Questo ADR e' verificato come `superseded` dal link a
 devono essere aggiunte alla suite Pest arch() e non a una configurazione
 PHPArkitect separata.
 
->>>>>>> laraxot/dev
 ## Conseguenze
 
 - Una dipendenza di sviluppo in piu'; nessun codice di produzione cambia.
@@ -100,11 +97,8 @@ PHPArkitect separata.
 - Rischio: la «mirror al root» riporta codice vecchio dai repository dei moduli; la baseline lo intercetta solo se il job CI
   gira. Il job CI del progetto ospite oggi non parte (limite di spesa di GitHub Actions dell'account): finche' non riparte,
   il pre-commit e' l'unico punto di controllo.
-<<<<<<< HEAD
-=======
 
 ## Verifica
 
 Superseded: la verifica è quella di [architecture-tests-pest-arch](architecture-tests-pest-arch.md). Nessun controllo
 PHPArkitect resta attivo.
->>>>>>> laraxot/dev

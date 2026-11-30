@@ -19,11 +19,8 @@ it('has routes/web.php and routes/api.php in every module that uses XotBaseRoute
 
     foreach (glob($laravelPath.'/Modules/*/app/Providers/RouteServiceProvider.php') as $provider) {
         if (! is_string($provider)) {
-<<<<<<< .merge_file_qN5PgR
-=======
             $missing[] = 'non-string glob entry';
 
->>>>>>> .merge_file_26UTm2
             continue;
         }
 
@@ -42,14 +39,8 @@ it('has routes/web.php and routes/api.php in every module that uses XotBaseRoute
 
         $checked++;
         $moduleDir = (new ReflectionClass($class))->getDefaultProperties()['module_dir'] ?? null;
-<<<<<<< .merge_file_qN5PgR
-        if (! is_string($moduleDir)) {
-            $missing[] = 'invalid module_dir: '.$class;
-=======
-
         if (! is_string($moduleDir)) {
             $missing[] = 'module_dir is not a string: '.$class;
->>>>>>> .merge_file_26UTm2
 
             continue;
         }

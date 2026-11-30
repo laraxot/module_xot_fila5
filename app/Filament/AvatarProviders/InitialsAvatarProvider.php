@@ -9,10 +9,7 @@ use Filament\Facades\Filament;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-<<<<<<< .merge_file_tm635J
 use function Safe\preg_replace;
-=======
->>>>>>> .merge_file_vMXxCy
 
 /**
  * Avatar predefinito dei pannelli Filament, generato in locale (DCP-139, DCP-137).
