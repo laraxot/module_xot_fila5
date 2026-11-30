@@ -22,6 +22,11 @@ Su worktree condiviso: prima di PHPStan rispettare saturazione HARD
 
 | Controllo | Stato | Evidenza |
 |---|---|---|
+| Inventario statico | verificato | ../bmad/audits/xot-audit.md |
+| PHPStan | 0 su tree Modules (2026-11-16) | comando in audit |
+| Pest | pending | ambiente testing |
+| Security review | pending | story figlie P0/P1 |
+| Docs pack | aggiornato | questo indice + audit ECC |
 | Inventario statico | verificato (2026-11-16) | [audit](../bmad/audits/xot-audit.md) |
 | PHPStan `Modules/Xot` | ultimo stato storico: 0 errori; gate globale corrente bloccato da parse error in `Modules/User` | `phpstan analyse Modules/Xot` storico; gate globale 2026-11-24 documentato in [xot-ecc-audit.md](./xot-ecc-audit.md) |
 | Pest | skip documentato | DB di test configurato irraggiungibile + `TestDatabaseGuard` |

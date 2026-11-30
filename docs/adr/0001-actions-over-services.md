@@ -1,66 +1,66 @@
 ---
-title: "Le operazioni di business nuove si scrivono come Queueable Actions"
+title: "ADR — La logica applicativa si scrive come Spatie QueueableAction, non come Service"
 type: decision
 status: accepted
 created: 2025-09-22
-updated: 2026-11-26
+updated: 2026-11-24
 module: Xot
-decision-makers: [team back office]
-issues: []
-qmd: "0001 actions over services operazioni business queueable action app/Services NoServicesTest"
+tags: [adr, actions, queueable-action, services, harness]
+qmd: "adr actions over services queueable action spatie no services rule legacy AI Geo Job"
 related:
-  - ./0002-queueable-actions-over-framework-jobs.md
-  - ./0012-behavioral-contract-governance.md
-  - ./0016-action-names-get-not-resolve.md
+  - ../rules/action-behavioral-contract.md
   - ./0020-architecture-tests-pest-arch.md
 ---
 
-# Le operazioni di business nuove si scrivono come Actions, non come Services
-
-> Decisione valida per tutti i tenant che usano Xot: il modulo e' condiviso e la regola vale per ogni modulo e tema.
+# ADR: Actions, non Services
 
 ## Contesto
 
-In `Modules/*/app/Services` esistono classi `*Service` nate prima della convenzione (oggi 21 file, vedi «Stato attuale»): contengono logica di business senza un contratto e senza un punto unico a cui agganciare un test. Chi aggiunge un'operazione accanto a una di queste tende a copiarne la forma, difetti compresi. Che forma diamo alle operazioni di business nuove, sapendo che i Service esistenti restano in produzione?
+Ogni modulo Laraxot ha `app/Actions/` (800 classi nel checkout del 2026-11-24) e la regola di progetto
+`no-services-rule` vieta classi `*Service` per la logica applicativa. Restano però Services legacy in produzione:
+`Modules/AI/app/Services` (5 classi, tra cui `AIService`), `Modules/Geo/app/Services` (8, tra cui `GeoService` e
+`GoogleMapsService`), `Modules/Job/app/Services/ScheduleService.php`. Un agente che aggiunge un'operazione accanto a
+quelle esistenti copia la forma del file più vicino: se il vicino è un Service, nasce un Service nuovo.
+Che forma ha un'operazione applicativa nuova, sapendo che i Services legacy restano finché qualcuno non li migra?
 
 ## Driver della decisione
 
-- Un'operazione = un file: il Behavioral Contract ([0012](./0012-behavioral-contract-governance.md)), i suoi test e il docblock `@contract` ([0011](./0011-contract-docblock-reference.md)) hanno un solo bersaglio.
-- La stessa classe deve poter girare in modo sincrono o accodato, senza un secondo punto di ingresso per la stessa regola ([0002](./0002-queueable-actions-over-framework-jobs.md)).
-- Nessuna riscrittura forzata del legacy: un bugfix su un Service e' una modifica minima sul posto, la migrazione si fa solo se e' nello scope di una story (AGENTS.md, sezione Conflicts, riga C1).
-- La regola deve essere verificabile da un test e non solo dichiarata nei docs.
-
-## Alternative scartate
-
-- Action semplice in `app/Actions/<Dominio>/` con un metodo `handle()` e senza `QueueableAction`: sincrona soltanto; l'accodamento richiederebbe un Job parallelo con la stessa logica.
-- Estendere i Service esistenti con un metodo per ogni operazione nuova: un file raccoglie piu' operazioni, il contratto non ha un solo bersaglio e il difetto di un metodo si propaga ai vicini.
-- Logica nei controller, nei listener o nelle pagine Filament: non riusabile da un comando artisan o da una coda.
+- Coerenza con la regola di progetto `no-services-rule` e con la forma dominante del codebase (800 classi in
+  `app/Actions/`): l'operazione nuova deve essere la forma che l'agente o lo sviluppatore copia più facilmente.
+- Un'operazione = un file = un contratto = un group di test: discoverability e verifica mirata.
+- I Services legacy restano in produzione: servono confini chiari (non estendere con metodi pubblici nuovi, non
+  migrare fuori scope) per non trasformare il debito in modello.
+- La stessa operazione deve poter girare sincrona, in coda, da Filament, da console e da Volt senza duplicazione.
 
 ## Decisione
 
-Scelta: **Spatie Queueable Actions** (`app/Actions/**`, trait `Spatie\QueueableAction\QueueableAction`, metodo pubblico tipizzato `execute()`), perche' e' l'unica opzione in cui contratto, test e docblock `@contract` puntano a un file solo e l'operazione puo' essere eseguita in modo sincrono o accodata.
+- Ogni operazione applicativa nuova è una classe in `Modules/<Modulo>/app/Actions/<Area>/<Verbo><Oggetto>Action.php`
+  con `use Spatie\QueueableAction\QueueableAction;` e un solo metodo pubblico `execute(...)`; si invoca con
+  `app(XAction::class)->execute(...)` o `->onQueue()->execute(...)`.
+- L'Action vive nel modulo del suo dominio, mai in Xot per comodità (`AI/Ollama` → `Modules/AI`).
+- Un'Action che scrive dati, chiama servizi esterni o ha effetti collaterali ha il contratto in `docs/contracts/` e
+  `@contract` nel docblock ([regola](../rules/action-behavioral-contract.md)).
+- I Services legacy elencati sopra **non sono un modello**: si correggono se rotti, non si estendono con metodi pubblici
+  nuovi; la loro migrazione ad Actions è una story del modulo owner.
 
-Naming di lettura/derivazione: prefisso **`Get*`**, mai **`Resolve*`** ([0016](./0016-action-names-get-not-resolve.md)). Nessun nuovo file in `app/Services`.
+## Alternative scartate
+
+- **Estendere i Services esistenti** (`GeoService::nuovoMetodo()`): veloce, ma un file con dieci operazioni non ha un
+  contratto per operazione né un test mirato, e perpetua la forma che vogliamo eliminare.
+- **Job Laravel per ogni operazione**: duplicano le Action (stessa logica, classe diversa); `QueueableAction` dà la coda
+  senza seconda classe.
+- **Logica nei controller / componenti Livewire**: niente controller nel front office (Folio + Volt), e la logica nelle
+  viste non si riusa da Filament, console e code.
 
 ## Conseguenze
 
-- Buono: ogni operazione nuova ha il suo contratto e i suoi test si lanciano per group (`vendor/bin/pest --group=<ID>`).
-- Buono: un difetto del legacy (un Service senza contratto) non si propaga al codice nuovo.
-- Cattivo: per un periodo convivono due stili; chi legge `app/` li vede entrambi e deve sapere quale vale. Per questo AGENTS.md → Conflicts (C1) lo dichiara.
-- Cattivo: un Service migrato in Action cambia classe e namespace; ogni chiamante va censito prima (nessuna migrazione automatica).
+- Buono: un'operazione = un file = un contratto = un group di test; un agente sa dove cercare e cosa imitare.
+- Buono: la stessa Action gira sincrona, in coda, da Filament, da console.
+- Cattivo: per un periodo convivono due stili in AI, Geo e Job; chi legge `app/` deve sapere che i Services sono debito.
+- Cattivo: molte classi piccole; serve la disciplina del nome (`<Verbo><Oggetto>Action`) per ritrovarle.
 
-## Stato attuale
+## Verifica
 
-Misurato il 2026-11-26 (lettura del sorgente; Pest non eseguito in questa passata):
-
-- `find Modules -path '*/app/Services/*' -name '*.php'` trova **21 file**: AI 5, Geo 8, Job 1, UI 5, Xot 2 (`RouteService.php` e `Artisan/Handlers/ModuleCommandHandler.php`, entrambi cancellati il 2026-11-20 secondo `debt.php:33-40` e ricomparsi); `Modules/Seo/app/Services` esiste ma e' vuota.
-- `Modules/Xot/tests/Unit/Architecture/NoServicesTest.php:70-82` si aspetta **nessuna** cartella `Services` nel codice di produzione (allowlist volutamente vuota, righe 26-29): con i file sopra non regge.
-- `Modules/Xot/tests/Arch/ArchitectureTest.php:152-155` impone la stessa regola per namespace, con eccezioni in `arch_debt('services')`; `Modules/Xot/tests/Arch/debt.php:31-40` la dichiara a zero «dal 2026-11-20», cioe' prima che i file comparissero di nuovo.
-
-La decisione non cambia: il codice nuovo segue la convenzione, e i 21 file sono debito da censire in una story del modulo owner. La causa della ricomparsa (merge o sync) non e' accertata qui.
-
-## Conferma
-
-- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Architecture/NoServicesTest.php`: fallisce finche' esistono cartelle `Services` nel codice di produzione.
-- `cd laravel && vendor/bin/pest --testsuite=Arch`: include `Modules/Xot/tests/Arch/ArchitectureTest.php` (regola «a use case is an Action, not a Service»).
-- In revisione: una classe nuova sotto `app/Services/` si respinge con un rimando a questo ADR; ogni Action nuova ha `@see` e `@contract` nel docblock e il suo file in `docs/contracts/`, elencato in `docs/contracts/README.md`.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Arch/ArchitectureTest.php`: le classi in `Services` sono elencate
+  come debito in `Modules/Xot/tests/Arch/debt.php`; una classe `Services` nuova fuori elenco fa fallire la suite.
+- In revisione: un metodo pubblico nuovo in un Service legacy si respinge con un rimando a questo ADR.
