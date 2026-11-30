@@ -18,6 +18,10 @@ it('has routes/web.php and routes/api.php in every module that uses XotBaseRoute
     $missing = [];
 
     foreach (glob($laravelPath.'/Modules/*/app/Providers/RouteServiceProvider.php') as $provider) {
+        if (! is_string($provider)) {
+            continue;
+        }
+
         $module = dirname($provider, 3);
         $class = 'Modules\\'.basename($module).'\\Providers\\RouteServiceProvider';
 
@@ -32,7 +36,14 @@ it('has routes/web.php and routes/api.php in every module that uses XotBaseRoute
         }
 
         $checked++;
-        $loadedModule = dirname((string) (new ReflectionClass($class))->getDefaultProperties()['module_dir'], 2);
+        $moduleDir = (new ReflectionClass($class))->getDefaultProperties()['module_dir'] ?? null;
+        if (! is_string($moduleDir)) {
+            $missing[] = 'invalid module_dir: '.$class;
+
+            continue;
+        }
+
+        $loadedModule = dirname($moduleDir, 2);
 
         foreach (['web', 'api'] as $file) {
             foreach (array_unique([$module, $loadedModule]) as $root) {
