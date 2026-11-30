@@ -54,6 +54,7 @@ Totale: **38** ADR, di cui **27** canonici e **11** superseded (nessun file canc
 | 0041 | No docs archive folders — restore via Git only | accepted | canonico; root pointer → docs/adr/0006 (riferimento non presente in questo checkout) | [0041-no-docs-archive-folders.md](0041-no-docs-archive-folders.md) |
 | 0042 | Adozione incrementale dell'harness Laravel Day | accepted | canonico | [0042-laravel-day-harness-adoption-boundary.md](0042-laravel-day-harness-adoption-boundary.md) |
 | 0043 | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | accepted | canonico | [0043-github-readme-per-pacchetto.md](0043-github-readme-per-pacchetto.md) |
+| 0044 | Ogni modulo e tema ignora `node_modules/` e `vendor/` a qualsiasi profondità | accepted | canonico | [0044-ignore-node-modules-and-vendor-in-every-package.md](0044-ignore-node-modules-and-vendor-in-every-package.md) |
 
 ## Note sui duplicati
 
