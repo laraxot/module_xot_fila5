@@ -63,13 +63,13 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | ADR | Stato | Scopo | Conferma |
 |---|---|---|---|
 | [0001-actions-over-services](0001-actions-over-services.md) | accepted | Le operazioni di business nuove si scrivono come Queueable Actions (Stato attuale: il codice contraddice) | test: `ArchitectureTest.php`, `NoServicesTest.php` |
-| [00010-no-ticket-logic-in-page-slug-middleware](00010-no-ticket-logic-in-page-slug-middleware.md) | superseded da `0010-no-ticket-logic-in-page-slug-middleware.md` | No ticket logic in PageSlugMiddleware | review |
-| [00011-contract-docblock-reference](00011-contract-docblock-reference.md) | superseded da `0011-contract-docblock-reference.md` | @contract docblock reference on Actions | test: `ActionContractsAreCompleteTest.php` |
+| [00010-no-ticket-logic-in-page-slug-middleware](0010-no-ticket-logic-in-page-slug-middleware.md) | superseded da `0010-no-ticket-logic-in-page-slug-middleware.md` | No ticket logic in PageSlugMiddleware | review |
+| [00011-contract-docblock-reference](0011-contract-docblock-reference.md) | superseded da `0011-contract-docblock-reference.md` | @contract docblock reference on Actions | test: `ActionContractsAreCompleteTest.php` |
 | [0002-queueable-actions-over-framework-jobs](0002-queueable-actions-over-framework-jobs.md) | accepted | Le operazioni applicative usano Queueable Actions, non Job duplicati | test: `NoJobsTest.php`, `NoServicesTest.php` |
 | [0003-pest-as-test-runner](0003-pest-as-test-runner.md) | accepted | Pest e' il formato e il runner dei test applicativi | comando |
 | [0004-one-model-one-migration](0004-one-model-one-migration.md) | accepted | Ogni modello persistente ha una migrazione owner | test: `MigrationConventionsTest.php` |
 | [0005-owner-local-documentation](0005-owner-local-documentation.md) | accepted | Le decisioni vivono nella documentazione dell'owner | test: `PackagesHaveContractsAndAdrTest.php` |
-| [0006-no-standalone-livewire-widgets](0006-no-standalone-livewire-widgets.md) | superseded da `0008-filament-widgets-over-standalone-livewire.md` | Nessun Livewire standalone: usare Filament Widget | test: `AuthSchemaDelegationContractTest.php`, `NoLivewireDirectoriesInModulesTest.php` |
+| [0006-no-standalone-livewire-widgets](0008-filament-widgets-over-standalone-livewire.md) | superseded da `0008-filament-widgets-over-standalone-livewire.md` | Nessun Livewire standalone: usare Filament Widget | test: `AuthSchemaDelegationContractTest.php`, `NoLivewireDirectoriesInModulesTest.php` |
 | [0006-xot-base-extension-points](0006-xot-base-extension-points.md) | accepted | I moduli estendono i punti base Xot del framework | test: `ArchitectureTest.php` |
 | [0007-module-local-pest-testcase-binding](0007-module-local-pest-testcase-binding.md) | accepted | Il TestCase Pest si lega nel file di test che lo usa | test: `ModulePestBootstrapDoesNotBindTestCaseTest.php` |
 | [0008-filament-widgets-over-standalone-livewire](0008-filament-widgets-over-standalone-livewire.md) | accepted | No standalone Livewire, usa Filament widget | test: `NoLivewireDirectoriesInModulesTest.php` |
@@ -79,20 +79,20 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0012-behavioral-contract-governance](0012-behavioral-contract-governance.md) | accepted | Governance dei Behavioral Contract con invarianti verificabili | test: `ActionContractsAreCompleteTest.php`, `PackagesHaveContractsAndAdrTest.php` |
 | [0013-dati-sacri-migrazioni-e-test](0013-dati-sacri-migrazioni-e-test.md) | accepted | I dati sono sacri: mai migrate:fresh/reset/rollback/force, mai RefreshDatabase, test solo con .env.testing | test: `GuardTest.php` |
 | [0014-merge-misto-ultima-spiaggia](0014-merge-misto-ultima-spiaggia.md) | accepted | La risoluzione mista dei conflitti Git è l'ultima spiaggia, non la strategia | comando |
-| [0014-mixed-last-resort](0014-mixed-last-resort.md) | superseded da `0015-mixed-solo-come-ultima-spiaggia.md` | mixed solo come ultima spiaggia | comando |
+| [0014-mixed-last-resort](0015-mixed-solo-come-ultima-spiaggia.md) | superseded da `0015-mixed-solo-come-ultima-spiaggia.md` | mixed solo come ultima spiaggia | comando |
 | [0015-mixed-solo-come-ultima-spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) | accepted | mixed solo come ultima spiaggia: tipi veri, narrowing al confine, motivazione scritta | comando |
 | [0016-action-names-get-not-resolve](0016-action-names-get-not-resolve.md) | accepted | I nomi delle Queueable Action non iniziano con Resolve | comando |
 | [0018-agent-harness](0018-agent-harness.md) | accepted | Harness minimo per gli agenti: ambiente leggibile, memoria verificabile, guard sulle azioni vietate | test: `GuardTest.php` |
-| [0019-architecture-rules-phparkitect](0019-architecture-rules-phparkitect.md) | superseded da `0020-architecture-tests-pest-arch.md` | Le regole architetturali sulle classi si verificano con PHPArkitect, con baseline | review |
+| [0019-architecture-rules-phparkitect](0020-architecture-tests-pest-arch.md) | superseded da `0020-architecture-tests-pest-arch.md` | Le regole architetturali sulle classi si verificano con PHPArkitect, con baseline | review |
 | [0020-architecture-tests-pest-arch](0020-architecture-tests-pest-arch.md) | accepted | Le regole di architettura si verificano con Pest arch(), con ambito esplicito e debito dichiarato | comando |
 | [0021-auth-register-livewire-tenant-url-defaults](0021-auth-register-livewire-tenant-url-defaults.md) | accepted | La registrazione pubblica non eredita il tenant URL di Filament | test: `SetDefaultTenantForUrlsMiddlewareTest.php` |
 | [0022-bashscripts-e-claude-fuori-dal-versionamento](0022-bashscripts-e-claude-fuori-dal-versionamento.md) | accepted | bashscripts e .claude non si versionano nel root | test: `TenantConfigTrackedTest.php` |
-| [0028-mixed-is-last-resort](0028-mixed-is-last-resort.md) | superseded da `0015-mixed-solo-come-ultima-spiaggia.md` | mixed solo come ultima spiaggia | review |
+| [0028-mixed-is-last-resort](0015-mixed-solo-come-ultima-spiaggia.md) | superseded da `0015-mixed-solo-come-ultima-spiaggia.md` | mixed solo come ultima spiaggia | review |
 | [0029-no-shared-empty-route-file](0029-no-shared-empty-route-file.md) | accepted | Nessun file di route vuoto condiviso in Modules/Xot/routes/empty.php (Stato attuale: il codice contraddice) | test: `NoSharedEmptyRouteFileTest.php`, `CanonicalEmptyRouteEntrypointsTest.php` |
-| [0031-one-model-one-migration](0031-one-model-one-migration.md) | superseded da `0004-one-model-one-migration.md` | Un modello persistente, una migrazione di creazione | review |
-| [0033-pest-over-phpunit](0033-pest-over-phpunit.md) | superseded da `0003-pest-as-test-runner.md` | Pest come framework di test | comando |
+| [0031-one-model-one-migration](0004-one-model-one-migration.md) | superseded da `0004-one-model-one-migration.md` | Un modello persistente, una migrazione di creazione | review |
+| [0033-pest-over-phpunit](0003-pest-as-test-runner.md) | superseded da `0003-pest-as-test-runner.md` | Pest come framework di test | comando |
 | [0034-pest-testcase-binding-per-file](0034-pest-testcase-binding-per-file.md) | superseded da `0007-module-local-pest-testcase-binding.md` | Il TestCase di modulo si lega in ogni file di test, mai con uses()->in() nel Pest.php del modulo | test: `ModulePestBootstrapDoesNotBindTestCaseTest.php` |
-| [0035-queueable-actions-over-jobs](0035-queueable-actions-over-jobs.md) | superseded da `0002-queueable-actions-over-framework-jobs.md` | Queueable Actions al posto di Job duplicati | review |
+| [0035-queueable-actions-over-jobs](0002-queueable-actions-over-framework-jobs.md) | superseded da `0002-queueable-actions-over-framework-jobs.md` | Queueable Actions al posto di Job duplicati | review |
 | [0036-route-entrypoints-canonical-empty](0036-route-entrypoints-canonical-empty.md) | superseded da `0029-no-shared-empty-route-file.md` | Xot — entrypoint route no-op canonico | test: `CanonicalEmptyRouteEntrypointsTest.php` |
 | [0037-translation-key-protocol](0037-translation-key-protocol.md) | accepted | Protocollo delle chiavi di traduzione | comando |
 | [0039-bmad-stories-use-madr](0039-bmad-stories-use-madr.md) | accepted | Le story BMAD usano MADR (stesso spirito del template ADR dell'harness) | test: `BmadStoriesAreMadrFormatTest.php` |
@@ -101,8 +101,9 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0042-laravel-day-harness-adoption-boundary](0042-laravel-day-harness-adoption-boundary.md) | accepted | adozione incrementale dell'harness Laravel Day | test: `PackagesHaveContractsAndAdrTest.php`, `GuardTest.php` |
 | [0043-github-readme-per-pacchetto](0043-github-readme-per-pacchetto.md) | accepted | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | test: `PackagesHaveGithubReadmeTest.php` |
 | [0044-ignore-node-modules-and-vendor-in-every-package](0044-ignore-node-modules-and-vendor-in-every-package.md) | accepted | Ogni modulo e tema ignora `node_modules/` e `vendor/` a qualsiasi profondità | test: `PackagesIgnoreDependenciesTest.php` |
+| [0045-docs-ceiling-100-md-enforced](0045-docs-ceiling-100-md-enforced.md) | accepted | Al massimo 100 `.md` in `docs/` e `.github/` di ogni pacchetto, con test e ratchet | test: `DocsCeilingTest.php` |
 
-Modello: il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (`0000-template.md` non è versionato qui). Regola tipizzazione trasversale (tutti i moduli): [0015 — `mixed` solo come ultima spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) (formulazione estesa superseded: [0014-mixed-last-resort](0014-mixed-last-resort.md)).
+Modello: il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (`0000-template.md` non è versionato qui). Regola tipizzazione trasversale (tutti i moduli): [0015 — `mixed` solo come ultima spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) (formulazione estesa superseded: [0014-mixed-last-resort](0015-mixed-solo-come-ultima-spiaggia.md)).
 
 ## Stato di copertura
 
