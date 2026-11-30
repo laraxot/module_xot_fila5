@@ -1,4 +1,5 @@
 ---
+qmd: "xot bmad stories theme three docs index refresh story md"
 title: "Theme Three — indice docs completo e navigazione coerente"
 status: done
 epic: documentation-quality

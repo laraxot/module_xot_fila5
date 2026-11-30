@@ -1,27 +1,45 @@
 ---
-qmd: "contratto di comportamento action behavioral contract input output invarianti effetti collaterali errori non fa"
-title: "Regola — Contratto di comportamento delle Action"
+qmd: "contratto comportamento Action input output invarianti effetti collaterali errori ADR verifica harness Pest"
+title: "Regola — Contratti di comportamento delle Action"
 type: rule
 module: Xot
-tags: [rule, actions, contract, ai-readability, testing]
+tags: [rule, actions, contract, adr, harness, testing]
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-11-26
 status: active
 related:
+  - ../adr/0012-behavioral-contract-governance.md
+  - ../concepts/agent-harness-guide.md
   - ../../tests/Unit/Docs/ActionContractsAreCompleteTest.php
   - ../../tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php
+  - ../../../../../docs/harness-porting.md
 ---
 
-# Contratto di comportamento delle Action
+# ADR e contratti di comportamento
 
-La logica di business sta nelle Action (`Modules/<Modulo>/app/Actions`). Il nome dice *cosa* fa un'Action; il contratto dice
-*cosa promette*: senza, chi la chiama (una persona o un agente AI) deve ricostruirlo leggendo il codice, e sbaglia proprio sui
-casi limite. Il contratto e' la regola **scritta**; il test sotto la rende **verificabile**.
+Un agente o uno sviluppatore nuovo copia il codice più vicino. Per rendere
+esplicito il comportamento, ogni modulo e tema mantiene due fonti distinte:
 
-## Dove e in che formato
+| Cartella | Risponde a | Si legge quando |
+|---|---|---|
+| `docs/adr/` | perché il codice ha questa forma | si valuta una decisione difficile da invertire o sorprendente |
+| `docs/contracts/` | cosa promette un'Action e cosa non fa | prima di chiamare, modificare o imitare un'Action con effetti esterni |
 
-Ogni modulo e tema ha `docs/contracts/` (e `docs/adr/` per il perche' delle scelte). Un file per Action, nome in kebab-case
-della classe (`create-ticket-action.md`), frontmatter `type: contract` e `action: "<FQCN>"`, sei sezioni nell'ordine:
+Ciascuna cartella ha un `README.md` che elenca i propri file; i test del modulo
+Xot controllano la struttura.
+
+## ADR
+
+Scrivere un ADR solo per una decisione difficile da invertire, sorprendente o
+frutto di un trade-off reale. Il nome è kebab-case, senza date o numeri.
+L'ADR contiene almeno Contesto, Decisione, Alternative scartate, Conseguenze e
+Verifica. Quando la decisione cambia, creare un nuovo ADR e segnare il vecchio
+come `superseded` con `superseded_by`.
+
+## Contratto di un'Action
+
+Un file per Action, in `docs/contracts/`, usa nome kebab-case e frontmatter
+`type: contract` e `action: "<FQCN>"`. Le sezioni sono, nell'ordine:
 
 ```markdown
 ## Input
@@ -32,34 +50,38 @@ della classe (`create-ticket-action.md`), frontmatter `type: contract` e `action
 ## Non fa
 ```
 
-Il docblock dell'Action contiene il marker machine-readable `@contract`, cosi'
-chi legge il codice e gli strumenti del progetto trovano il file:
+Le invarianti hanno ID stabile `<SCOPE>-INV-<N>` e una colonna `Group Pest`.
+Un group valorizzato deve esistere nei test; `— (non dimostrato)` espone il
+debito invece di dichiarare una garanzia non verificata. Gli ID non si riusano.
+
+Il docblock dell'Action contiene entrambi i riferimenti:
 
 ```php
 /**
- * Unico punto di creazione di una segnalazione.
- *
+ * @see docs/contracts/create-ticket-action.md
  * @contract docs/contracts/create-ticket-action.md
- * Contratto di comportamento (sei sezioni: input, output, invarianti, effetti
- * collaterali, errori, non fa).
  */
 ```
 
-«Non fa» e' la sezione che evita piu' errori: dice dove *non* cercare un comportamento, e dove cercarlo.
+Un contratto legacy descrive il comportamento reale, compresi i limiti: la
+documentazione non autorizza a replicare un difetto.
 
 ## Quando
 
-- Ogni Action nuova o modificata che scrive dati, chiama un servizio esterno o ha effetti collaterali.
-- Le Action pure (formattano, calcolano) possono farne a meno.
+- Action nuova o modificata che scrive dati, chiama servizi esterni o produce
+  effetti collaterali: contratto obbligatorio.
+- Effetti collaterali includono notifiche, code, file, cache, denaro, permessi
+  e dati personali.
+- Action pure di formattazione/calcolo possono non avere contratto.
+- Una scelta architetturale contestabile richiede anche un ADR.
 
 ## Verifica
 
-- `Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php`: ogni `docs/contracts/*.md` con `type: contract` ha le sei
-  sezioni nell'ordine, la sua `action` esiste e il docblock dell'Action contiene `@contract`; le Action dei moduli condivisi
-  nell'elenco `REQUIRED` hanno il contratto.
-- Il modulo del progetto elenca le proprie Action obbligatorie nel suo test (es. `tests/Unit/ActionContractsTest.php`).
-- `Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`: ogni modulo e tema ha `docs/contracts/` e `docs/adr/`;
-  ogni ADR ha Contesto, Decisione, Alternative scartate, Conseguenze.
+```bash
+cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php \
+  Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php
+```
 
-Un contratto che non corrisponde piu' al codice e' peggio di nessun contratto: chi cambia il comportamento aggiorna il
-contratto nello stesso commit, e il test dell'Action prova le righe del contratto.
+I test verificano cartelle, frontmatter, sezioni, Action esistente, marker
+`@contract`, invarianti e ADR completi. Un contratto non più allineato al codice
+va aggiornato nello stesso commit dell'Action.

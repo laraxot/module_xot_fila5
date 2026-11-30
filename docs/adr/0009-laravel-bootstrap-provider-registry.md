@@ -3,7 +3,8 @@ title: "ADR 0009 — Bootstrap Laravel 13 minimale e discovery dei moduli"
 type: decision
 status: accepted
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-26
+qmd: "0009 laravel bootstrap provider registry minimale"
 issues:
   - "https://github.com/laraxot/module_xot_fila5/issues/ADR-0009"
 ---
@@ -22,7 +23,6 @@ Il file `bootstrap/providers.php` precedente elencava manualmente tutti i provid
 
 I provider dei moduli sono registrati nei rispettivi `composer.json` tramite la chiave `extra.laravel.providers` e scoperti dal comando `package:discover`.
 
-<<<<<<< .merge_file_3xMr8W
 ## Driver della decisione
 
 - Il bootstrap dei provider deve avere un registro unico leggibile da Laravel.
@@ -30,17 +30,12 @@ I provider dei moduli sono registrati nei rispettivi `composer.json` tramite la 
 
 ## Alternative scartate
 
-- Registrare provider applicativi in file duplicati.
-- Registrare `AdminPanelProvider` direttamente nel registro bootstrap insieme ai package provider.
-=======
-## Alternative scartate
-
 - Elencare manualmente tutti i provider Laravel nel bootstrap: è responsabilità
   del framework e crea una copia divergente del template ufficiale.
 - Elencare ogni provider di modulo nel root: introduce coupling e impedisce al
   progetto di caricare i moduli tramite discovery.
 - Registrare direttamente i provider dev: fallisce con `composer install --no-dev`.
->>>>>>> .merge_file_khz6LV
+- Registrare `AdminPanelProvider` direttamente nel registro bootstrap insieme ai package provider.
 
 ## Conseguenze
 
@@ -53,6 +48,14 @@ I provider dei moduli sono registrati nei rispettivi `composer.json` tramite la 
 - I provider dei moduli devono essere correttamente registrati nel composer.json
 - Il deploy deve eseguire `composer install` (o `composer dump-autoload`) per far funzionare la discovery
 - Il provider Filament applicativo deve restare registrato da `AppServiceProvider::register()`.
+
+## Stato attuale
+
+Misurato il 2026-11-26 leggendo i file (Pest e Artisan non eseguiti). Vale per il checkout FixCity; Xot è condiviso con altri progetti ospiti, dove `bootstrap/providers.php` e `app/Providers` possono essere diversi.
+
+- Vero: `laravel/bootstrap/providers.php` contiene solo `AppServiceProvider::class` (righe 5-7); `Modules/Xot/tests/Unit/Bootstrap/FolioProviderNotRegisteredTest.php` impone che non contenga `FolioServiceProvider`.
+- Non vero: `App\Providers\AppServiceProvider::register()` non registra `App\Providers\Filament\AdminPanelProvider`; registra solo `CacheServiceProvider` (riga 44) e `LaravelModulesServiceProvider` (riga 48), dopo `registerRuntimeNamespaces()` (riga 38). Un `rg` su `app/`, `bootstrap/`, `config/`, `routes/` e `composer.json` non trova nessun riferimento a `App\Providers\Filament\AdminPanelProvider` (la classe esiste, `app/Providers/Filament/AdminPanelProvider.php`, e estende `XotBaseMainPanelProvider`); il pannello arriva da `Modules\Xot\Providers\Filament\AdminPanelProvider`, dichiarato in `Modules/Xot/composer.json` (righe 146-147, `extra.laravel.providers`). Come l'`AdminPanelProvider` dell'app venga caricato, se lo è, non è stato accertato.
+- Da sapere: `laravel/config/app.php` elenca `VoltServiceProvider` e `FolioServiceProvider` del vendor (righe 216-217) nell'array `providers`: il registro bootstrap non è l'unico posto in cui si registrano provider.
 
 ## Verifica
 
@@ -74,9 +77,7 @@ anche l'errore MIME del browser.
 - [Laravel 13.x bootstrap/providers.php](https://github.com/laravel/laravel/blob/13.x/bootstrap/providers.php)
 - [Laravel Package Discovery](https://laravel.com/docs/13.x/packages#package-discovery)
 - [nwidart/laravel-modules](https://github.com/nWidart/laravel-modules)
-<<<<<<< .merge_file_3xMr8W
+
 ## Conferma
 
 La decisione è confermata dal registro provider corrente e dai test di bootstrap del modulo Xot.
-=======
->>>>>>> .merge_file_khz6LV

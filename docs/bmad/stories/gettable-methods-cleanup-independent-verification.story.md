@@ -1,4 +1,5 @@
 ---
+qmd: "xot bmad stories gettable methods cleanup independent verification story md"
 title: "Verifica indipendente — hook getTable* nelle List page (cross-check di 5.254)"
 type: story
 module: Xot

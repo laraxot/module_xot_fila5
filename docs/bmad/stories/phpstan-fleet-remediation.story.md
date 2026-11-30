@@ -1,9 +1,12 @@
-=======
 ---
-title: "Xot - phpstan-fleet-remediation-2026-10-06.story.md"
+title: "PHPStan fleet remediation — 2026-10-06"
+qmd: "xot bmad stories phpstan fleet remediation story md"
+type: note
+tags: [documentation]
 module: Xot
 bmad: true
 status: active
+---
 # PHPStan fleet remediation — 2026-10-06
 
 ## Epic

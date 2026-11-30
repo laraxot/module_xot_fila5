@@ -3,7 +3,8 @@ title: "ADR 0008 — No standalone Livewire, usa Filament widget"
 type: decision
 status: accepted
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-26
+qmd: "0008 filament widgets over standalone livewire"
 issues:
   - "https://github.com/laraxot/module_xot_fila5/issues/ADR-0008"
 ---
@@ -28,7 +29,6 @@ Il progetto usa Filament 5 come pannello amministrativo e come sistema di compon
 3. **Filament Page** — per pagine standalone
 4. **Blade + Alpine.js** — per logica frontend semplice senza backend PHP
 
-<<<<<<< .merge_file_zSFega
 ## Driver della decisione
 
 - I widget devono appartenere al pannello che li espone.
@@ -36,16 +36,11 @@ Il progetto usa Filament 5 come pannello amministrativo e come sistema di compon
 
 ## Alternative scartate
 
-- Widget Livewire standalone fuori dal pannello.
-- Duplicazione dello stesso widget in più moduli.
-=======
-## Alternative scartate
-
 - Creare componenti Livewire standalone per ogni interazione: duplica stato,
   lifecycle e autorizzazione già forniti da Filament.
 - Usare Blade e JavaScript ad hoc come superficie primaria: rompe l'integrazione
   con gli schemi Filament e rende più difficile il test.
->>>>>>> .merge_file_eeEBe6
+- Duplicazione dello stesso widget in più moduli.
 
 ## Conseguenze
 
@@ -94,12 +89,10 @@ class StatsWidget extends BaseWidget
 
 ## Cross-link
 
-- [Wiki: no-standalone-livewire-classes](../../../../docs/wiki/rules/no-standalone-livewire-classes.md)
+- Wiki: no-standalone-livewire-classes (riferimento non presente in questo checkout)
 - [Filament 5 Docs](https://filamentphp.com/docs/5.x)
 - [Laravel Livewire Docs](https://livewire.laravel.com/docs) (per riferimento)
-<<<<<<< .merge_file_zSFega
+
 ## Conferma
 
-La scelta è confermata dai test architetturali del modulo Xot e dalle classi base Filament owner.
-=======
->>>>>>> .merge_file_eeEBe6
+Conferma parziale: `Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php` (da `laravel/`: `vendor/bin/pest Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php`) fallisce se ricompare una cartella `Modules/*/app/Http/Livewire`. Non prova che i widget siano Filament né che non esistano componenti Livewire altrove: per questo resta una voce di review (una classe `Livewire\Component` nuova in un modulo si respinge con un rimando a questo ADR). Il test c'è ma non è eseguito in questa passata.

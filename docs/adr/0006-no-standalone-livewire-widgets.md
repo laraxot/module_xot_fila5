@@ -1,11 +1,15 @@
 ---
 title: "ADR — Nessun Livewire standalone: usare Filament Widget"
 type: decision
-status: accepted
+status: superseded by 0008-filament-widgets-over-standalone-livewire.md
 module: Xot
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-24
+superseded_by: 0008-filament-widgets-over-standalone-livewire.md
+qmd: "0006 no standalone livewire widgets nessun"
 ---
+
+> Superseded da [0008-filament-widgets-over-standalone-livewire.md](0008-filament-widgets-over-standalone-livewire.md): stessa decisione (nessun Livewire standalone, usare Filament Widget), consolidata nel canonico 0008. Nessuna decisione nuova: il canonico prevale, questo file non va esteso.
 
 # Nessun Livewire standalone: usare Filament Widget
 
@@ -51,6 +55,6 @@ non il runtime necessario a Filament.
 
 ## Conferma
 
-- [Story di migrazione Livewire → Filament Widget](../stories/adr-0006-no-standalone-livewire-widgets.story.md)
+- Story di migrazione Livewire → Filament Widget (riferimento non presente in questo checkout)
 - `Modules/Xot/tests/Unit/NoLivewireDirectoriesInModulesTest.php`
 - `Modules/User/tests/Unit/Filament/Widgets/Auth/AuthSchemaDelegationContractTest.php`

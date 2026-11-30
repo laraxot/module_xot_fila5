@@ -7,6 +7,8 @@ namespace Modules\Xot\Actions\Export;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Excel as ExcelWriter;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Xot\Exports\CollectionExport;
 use Spatie\QueueableAction\QueueableAction;
@@ -14,6 +16,10 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Classe per l'esportazione di collezioni in formato Excel.
+ *
+ * @see docs/contracts/export-xls-by-collection.md
+ *
+ * @contract docs/contracts/export-xls-by-collection.md
  */
 class ExportXlsByCollection
 {
@@ -47,13 +53,24 @@ class ExportXlsByCollection
     }
 
     /**
-     * Converte EloquentCollection in Support\Collection mantenendo i dati.
+     * Esporta una collezione in Excel su disco e restituisce il percorso del file.
      *
-     * @param  EloquentCollection<int, Model>  $eloquentCollection
-     * @return Collection<int, mixed>
+     * PhpSpreadsheet 1.x è imposto da maatwebsite/excel 3.1 ed è deprecato: non
+     * si usa mai direttamente, si passa sempre da Laravel Excel (CollectionExport).
+     *
+     * @param  Collection<int|string, mixed>|EloquentCollection<int, Model>  $rows  La collezione da esportare
+     * @param  array<int|string, string>  $fields  Campi da includere nell'export
+     * @param  string  $filename  Nome del file Excel
+     * @return string Il percorso del file generato
      */
-    protected function convertToSupportCollection(EloquentCollection $eloquentCollection): Collection
+    public function executeWithSpreadsheet(Collection|EloquentCollection $rows, array $fields, string $filename): string
     {
-        return Collection::make($eloquentCollection->toArray());
+        $export = new CollectionExport(collection: $rows, fields: $fields);
+
+        // Excel::store() accoda gli export ShouldQueue (CollectionExport lo e'): si
+        // usa raw() + put() per una scrittura sincrona su disco.
+        Storage::disk('local')->put($filename, Excel::raw($export, ExcelWriter::XLSX));
+
+        return Storage::disk('local')->path($filename);
     }
 }

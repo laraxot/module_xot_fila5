@@ -3,10 +3,11 @@ title: "Governance dei Behavioral Contract con invarianti verificabili"
 type: decision
 status: accepted
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-26
 decision-makers: [team back office]
 issues: []
 module: Xot
+qmd: "0012 behavioral contract governance invarianti verificabili"
 ---
 
 # Governance dei Behavioral Contract con invarianti verificabili
@@ -58,7 +59,7 @@ gruppi Pest omonimi**, perché conserva l'ownership del modulo e rende la catena
 - Il docblock dell'Action contiene sia il riferimento editoriale
   `@see docs/contracts/<file>.md` sia il marker machine-readable
   `@contract docs/contracts/<file>.md`; entrambi puntano al contratto owner-local.
-- `docs/contracts/INDEX.md` è il registro operativo: elenca contratto, owner,
+- `docs/contracts/index.md` è il registro operativo: elenca contratto, owner,
   invarianti e comando Pest. `README.md` resta l'indice storico richiesto dai test
   di package e non viene sostituito.
 - Un contratto aggiornato e il test che ne prova le invarianti cambiano insieme. Un
@@ -72,11 +73,19 @@ gruppi Pest omonimi**, perché conserva l'ownership del modulo e rende la catena
 - Buono, perché i gruppi Pest permettono una verifica mirata (`--group=<ID>`) senza
   perdere la suite completa.
 - Buono, perché il formato resta compatibile con `ActionContractsAreCompleteTest` e
-  con l'ownership già descritta in `contract-authoring-standard.md`.
+  con l'ownership già descritta in `docs/contracts/contract-authoring-standard.md` e in `docs/rules/action-behavioral-contract.md`.
 - Cattivo, perché ogni nuova invariante richiede disciplina nel mantenere unico il
   suo ID e aggiornare l'indice.
 - Cattivo, perché l'indice può diventare obsoleto se una modifica aggiorna il codice
   senza aggiornare la documentazione owner.
+
+## Stato attuale
+
+Misurato il 2026-11-26 leggendo i file; Pest non eseguito.
+
+- Il registro dei contratti non è `docs/contracts/index.md`: quel file ha `status: superseded` e `superseded_by: INDEX.md` (frontmatter, righe 5-6) e rimanda a `INDEX.md`, che elenca soltanto i titoli. Il registro con scopo, numero di invarianti e invarianti dimostrate per contratto è oggi `docs/contracts/README.md`; non riporta l'owner né un comando Pest per ogni contratto (il comando è `vendor/bin/pest --group=<ID>`, uguale per tutti).
+- La regola «ogni ID compare in almeno un test con lo stesso `->group('<ID>')`» è rispettata da 8 invarianti su 598 (`rg -oN "[A-Z][A-Z0-9-]*-INV-[0-9]+" Modules/Xot/tests` elenca gli ID presenti nei test: otto distinti; la tabella di ogni contratto ha la colonna `Group Pest`). Le altre 590 sono dichiarate «— (non dimostrato)» e il backlog dei test sta in `docs/contracts/README.md`.
+- Questa decisione vale per tutti i tenant: Xot è condiviso e i contratti descrivono il comportamento delle Action del modulo, non di un progetto ospite.
 
 ## Conferma
 

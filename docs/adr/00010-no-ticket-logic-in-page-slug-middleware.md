@@ -1,12 +1,16 @@
 ---
 title: "ADR 00010 — No ticket logic in PageSlugMiddleware"
 type: decision
-status: accepted
+status: superseded by 0010-no-ticket-logic-in-page-slug-middleware.md
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-24
 issues:
   - "https://github.com/laraxot/module_cms_fila5/issues/ADR-00010"
+superseded_by: 0010-no-ticket-logic-in-page-slug-middleware.md
+qmd: "00010 no ticket logic page slug"
 ---
+
+> Superseded da [0010-no-ticket-logic-in-page-slug-middleware.md](0010-no-ticket-logic-in-page-slug-middleware.md): numerazione malformata a cinque cifre della stessa decisione. Nessuna decisione nuova: il canonico prevale, questo file non va esteso.
 
 # ADR 00010: No ticket logic in PageSlugMiddleware
 
@@ -59,5 +63,5 @@ La separazione va confermata dai test di routing del modulo owner e dal codice c
 ## Cross-link
 
 - [ADR 0005: Owner local documentation](0005-owner-local-documentation.md)
-- [ADR: cms-owns-page-resolution](../Cms/docs/adr/cms-owns-page-resolution.md)
-- [FixcityServiceProvider](../Fixcity/app/Providers/FixcityServiceProvider.php)
+- [ADR: cms-owns-page-resolution](../../../Cms/docs/adr/0001-cms-owns-page-resolution.md)
+- [FixcityServiceProvider](../../../Fixcity/app/Providers/FixcityServiceProvider.php)

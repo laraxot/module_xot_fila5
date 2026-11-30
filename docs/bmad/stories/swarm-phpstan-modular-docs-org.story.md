@@ -3,14 +3,11 @@ title: "BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wik
 qmd: "xot bmad stories swarm phpstan modular docs org story md"
 type: note
 tags: [documentation]
----
-
-=======
----
-title: "Xot - swarm-phpstan-modular-docs-org.story.md"
 module: Xot
 bmad: true
 status: active
+---
+
 # BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
 
 ## Epic
@@ -35,25 +32,6 @@ SWARM-PHPSTAN-001
 
 ## Status
 Todo
-
-## Checkpoint — ADR e gate documentali
-
-- [x] Consolidati gli ADR Xot canonici per Queueable Actions, Pest, una
-  migrazione owner per modello, documentazione owner-local e punti di
-  estensione Xot.
-- [x] Allineato il frontmatter degli ADR canonici e dichiarati gli alias
-  semantici storici senza cancellare la storia dei link.
-- [x] Aggiunte le sezioni `Driver della decisione` e `Conferma` agli ADR
-  architetturali Xot privi di una di esse.
-- [x] `PackagesHaveContractsAndAdrTest`, manuali actor e PHPStan sui test docs
-  verdi; `vendor/bin/pint --dirty --test` superato.
-- [x] `vendor/bin/phpstan analyse Modules` verificato a zero dopo il fix
-  source-first delle Action Fixcity residue.
-- [x] `php .harness/bin/verify-facts` verificato: 13 fatti superati.
-
-Il lavoro globale di riorganizzazione dei docs resta aperto: i manuali
-duplicati `manuale-utente.md`/`user-manual.md` e i link storici vanno trattati
-con stub e indice owner, non con cancellazioni automatiche.
 
 ## Passata swarm-docs 2026-10-06 (agente swarm-docs): indici di radice
 
@@ -94,4 +72,4 @@ Principio: seguire `docs-archive-policy.md` (Zero/One/Three): niente cancellazio
 | 12 | Sezione "Senza front matter" di ogni README (Zero 9, One 2, Rating 28, Ptv 17, Sigma 9) | aggiungere front matter standard (`wiki-markdown-frontmatter-mandatory`) | non indicizzabili da qmd con metadati | basso (solo aggiunta in testa) |
 | 13 | `Themes/Zero/docs/README.md`: link `../../docs/gestionale-docs-index.md` e `../../docs/tenant-modules-navigation-discipline.md` | puntare al percorso reale (la cartella `Themes/docs/` non esiste) | link preesistenti rotti, fuori dal mio perimetro additivo | basso |
 
-Lezioni: (1) `docs/bmad/` puo' diventare un mirror della radice: misurare l'identita' byte per byte prima di toccare. (2) Il percorso citato `bashscripts/docs/modular-bmad-story-policy.md` non esiste (confermato; vedi memoria `docs-moduli-temi-riorganizzazione-continua`): i riferimenti reali sono `bashscripts/ai/wiki/workflows/story-first.md` e `bashscripts/ai/wiki/rules/theme-module-docs-readme-mandatory.md`. (3) Un indice generato e rigenerabile (marker start/end) evita di riscrivere a mano 100 voci.
+Lezioni: (1) `docs/bmad/` puo' diventare un mirror della radice: misurare l'identita' byte per byte prima di toccare. (2) Il percorso citato `bashscripts/docs/governance/modular-bmad-story-policy.md` non esiste (confermato; vedi memoria `docs-moduli-temi-riorganizzazione-continua`): i riferimenti reali sono `bashscripts/ai/wiki/workflows/story-first.md` e `bashscripts/ai/wiki/rules/theme-module-docs-readme-mandatory.md`. (3) Un indice generato e rigenerabile (marker start/end) evita di riscrivere a mano 100 voci.

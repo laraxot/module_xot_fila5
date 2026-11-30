@@ -16,6 +16,8 @@ references:
 date_created: 2026-10-06
 phase: ricognizione
 
+---
+
 # PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
 
 ## Contesto
@@ -97,4 +99,3 @@ Tre moduli dominio (Ptv 338f, Incentivi 131f, IndennitaResponsabilita 194f) vali
 - [x] Intentional markers preserved: confirmed
 - [x] Business logic intent: unchanged
 - [x] Second brain updated: patterns documented
-
