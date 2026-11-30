@@ -48,20 +48,23 @@ Una chiave nuova deve seguire questa forma canonica:
 <namespace>::<file>.<collection>.<key>.<type>
 ```
 
-Esempio:
+Esempio applicato ai widget Trade:
 
 ```blade
-{{ __('trade::widgets.signal.none_value.label') }}
+{{ __('trade::widgets.signal.empty.value') }}
 ```
 
-Questo esempio è valido solo se esiste una struttura equivalente a:
+La chiave storica `trade::widgets.signal.none_value` e l’ipotetica variante
+`trade::widgets.signal.none_value.label` non sono più riferimenti attivi:
+sono esempi di forma incompleta/storica e non vanno copiati in nuovo codice.
+La struttura attuale equivalente è:
 
 ```php
 // Modules/Trade/lang/it/widgets.php
 return [
     'signal' => [
-        'none_value' => [
-            'label' => '...',
+        'empty' => [
+            'value' => 'N/D',
         ],
     ],
 ];
