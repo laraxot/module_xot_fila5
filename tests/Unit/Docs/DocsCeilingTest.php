@@ -34,7 +34,10 @@ function ceilingDirectories(): array
     $directories = [];
 
     foreach (['Modules', 'Themes'] as $group) {
-        foreach (glob($laravel.'/'.$group.'/*', GLOB_ONLYDIR) as $package) {
+        /** @var list<string> $packages */
+        $packages = glob($laravel.'/'.$group.'/*', GLOB_ONLYDIR);
+
+        foreach ($packages as $package) {
             // Solo pacchetti veri (repo propri): gli stub senza .git non hanno una documentazione da governare.
             if (! file_exists($package.'/.git')) {
                 continue;

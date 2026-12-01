@@ -4,7 +4,7 @@ type: index
 tags: [adr, decisioni, harness]
 created: 2026-11-18
 updated: 2026-11-26
-qmd: "xot adr architecture decision records indice metodo harness decisioni"
+qmd: "xot adr indice decisioni formato standard actions services harness pest arch testcase"
 ---
 
 # ADR di Xot
@@ -13,7 +13,7 @@ qmd: "xot adr architecture decision records indice metodo harness decisioni"
 
 Scrivere un ADR solo per una scelta difficile da invertire, sorprendente o fondata su un trade-off reale. Un ADR deve rendere leggibili contesto, driver, alternative, decisione, conseguenze e una conferma ripetibile; non è un diario né una spiegazione retroattiva inventata.
 
-Le decisioni vanno verificate contro codice e test correnti. Una modifica sostanziale crea un nuovo ADR e collega il precedente come superseded/deprecated.
+Le decisioni vanno verificate contro codice e test correnti. Una modifica sostanziale crea un nuovo ADR e collega il precedente come superseded/deprecated. Il lavoro di scrittura si traccia nella story BMAD del modulo owner (`docs/stories/`).
 
 Il **perche'** delle scelte di questo pacchetto: una decisione per file, con le
 alternative scartate. **Ogni ADR ha basename `NNNN-slug.md`** (harness MADR);
@@ -36,12 +36,8 @@ decision-makers:
 
 # <!-- problema + soluzione -->
 
-## Context and Problem Statement
-## Decision Drivers
-## Considered Options
-## Decision Outcome
-### Consequences
-### Confirmation
+## Contesto
+Fatti e vincoli che hanno reso necessaria la scelta (misure, norme, policy, incidenti).
 ```
 
 File: `docs/adr/NNNN-titolo-con-trattini.md` (NNNN a 4 cifre, prossimo libero).
@@ -141,6 +137,40 @@ ADR dove la conferma esiste ma è parziale (lo dice il file): `0001` (21 file in
 
 - module-admin-role-policy-bypass (riferimento non presente in questo checkout)
 - security-middleware-csrf-order (riferimento non presente in questo checkout)
+
+## Decisioni in vigore
+
+Codice e architettura
+
+- [actions-over-services](actions-over-services.md) — la logica applicativa è una Spatie QueueableAction; i Services di AI, Geo, Job sono debito
+- [queueable-actions-over-jobs](queueable-actions-over-jobs.md) — QueueableAction come unico ingresso di business, niente Job che duplicano un'Action
+- [xot-base-extension-points](xot-base-extension-points.md) — i moduli estendono i punti base Xot invece delle classi del framework
+- [filament-widgets-over-standalone-livewire](filament-widgets-over-standalone-livewire.md) — niente componenti Livewire standalone: Filament Widget, Resource, Page
+- [architecture-tests-pest-arch](architecture-tests-pest-arch.md) — regole di architettura con Pest `arch()`: ambito esplicito, debito dichiarato, cinque trappole chiuse
+- [laravel-bootstrap-provider-registry](laravel-bootstrap-provider-registry.md) — bootstrap Laravel 13 minimale e discovery dei moduli (proposed: il codice non lo applica ancora)
+- [no-ticket-logic-in-page-slug-middleware](no-ticket-logic-in-page-slug-middleware.md) — niente logica di dominio ticket in `PageSlugMiddleware` del Cms
+- [auth-register-livewire-tenant-url-defaults](auth-register-livewire-tenant-url-defaults.md) — la registrazione pubblica non eredita il default tenant del pannello
+- [translation-key-protocol](translation-key-protocol.md) — chiavi Laravel con namespace, file, collezione, chiave e tipo esplicito
+
+Test, dati e migrazioni
+
+- [pest-over-phpunit](pest-over-phpunit.md) — Pest come formato e runner dei test applicativi
+- [pest-testcase-binding-per-file](pest-testcase-binding-per-file.md) — il TestCase del modulo si lega in ogni file di test, mai con `uses()->in()`
+- [one-model-one-migration](one-model-one-migration.md) — un modello persistente, una migrazione owner di creazione
+- [dati-sacri-migrazioni-e-test](dati-sacri-migrazioni-e-test.md) — mai migrazioni distruttive né `--force`, mai il reset del database nei test, test solo con `.env.testing`
+
+Documentazione, contratti e harness
+
+- [owner-local-documentation](owner-local-documentation.md) — decisioni e contratti nella documentazione del modulo o tema owner
+- [contract-docblock-reference](contract-docblock-reference.md) — `@contract` nel docblock delle Action con effetti collaterali
+- [behavioral-contract-governance](behavioral-contract-governance.md) — contratti owner-local con invarianti a ID e group Pest omonimo
+- [agent-harness](agent-harness.md) — harness minimo: ADR e contratti in ogni pacchetto, test-sensore source-level, guard PreToolUse, lezioni
+- [bashscripts-e-claude-fuori-dal-versionamento](bashscripts-e-claude-fuori-dal-versionamento.md) — `bashscripts` e `.claude` non si versionano nel root
+
+## Superate
+
+- [architecture-rules-phparkitect](architecture-rules-phparkitect.md) — PHPArkitect con baseline (superseded da `architecture-tests-pest-arch`)
+- [route-entrypoints-canonical-empty](route-entrypoints-canonical-empty.md) — entrypoint no-op condiviso con `require` di `empty.php` (superseded dalla [story](../stories/module-route-files-exist-in-all-modules.story.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`)
 
 ## Harness minimo: ownership, evidenza e recupero (2026-11-27)
 

@@ -237,6 +237,9 @@ describe('FeatureFlags::all', function (): void {
         }
 
         $all = FeatureFlags::all();
+        if (! is_array($all)) {
+            Assert::fail('FeatureFlags::all() deve restituire un array.');
+        }
 
         Assert::assertSame(featureRegistryFixture(), $all);
     });
