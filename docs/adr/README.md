@@ -92,7 +92,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0036-route-entrypoints-canonical-empty](0036-route-entrypoints-canonical-empty.md) | superseded da `0029-no-shared-empty-route-file.md` | Xot — entrypoint route no-op canonico | test: `CanonicalEmptyRouteEntrypointsTest.php` |
 | [0037-translation-key-protocol](0037-translation-key-protocol.md) | accepted | Protocollo delle chiavi di traduzione | comando |
 | [0039-bmad-stories-use-madr](0039-bmad-stories-use-madr.md) | accepted | Le story BMAD usano MADR (stesso spirito del template ADR dell'harness) | test: `BmadStoriesAreMadrFormatTest.php` |
-| [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le story BMAD usano nomi numerati (NNNN-slug.story.md) | test: `BmadStoriesAreMadrFormatTest.php` |
+| [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le nuove story BMAD usano `NNN-slug.story.md` in `docs/bmad/stories`; nomi legacy a quattro cifre ammessi | test: `BmadStoriesAreMadrFormatTest.php` |
 | [0041-no-docs-archive-folders](0041-no-docs-archive-folders.md) | accepted | Nessuna cartella di archivio nei docs: il ripristino passa da Git (Stato attuale: il codice contraddice) | comando |
 | [0042-laravel-day-harness-adoption-boundary](0042-laravel-day-harness-adoption-boundary.md) | accepted | adozione incrementale dell'harness Laravel Day | test: `PackagesHaveContractsAndAdrTest.php`, `GuardTest.php` |
 | [0043-github-readme-per-pacchetto](0043-github-readme-per-pacchetto.md) | accepted | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | test: `PackagesHaveGithubReadmeTest.php` |

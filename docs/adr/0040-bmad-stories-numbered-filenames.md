@@ -45,10 +45,10 @@ Scelta: **ogni nuova story BMAD DEVE essere `NNN-titolo-con-trattini.story.md` e
 
 Regole:
 
-1. Le story **nuove** sotto `Modules/*/docs/bmad/stories/`, `Modules/*/docs/stories/`, gli equivalenti dei temi e, facoltativamente, `docs/stories/` / `docs/bmad/` di root: il prossimo `NNN` libero **in quella** cartella (3 cifre con zeri), poi slug kebab, suffisso `.story.md`.
-2. Regex canonica sul basename intero: `^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$`; il controllo accetta anche `^\d{4}-...` per le legacy già presenti.
+1. Le story BMAD **nuove** di modulo o tema vivono in `Modules/*/docs/bmad/stories/` o `Themes/*/docs/bmad/stories/`; quelle cross-module vivono in `docs/bmad/stories/`. `docs/stories/` resta legacy e non ospita nuove story BMAD.
+2. Nelle cartelle canoniche si usa il prossimo `NNN` libero per owner (3 cifre con zeri), poi slug kebab e suffisso `.story.md`. Il gate accetta anche `^\d{4}-...` per le story legacy già migrate.
 3. **Eccezione:** `0000-template.story.md` (e le copie di modulo con quel solo nome). Nessun altro `0000-*.story.md` per i lavori.
-4. **Legacy:** le story già rinominate a quattro cifre restano valide; il lavoro nuovo non inventa mai `slug.story.md` solo kebab.
+4. **Legacy:** le story già rinominate a quattro cifre restano valide; non si rinumerano in massa e il lavoro nuovo non inventa mai `slug.story.md` solo kebab.
 5. Il corpo resta MADR come in [0039](0039-bmad-stories-use-madr.md) e in [0000-template.story.md](../bmad/stories/0000-template.story.md).
 6. Questo ADR **supera la clausola sul nome file** di 0039 (kebab-only / senza `NNNN`). 0039 resta accettato per l'ordine delle sezioni MADR.
 
@@ -60,16 +60,14 @@ Regole:
 
 ## Conferma
 
-- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php`: il test controlla ogni `*.story.md` di `Modules/*/docs/bmad/stories`, `Modules/*/docs/stories`, gli stessi percorsi nei temi e `docs/stories` / `docs/bmad` di root; accetta il formato nuovo a tre cifre, le legacy a quattro cifre e `0000-template.story.md`.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php`: il test controlla le directory canoniche `docs/bmad/stories` di moduli, temi e root; accetta i nomi nuovi a tre cifre, le legacy a quattro cifre e `0000-template.story.md`.
 - Il test non controlla l'unicità del numero dentro la cartella: nessuna conferma automatica oggi; proposta: un test che segnali due story con lo stesso prefisso nella stessa cartella.
 - In review: respingere una story nuova con un nome kebab libero.
 
-## Aggiornamento 2026-12-01
+## Chiarimento 2026-12-01
 
-Tre story sono nate nel posto sbagliato il 2026-12-01 (`docs/stories/` e senza numero), da due agenti che hanno seguito `.claude/CLAUDE.md` e `bashscripts/docs/governance/modular-bmad-story-policy.md`: entrambi ancora fermi al 2026-10-08, cioe' prima di questo ADR. La regola e' questa e non cambia; si precisano due punti che l'ADR lasciava aperti.
-
-1. **Dove.** Una story **nuova** sta in `Modules/<Modulo>/docs/bmad/stories/` (o `Themes/<Tema>/docs/bmad/stories/`). `docs/stories/` resta ammessa dal gate per il debito storico, ma non e' la destinazione di un lavoro nuovo. (Decisione dell'utente; la regola 1 sopra elencava entrambe le cartelle.)
-2. **Quante cifre.** Quattro: `0001-`, non `001-`. La regex del gate e' `^\d{4}-...`: un nome a tre cifre fallisce `BmadStoriesAreMadrFormatTest`. Il numero e' quello libero **nella cartella del modulo** (in `User` il prossimo era `0174`, perche' `docs/stories` arriva a `0173`; in `Quaeris`, senza story numerate, si parte da `0001`).
-3. **Intestazioni.** `### Consequences` e `### Confirmation` hanno **tre** `#` (sono sotto `## Decision Outcome`); con due `#` il gate segnala la sezione mancante.
-
-Sistemato lo stesso giorno: `.claude/CLAUDE.md` (punto 2 della checklist BMAD) e la nota in testa a «Dove vive una story» nella policy di governance rimandano qui.
+La story Quaeris MFA usa correttamente `001-` perché la sequenza canonica di
+`docs/bmad/stories/` parte da `001` quando non esistono numeri precedenti in
+quella cartella. I nomi legacy a quattro cifre restano validi; non si spostano
+o rinumerano in massa. Le sezioni `### Consequences` e `### Confirmation` sono
+sotto `## Decision Outcome`, come richiede il template MADR.

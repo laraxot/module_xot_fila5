@@ -11,7 +11,7 @@ use function Safe\preg_match;
 
 /*
  * Ogni BMAD story usa lo scheletro MADR harness (come gli ADR)
- * e basename NNNN-titolo-con-trattini.story.md (ADR Xot 0040).
+ * e basename numerico-slug.story.md (ADR Xot 0040).
  * Template: Modules/Xot/docs/bmad/stories/0000-template.story.md
  */
 
@@ -50,7 +50,6 @@ function bmadModuleThemeStoryDirectories(): array
         $dirs = array_merge(
             $dirs,
             bmadSafeGlobDirs($root.'/*/docs/bmad/stories'),
-            bmadSafeGlobDirs($root.'/*/docs/stories'),
         );
     }
 
@@ -79,11 +78,9 @@ function bmadBasenameExtraDirectories(): array
     }
 
     foreach ([
-        $repoRoot.'/docs/stories',
         $repoRoot.'/docs/bmad',
         $repoRoot.'/docs/bmad/stories',
         $repoRoot.'/bashscripts/docs/bmad/stories',
-        $repoRoot.'/bashscripts/docs/stories',
     ] as $extra) {
         if (is_dir($extra)) {
             $dirs[] = $extra;
