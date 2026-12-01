@@ -187,7 +187,6 @@ host, porta, cifratura, utente, password, mittente). Il salvataggio chiama
   `app/Filament/Widgets/EnvWidget.php`,
   `app/Filament/Resources/{ModuleResource,LogResource,CacheResource,CacheLockResource,SessionResource}/Tables/*.php`,
   `User/app/Models/Traits/HasModules.php`, `lang/it/{health,setting,sessions,cache_locks}.php`.
-<<<<<<< .merge_file_gH2yNe
 - Route: `php artisan route:list --path=xot/admin` (prefisso `filament.xot::admin.*`).
 
 ## Riferimenti semantici per gli agenti AI (@see)
@@ -209,6 +208,3 @@ host, porta, cifratura, utente, password, mittente). Il salvataggio chiama
 @see laravel/Modules/Xot/lang/it/cache_locks.php
 @see laravel/Modules/User/app/Models/Traits/HasModules.php
 @see laravel/Modules/Xot/docs/manuals/screenshots.json
-=======
-- Route: `php artisan route:list --path=xot/admin` (prefisso `filament.xot::admin.*`).
->>>>>>> .merge_file_Y4Y4hQ

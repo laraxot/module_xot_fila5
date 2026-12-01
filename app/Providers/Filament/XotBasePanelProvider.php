@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Providers\Filament;
 
 use Filament\Auth\Pages\Login;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -86,6 +87,9 @@ abstract class XotBasePanelProvider extends PanelProvider
         $panel = $panel
             ->default($default)
             ->login() // UNCOMMENTED
+            ->multiFactorAuthentication([
+                AppAuthentication::make()->recoverable(),
+            ], isRequired: true)
             // ->registration()
             ->passwordReset()
             // ->emailVerification()

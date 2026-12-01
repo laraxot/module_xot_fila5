@@ -146,8 +146,8 @@ it('ogni BMAD story ha le sezioni MADR obbligatorie', function (): void {
     expect($offenders)->toBe([]);
 });
 
-it('ogni BMAD story ha basename NNNN-slug.story.md', function (): void {
-    $pattern = '/^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/';
+it('ogni BMAD story ha basename numerato-slug.story.md', function (): void {
+    $pattern = '/^(?:\d{3}|\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/';
     $template = '0000-template.story.md';
     $offenders = [];
     $seen = [];

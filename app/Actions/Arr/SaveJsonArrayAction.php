@@ -26,6 +26,8 @@ class SaveJsonArrayAction
      */
     public function execute(array $data, string $filename): bool
     {
+        SaveArrayAction::assertNotWritingVersionedConfigDuringTests($filename);
+
         $content = json_encode($data, JSON_PRETTY_PRINT);
 
         // La cartella dei JSON (es. config/local/{tenant}/database/content) non esiste in un'installazione
