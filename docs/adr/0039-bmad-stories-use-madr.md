@@ -7,7 +7,7 @@ updated: 2026-11-26
 module: Xot
 decision-makers: [Xot]
 qmd: "ADR 0039 BMAD stories MADR template 0000-template.story migrate on touch"
-note: "La clausola sul nome file (solo kebab, senza NNNN) è superata da 0040; le regole sul corpo MADR restano."
+note: "La clausola sul nome file (solo kebab, senza prefisso numerico) è superata da 0040; le regole sul corpo MADR restano."
 superseded_by_filename: ./0040-bmad-stories-numbered-filenames.md
 related:
   - ../bmad/stories/0000-template.story.md
@@ -37,7 +37,7 @@ Le story BMAD dei vari moduli usavano forme ad hoc (Fact-gate / Fix / Verifica, 
 
 - Lasciare a ogni autore la propria forma libera.
 - Inventare uno schema solo-BMAD scollegato da MADR.
-- Imporre il prefisso `NNNN-` su ogni story come per gli ADR — **decisione sul corpo rinviata; il nome file è deciso in [0040](0040-bmad-stories-numbered-filenames.md)**.
+- Imporre un prefisso numerico su ogni story — **decisione sul corpo rinviata; il nome file è deciso in [0040](0040-bmad-stories-numbered-filenames.md)**.
 - **Adottare l'ordine di sezioni MADR inglese per le story, con le estensioni BMAD dopo Confirmation, e come fonte unica il template Xot `0000-template.story.md`** (scelta).
 
 ## Decisione

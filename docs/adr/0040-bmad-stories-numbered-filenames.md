@@ -22,7 +22,7 @@ related:
 
 ## Contesto
 
-L'ADR [0039](0039-bmad-stories-use-madr.md) ha fissato il **corpo** delle story BMAD su MADR, ma ha lasciato i basename come kebab libero `slug.story.md`. Gli ID delle story mescolavano prefissi di epic (`5.255-…`), date e slug non ordinabili, quindi gli agenti non potevano citarle né ordinarle come citano gli ADR `NNNN`. Come rendiamo il basename di una story scorrevole e citabile quanto un ADR, senza inventare un secondo albero di documenti?
+L'ADR [0039](0039-bmad-stories-use-madr.md) ha fissato il **corpo** delle story BMAD su MADR, ma ha lasciato i basename come kebab libero `slug.story.md`. Gli ID delle story mescolavano prefissi di epic (`5.255-…`), date e slug non ordinabili, quindi gli agenti non potevano citarle né ordinarle in modo stabile. Come rendiamo il basename di una story scorrevole e citabile quanto un ADR, senza inventare un secondo albero di documenti?
 
 ## Driver della decisione
 
@@ -60,8 +60,8 @@ Regole:
 
 ## Conferma
 
-- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php`: il test «ogni BMAD story ha basename NNNN-slug.story.md» (riga 149, regex a riga 150) controlla ogni `*.story.md` di `Modules/*/docs/bmad/stories`, `Modules/*/docs/stories`, gli stessi percorsi nei temi e `docs/stories` / `docs/bmad` di root; unica eccezione `0000-template.story.md`.
-- Il test non controlla l'unicità del numero dentro la cartella: nessuna conferma automatica oggi; proposta: un test che segnali due story con lo stesso `NNNN` nella stessa cartella.
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php`: il test controlla ogni `*.story.md` di `Modules/*/docs/bmad/stories`, `Modules/*/docs/stories`, gli stessi percorsi nei temi e `docs/stories` / `docs/bmad` di root; accetta il formato nuovo a tre cifre, le legacy a quattro cifre e `0000-template.story.md`.
+- Il test non controlla l'unicità del numero dentro la cartella: nessuna conferma automatica oggi; proposta: un test che segnali due story con lo stesso prefisso nella stessa cartella.
 - In review: respingere una story nuova con un nome kebab libero.
 
 ## Aggiornamento 2026-12-01
