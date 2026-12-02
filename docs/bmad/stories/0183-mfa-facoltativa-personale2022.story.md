@@ -1,6 +1,6 @@
 ---
 title: "MFA facoltativa sul dominio personale2022 e attivabile dal profilo del pannello principale"
-status: review
+status: done
 date: 2026-12-02
 module: Xot
 epic: auth/mfa
@@ -66,3 +66,13 @@ Chosen: **opzione 2**.
   - dominio senza chiave (`required`): route `set-up` presenti, ora anche `admin/multi-factor-authentication/set-up` (cambio voluto).
 - Pest: `Xot/tests/Unit/Providers/MainPanelMultiFactorAuthenticationTest.php` 3/3, `ApplyMultiFactorAuthenticationToPanelActionTest.php` 6/6. PHPStan ok, Pint ok.
 - Non verificato: il flusso completo nel browser (attiva app, scansiona QR, login con codice).
+
+## Verifica indipendente (opencode, 2026-12-02)
+
+- `SERVER_NAME=personale2022.prov.tv.local php artisan tinker`: `mode=optional`, `tenant=local/tv/prov/personale2022`.
+- Tutti i pannelli (incluso `progressioni::admin`): `hasMultiFactorAuthentication=1`, `isMultiFactorAuthenticationRequired=0`.
+- `php artisan route:list --path=multi-factor`: nessuna route `set-up` → nessun redirect forzato.
+- Pest: `MainPanelMultiFactorAuthenticationTest` 3 passed / 6 assertions; `ApplyMultiFactorAuthenticationToPanelActionTest` 6 passed / 11 assertions.
+- PHPStan sui 3 file (MainPanelProvider, PanelProvider, Action): `[OK] No errors`; `php -l` OK.
+- Commit: config root `18d94af8f5`; provider Xot `156fcc922`.
+- Residuo: il flusso browser di attivazione 2FA (QR + codice) non è stato esercitato; la sezione è resa da `MyProfilePage` quando il pannello ha MFA.
