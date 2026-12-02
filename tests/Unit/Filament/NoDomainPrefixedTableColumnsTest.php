@@ -10,6 +10,7 @@ use RegexIterator;
 use SplFileInfo;
 
 use function Safe\file_get_contents;
+use function Safe\preg_match_all;
 
 /*
  * Vietato inventare get{Domain}TableColumns al posto del contratto getTableColumns.
@@ -29,7 +30,6 @@ function domainPrefixedTableColumnHooks(): array
     $iterator = new RecursiveIteratorIterator(
         new RecursiveDirectoryIterator($modulesRoot, RecursiveDirectoryIterator::SKIP_DOTS)
     );
-    /** @var RegexIterator<SplFileInfo> $phpFiles */
     $phpFiles = new RegexIterator($iterator, '/\.php$/');
 
     foreach ($phpFiles as $fileInfo) {

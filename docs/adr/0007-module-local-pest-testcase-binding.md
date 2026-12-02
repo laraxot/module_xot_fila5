@@ -3,7 +3,7 @@ title: "Il TestCase Pest si lega nel file di test che lo usa"
 type: decision
 status: accepted
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-26
 decision-makers: [team Laraxot]
 issues: []
 qmd: "0007 local pest testcase binding lega"

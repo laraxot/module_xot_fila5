@@ -1,8 +1,8 @@
 ---
 title: "Indice ADR — Xot"
 type: index
-status: active
-owner: Xot
+status: superseded
+superseded_by: index.md
 created: 2026-11-23
 updated: 2026-11-25
 qmd: "xot adr indice decisioni canonico superseded numerazione doppia BMAD MADR 0039 0040 0041 no docs archive story filenames NNNN"
@@ -38,6 +38,9 @@ Totale: **30** ADR, di cui **22** canonici e **8** superseded (nessun file cance
 | 0039 | BMAD stories use MADR (same spirit as harness ADR template) | accepted | canonico; filename clause → [0040](0040-bmad-stories-numbered-filenames.md) | [0039-bmad-stories-use-madr.md](0039-bmad-stories-use-madr.md) |
 | 0040 | BMAD stories use numbered filenames (NNNN-slug.story.md) | accepted | canonico | [0040-bmad-stories-numbered-filenames.md](0040-bmad-stories-numbered-filenames.md) |
 | 0041 | No docs archive folders — restore via Git only | accepted | canonico; root pointer → [docs/adr/0006](../../../../../docs/adr/0006-no-docs-archive-folders.md) | [0041-no-docs-archive-folders.md](0041-no-docs-archive-folders.md) |
+| 0042 | MergeListTableFilterState — parity export_xls / export_xlsx | accepted | | [0042-export-filter-state-merge-parity.md](0042-export-filter-state-merge-parity.md) |
+| 0043 | Design for reuse — Action/Data nell'owner | accepted | | [0043-design-for-reuse-owner-actions.md](0043-design-for-reuse-owner-actions.md) |
+| 0044 | getXlsFields — contratto misto path/label | accepted | | [0044-getxlsfields-mixed-contract.md](0044-getxlsfields-mixed-contract.md) |
 | — | Le regole architetturali sulle classi si verificano con PHPArkitect, con baseline | superseded | superseded → [0020-architecture-tests-pest-arch.md](0020-architecture-tests-pest-arch.md) | [0019-architecture-rules-phparkitect.md](0019-architecture-rules-phparkitect.md) |
 | — | Le regole di architettura si verificano con Pest arch(), con ambito esplicito e debito dichiarato | accepted | canonico, senza numero | [0020-architecture-tests-pest-arch.md](0020-architecture-tests-pest-arch.md) |
 | — | Auth register Livewire tenant URL defaults | accepted | canonico, senza numero | [0021-auth-register-livewire-tenant-url-defaults.md](0021-auth-register-livewire-tenant-url-defaults.md) |

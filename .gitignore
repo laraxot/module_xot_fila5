@@ -165,8 +165,6 @@ vendor/
 /.windsurf
 /.windsurf/
 .windsurf~*
-tests/coverage-xot.xml
-
 # Laraxot -- forbidden module root folders (root hygiene directive 2026-09-29)
 /bashscripts/
 /tools/
@@ -186,10 +184,8 @@ build
 .github/skills
 docs/graphify
 resources/lang
-
 # docs/chat — coordination notes replaced by BMAD stories in docs/bmad/
 docs/chat
-
 # Laraxot — app/Application forbidden (belongs to laravel/app/, not module app/)
 app/Application
 /.docs-archive/
@@ -199,7 +195,6 @@ yarn.lock
 test-results/
 xot.code-workspace
 .merge_*
-
 # Regole portate dal remoto laraxot/dev (sync del 24/11), unite alla base senza perdere nulla
 .agents/
 .codex/
@@ -207,14 +202,13 @@ xot.code-workspace
 .qwen/
 .php-cs-fixer.php
 .php-cs-fixer.dist.php
-tests/coverage-*.*
-docs/screenshots/
-
 # screenshot di comparazione visiva (artefatti locali)
 docs/project/visual-comparison/
 docs/visual-comparison/
 
 # fila5-guard: mai nel repo di un modulo/tema
+tests/coverage-*.*
+docs/screenshots/
 /node_modules/
 /laravel/
 /tests/coverage/
@@ -246,3 +240,4 @@ docs/**/backup/
 docs/backups/
 docs/**/backups/
 .docs-archive/
+ruvector.db
