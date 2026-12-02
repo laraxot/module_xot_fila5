@@ -1,6 +1,6 @@
 ---
 title: "MFA dei pannelli Filament configurabile per dominio (xra.php): PTVX la spegne, gli altri progetti restano obbligatori"
-status: review
+status: done
 date: 2026-12-02
 module: Xot
 epic: auth/security
@@ -79,3 +79,4 @@ Chosen: **opzione 4**.
   `route:list --path=multi-factor` → nessuna rotta.
 - Valore errato (`'off'`) → `Spatie\LaravelData\Exceptions\CannotCastEnum` al boot.
 - `PackagesHaveContractsAndAdrTest`: nessun problema su `Xot/docs/adr`.
+- Verifica indipendente (opencode, 2026-12-02): Pest 6 passed / 11 assertions; `route:list --path=multi-factor` vuoto; issue laraxot/module_user_fila5#123 chiusa.
