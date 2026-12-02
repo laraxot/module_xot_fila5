@@ -11,7 +11,7 @@ tags: [routes, provider, adr, xot-base]
 
 # [STORY] routes/web.php e routes/api.php esistono in tutti i moduli, niente require di empty.php
 
-Sostituisce la decisione dell'ADR [route-entrypoints-canonical-empty](../adr/route-entrypoints-canonical-empty.md) (issue #92), ora `superseded`.
+Sostituisce la decisione dell'ADR [route-entrypoints-canonical-empty](../adr/0029-no-shared-empty-route-file.md) (issue #92), ora `superseded`.
 
 ## User Request
 

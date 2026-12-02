@@ -98,6 +98,10 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0043-github-readme-per-pacchetto](0043-github-readme-per-pacchetto.md) | accepted | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | test: `PackagesHaveGithubReadmeTest.php` |
 | [0044-ignore-node-modules-and-vendor-in-every-package](0044-ignore-node-modules-and-vendor-in-every-package.md) | accepted | Ogni modulo e tema ignora `node_modules/` e `vendor/` a qualsiasi profondità | test: `PackagesIgnoreDependenciesTest.php` |
 | [0045-docs-ceiling-100-md-enforced](0045-docs-ceiling-100-md-enforced.md) | accepted | Al massimo 100 `.md` in `docs/` e `.github/` di ogni pacchetto, con test e ratchet | test: `DocsCeilingTest.php` |
+| [0042-export-filter-state-merge-parity](0042-export-filter-state-merge-parity.md) | accepted | Stato filtri della lista unito allo stesso modo in `export_xls` e `export_xlsx` | revisione |
+| [0043-design-for-reuse-owner-actions](0043-design-for-reuse-owner-actions.md) | accepted | Action/Data nel modulo owner condiviso, mai copie locali | revisione |
+| [0044-getxlsfields-mixed-contract](0044-getxlsfields-mixed-contract.md) | accepted | `getXlsFields` e' il catalogo colonne Excel: contratto misto path/label | revisione |
+| [0045-xls-multi-sheet-by-column](0045-xls-multi-sheet-by-column.md) | accepted | Export XLS con un foglio per valore di colonna (type scheda) | test: `ExportXlsSheetsByCollectionTest.php` |
 | [0046-contracts-suffix-contract-not-interface](0046-contracts-suffix-contract-not-interface.md) | accepted | Interfacce di contratto con suffisso `Contract`, mai `Interface`; guardia Pest in Notify | test: `Notify/tests/Unit/Contracts/ContractsUseContractSuffixTest.php` |
 
 Modello: il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (`0000-template.md` non è versionato qui). Regola tipizzazione trasversale (tutti i moduli): [0015 — `mixed` solo come ultima spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) (formulazione estesa superseded: [0014-mixed-last-resort](0015-mixed-solo-come-ultima-spiaggia.md)).
@@ -143,35 +147,35 @@ ADR dove la conferma esiste ma è parziale (lo dice il file): `0001` (21 file in
 
 Codice e architettura
 
-- [actions-over-services](actions-over-services.md) — la logica applicativa è una Spatie QueueableAction; i Services di AI, Geo, Job sono debito
-- [queueable-actions-over-jobs](queueable-actions-over-jobs.md) — QueueableAction come unico ingresso di business, niente Job che duplicano un'Action
-- [xot-base-extension-points](xot-base-extension-points.md) — i moduli estendono i punti base Xot invece delle classi del framework
-- [filament-widgets-over-standalone-livewire](filament-widgets-over-standalone-livewire.md) — niente componenti Livewire standalone: Filament Widget, Resource, Page
-- [architecture-tests-pest-arch](architecture-tests-pest-arch.md) — regole di architettura con Pest `arch()`: ambito esplicito, debito dichiarato, cinque trappole chiuse
-- [laravel-bootstrap-provider-registry](laravel-bootstrap-provider-registry.md) — bootstrap Laravel 13 minimale e discovery dei moduli (proposed: il codice non lo applica ancora)
-- [no-ticket-logic-in-page-slug-middleware](no-ticket-logic-in-page-slug-middleware.md) — niente logica di dominio ticket in `PageSlugMiddleware` del Cms
-- [auth-register-livewire-tenant-url-defaults](auth-register-livewire-tenant-url-defaults.md) — la registrazione pubblica non eredita il default tenant del pannello
-- [translation-key-protocol](translation-key-protocol.md) — chiavi Laravel con namespace, file, collezione, chiave e tipo esplicito
+- [actions-over-services](0001-actions-over-services.md) — la logica applicativa è una Spatie QueueableAction; i Services di AI, Geo, Job sono debito
+- [queueable-actions-over-jobs](0002-queueable-actions-over-framework-jobs.md) — QueueableAction come unico ingresso di business, niente Job che duplicano un'Action
+- [xot-base-extension-points](0006-xot-base-extension-points.md) — i moduli estendono i punti base Xot invece delle classi del framework
+- [filament-widgets-over-standalone-livewire](0008-filament-widgets-over-standalone-livewire.md) — niente componenti Livewire standalone: Filament Widget, Resource, Page
+- [architecture-tests-pest-arch](0020-architecture-tests-pest-arch.md) — regole di architettura con Pest `arch()`: ambito esplicito, debito dichiarato, cinque trappole chiuse
+- [laravel-bootstrap-provider-registry](0009-laravel-bootstrap-provider-registry.md) — bootstrap Laravel 13 minimale e discovery dei moduli (proposed: il codice non lo applica ancora)
+- [no-ticket-logic-in-page-slug-middleware](0010-no-ticket-logic-in-page-slug-middleware.md) — niente logica di dominio ticket in `PageSlugMiddleware` del Cms
+- [auth-register-livewire-tenant-url-defaults](0021-auth-register-livewire-tenant-url-defaults.md) — la registrazione pubblica non eredita il default tenant del pannello
+- [translation-key-protocol](0037-translation-key-protocol.md) — chiavi Laravel con namespace, file, collezione, chiave e tipo esplicito
 
 Test, dati e migrazioni
 
-- [pest-over-phpunit](pest-over-phpunit.md) — Pest come formato e runner dei test applicativi
-- [pest-testcase-binding-per-file](pest-testcase-binding-per-file.md) — il TestCase del modulo si lega in ogni file di test, mai con `uses()->in()`
-- [one-model-one-migration](one-model-one-migration.md) — un modello persistente, una migrazione owner di creazione
-- [dati-sacri-migrazioni-e-test](dati-sacri-migrazioni-e-test.md) — mai migrazioni distruttive né `--force`, mai il reset del database nei test, test solo con `.env.testing`
+- [pest-over-phpunit](0003-pest-as-test-runner.md) — Pest come formato e runner dei test applicativi
+- [pest-testcase-binding-per-file](0007-module-local-pest-testcase-binding.md) — il TestCase del modulo si lega in ogni file di test, mai con `uses()->in()`
+- [one-model-one-migration](0004-one-model-one-migration.md) — un modello persistente, una migrazione owner di creazione
+- [dati-sacri-migrazioni-e-test](0013-dati-sacri-migrazioni-e-test.md) — mai migrazioni distruttive né `--force`, mai il reset del database nei test, test solo con `.env.testing`
 
 Documentazione, contratti e harness
 
-- [owner-local-documentation](owner-local-documentation.md) — decisioni e contratti nella documentazione del modulo o tema owner
-- [contract-docblock-reference](contract-docblock-reference.md) — `@contract` nel docblock delle Action con effetti collaterali
-- [behavioral-contract-governance](behavioral-contract-governance.md) — contratti owner-local con invarianti a ID e group Pest omonimo
-- [agent-harness](agent-harness.md) — harness minimo: ADR e contratti in ogni pacchetto, test-sensore source-level, guard PreToolUse, lezioni
-- [bashscripts-e-claude-fuori-dal-versionamento](bashscripts-e-claude-fuori-dal-versionamento.md) — `bashscripts` e `.claude` non si versionano nel root
+- [owner-local-documentation](0005-owner-local-documentation.md) — decisioni e contratti nella documentazione del modulo o tema owner
+- [contract-docblock-reference](0011-contract-docblock-reference.md) — `@contract` nel docblock delle Action con effetti collaterali
+- [0012-behavioral-contract-governance](0012-behavioral-contract-governance.md) — contratti owner-local con invarianti a ID e group Pest omonimo
+- [agent-harness](0018-agent-harness.md) — harness minimo: ADR e contratti in ogni pacchetto, test-sensore source-level, guard PreToolUse, lezioni
+- [bashscripts-e-claude-fuori-dal-versionamento](0022-bashscripts-e-claude-fuori-dal-versionamento.md) — `bashscripts` e `.claude` non si versionano nel root
 
 ## Superate
 
-- [architecture-rules-phparkitect](architecture-rules-phparkitect.md) — PHPArkitect con baseline (superseded da `architecture-tests-pest-arch`)
-- [route-entrypoints-canonical-empty](route-entrypoints-canonical-empty.md) — entrypoint no-op condiviso con `require` di `empty.php` (superseded dalla [story](../stories/module-route-files-exist-in-all-modules.story.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`)
+- [architecture-rules-phparkitect](0020-architecture-tests-pest-arch.md) — PHPArkitect con baseline (superseded da `architecture-tests-pest-arch`)
+- [route-entrypoints-canonical-empty](0029-no-shared-empty-route-file.md) — entrypoint no-op condiviso con `require` di `empty.php` (superseded dalla [story](../stories/module-route-files-exist-in-all-modules.story.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`)
 
 ## Harness minimo: ownership, evidenza e recupero (2026-11-27)
 

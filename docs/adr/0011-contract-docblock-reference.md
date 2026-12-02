@@ -66,3 +66,12 @@ Il file `00011-contract-docblock-reference.md` è superseded da questo.
 - `docs/wiki/rules/0017-actions-over-services.md` — filosofia Actions vs Services
 - `laravel/Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php` — test di conformità
 - `laravel/Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php` — test completamento contratti
+
+## Verifica
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php`: ogni contratto ha le
+  sei sezioni, la sua `action` esiste e il docblock dell'Action contiene `@contract docs/contracts/<file>.md`; le Action
+  dell'elenco `REQUIRED` hanno il contratto (`Modules/Xot/tests/Unit/Docs/ActionContractsAreCompleteTest.php`).
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`
+  (`Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`).
+- Solo revisione: che una nuova Action con effetti collaterali fuori dall'elenco `REQUIRED` abbia il contratto.

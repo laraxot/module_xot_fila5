@@ -774,7 +774,7 @@ contiene la tabella minima di mapping fra regola, group e test.
 - [Template per Behavioral Contract](behavioral-contract-template.md) — IDs, gruppi Pest e comando di conferma
 - [Story: file route in ogni modulo](../stories/module-route-files-exist-in-all-modules.story.md) — `routes/web.php` e
   `routes/api.php` devono esistere in tutti i moduli, anche con il solo `<?php`, senza `require` (l'[ADR degli entrypoint
-  vuoti](../adr/route-entrypoints-canonical-empty.md) e' superato).
+  vuoti](../adr/0029-no-shared-empty-route-file.md) e' superato).
 - [Bootstrap provider registry](bootstrap-provider-registry.md) — `bootstrap/providers.php` contiene solo `AppServiceProvider`; i provider dei moduli si scoprono via Composer e `AppServiceProvider` tiene la registrazione dei pannelli Filament (`BOOTSTRAP-PROVIDERS-001..003`).
 - [SaveArrayAction](save-array-action.md) — scrive un array su file PHP (default) o JSON, sovrascrivendo; punto unico usato da Lang, Tenant e Xot.
 - [SavePhpArrayAction](save-php-array-action.md) — file PHP con `strict_types`, una chiave per riga, rileggibile con `require`.

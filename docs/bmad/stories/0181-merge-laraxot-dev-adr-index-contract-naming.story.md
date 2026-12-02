@@ -1,6 +1,6 @@
 ---
 title: "Merge laraxot/dev in Xot: test di architettura, ADR 0001/0015, nuovo ADR 0046 Contract; residui ADR non numerati"
-status: in-progress
+status: review
 date: 2026-12-02
 module: Xot
 epic: quality/git-merge
@@ -62,10 +62,28 @@ PHPStan `Modules/Xot`; Pest `Modules/Xot/tests/Unit/Filament/NoDomainPrefixedTab
 
 ## Acceptance Criteria
 
-- [ ] 0 unmerged in Xot
-- [ ] ADR non numerati: decisione presa e applicata
+- [x] 0 unmerged in Xot
+- [x] ADR non numerati: decisione presa e applicata
 - [ ] Sprint key `Xot/merge-laraxot-dev-adr-index-contract-naming` aggiornata in `docs/sprint-status.yaml`
 
 ## Esito
 
 Fuori conflitto, corretti 4 errori PHPStan: `SaveArrayAction` (Safe\\preg_match), `HostApp/AppMiddlewareTest` e `FeatureFlagsTest` (`Arr::wrap`, portabile tra host). PHPStan 0 errori. `NoDomainPrefixedTableColumnsTest` 1 passed. Residui: 3 indici ADR + 2 digest in conflitto, ~20 ADR non numerati resuscitati, marker committati in `0044-getxlsfields-mixed-contract.md`.
+
+### Seconda passata (2026-12-02, dopo la chiusura automatica del sync)
+
+Il sync ha committato e pushato il merge con 6 file con marker → bonificati in `476bbe120` (Refs #156).
+Analisi dei non numerati (subagente in sola lettura, poi verifica): **21 file**, 11 aggiunti dall'upstream e 9 nati dalla
+rinomina di rimandi "superseded" locali (0017, 0019, 0024-0027, 0030, 0032, 0038) tornati `accepted` senza numero,
+piu' `behavioral-contract-governance.md`. Ognuno duplicava un canonico numerato (due ADR "accepted" per la stessa decisione).
+
+- Portata nel canonico la sola `## Verifica` (comandi e test esistenti; il test `PackagesHaveContractsAndAdrTest` controlla i path)
+  in 0002, 0003, 0004, 0005, 0006, 0007, 0008, 0011, 0012, 0013, 0018, 0020, 0022, 0037.
+  In 0005 corretta l'affermazione falsa "fallisce se un ADR ha numero nel nome" (il test ammette `NNNN-`).
+- Non portati: `route-entrypoints-canonical-empty` (affermazioni false: `routes/empty.php` e il test esistono),
+  `auth-register-*` (0021 piu' ricco), `architecture-rules-phparkitect` (rimando), Cms in 0010 (modulo assente; 0010 ha gia' il comando).
+- Eliminati i 21 file; link ripuntati in 15 file Xot/Lang (solo link che risolvono a `Xot/docs/adr`); 0 link verso file eliminati.
+- README: aggiunti 0042/0043/0044/0045; 0045 riscritto nelle sezioni del formato (Contesto, Driver, Alternative, Decisione, Conseguenze, Conferma, Verifica).
+- Esito `PackagesHaveContractsAndAdrTest`: 0 problemi in `Xot/docs/adr` (restano errori di altri moduli, fuori scope).
+  `ExportXlsSheetsByCollectionTest`: bloccato da TestDatabaseGuard (DB remoto in `.env.testing`).
+- Link Notify verso i nomi non numerati (`docs/llm-wiki/index.md`, `docs/ai-agents/project-docs-index.md`): lasciati a opencode (handoff in Notify 0019).

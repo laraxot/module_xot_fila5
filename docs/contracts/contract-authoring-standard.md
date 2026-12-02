@@ -106,7 +106,7 @@ restano fuori dal contratto dell'owner corrente.
 
 La prova minima è source-level e resta eseguibile anche se Laravel non fa bootstrap:
 i test elencati in «Indici e verifica». L'harness condiviso (`guard`, `.harness/`)
-è documentato in [agent-harness](../adr/agent-harness.md); `verify-facts` del
+è documentato in [agent-harness](../adr/0018-agent-harness.md); `verify-facts` del
 workshop non è adottato in questo repository (vedi
 [ADR 0018](../adr/0018-agent-harness.md)).
 
