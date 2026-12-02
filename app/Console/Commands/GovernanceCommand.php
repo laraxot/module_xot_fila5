@@ -22,7 +22,12 @@ class GovernanceCommand extends Command
             return self::INVALID;
         }
         $scaffold = in_array($operation, ['install', 'sync'], true);
-        $script = dirname(__DIR__, 3).'/resources/governance/'.($scaffold ? 'scaffold.php' : 'audit.php');
+        $script = dirname(base_path()).'/bashscripts/tools/governance/'.($scaffold ? 'scaffold.php' : 'audit.php');
+        if (! is_file($script)) {
+            $this->error('Shared governance tooling is missing: '.$script);
+
+            return self::FAILURE;
+        }
         $path = $this->option('path');
         $args = [PHP_BINARY, $script, is_string($path) && $path !== '' ? $path : dirname(base_path())];
         if ($this->option('component')) {
