@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Modules\Xot\Providers\Filament;
 
 use Filament\Auth\Pages\Login;
-use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -23,6 +22,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 // Remove if not used elsewhere implicitly
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
@@ -81,15 +81,13 @@ abstract class XotBasePanelProvider extends PanelProvider
     {
         $moduleNamespace = $this->getModuleNamespace();
         $moduleLow = Str::lower($this->module);
-        $mainModuleLow = Str::lower(XotData::make()->main_module); // Renamed to camelCase
+        $xot = XotData::make();
+        $mainModuleLow = Str::lower($xot->main_module);
         $default = $mainModuleLow === $moduleLow;
 
         $panel = $panel
             ->default($default)
-            ->login() // UNCOMMENTED
-            ->multiFactorAuthentication([
-                AppAuthentication::make()->recoverable(),
-            ], isRequired: true)
+            ->login()
             // ->registration()
             ->passwordReset()
             // ->emailVerification()
@@ -98,6 +96,8 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarFullyCollapsibleOnDesktop();
 
+        // MFA scelta dal dominio (xra.php `multi_factor_authentication`): vedi Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
+        $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute($panel, $xot->multi_factor_authentication);
         $panel = app(ApplyMetatagToPanelAction::class)->execute(panel: $panel);
         // ---------------------
         $panel->maxContentWidth('full')

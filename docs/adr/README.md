@@ -103,6 +103,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0044-getxlsfields-mixed-contract](0044-getxlsfields-mixed-contract.md) | accepted | `getXlsFields` e' il catalogo colonne Excel: contratto misto path/label | revisione |
 | [0045-xls-multi-sheet-by-column](0045-xls-multi-sheet-by-column.md) | accepted | Export XLS con un foglio per valore di colonna (type scheda) | test: `ExportXlsSheetsByCollectionTest.php` |
 | [0046-contracts-suffix-contract-not-interface](0046-contracts-suffix-contract-not-interface.md) | accepted | Interfacce di contratto con suffisso `Contract`, mai `Interface`; guardia Pest in Notify | test: `Notify/tests/Unit/Contracts/ContractsUseContractSuffixTest.php` |
+| [0047-mfa-mode-per-domain](0047-mfa-mode-per-domain.md) | accepted | MFA dei pannelli scelta per dominio in `xra.php` (`disabled`/`optional`/`required`) | test: `ApplyMultiFactorAuthenticationToPanelActionTest.php` |
 
 Modello: il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (`0000-template.md` non è versionato qui). Regola tipizzazione trasversale (tutti i moduli): [0015 — `mixed` solo come ultima spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) (formulazione estesa superseded: [0014-mixed-last-resort](0015-mixed-solo-come-ultima-spiaggia.md)).
 
