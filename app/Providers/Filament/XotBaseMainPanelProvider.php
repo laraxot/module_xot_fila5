@@ -23,6 +23,8 @@ use Modules\User\Filament\Pages\MyProfilePage;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
+use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\MainDashboard;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
@@ -53,6 +55,11 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             ->sidebarFullyCollapsibleOnDesktop()
             ->spa()
             ->profile(null, true);
+
+        // Stessa modalita' MFA del dominio dei pannelli modulo: qui c'e' il profilo, da cui la si attiva se facoltativa.
+        // @see Modules/Xot/docs/bmad/stories/0183-mfa-facoltativa-personale2022.story.md
+        $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)
+            ->execute($panel, XotData::make()->multi_factor_authentication);
 
         $panel = app(ApplyMetatagToPanelAction::class)->execute(panel: $panel);
 
