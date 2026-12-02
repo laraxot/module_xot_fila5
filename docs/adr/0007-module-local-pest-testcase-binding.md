@@ -48,6 +48,6 @@ cartella.
 ## Conferma
 
 - [`0034-pest-testcase-binding-per-file.md`](0034-pest-testcase-binding-per-file.md) (superseded da questo ADR) conserva le misure del 2026-11-19 come evidenza storica;
-- `ModulePestBootstrapDoesNotBindTestCaseTest` impedisce il ritorno al binding
+- `Modules/Xot/tests/Unit/ModulePestBootstrapDoesNotBindTestCaseTest.php` (riga 22: «keeps the TestCase binding out of every module and theme Pest.php») impedisce il ritorno al binding
   globale;
 - un test applicativo senza `uses(...)` viene corretto prima del merge.

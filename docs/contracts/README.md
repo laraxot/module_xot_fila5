@@ -772,8 +772,17 @@ contiene la tabella minima di mapping fra regola, group e test.
 
 - [Standard di authoring dei contratti](contract-authoring-standard.md)
 - [Template per Behavioral Contract](behavioral-contract-template.md) — IDs, gruppi Pest e comando di conferma
-- [ADR degli entrypoint di route vuoti](../adr/0036-route-entrypoints-canonical-empty.md) — gli entrypoint senza route
-  restano presenti e delegano al percorso canonico senza registrare route.
+- [Story: file route in ogni modulo](../stories/module-route-files-exist-in-all-modules.story.md) — `routes/web.php` e
+  `routes/api.php` devono esistere in tutti i moduli, anche con il solo `<?php`, senza `require` (l'[ADR degli entrypoint
+  vuoti](../adr/route-entrypoints-canonical-empty.md) e' superato).
+- [Bootstrap provider registry](bootstrap-provider-registry.md) — `bootstrap/providers.php` contiene solo `AppServiceProvider`; i provider dei moduli si scoprono via Composer e `AppServiceProvider` tiene la registrazione dei pannelli Filament (`BOOTSTRAP-PROVIDERS-001..003`).
+- [SaveArrayAction](save-array-action.md) — scrive un array su file PHP (default) o JSON, sovrascrivendo; punto unico usato da Lang, Tenant e Xot.
+- [SavePhpArrayAction](save-php-array-action.md) — file PHP con `strict_types`, una chiave per riga, rileggibile con `require`.
+- [SaveJsonArrayAction](save-json-array-action.md) — file JSON pretty-print, crea la cartella se manca.
+- [ExecuteArtisanCommandAction](execute-artisan-command-action.md) — esegue `php artisan <cmd>` solo per comandi identici all'allowlist.
+- [SendMailByRecordAction](send-mail-by-record-action.md) — PDF del record via SMTP all'email del record, poi log `sendMail`.
+
+## Indici e template
 
 - [INDEX.md](INDEX.md) — inventario machine-readable dei contratti Xot, con classe e ID delle invarianti.
 - [0000-template.md](0000-template.md) — template inglese del contratto (owner, input, output, invarianti, effetti, errori, non-goals).

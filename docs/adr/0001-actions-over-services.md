@@ -3,12 +3,16 @@ title: "ADR — La logica applicativa si scrive come Spatie QueueableAction, non
 type: decision
 status: accepted
 created: 2025-09-22
-updated: 2026-11-25
+updated: 2026-12-02
+module: Xot
+tags: [adr, actions, queueable-action, services, harness]
 decision-makers: [team back office]
 issues: []
-qmd: "0001 actions over services operazioni business"
+qmd: "0001 adr actions over services operazioni business queueable action spatie no services rule legacy AI Geo Job get not resolve"
 related:
   - ./0016-action-names-get-not-resolve.md
+  - ../rules/action-behavioral-contract.md
+  - ./0020-architecture-tests-pest-arch.md
 ---
 
 # ADR: Actions, non Services
@@ -44,7 +48,7 @@ Che forma ha un'operazione applicativa nuova, sapendo che i Services legacy rest
 
 Naming lettura/derivazione: prefisso **`Get*`**, mai **`Resolve*`** — vedi [0016](./0016-action-names-get-not-resolve.md).
 
-## Conseguenze
+## Alternative scartate
 
 - **Estendere i Services esistenti** (`GeoService::nuovoMetodo()`): veloce, ma un file con dieci operazioni non ha un
   contratto per operazione né un test mirato, e perpetua la forma che vogliamo eliminare.

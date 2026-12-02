@@ -1,12 +1,12 @@
 ---
-status: accepted
-date: 2026-11-25
-decision-makers:
-  - Xot
-title: "BMAD stories use numbered filenames (NNNN-slug.story.md)"
+title: "Le story BMAD usano nomi numerati (NNN-slug.story.md)"
 type: decision
+status: accepted
+created: 2026-11-25
+updated: 2026-12-01
 module: Xot
-qmd: "ADR 0040 BMAD story basename NNNN-slug.story.md per-module sequence 0000-template exception supersedes 0039 filename"
+decision-makers: [Xot]
+qmd: "ADR 0040 BMAD story basename NNN-slug.story.md per-module sequence template exception supersedes 0039 filename"
 related:
   - ./0039-bmad-stories-use-madr.md
   - ../bmad/stories/0000-template.story.md
@@ -16,71 +16,58 @@ related:
   - ../../../../../bashscripts/ai/wiki/memories/adr-numbered-madr-template.md
 ---
 
-# BMAD stories use numbered filenames (NNNN-slug.story.md)
+# Le story BMAD usano nomi numerati (NNN-slug.story.md)
 
-## Context and Problem Statement
+> Regola valida per tutti i tenant che usano Xot: la sequenza numerica è per cartella di modulo o tema, non globale.
 
-ADR [0039](0039-bmad-stories-use-madr.md) fixed the **body** of BMAD stories to MADR,
-but left basenames as free kebab `slug.story.md`. Story IDs mixed epic prefixes
-(`5.255-…`), dates, and unsortable slugs, so agents could not cite or order
-stories the way they cite ADR `NNNN`. How do we make every BMAD story basename
-as scannable and citeable as an ADR without inventing a second docs tree?
+## Contesto
 
-## Decision Drivers
+L'ADR [0039](0039-bmad-stories-use-madr.md) ha fissato il **corpo** delle story BMAD su MADR, ma ha lasciato i basename come kebab libero `slug.story.md`. Gli ID delle story mescolavano prefissi di epic (`5.255-…`), date e slug non ordinabili, quindi gli agenti non potevano citarle né ordinarle in modo stabile. Come rendiamo il basename di una story scorrevole e citabile quanto un ADR, senza inventare un secondo albero di documenti?
 
-- Same spirit as ADR harness: `NNNN-titolo-con-trattini.md` → stories
-  `NNNN-titolo-con-trattini.story.md`
-- Stable numeric ID per owning module (or theme) sequence — not a global monorepo
-  counter
-- Keep MADR body rules from 0039; only the **filename clause** of 0039 changes
-- Legacy debt migrates on touch / renamer pass, not a silent rewrite of history
-  mid-edit
-- Template exception must remain discoverable as `0000-template.story.md`
+## Driver della decisione
 
-## Considered Options
+- Stesso spirito dell'ADR dell'harness: un prefisso numerico stabile precede il titolo.
+- ID numerico stabile per la sequenza del modulo (o tema) proprietario, non un contatore globale del monorepo.
+- Restano le regole sul corpo MADR di 0039; cambia solo la **clausola sul nome file** di 0039.
+- Il debito legacy si migra al tocco o con un passaggio di rinomina, non con una riscrittura silenziosa della storia nel mezzo di una modifica.
+- L'eccezione del template deve restare individuabile come `0000-template.story.md`.
 
-- Keep kebab-only `slug.story.md` (0039 filename rule)
-- Global monorepo-wide story numbers across all modules
-- Reuse epic/dot prefixes (`5.255-…`) as the only scheme
-- **Require `/^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/` per module, exception
-  `0000-template.story.md`**
+## Alternative considerate
 
-## Decision Outcome
+- Mantenere il solo kebab `slug.story.md` (regola sul nome di 0039).
+- Numeri di story globali su tutto il monorepo.
+- Riusare i prefissi epic/punto (`5.255-…`) come unico schema.
+- **Richiedere `/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/` per le nuove story, con eccezione `0000-template.story.md` e compatibilità per le legacy a quattro cifre** (scelta).
 
-Chosen: **every BMAD story basename MUST be `NNNN-titolo-con-trattini.story.md`
-and match `/^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/`**, because it mirrors
-ADR `NNNN-slug.md`, gives a stable citeable ID, and scopes sequencing to the
-owner module/theme folder.
+## Decisione
 
-Rules:
+Scelta: **ogni nuova story BMAD DEVE essere `NNN-titolo-con-trattini.story.md` e rispettare `/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/`**, perché dà un ID citabile stabile e limita la sequenza alla cartella del modulo o tema proprietario. Le story già migrate a quattro cifre restano valide come legacy.
 
-1. **New** stories under `Modules/*/docs/bmad/stories/`, `Modules/*/docs/stories/`,
-   theme equivalents, and optionally root `docs/stories/` / `docs/bmad/`: next
-   free `NNNN` in **that** folder (zero-padded 4 digits), then kebab slug,
-   suffix `.story.md`.
-2. Regex (full basename): `^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$`.
-3. **Exception:** `0000-template.story.md` (and module copies of that template
-   name only). No other `0000-*.story.md` for work items.
-4. **Legacy:** fleet renamer (2026-11-25) assigned `NNNN` to existing debt;
-   new work must never invent kebab-only `slug.story.md`.
-5. Body format remains MADR per [0039](0039-bmad-stories-use-madr.md) and
-   [0000-template.story.md](../bmad/stories/0000-template.story.md).
-6. This ADR **supersedes the filename clause** of 0039 (kebab-only / no `NNNN`).
-   0039 remains accepted for MADR section order.
+Regole:
 
-### Consequences
+1. Le story BMAD **nuove** di modulo o tema vivono in `Modules/*/docs/bmad/stories/` o `Themes/*/docs/bmad/stories/`; quelle cross-module vivono in `docs/bmad/stories/`. `docs/stories/` resta legacy e non ospita nuove story BMAD.
+2. Nelle cartelle canoniche si usa il prossimo `NNN` libero per owner (3 cifre con zeri), poi slug kebab e suffisso `.story.md`. Il gate accetta anche `^\d{4}-...` per le story legacy già migrate.
+3. **Eccezione:** `0000-template.story.md` (e le copie di modulo con quel solo nome). Nessun altro `0000-*.story.md` per i lavori.
+4. **Legacy:** le story già rinominate a quattro cifre restano valide; non si rinumerano in massa e il lavoro nuovo non inventa mai `slug.story.md` solo kebab.
+5. Il corpo resta MADR come in [0039](0039-bmad-stories-use-madr.md) e in [0000-template.story.md](../bmad/stories/0000-template.story.md).
+6. Questo ADR **supera la clausola sul nome file** di 0039 (kebab-only / senza `NNNN`). 0039 resta accettato per l'ordine delle sezioni MADR.
 
-- Good, because stories and ADR share one naming grammar; sprint keys can cite
-  `Module/NNNN-slug` predictably.
-- Good, because per-module sequences avoid cross-module number fights.
-- Bad, because agents must look up the next free `NNNN` in the owner folder
-  before creating a story.
+## Conseguenze
 
-### Confirmation
+- Buono: ogni story nuova ha un prefisso numerico breve e citabile (`Modulo/NNN-slug`).
+- Buono: le sequenze per modulo evitano conflitti di numero fra moduli.
+- Cattivo: gli agenti devono cercare il prossimo `NNN` libero nella cartella proprietaria prima di creare una story, e due agenti in parallelo possono scegliere lo stesso numero.
 
-- Pest `BmadStoriesAreMadrFormatTest` asserts every `*.story.md` basename matches
-  the regex (or is exactly `0000-template.story.md`) under Modules/Themes story
-  dirs and root `docs/stories` + `docs/bmad`.
-- Template comments and memory `bmad-stories-madr-format` require
-  `NNNN-titolo-con-trattini.story.md`.
-- Review: reject new work that invents free kebab-only story filenames.
+## Conferma
+
+- `cd laravel && vendor/bin/pest Modules/Xot/tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php`: il test controlla le directory canoniche `docs/bmad/stories` di moduli, temi e root; accetta i nomi nuovi a tre cifre, le legacy a quattro cifre e `0000-template.story.md`.
+- Il test non controlla l'unicità del numero dentro la cartella: nessuna conferma automatica oggi; proposta: un test che segnali due story con lo stesso prefisso nella stessa cartella.
+- In review: respingere una story nuova con un nome kebab libero.
+
+## Chiarimento 2026-12-01
+
+La story Quaeris MFA usa correttamente `001-` perché la sequenza canonica di
+`docs/bmad/stories/` parte da `001` quando non esistono numeri precedenti in
+quella cartella. I nomi legacy a quattro cifre restano validi; non si spostano
+o rinumerano in massa. Le sezioni `### Consequences` e `### Confirmation` sono
+sotto `## Decision Outcome`, come richiede il template MADR.

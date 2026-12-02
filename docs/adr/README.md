@@ -3,8 +3,8 @@ title: "ADR — Xot"
 type: index
 tags: [adr, decisioni, harness]
 created: 2026-11-18
-updated: 2026-11-24
-qmd: "xot adr architecture decision records indice metodo harness decisioni"
+updated: 2026-11-26
+qmd: "xot adr indice decisioni formato standard actions services harness pest arch testcase"
 ---
 
 # ADR di Xot
@@ -21,9 +21,9 @@ non si usano date o timestamp nel nome (la data sta nella frontmatter).
 
 Ispirazione obbligatoria:
 [harness 0000-template](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md)
-· copia locale [0000-template.md](./0000-template.md).
+· la copia locale `0000-template.md` non è presente in questa cartella: il modello resta quello remoto sopra.
 
-Eccezioni al prefisso numerico: `README.md`, `INDEX.md`/`index.md`, `0000-template.md`.
+Eccezioni al prefisso numerico: `README.md`, `INDEX.md`/`index.md` e, se presente, `0000-template.md`.
 
 ## Formato (MADR breve / harness)
 
@@ -36,12 +36,8 @@ decision-makers:
 
 # <!-- problema + soluzione -->
 
-## Context and Problem Statement
-## Decision Drivers
-## Considered Options
-## Decision Outcome
-### Consequences
-### Confirmation
+## Contesto
+Fatti e vincoli che hanno reso necessaria la scelta (misure, norme, policy, incidenti).
 ```
 
 File: `docs/adr/NNNN-titolo-con-trattini.md` (NNNN a 4 cifre, prossimo libero).
@@ -50,7 +46,11 @@ File: `docs/adr/NNNN-titolo-con-trattini.md` (NNNN a 4 cifre, prossimo libero).
 
 Ogni ADR non superseded ha, in questo ordine o equivalente: `## Contesto`, `## Driver della decisione`, `## Alternative scartate`, `## Decisione`, `## Conseguenze`, `## Conferma`. Una sezione può mancare solo con una deroga dichiarata nel file. Il modello breve in stile MADR è il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (intestazioni inglesi: lo si adatta alle sezioni italiane qui sopra).
 
+<<<<<<< .merge_file_P3oBdw
 La governance dei contratti comportamentali, collegati agli ADR tramite invarianti con ID stabile e gruppo Pest, è la decisione [0012](0012-behavioral-contract-governance.md); gli indici sono in [../contracts/index.md](../contracts/index.md).
+=======
+La governance dei contratti comportamentali, collegati agli ADR tramite invarianti con ID stabile e gruppo Pest, è la decisione [0012](0012-behavioral-contract-governance.md); il registro dei contratti è [../contracts/README.md](../contracts/README.md).
+>>>>>>> .merge_file_nkwfj2
 
 ## Duplicati e superseded
 
@@ -96,7 +96,11 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0036-route-entrypoints-canonical-empty](0036-route-entrypoints-canonical-empty.md) | superseded da `0029-no-shared-empty-route-file.md` | Xot — entrypoint route no-op canonico | test: `CanonicalEmptyRouteEntrypointsTest.php` |
 | [0037-translation-key-protocol](0037-translation-key-protocol.md) | accepted | Protocollo delle chiavi di traduzione | comando |
 | [0039-bmad-stories-use-madr](0039-bmad-stories-use-madr.md) | accepted | Le story BMAD usano MADR (stesso spirito del template ADR dell'harness) | test: `BmadStoriesAreMadrFormatTest.php` |
+<<<<<<< .merge_file_P3oBdw
 | [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le story BMAD usano nomi numerati (NNNN-slug.story.md) | test: `BmadStoriesAreMadrFormatTest.php` |
+=======
+| [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le nuove story BMAD usano `NNN-slug.story.md` in `docs/bmad/stories`; nomi legacy a quattro cifre ammessi | test: `BmadStoriesAreMadrFormatTest.php` |
+>>>>>>> .merge_file_nkwfj2
 | [0041-no-docs-archive-folders](0041-no-docs-archive-folders.md) | accepted | Nessuna cartella di archivio nei docs: il ripristino passa da Git (Stato attuale: il codice contraddice) | comando |
 | [0042-laravel-day-harness-adoption-boundary](0042-laravel-day-harness-adoption-boundary.md) | accepted | adozione incrementale dell'harness Laravel Day | test: `PackagesHaveContractsAndAdrTest.php`, `GuardTest.php` |
 | [0043-github-readme-per-pacchetto](0043-github-readme-per-pacchetto.md) | accepted | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | test: `PackagesHaveGithubReadmeTest.php` |

@@ -83,7 +83,7 @@ class ExportXlsAction extends XotBaseAction
                     self::notifyNoColumns();
                     $action->halt();
 
-                    return null;
+                    return;
                 }
 
                 $rows = $query->get();

@@ -73,7 +73,7 @@ abstract class XotBaseListRecords extends FilamentListRecords
      *
      * @return array<string, Action|ActionGroup>
      *
-     * @see Modules/Xot/docs/wiki/memories/header-actions-doppi-filament.md
+     * @see Modules/Xot/docs/xotbase-extension-rules.md
      */
     protected function getHeaderActions(): array
     {
@@ -109,8 +109,9 @@ abstract class XotBaseListRecords extends FilamentListRecords
         }
         $label = $resource::trans('actions.create.label');
 
-        // Chiave mancante: trans() restituisce la chiave stessa (contiene "::") o un segnaposto "fix:".
-        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') ? null : $label;
+        // Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
+        // chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
+        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || strcasecmp($label, 'create') === 0 ? null : $label;
     }
 
     /**

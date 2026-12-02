@@ -4,12 +4,12 @@ type: index
 status: superseded
 superseded_by: index.md
 created: 2026-11-23
-updated: 2026-11-25
-qmd: "xot adr indice decisioni canonico superseded numerazione doppia BMAD MADR 0039 0040 0041 no docs archive story filenames NNNN"
+updated: 2026-11-26
 ---
 
 # Indice ADR — Xot
 
+<<<<<<< .merge_file_W42G7E
 Inventario di tutti gli ADR del pacchetto **Xot** (esclusi `README.md`, `INDEX.md` e `0000-template.md`). Lo stato è quello della frontmatter di ciascun file. Formato e sezioni obbligatorie: [README](README.md); modello: [0000-template](0000-template.md); governance dei contratti: [0012](0012-behavioral-contract-governance.md).
 
 Totale: **30** ADR, di cui **22** canonici e **8** superseded (nessun file cancellato).
@@ -67,3 +67,9 @@ Totale: **30** ADR, di cui **22** canonici e **8** superseded (nessun file cance
 ## Authoring
 
 Usare il [README](README.md). Non creare un ADR per un dettaglio locale di implementazione o per un'ipotesi non verificata; una decisione nuova supera la vecchia, non la riscrive.
+=======
+> **Superseded** da [index.md](index.md): esisteva una seconda copia dell'inventario
+> (`INDEX.md` e `index.md`) con voci divergenti dopo il merge. `index.md` è l'unico
+> inventario canonico; questo file resta come puntatore per i link storici al nome
+> maiuscolo.
+>>>>>>> .merge_file_LIFiHP

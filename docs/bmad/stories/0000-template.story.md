@@ -10,13 +10,12 @@ related:
 qmd: "bmad story template MADR <!-- keywords -->"
 ---
 
-<!-- File MUST be: docs/bmad/stories/NNNN-titolo-con-trattini.story.md
-     (also docs/stories/NNNN-titolo-con-trattini.story.md).
-     Basename MUST match /^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/
-     — 4-digit zero-padded NNNN + kebab slug + suffix `.story.md`
-     (same spirit as ADR NNNN-titolo-con-trattini.md). Per-module sequence.
+<!-- New BMAD story: docs/bmad/stories/NNN-titolo-con-trattini.story.md.
+     The numeric sequence is per owner and starts at 001; existing four-digit
+     legacy names are retained without bulk renaming.
+     New BMAD stories do not go in docs/stories/; that directory remains legacy.
      Exception: this template only — `0000-template.story.md`.
-     SSoT filename ADR: ../../adr/0040-bmad-stories-numbered-filenames.md
+     SSoT location/sequence ADR: ../../adr/0040-bmad-stories-numbered-filenames.md
      Body MADR ADR: ../../adr/0039-bmad-stories-use-madr.md
      Pest gate: Modules/Xot/tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php
      Inspiration (ADR MADR harness):

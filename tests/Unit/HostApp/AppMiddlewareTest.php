@@ -10,6 +10,7 @@ use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Session;
@@ -27,8 +28,9 @@ use PHPUnit\Framework\Assert;
  * Queste classi esistono solo negli host con lo scheletro completo (ptvx,
  * predict, ...). Gli host con app/ minimale (restaurant, techplanner, ...)
  * non le forniscono: ogni test salta se la classe mancante, invece di fallire.
- * Assert::assertIs* restringe i valori misti delle classi App\ opzionali
- * (`hosts()` senza return type, `HOME` costante host): mai cast/`@var` cosmetici.
+ * Assert::assertIs* restringe solo i valori misti delle classi App\ opzionali
+ * (`hosts()` senza return type); mai su costanti gia' tipizzate (`HOME` const
+ * string) e mai cast/`@var` cosmetici.
  */
 
 uses(TestCase::class);
@@ -38,17 +40,19 @@ test('trust hosts trusts every subdomain of the application url', function (): v
         $this->markTestSkipped('Host app senza App\Http\Middleware\TrustHosts.');
     }
 
-    // Host app tipizza hosts(): array<int, string|null>; filtriamo i null e
-    // verifichiamo il contratto di dominio (un pattern che copre dominio e sottodomini).
+    // Host app tipizza hosts(): array<int, string|null>; su host senza stub il ritorno e' mixed.
+    // Arr::wrap accetta entrambi senza un controllo che su questo host PHPStan giudica ridondante.
+    $rawHosts = Arr::wrap((new TrustHosts(app()))->hosts());
     $hosts = array_values(array_filter(
-        (new TrustHosts(app()))->hosts(),
-        static fn (?string $host): bool => is_string($host) && $host !== '',
+        $rawHosts,
+        static fn (mixed $host): bool => is_string($host) && $host !== '',
     ));
 
     $appHost = Str::of(Config::string('app.url'))->after('://')->before('/')->value();
 
     Assert::assertCount(1, $hosts);
     $pattern = $hosts[0];
+    Assert::assertIsString($pattern);
     // Il pattern di Laravel e' `^(.+\.)?<host quotato>$`: verifichiamo che copra
     // sia il dominio nudo sia un suo sottodominio, senza replicarne la stringa.
     Assert::assertMatchesRegularExpression('#'.$pattern.'#', $appHost);
@@ -107,8 +111,11 @@ test('redirect if authenticated sends an authenticated user home', function (): 
     );
 
     Assert::assertInstanceOf(RedirectResponse::class, $response);
-    // RouteServiceProvider::HOME e' const string '/home' nell'host app.
-    Assert::assertSame(url(RouteServiceProvider::HOME), $response->getTargetUrl());
+    // La classe esiste solo in alcuni host app: la costante si legge a runtime (sempre mixed per PHPStan, in ogni host)
+    // e si restringe con assertIsString, cosi' l'analisi e' identica con o senza RouteServiceProvider.
+    $home = constant(RouteServiceProvider::class.'::HOME');
+    Assert::assertIsString($home);
+    Assert::assertSame(url($home), $response->getTargetUrl());
 });
 
 test('logout action clears the web guard and the session', function (): void {
