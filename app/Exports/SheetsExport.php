@@ -18,12 +18,6 @@ if (! interface_exists(Export::class)) {
 /**
  * Un file con piu' fogli, uno per gruppo di righe che condividono le stesse colonne.
  *
-<<<<<<< .merge_file_lB4eo4
-=======
- * Solo WithMultipleSheets: maatwebsite/excel 3.1 non ha un'interfaccia marker
- * `Concerns\Export` (implementarla dava "Interface not found" al click su Esporta).
- *
->>>>>>> .merge_file_IXb9Ez
  * @see Modules/Xot/docs/bmad/stories/0184-sheets-export-maatwebsite-3x.story.md
  */
 final class SheetsExport implements Export, WithMultipleSheets
