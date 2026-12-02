@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
+use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 use Modules\Xot\Actions\Export\ExportXlsSheetsByCollection;
+use Modules\Xot\Exports\SheetsExport;
 use Modules\Xot\Exports\TitledCollectionExport;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
@@ -58,4 +60,20 @@ it('names sheets within the Excel limits', function (): void {
 
     Assert::assertLessThanOrEqual(31, mb_strlen($export->title()));
     Assert::assertDoesNotMatchRegularExpression('/[\\\\\/?*\[\]:]/', $export->title());
+});
+
+it('builds a loadable multi-sheet export with one titled sheet per group', function (): void {
+    $action = app(ExportXlsSheetsByCollection::class);
+    $sheets = $action->sheetsByColumn(
+        sheetRows('dip', 'polizia'),
+        'type',
+        static fn (string $type): array => ['matr'],
+    );
+
+    $export = $action->build($sheets);
+
+    Assert::assertInstanceOf(SheetsExport::class, $export);
+    Assert::assertInstanceOf(WithMultipleSheets::class, $export);
+    Assert::assertCount(2, $export->sheets());
+    Assert::assertContainsOnlyInstancesOf(TitledCollectionExport::class, $export->sheets());
 });

@@ -1,6 +1,6 @@
 ---
 title: "Export Excel a piu' fogli: Interface Maatwebsite\\Excel\\Concerns\\Export not found con maatwebsite/excel 3.x"
-status: review
+status: done
 date: 2026-12-02
 module: Xot
 epic: export/xls
