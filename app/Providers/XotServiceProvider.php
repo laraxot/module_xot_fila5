@@ -270,6 +270,7 @@ class XotServiceProvider extends XotBaseServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
+                \Modules\Xot\Console\Commands\GovernanceCommand::class,
                 GenerateFilamentResources::class,
                 CheckAccessorTwinsCommand::class,
                 BuildTestSqliteCommand::class,
