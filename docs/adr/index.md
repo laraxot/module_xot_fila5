@@ -4,19 +4,15 @@ type: index
 status: active
 owner: Xot
 created: 2026-11-23
-updated: 2026-11-24
-qmd: "xot adr indice decisioni canonico superseded numerazione doppia"
+updated: 2026-12-02
+qmd: "xot adr indice decisioni canonico superseded numerazione doppia BMAD MADR 0039 0040 0041 no docs archive story filenames NNNN"
 ---
 
 # Indice ADR — Xot
 
 Inventario di tutti gli ADR del pacchetto **Xot** (esclusi `README.md`, `index.md` e `0000-template.md`). Il file `0000-template.md` non è presente in questa cartella: il modello canonico è il template dell'harness ([README](README.md)). Lo stato è quello della frontmatter di ciascun file. Formato e sezioni obbligatorie: [README](README.md); governance dei contratti: [0012](0012-behavioral-contract-governance.md).
 
-<<<<<<< .merge_file_zypY40
-Totale: **29** ADR, di cui **20** canonici e **9** superseded (nessun file cancellato).
-=======
-Totale: **38** ADR, di cui **27** canonici e **11** superseded (nessun file cancellato).
->>>>>>> .merge_file_PssMdH
+Totale: **45** ADR, di cui **34** canonici e **11** superseded (nessun file cancellato).
 
 | N. | Titolo | Stato | Canonico / superseded | File |
 |---|---|---|---|---|
@@ -38,19 +34,6 @@ Totale: **38** ADR, di cui **27** canonici e **11** superseded (nessun file canc
 | 0013 | I dati sono sacri: mai migrate:fresh/reset/rollback/force, mai RefreshDatabase, test solo con .env.testing | accepted | canonico | [0013-dati-sacri-migrazioni-e-test.md](0013-dati-sacri-migrazioni-e-test.md) |
 | 0014 | La risoluzione "mista" dei conflitti Git e' l'ultima spiaggia, non la strategia | accepted | canonico | [0014-merge-misto-ultima-spiaggia.md](0014-merge-misto-ultima-spiaggia.md) |
 | 0015 | mixed solo come ultima spiaggia: tipi veri, narrowing al confine, motivazione scritta | accepted | canonico | [0015-mixed-solo-come-ultima-spiaggia.md](0015-mixed-solo-come-ultima-spiaggia.md) |
-<<<<<<< .merge_file_zypY40
-| — | mixed nei contratti PHP e' ammesso solo come ultima spiaggia | superseded | superseded → [0015-mixed-solo-come-ultima-spiaggia.md](0015-mixed-solo-come-ultima-spiaggia.md) | [mixed-is-last-resort.md](mixed-is-last-resort.md) |
-| — | Harness minimo per gli agenti: ambiente leggibile, memoria verificabile, guard sulle azioni vietate | accepted | canonico, senza numero | [agent-harness.md](agent-harness.md) |
-| — | Le regole architetturali sulle classi si verificano con PHPArkitect, con baseline | superseded | superseded → [architecture-tests-pest-arch.md](architecture-tests-pest-arch.md) | [architecture-rules-phparkitect.md](architecture-rules-phparkitect.md) |
-| — | Le regole di architettura si verificano con Pest arch(), con ambito esplicito e debito dichiarato | accepted | canonico, senza numero | [architecture-tests-pest-arch.md](architecture-tests-pest-arch.md) |
-| — | Auth register Livewire tenant URL defaults | accepted | canonico, senza numero | [auth-register-livewire-tenant-url-defaults.md](auth-register-livewire-tenant-url-defaults.md) |
-| — | Un modello persistente, una migrazione di creazione | superseded | superseded → [0004-one-model-one-migration.md](0004-one-model-one-migration.md) | [one-model-one-migration.md](one-model-one-migration.md) |
-| — | Pest come framework di test | superseded | superseded → [0003-pest-as-test-runner.md](0003-pest-as-test-runner.md) | [pest-over-phpunit.md](pest-over-phpunit.md) |
-| — | Il TestCase di modulo si lega in ogni file di test, mai con uses()->in() nel Pest.php del modulo | superseded | superseded → [0007-module-local-pest-testcase-binding.md](0007-module-local-pest-testcase-binding.md) | [pest-testcase-binding-per-file.md](pest-testcase-binding-per-file.md) |
-| — | Queueable Actions al posto di Job duplicati | superseded | superseded → [0002-queueable-actions-over-framework-jobs.md](0002-queueable-actions-over-framework-jobs.md) | [queueable-actions-over-jobs.md](queueable-actions-over-jobs.md) |
-| — | Xot — entrypoint route no-op canonico | accepted | canonico, senza numero | [route-entrypoints-canonical-empty.md](route-entrypoints-canonical-empty.md) |
-| — | Protocollo delle chiavi di traduzione | accepted | canonico, senza numero | [translation-key-protocol.md](translation-key-protocol.md) |
-=======
 | 0014 | mixed solo come ultima spiaggia (formulazione estesa con «perché») | superseded | superseded → [0015-mixed-solo-come-ultima-spiaggia.md](0015-mixed-solo-come-ultima-spiaggia.md); stesso numero 0014 di una decisione diversa (merge-misto, canonica) | [0014-mixed-last-resort.md](0015-mixed-solo-come-ultima-spiaggia.md) |
 | — | mixed nei contratti PHP e' ammesso solo come ultima spiaggia | superseded | superseded → [0015-mixed-solo-come-ultima-spiaggia.md](0015-mixed-solo-come-ultima-spiaggia.md) | [0028-mixed-is-last-resort.md](0015-mixed-solo-come-ultima-spiaggia.md) |
 | — | Harness minimo per gli agenti: ambiente leggibile, memoria verificabile, guard sulle azioni vietate | accepted | canonico, senza numero | [0018-agent-harness.md](0018-agent-harness.md) |
@@ -70,10 +53,14 @@ Totale: **38** ADR, di cui **27** canonici e **11** superseded (nessun file canc
 | 0040 | BMAD stories use numbered filenames (NNN-slug.story.md) | accepted | canonico | [0040-bmad-stories-numbered-filenames.md](0040-bmad-stories-numbered-filenames.md) |
 | 0041 | No docs archive folders — restore via Git only | accepted | canonico; root pointer → docs/adr/0006 (riferimento non presente in questo checkout) | [0041-no-docs-archive-folders.md](0041-no-docs-archive-folders.md) |
 | 0042 | Adozione incrementale dell'harness Laravel Day | accepted | canonico | [0042-laravel-day-harness-adoption-boundary.md](0042-laravel-day-harness-adoption-boundary.md) |
+| 0042 | MergeListTableFilterStateAction — parity canali export `export_xls` / `export_xlsx` | accepted | canonico; numero doppio (stesso numero di una decisione diversa): nessuna rinumerazione | [0042-export-filter-state-merge-parity.md](0042-export-filter-state-merge-parity.md) |
 | 0043 | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | accepted | canonico | [0043-github-readme-per-pacchetto.md](0043-github-readme-per-pacchetto.md) |
+| 0043 | Design for reuse — Action/Data nell'owner, mai one-off locali | accepted | canonico; numero doppio (stesso numero di una decisione diversa): nessuna rinumerazione | [0043-design-for-reuse-owner-actions.md](0043-design-for-reuse-owner-actions.md) |
 | 0044 | Ogni modulo e tema ignora `node_modules/` e `vendor/` a qualsiasi profondità | accepted | canonico | [0044-ignore-node-modules-and-vendor-in-every-package.md](0044-ignore-node-modules-and-vendor-in-every-package.md) |
+| 0044 | getXlsFields — catalogo colonne Excel del Resource (contratto misto path/label) | accepted | canonico; numero doppio (stesso numero di una decisione diversa): nessuna rinumerazione | [0044-getxlsfields-mixed-contract.md](0044-getxlsfields-mixed-contract.md) |
 | 0045 | Al massimo 100 `.md` in `docs/` e `.github/` di ogni pacchetto, con test e ratchet | accepted | canonico | [0045-docs-ceiling-100-md-enforced.md](0045-docs-ceiling-100-md-enforced.md) |
->>>>>>> .merge_file_PssMdH
+| 0045 | Export XLS: un foglio per valore di colonna (schede STI) | accepted | canonico; numero doppio (stesso numero di una decisione diversa): nessuna rinumerazione | [0045-xls-multi-sheet-by-column.md](0045-xls-multi-sheet-by-column.md) |
+| 0046 | Le interfacce di contratto finiscono in `Contract`, mai in `Interface` | accepted | canonico | [0046-contracts-suffix-contract-not-interface.md](0046-contracts-suffix-contract-not-interface.md) |
 
 ## Note sui duplicati
 

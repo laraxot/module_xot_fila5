@@ -46,11 +46,7 @@ File: `docs/adr/NNNN-titolo-con-trattini.md` (NNNN a 4 cifre, prossimo libero).
 
 Ogni ADR non superseded ha, in questo ordine o equivalente: `## Contesto`, `## Driver della decisione`, `## Alternative scartate`, `## Decisione`, `## Conseguenze`, `## Conferma`. Una sezione può mancare solo con una deroga dichiarata nel file. Il modello breve in stile MADR è il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (intestazioni inglesi: lo si adatta alle sezioni italiane qui sopra).
 
-<<<<<<< .merge_file_P3oBdw
-La governance dei contratti comportamentali, collegati agli ADR tramite invarianti con ID stabile e gruppo Pest, è la decisione [0012](0012-behavioral-contract-governance.md); gli indici sono in [../contracts/index.md](../contracts/index.md).
-=======
-La governance dei contratti comportamentali, collegati agli ADR tramite invarianti con ID stabile e gruppo Pest, è la decisione [0012](0012-behavioral-contract-governance.md); il registro dei contratti è [../contracts/README.md](../contracts/README.md).
->>>>>>> .merge_file_nkwfj2
+La governance dei contratti comportamentali, collegati agli ADR tramite invarianti con ID stabile e gruppo Pest, è la decisione [0012](0012-behavioral-contract-governance.md); il registro dei contratti è [../contracts/README.md](../contracts/README.md), l'indice di lavoro [../contracts/index.md](../contracts/index.md).
 
 ## Duplicati e superseded
 
@@ -96,16 +92,13 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0036-route-entrypoints-canonical-empty](0036-route-entrypoints-canonical-empty.md) | superseded da `0029-no-shared-empty-route-file.md` | Xot — entrypoint route no-op canonico | test: `CanonicalEmptyRouteEntrypointsTest.php` |
 | [0037-translation-key-protocol](0037-translation-key-protocol.md) | accepted | Protocollo delle chiavi di traduzione | comando |
 | [0039-bmad-stories-use-madr](0039-bmad-stories-use-madr.md) | accepted | Le story BMAD usano MADR (stesso spirito del template ADR dell'harness) | test: `BmadStoriesAreMadrFormatTest.php` |
-<<<<<<< .merge_file_P3oBdw
-| [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le story BMAD usano nomi numerati (NNNN-slug.story.md) | test: `BmadStoriesAreMadrFormatTest.php` |
-=======
 | [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le nuove story BMAD usano `NNN-slug.story.md` in `docs/bmad/stories`; nomi legacy a quattro cifre ammessi | test: `BmadStoriesAreMadrFormatTest.php` |
->>>>>>> .merge_file_nkwfj2
 | [0041-no-docs-archive-folders](0041-no-docs-archive-folders.md) | accepted | Nessuna cartella di archivio nei docs: il ripristino passa da Git (Stato attuale: il codice contraddice) | comando |
 | [0042-laravel-day-harness-adoption-boundary](0042-laravel-day-harness-adoption-boundary.md) | accepted | adozione incrementale dell'harness Laravel Day | test: `PackagesHaveContractsAndAdrTest.php`, `GuardTest.php` |
 | [0043-github-readme-per-pacchetto](0043-github-readme-per-pacchetto.md) | accepted | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | test: `PackagesHaveGithubReadmeTest.php` |
 | [0044-ignore-node-modules-and-vendor-in-every-package](0044-ignore-node-modules-and-vendor-in-every-package.md) | accepted | Ogni modulo e tema ignora `node_modules/` e `vendor/` a qualsiasi profondità | test: `PackagesIgnoreDependenciesTest.php` |
 | [0045-docs-ceiling-100-md-enforced](0045-docs-ceiling-100-md-enforced.md) | accepted | Al massimo 100 `.md` in `docs/` e `.github/` di ogni pacchetto, con test e ratchet | test: `DocsCeilingTest.php` |
+| [0046-contracts-suffix-contract-not-interface](0046-contracts-suffix-contract-not-interface.md) | accepted | Interfacce di contratto con suffisso `Contract`, mai `Interface`; guardia Pest in Notify | test: `Notify/tests/Unit/Contracts/ContractsUseContractSuffixTest.php` |
 
 Modello: il [template dell'harness](https://raw.githubusercontent.com/robertogallea/laravelday-harness-workshop/refs/heads/main/docs/adr/0000-template.md) (`0000-template.md` non è versionato qui). Regola tipizzazione trasversale (tutti i moduli): [0015 — `mixed` solo come ultima spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) (formulazione estesa superseded: [0014-mixed-last-resort](0015-mixed-solo-come-ultima-spiaggia.md)).
 

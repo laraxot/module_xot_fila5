@@ -73,22 +73,13 @@ le **colonne** le decide solo `getXlsFields`.
 Pipeline (canali parity-safe):
 
 ```
-<<<<<<< .merge_file_8QVw2K
-ListRecords
-  → GetEffectiveTableFiltersAction (applied|deferred → Merge + query anni)
-  → Resource::getXlsFields($filters)
-  → [A] CollectionExport (export_xls sync)  |  [B] ExportColumn via XotBaseExporter (xlsx)
-       headings/map: path + label come sopra
-       cella: data_get($record, path) + CollectionExport::castCell
-=======
 ListRecords (header export_xls / export_xlsx)
   → GetEffectiveTableFiltersAction (applied|deferred + Merge + query anni)
   → Resource::getXlsFields($filters)          ← QUESTO metodo (catalogo)
-  → CollectionExport (sync) | XotBaseExporter::resolveColumns (job)
+  → [A] CollectionExport (export_xls, sync)  |  [B] XotBaseExporter::resolveColumns (export_xlsx, job)
        path  = chiave stringa ? chiave : valore
        label = chiave stringa ? valore : TransArray(page.fields)
-       cella = data_get($record, path)  (+ castCell)
->>>>>>> .merge_file_aiiXDl
+       cella = data_get($record, path)  (+ CollectionExport::castCell)
 ```
 
 Regole:

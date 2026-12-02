@@ -7,8 +7,7 @@ qmd: "digest ceiling 100 overflow-history"
 
 # Overflow history (ceiling 100)
 
-<<<<<<< .merge_file_SJ2Slo
-Overflow force-cap: 486 file oltre target 100.
+Overflow force-cap: 496 file oltre target 100.
 
 ### `00-index.md` — Xot — indice canonico
 
@@ -45,34 +44,11 @@ setting protected $scanWhenLocal = true.
 //-----------------
 https://github.com/qsun/ModelAnnotation
 -- mi sembra una annotation diversa
-=======
-Overflow force-cap: 23 file oltre target 100.
-
-### `bmad/architecture.md` — Xot — architettura
-
-
-# Xot — architettura
-
-> **SUMMARY**: Indice e mappa reale dell'architettura del modulo Xot (679 file PHP in `app/`, 286 test). Gli shard specialistici sono in `architecture/`; qui si trova la visione d'insieme e i riferimenti verificati.
-
-## Scopo del modulo
-
-Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli della piattaforma Laraxot derivano da Xot: modelli, risorse Filament, Action, trait e provider. Le modifiche a Xot si propagano a tutti i consumatori. Verificabile in `module.json` (`laravel/Modules/Xot/module.json`) e in `app/Providers/XotBaseServiceProvider.php`.
-
-## Inventario verificato
-
-- PHP in `app/`: 679 file (verificato via `find app -name "*.php" | wc -l`).
-- Test PHP in `tests/`: 286 file.
-- Aree applicative principali: `Actions`, `Filament`, `Mo
-
-### `bmad/audit.md` — Audit BMAD — Xot
->>>>>>> .merge_file_i4JOcg
 
 squizlabs/php_codesniffer
 phpmd/phpmd
 phpstan/phpstan
 
-<<<<<<< .merge_file_SJ2Slo
 
 ### `architecture/architecture-best-practices.md` — Convenzioni di naming per le azioni (Actions)
 
@@ -9087,100 +9063,8 @@ base_<progetto>/
     ├── themes/<Tema>  -> ../../laravel/Themes/<Tema>/public   (symlink relativo)
     └── assets/xot     -> ../../laravel/Modules/Xot/public     (symlink relativo)
 ```
-=======
-# Audit BMAD — Xot
-
-SSoT dettagliata: [audits/xot-audit.md](./audits/xot-audit.md)
-
-## Sintesi (2026-11-16)
-
-| Metrica | Valore |
-|---|---:|
-| PHP `app/` | 602 |
-| Test | 329 |
-| Resources | 7 |
-| Actions | 238 |
-| Services | 2 |
-| Policy `return true` | 2 |
-| Marker | 0 |
-
-## Lo scopo in una frase **Xot è il fondamento architetturale dell'intera piattaforma: fornisce classi base (`XotBaseModel`, `XotBaseResource`, `XotBasePage`), contract per la type-safety, e pattern riutilizzabili che tutti gli altri 17 moduli estendono.** Nessun modulo estende Filament direttamente. Si estende `XotBaseResource`, `XotBaseListRecords`, `XotBaseWidget`, `XotBaseServiceProvider`, `XotBaseMigration`. Questa è **la** regola fondamentale del progetto, e Xot è il posto dove vive.
-
-## Gate
-
-### `bmad/epic-code-quality-ratchet.md` — Epic: cricchetto di qualita' del codice
 
 
-# Epic: cricchetto di qualita' del codice
-
-Fase BMAD: planning (epic). Questo file e' solo un piano: nessun PHP toccato, nessun test eseguito. Tutte le cifre sono di una misura del **2026-10-20** e sono **volatili** (altre sessioni editano senza lock): si rileggono con i comandi della sezione 8 prima di usarle.
-
-## 1. Richiesta
-
-Ordine permanente dell'utente (2026-10-20): "migliora qualità codice , fa tutto con bmad + second brain + filament blueprint" (testo originale in [code-quality-wave.md](./code-quality-wave.md)). Lo leggo cosi':
-
-- **BMAD**: ogni wave ha una story nel modulo owner (`laravel/Modules/<M>/docs/stories/`, [policy](../../../../../bashscripts/docs/governance/modular-bmad-story-policy.md)); questo epic e' trasversale e sta in Xot. Collegamenti: [docs-organization-xot](../
-
-### `bmad/stories/5.262-docs-consolidation-modules.story.md` — BMAD Story 5.262: Consolidate docs/ structure in Modules
-
-# BMAD Story 5.262: Consolidate docs/ structure in Modules
-
-**Date**: 2026-10-06
-**Epic**: PHPStan Fleet Remediation + Docs Quality Gates
-**Status**: COMPLETED
-**Owner**: Agent (Consolidation Parallel)
-
-## Context
-
-Parallel consolidation of orphan .md files across all 18 Laravel modules. 
-Audit input: `/tmp/docs-audit-1791272257.json` showed 1,000+ orphan files total.
-
-## Execution Summary
-
-### Consolidation Completed
-
-All 18 modules successfully consolidated with 0 orphan .md files remaining.
-
-#### By Tier
-
-
-### `bmad/stories/8.24-merge-conflict-resolution-fleet-swarm.story.md` — Story 8.24: Risolvi merge conflict marker residui fleet-wide
-
-
-# Story 8.24: Risolvi merge conflict marker residui fleet-wide
-
-## Stato: done
-
-## Scopo
-Risolvere i merge conflict marker <<<<<<< HEAD / ======= / >>>>>>> che rimangono nel codebase dopo il commit 06a6d272c2, causando errori di sintassi PHP durante il bootstrap di PHPStan.
-
-## Sfondo
-Il commit 06a6d272c2 "Resolve 38 merge conflict markers across modules" ha consolidato alcuni marker ma 19 rimangono irrisolti in heredoc, test, e definizioni di classi.
-
-## Soluzione implementata
-1. Creato script Python per scan fleet-wide
-2. Estrapolato versione corretta da commit 06a6d272c2 per ciascun file
-3. Riscritto file con versione committata corretta
-4. Verificato sintassi PHP con `php -l`
-
-## Risultato
-✓ 19 file risolti:
-- Modules/Rating: 8 file (tests, datas, models, filament, actions, schemas)
-
-### `bmad/stories/auditcoverage-guard-hardening-24.story.md` — auditcoverage-guard-hardening-2026-09-24
-
-# auditcoverage-guard-hardening-2026-09-24
-
-## Perché
-
-Follow-up di `Rating/auditcoverage-reinjection-2026-09-24`, su richiesta dell'utente di
-migliorare quello che si può migliorare. Due guasti in una sessione (scaffold reiniettato
-dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
->>>>>>> .merge_file_i4JOcg
-
-## Fatto
-
-<<<<<<< .merge_file_SJ2Slo
 ### `traits/relation-x.md` — RelationX trait
 
 # RelationX trait
@@ -9639,122 +9523,8 @@ non una garanzia: i gate reali restano PHPStan e Pest.
    
 
 ### `wiki/purposes/xot-purpose.md` — Xot — perche' esiste
-=======
-1. `bashscripts/tools/ensure-audit-coverage-gitignore.sh` (e il wrapper `audit-no-audit-coverage-dir.sh`):
-   - `REMOTE:`: cartella vietata tracciata su `@{upstream}` (ref locali, nessun fetch);
-   - `HARNESS:`: mancano i 5 `Modules/Xot/tests/*Coverage.php` canonici (story 5.28);
-   - `[ -d "$pkg" ] || continue`: il glob senza match dava un falso `GITIGNORE incompleto`.
-   Test sandbox (repo bare + upstream con `tests/AuditCoverage`, Xot senza harness): entrambi rilevati, exit 1.
-
-### `bmad/stories/fleet-blocking-merge-conflict-markers.story.md` — Marker di conflitto Git irrisolti — bloccavano tutta la fleet
-
----
-title: "13 file con marker di conflitto Git irrisolti bloccavano PHPStan/bootstrap per l'intera fleet"
-type: story
-module: Xot
-epic: quality
-status: done
-created: 2026-09-29
-updated: 2026-09-29
-tags: [quality, git, phpstan, bootstrap, fleet-blocking]
-issues: []
-discussions: []
-related:
-  - "./5.254-list-page-table-hooks.story.md"
-  - "../../../Progressioni/docs/bmad/stories/ceddiffs-table-class-migration-pending-20260929.story.md"
-
-# Marker di conflitto Git irrisolti — bloccavano tutta la fleet
-
-## Contesto
-
-Richiesta utente: `cd laravel && ./vendor/bin/phpstan analyse Modules` e sistemare le
-
-### `bmad/stories/gettable-methods-cleanup-independent-verification-29.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
-# Verifica indipendente — hook `getTable*` nelle List page
-
-## Obiettivo del task ricevuto
-
-Enumerare tutti i moduli/temi, trovare le `Pages/List*.php` con hook `getTable*`
-residui non delegati a una `Tables/<Plurale>Table.php` (SSoT), correggerle dove sicuro,
-documentare dove bloccato, scrivere/estendere la regola canonica.
-
-## Cosa ho trovato lavorando in autonomia
-
-Scansione `grep`-based (definizioni reali di funzione, non commenti) su
-`laravel/Modules/*` + `laravel/Themes/*`, pattern `*/Pages/*List*.php` (intercetta sia
-`List*.php` che `BaseList*.php`): **6 violazioni, tutte in `Ptv`** (dettaglio in
-`docs/wiki/audits/getTable-methods-audit-2026-09-29.md`).
-
-Prima di correggerle ho controllato lock/claim (`bashscripts/lock/`, `docs/chat/*.md`,
-story esistenti per soggetto) e trovato la
-
-### `bmad/stories/gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
-
-
-# Verifica indipendente — hook `getTable*` nelle List page
-
-## Obiettivo del task ricevuto
-
-Enumerare tutti i moduli/temi, trovare le `Pages/List*.php` con hook `getTable*`
-residui non delegati a una `Tables/<Plurale>Table.php` (SSoT), correggerle dove sicuro,
-documentare dove bloccato, scrivere/estendere la regola canonica.
-
-## Cosa ho trovato lavorando in autonomia
-
-Scansione `grep`-based (definizioni reali di funzione, non commenti) su
-`laravel/Modules/*` + `laravel/Themes/*`, pattern `*/Pages/*List*.php` (intercetta sia
-`List*.php` che `BaseList*.php`): **6 violazioni, tutte in `Ptv`** (dettaglio in
-`docs/wiki/audits/getTable-methods-audit-2026-09-29.md`).
-
-Prima di correggerle ho controllato lock/claim (`bashscripts/lock/`, `docs/chat/*.md`,
-story esistenti per soggetto) e trovato la
-
-### `bmad/stories/phpstan-ptv-incentivi-indennitaresponsabilita.story.md` — PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
-
-
-# PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
-
-## Contesto
-Tre moduli dominio chiave richiedono PHPStan L10 validation:
-- **Ptv**: tax/payroll, relazioni complex, policy authorization
-- **Incentivi**: bonus/incentive logic, morphOne settlements, calculations
-- **IndennitaResponsabilita**: benefits schema, hasMany messages, validators
-
-## Findings finora
-
-### Ptv (338 file)
-Scansione PHPStan attiva. Primissimi 1000+ errori includono:
-- Filament `Infolists\Schemas\Components\Section` class.notFound → namespace v2 legacy
-- `Cannot call method default() on mixed` → TextEntry::make() return type issue
-- Custom Infolist sections missing getRecord() → inheritance chain broken
-- Sigma cross-module GgFilterData::from() unresolved
-
-### Strategie di fix
-1. **Filament namespace migrat
-
-### `code-quality-2.md` — Qualita' del codice e PHPStan
-
-
-# Qualita' del codice e PHPStan
-
-Sintesi delle regole di qualita' dei moduli. Il gate e' uno solo e i fix si fanno alla radice: una soppressione non e' un fix.
-
-## Standard di codice
-
-- `declare(strict_types=1);` in ogni file PHP (guardia: regola `strict` di `tests/Arch/ArchitectureTest.php`, con il debito in `tests/Arch/debt.php`).
-- Tipi nativi su parametri, ritorni e proprieta'; array e collection con shape o generics nel docblock (`HasMany<TRelated, $this>`, `list<string>`, `array<string, mixed>`).
-- **`mixed` solo come ultima spiaggia** ([ADR 0015](adr/0015-mixed-solo-come-ultima-spiaggia.md)): tipi veri, narrowing al confine (input esterni, JSON, config),
-  motivazione scritta. Per i cast sicuri esistono le Action `Modules\Xot\Actions\Cast\Safe*CastAction` (`String`, `NullableString
-
-### `code-quality.md` — Laraxot Code Quality Standards
-
->>>>>>> .merge_file_i4JOcg
-
-# Laraxot Code Quality Standards
-
-<<<<<<< .merge_file_SJ2Slo
 # Xot — perche' esiste
 
 ## Lo scopo in una frase
@@ -9774,28 +9544,9 @@ Questa e' **la** regola fondamentale del progetto, e Xot e' il posto dove vive.
 - 621 file PHP, 5562 documenti in `docs/`. E' il modulo piu' documentato, e deve
   esserlo: e' quello che gli altri leggono per sapere come si fa una cosa.
 - Le Resourc
-=======
-## Overview
-
-This document defines the mandatory code quality standards for Laraxot projects. These rules ensure consistency, maintainability, and adherence to the Laraxot framework philosophy across all modules.
-
-## Core Principles
-
-### 1. Strict Typing and PHPStan Level 9+
-- **ALWAYS** use `declare(strict_types=1);` at the beginning of every PHP file
-- **MINIMUM** PHPStan level 9 for all new code
-- **NEVER** use `mixed` types unless absolutely necessary
-- **ALWAYS** provide explicit return types and parameter types
-
-```php
-<?php
-
-declare(strict_types=1);
->>>>>>> .merge_file_i4JOcg
 
 ### `wiki/redundancy-audit.md` — Audit ridondanza — 2026-05-26 (PTVX)
 
-<<<<<<< .merge_file_SJ2Slo
 
 # Audit ridondanza — 2026-05-26 (PTVX)
 
@@ -10481,53 +10232,99 @@ Aggiorna i figli di una `morphMany` e li riassocia al padre con `saveMany()`. Co
 - `RelationDTO $relationDTO`: `data` è `[]` oppure una lista di figli, ciascuno con la chiave primaria.
 
 ## Output
-=======
-### `concepts/agent-harness-guide.md` — Harness per agenti AI
 
 
-# Harness per agenti AI
-
-**Agente = modello + harness.** Il modello è lo stesso per tutti; l'harness è tutto quello che gli sta intorno e decide se
-il risultato è *plausibile* (compila, i test che si è scritto da solo passano, il riassunto convince) o *corretto*
-(rispetta invarianti scritte, con evidenza prodotta dal sistema). Se un'invariante non è scritta, la domanda «è corretto?»
-non ha risposta: quel buco è il pezzo di harness che manca.
-
-Fonti: workshop [laravelday-harness-workshop](https://github.com/robertogallea/laravelday-harness-workshop) (R. Gallea);
-[OpenAI — Harness engineering](https://openai.com/index/harness-engineering/);
-[B. Böckeler — Harness engineering](https://martinfowler.com/articles/harness-engineering.html);
-[Anthropic — Effective harnesses for long-running agent
-
-### `console/commands/xot-asset-links.md` — `xot:module-link` e `xot:theme-link`
+### `wiki/troubleshooting/git-merge-conflict-inventory.md` — Git Conflict Inventory
 
 
-# `xot:module-link` e `xot:theme-link`
+# Git Conflict Inventory
 
-Creano i symlink relativi con cui la document root vede gli asset di moduli e temi. La regola e i motivi sono in
-[public-html-symlink-assets.md](../../wiki/concepts/public-html-symlink-assets.md).
+- Date: 2026-04-28
+- Owner: Modules/Xot
+- Files with conflict markers: 66
 
-| Comando | Crea | Salta |
-|---|---|---|
-| `php artisan xot:module-link` | `public_html/assets/<modulo minuscolo>` → `../../laravel/Modules/<Modulo>/public` | moduli senza `public/` |
-| `php artisan xot:theme-link` | `public_html/themes/<Tema>` → `../../laravel/Themes/<Tema>/public` | temi senza `public/` |
+## Files
 
-Opzioni comuni:
+- docs/ai-prompt-fundamental.md
+- docs/base-model.md
+- docs/chartjs-datalabels-xot-integration.md
+- docs/code-quality-improvements-summary-.md
+- docs/common-filament-trait-conflicts-2-1.md
+- docs/comprehensive-chart-pdf-guide.md
+- docs/comprehensive-code.md
+- docs/comprehensive-improvement-recommendations.md
+- docs/consolidated/code-quality-2-1.md
+- docs/consolidated/testing-best-practices-uppercase-1.md
+- docs/contracts-and-interfaces.md
+### `bmad/architecture.md` — Xot — architettura
 
-- `--module=<Nome>` / `--theme=<Nome>`: solo quel modulo o tema;
-- `--dry-run`: mostra cosa farebbe, senza toccare nulla;
-- `--force`: sostituisce un link che punta altrove o una cartella vera (spostata in `<nome>.bak-<data>`).
 
-Compo
+# Xot — architettura
 
-### `decision-log.md` — Decision Log — Xot
+> **SUMMARY**: Indice e mappa reale dell'architettura del modulo Xot (679 file PHP in `app/`, 286 test). Gli shard specialistici sono in `architecture/`; qui si trova la visione d'insieme e i riferimenti verificati.
 
-# Decision Log — Xot
+## Scopo del modulo
 
-## Decisions
+Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli della piattaforma Laraxot derivano da Xot: modelli, risorse Filament, Action, trait e provider. Le modifiche a Xot si propagano a tutti i consumatori. Verificabile in `module.json` (`laravel/Modules/Xot/module.json`) e in `app/Providers/XotBaseServiceProvider.php`.
 
-### 2026-10-08: Riallineamento dell'intero modulo all'ultimo commit buono `cadb1578e`
-- **Choose**: Confronto a tre vie dell'intero modulo (app, config, routes, resources, lang, database, tests) con `cadb1578e` (06/10 18:00, commit irraggiungibile: la linea buona di Xot e' stata sostituita dal re-import senza genitori `2dc9faf42` del 07/10 13:11). Tra il 06/10 18:00 e il re-import non ci sono altri commit su Xot.
-- **Over**: Lo stato del monorepo al 06/10 (`51570adf3`), usato stamattina per i primi 8 file: coincide con `cadb1578e` su tutti i 1771 file in comune, ma non traccia 94 file (immagini, `.old`, `.bak`, alcuni `.php`).
-- **Because**: Ogni contenuto sovrascritto o eliminato e' stato verificato come gia' esistente prima del 06/10 18:00, contando an
+## Inventario verificato
+
+- PHP in `app/`: 679 file (verificato via `find app -name "*.php" | wc -l`).
+- Test PHP in `tests/`: 286 file.
+- Aree applicative principali: `Actions`, `Filament`, `Mo
+
+### `bmad/stories/auditcoverage-guard-hardening-24.story.md` — auditcoverage-guard-hardening-2026-09-24
+
+# auditcoverage-guard-hardening-2026-09-24
+
+## Perché
+
+Follow-up di `Rating/auditcoverage-reinjection-2026-09-24`, su richiesta dell'utente di
+migliorare quello che si può migliorare. Due guasti in una sessione (scaffold reiniettato
+dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
+
+## Fatto
+
+1. `bashscripts/tools/ensure-audit-coverage-gitignore.sh` (e il wrapper `audit-no-audit-coverage-dir.sh`):
+   - `REMOTE:`: cartella vietata tracciata su `@{upstream}` (ref locali, nessun fetch);
+   - `HARNESS:`: mancano i 5 `Modules/Xot/tests/*Coverage.php` canonici (story 5.28);
+   - `[ -d "$pkg" ] || continue`: il glob senza match dava un falso `GITIGNORE incompleto`.
+   Test sandbox (repo bare + upstream con `tests/AuditCoverage`, Xot senza harness): entrambi rilevati, exit 1.
+
+### `bmad/stories/gettable-methods-cleanup-independent-verification-29.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+
+
+# Verifica indipendente — hook `getTable*` nelle List page
+
+## Obiettivo del task ricevuto
+
+Enumerare tutti i moduli/temi, trovare le `Pages/List*.php` con hook `getTable*`
+residui non delegati a una `Tables/<Plurale>Table.php` (SSoT), correggerle dove sicuro,
+documentare dove bloccato, scrivere/estendere la regola canonica.
+
+## Cosa ho trovato lavorando in autonomia
+
+Scansione `grep`-based (definizioni reali di funzione, non commenti) su
+`laravel/Modules/*` + `laravel/Themes/*`, pattern `*/Pages/*List*.php` (intercetta sia
+`List*.php` che `BaseList*.php`): **6 violazioni, tutte in `Ptv`** (dettaglio in
+`docs/wiki/audits/getTable-methods-audit-2026-09-29.md`).
+
+Prima di correggerle ho controllato lock/claim (`bashscripts/lock/`, `docs/chat/*.md`,
+story esistenti per soggetto) e trovato la
+
+### `code-quality-2.md` — Qualita' del codice e PHPStan
+
+
+# Qualita' del codice e PHPStan
+
+Sintesi delle regole di qualita' dei moduli. Il gate e' uno solo e i fix si fanno alla radice: una soppressione non e' un fix.
+
+## Standard di codice
+
+- `declare(strict_types=1);` in ogni file PHP (guardia: regola `strict` di `tests/Arch/ArchitectureTest.php`, con il debito in `tests/Arch/debt.php`).
+- Tipi nativi su parametri, ritorni e proprieta'; array e collection con shape o generics nel docblock (`HasMany<TRelated, $this>`, `list<string>`, `array<string, mixed>`).
+- **`mixed` solo come ultima spiaggia** ([ADR 0015](adr/0015-mixed-solo-come-ultima-spiaggia.md)): tipi veri, narrowing al confine (input esterni, JSON, config),
+  motivazione scritta. Per i cast sicuri esistono le Action `Modules\Xot\Actions\Cast\Safe*CastAction` (`String`, `NullableString
 
 ### `laraxot-migration-philosophy-summary.md` — Filosofia delle migrazioni Laraxot
 
@@ -10631,25 +10428,6 @@ After resolving 25 errors in Phase 7, 207 errors remain across the Laravel monor
 
 ## Analysis Output
 
-### `stories/coverage-artifacts-gitignore-all-modules.story.md` — Story — artefatti generati fuori dai repository dei pacchetti
-
-
-# Story — artefatti generati fuori dai repository dei pacchetti
-
-## Perché
-
-I report `tests/coverage-*.*`, gli archivi legacy in `docs/archive/` e le immagini in `docs/screenshots/` non appartengono alla superficie mantenuta dei pacchetti. Se restano tracciati aumentano il rumore nei diff, diventano obsoleti e mescolano evidenze temporanee con sorgenti e documentazione canonica.
-
-## GitHub (tracciamento)
-
-- Canon: [module_xot_fila5#150](https://github.com/laraxot/module_xot_fila5/issues/150)
-- Chiusura TwentyOne: [theme_twentyone_fila5#9](https://github.com/laraxot/theme_twentyone_fila5/issues/9)
-- Chiusura Two: [theme_two_fila5#2](https://github.com/laraxot/theme_two_fila5/issues/2)
-
-## Acceptance criteria
-
-- [x] Ogni modulo con `module.json` ignora esattamente `tests/coverage-*.*` nel p
-
 ### `testing.md` — Test: Pest, difese del database, architettura
 
 
@@ -10662,52 +10440,4 @@ I report `tests/coverage-*.*`, gli archivi legacy in `docs/archive/` e le immagi
    `vendor/bin/pest --testsuite=Project`); la suite `Modules` copre `Modules/*/tests/Unit` e `Modules/*/tests/Feature` (`laravel/phpunit.xml`).
 2. **TestCase legato nel file**: ogni file di test dichiara `uses(TestCase::class);` (e non un `uses()->in()` nel `Pest.php` del modulo, che il runner root non
    carica). Cosi' i runner di radice e di modulo si comportano allo stesso modo e PHPSta
->>>>>>> .merge_file_i4JOcg
 
-### `theme-assets-workflow.md` — Asset dei temi: build nel tema, symlink verso la document root
-
-<<<<<<< .merge_file_SJ2Slo
-### `wiki/troubleshooting/git-merge-conflict-inventory.md` — Git Conflict Inventory
-
-
-# Git Conflict Inventory
-
-- Date: 2026-04-28
-- Owner: Modules/Xot
-- Files with conflict markers: 66
-
-## Files
-
-- docs/ai-prompt-fundamental.md
-- docs/base-model.md
-- docs/chartjs-datalabels-xot-integration.md
-- docs/code-quality-improvements-summary-.md
-- docs/common-filament-trait-conflicts-2-1.md
-- docs/comprehensive-chart-pdf-guide.md
-- docs/comprehensive-code.md
-- docs/comprehensive-improvement-recommendations.md
-- docs/consolidated/code-quality-2-1.md
-- docs/consolidated/testing-best-practices-uppercase-1.md
-- docs/contracts-and-interfaces.md
-=======
-
-# Asset dei temi: build nel tema, symlink verso la document root
-
-CSS e JavaScript del front office si modificano in
-`laravel/Themes/<Tema>/resources`, si compilano nella cartella del tema e
-producono asset in `laravel/Themes/<Tema>/public`. `public_html` è la document
-root e non va cancellata né usata come destinazione di copie.
-
-## Struttura
-
-```text
-laravel/Themes/<Tema>/resources  -> sorgenti
-laravel/Themes/<Tema>/public     -> output Vite versionato
-public_html/themes/<Tema>        -> ../../laravel/Themes/<Tema>/public
-public_html/assets/<modulo>      -> ../../laravel/Modules/<Modulo>/public
-```
-
-I link sono relativi e si creano con `deploy.sh`,
-`php artisan xot:theme-link` o `php artisan xot:module-link` (`--dry-run` per
-controllare prima). Una cartella vera al posto del link viene
->>>>>>> .merge_file_i4JOcg

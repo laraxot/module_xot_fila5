@@ -7,8 +7,7 @@ qmd: "digest ceiling 100 aliases-removed"
 
 # Alias/superseded rimossi
 
-<<<<<<< .merge_file_RhcAvo
-Rimossi 17 stub alias/superseded:
+Rimossi 17 stub alias/superseded (consolidamento docs, lato `dev`):
 
 - `bashscripts/docs/source/docs/filament-version.md`
 - `bmad/stories/auditcoverage-guard-hardening-24.story.md`
@@ -27,8 +26,8 @@ Rimossi 17 stub alias/superseded:
 - `refactor-panelmixin.md`
 - `stories/story-xxx-phpstan-zero-error-compliance-bmad-2.md`
 - `wiki/architecture-2.md`
-=======
-Rimossi 9 stub alias/superseded:
+
+Rimossi 9 stub alias/superseded (ADR alias, lato `laraxot/dev`):
 
 - `adr/00010-no-ticket-logic-in-page-slug-middleware.md`
 - `adr/00011-contract-docblock-reference.md`
@@ -39,4 +38,3 @@ Rimossi 9 stub alias/superseded:
 - `adr/0031-one-model-one-migration.md`
 - `adr/0033-pest-over-phpunit.md`
 - `adr/0035-queueable-actions-over-jobs.md`
->>>>>>> .merge_file_bPXu8n
