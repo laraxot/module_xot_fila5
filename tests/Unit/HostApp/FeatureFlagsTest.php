@@ -238,7 +238,9 @@ describe('FeatureFlags::all', function (): void {
         }
 
         // Arr::wrap: portabile tra host tipizzati e non; un ritorno non-array fallisce comunque l'assertSame.
-        $all = Arr::wrap(FeatureFlags::all());
+        $all = ((static function (mixed $v): array {
+            return is_array($v) ? $v : [$v];
+        })(FeatureFlags::all()));
 
         Assert::assertSame(featureRegistryFixture(), $all);
     });

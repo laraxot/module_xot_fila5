@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Arr;
 
-use Illuminate\Support\Str;
 use RuntimeException;
 use Spatie\QueueableAction\QueueableAction;
+
+use function Safe\preg_match;
 
 /**
  * Scrive un array su file PHP o JSON (sovrascrive).
@@ -48,15 +49,10 @@ class SaveArrayAction
 
         $normalized = str_replace('\\', '/', $filename);
         // Percorsi assoluti e relativi: qualsiasi segmento `/config/` o che finisce in `/config`.
-        // `Str::isMatch()` e non `preg_match()`: `preg_match` puo' restituire `false` e PHPStan la
-        // segnala come unsafe, ma `Safe\preg_match` **non esiste su PHP 8.4** (verificato:
-        // `function_exists('Safe\preg_match')` e' falso), e gli ignore a mano in `phpstan.neon`
-        // sono vietati per regola. `Str::isMatch` accetta piu' pattern e restituisce `true` al
-        // primo che combacia, cioe' esattamente l'OR che c'era qui.
-        if (Str::isMatch([
-            '#/(?:laravel/)?config(?:/|$)#',
-            '#(?:^|/)config(?:/|$)#',
-        ], $normalized)) {
+        // `Safe\preg_match` e non `preg_match`: la nativa puo' restituire `false`, la Safe lancia,
+        // ed e' la convenzione di questo progetto (decine di file la importano cosi').
+        if (preg_match('#/(?:laravel/)?config(?:/|$)#', $normalized) === 1
+            || preg_match('#(?:^|/)config(?:/|$)#', $normalized) === 1) {
             // Consenti solo path esplicitamente sotto sys_get_temp_dir o storage/framework/testing.
             $tmp = str_replace('\\', '/', sys_get_temp_dir());
             if (str_starts_with($normalized, $tmp)) {

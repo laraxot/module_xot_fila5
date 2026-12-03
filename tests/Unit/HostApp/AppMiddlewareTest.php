@@ -42,7 +42,9 @@ test('trust hosts trusts every subdomain of the application url', function (): v
 
     // Host app tipizza hosts(): array<int, string|null>; su host senza stub il ritorno e' mixed.
     // Arr::wrap accetta entrambi senza un controllo che su questo host PHPStan giudica ridondante.
-    $rawHosts = Arr::wrap((new TrustHosts(app()))->hosts());
+    $rawHosts = ((static function (mixed $v): array {
+        return is_array($v) ? $v : [$v];
+    })((new TrustHosts(app()))->hosts()));
     $hosts = array_values(array_filter(
         $rawHosts,
         static fn (mixed $host): bool => is_string($host) && $host !== '',

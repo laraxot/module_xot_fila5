@@ -33,6 +33,7 @@ use Modules\Xot\Actions\PaDesignColorsAction;
 use Modules\Xot\Console\Commands\BuildTestSqliteCommand;
 use Modules\Xot\Console\Commands\CheckAccessorTwinsCommand;
 use Modules\Xot\Console\Commands\GenerateFilamentResources;
+use Modules\Xot\Console\Commands\GovernanceCommand;
 use Modules\Xot\Console\Commands\ModuleLinkCommand;
 use Modules\Xot\Console\Commands\SymlinkPublishCommand;
 use Modules\Xot\Console\Commands\ThemeLinkCommand;
@@ -292,6 +293,10 @@ class XotServiceProvider extends XotBaseServiceProvider
                 ThemeLinkCommand::class,
                 ModuleLinkCommand::class,
                 SymlinkPublishCommand::class,
+                // `xot:governance` c'era come classe e non era registrato: lo segnalava
+                // `ConsoleComponentsCacheTest`, che pretende che ogni comando di un modulo attivo
+                // sia in Artisan. Un comando non registrato e' codice che non si puo' lanciare.
+                GovernanceCommand::class,
                 // \Modules\Xot\Console\Commands\OptimizeFilamentMemoryCommand::class,
             ]);
         }
