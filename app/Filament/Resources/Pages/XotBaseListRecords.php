@@ -115,41 +115,53 @@ abstract class XotBaseListRecords extends FilamentListRecords
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableColumns(): array
+    final public function getTableColumns(): array
     {
         return [];
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableActions(): array
+    final public function getTableActions(): array
     {
         return [];
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableFilters(): array
+    final public function getTableFilters(): array
     {
         return [];
     }
 
     /**
-     * DEVE ESSERE FINAL
+     * `final` dal 2026-12-02: prima era solo scritto che dovesse esserlo, e nel frattempo sei
+     * pagine lo avevano sovrascritto senza che nulla lo segnalasse — gli override tornavano
+     * `[]` da qui e le colonne non venivano rese (#297). La tabella
+     * si configura nella classe `*Table` della Resource, non nella pagina.
      *
      * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
      */
-    public function getTableBulkActions(): array
+    final public function getTableBulkActions(): array
     {
         return [];
     }

@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
+use Modules\Xot\Actions\Health\GetHealthChecksAction;
 use Modules\Xot\Actions\PaDesignColorsAction;
 use Modules\Xot\Console\Commands\BuildTestSqliteCommand;
 use Modules\Xot\Console\Commands\CheckAccessorTwinsCommand;
@@ -39,6 +40,7 @@ use Modules\Xot\Datas\XotData;
 use Modules\Xot\Exports\Jobs\XotCreateXlsxFile;
 use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\View\Composers\XotComposer;
+use Spatie\Health\Facades\Health;
 use Webmozart\Assert\Assert;
 
 use function Safe\realpath;
@@ -69,6 +71,20 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerBulkDeleteAuthorization();
         $this->registerXotLivewireComponents();
         $this->registerProviders();
+        $this->registerHealthChecks();
+    }
+
+    /**
+     * I controlli di salute registrati all'avvio, non solo dalla pagina: cosi' `health:check`
+     * schedulato li trova (REQ-29, module_quaeris_fila5#167).
+     */
+    private function registerHealthChecks(): void
+    {
+        if (! class_exists(Health::class)) {
+            return;
+        }
+
+        Health::checks(app(GetHealthChecksAction::class)->execute());
     }
 
     #[\Override]
@@ -270,7 +286,6 @@ class XotServiceProvider extends XotBaseServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
-                \Modules\Xot\Console\Commands\GovernanceCommand::class,
                 GenerateFilamentResources::class,
                 CheckAccessorTwinsCommand::class,
                 BuildTestSqliteCommand::class,

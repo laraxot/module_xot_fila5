@@ -19,6 +19,9 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Modules\User\Filament\Pages\Auth\EditProfile;
+use Modules\User\Filament\Pages\Auth\PasswordExpired;
+use Modules\User\Http\Middleware\PasswordExpiryMiddleware;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 // Remove if not used elsewhere implicitly
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
@@ -26,6 +29,7 @@ use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
+use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Webmozart\Assert\Assert;
 
@@ -90,10 +94,15 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->default($default)
             // limite tentativi per IP + email, non solo per IP (personale sullo stesso wifi)
             ->login(PanelLogin::class)
+            // MFA: non qui ma con ApplyMultiFactorAuthenticationToPanelAction piu' sotto, che legge la
+            // modalita' dal dominio (default Required = obbligatoria, REQ-02 module_quaeris_fila5#118).
             // ->registration()
             ->passwordReset()
             // ->emailVerification()
-            // ->profile()
+            // Pagina profilo: e' dove l'utente gestisce il secondo fattore (attivazione, codici
+            // di recupero, cambio telefono). Senza, l'MFA obbligatoria non aveva una superficie
+            // di gestione (module_quaeris_fila5#118, REQ-02). Una sola pagina per tutti i pannelli.
+            ->profile(EditProfile::class, isSimple: false)
             // avatar predefinito generato in locale: il provider di Filament carica ui-avatars.com a ogni pagina (DCP-139)
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarFullyCollapsibleOnDesktop();
@@ -119,6 +128,9 @@ abstract class XotBasePanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+                // Header di sicurezza (CSP, HSTS, X-Frame-Options): i pannelli non usano il
+                // gruppo `web`, quindi SecurityMiddleware non li raggiungeva (REQ-33, #76).
+                SecurityHeadersMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
@@ -127,6 +139,16 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->authMiddleware([
                 SetPanelLocaleFromUserMiddleware::class,
             ], isPersistent: true)
+            // Password scaduta o OTP da sostituire: si entra, e si viene portati al cambio
+            // password invece di trovare la porta chiusa (module_quaeris_fila5#119, REQ-01).
+            // Pagina e middleware vanno insieme: il middleware rimanda alla pagina solo se il
+            // pannello la registra.
+            ->pages([
+                PasswordExpired::class,
+            ])
+            ->authMiddleware([
+                PasswordExpiryMiddleware::class,
+            ])
             // Fix "This page has expired" (Livewire) sulla pagina di login:
             // riprodotto con evidenza che e' un vero 419 quando il browser
             // ripresenta (bfcache/"indietro") la pagina di login DOPO che la
