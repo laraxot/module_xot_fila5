@@ -25,6 +25,7 @@ use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Webmozart\Assert\Assert;
 
