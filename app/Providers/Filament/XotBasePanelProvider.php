@@ -88,7 +88,8 @@ abstract class XotBasePanelProvider extends PanelProvider
 
         $panel = $panel
             ->default($default)
-            ->login()
+            // limite tentativi per IP + email, non solo per IP (personale sullo stesso wifi)
+            ->login(PanelLogin::class)
             // ->registration()
             ->passwordReset()
             // ->emailVerification()
