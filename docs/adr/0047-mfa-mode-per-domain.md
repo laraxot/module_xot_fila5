@@ -38,6 +38,9 @@ prima di poter lavorare, mentre per altri progetti la stessa scelta e' un requis
 - `ApplyMultiFactorAuthenticationToPanelAction` la applica al pannello: `Disabled` non registra provider
   (nessuna rotta di set-up, nessuna challenge al login), `Optional` registra il provider senza obbligo, `Required` lo impone.
 - PTVX: `disabled` (accesso interno di dipendenti PA, nessuna app TOTP prevista).
+- Trade (dominio `local/trade`, sviluppo/screenshot): `optional` in
+  `laravel/config/local/trade/xra.php` — il reindirizzo forzato al set-up rompeva le catture
+  dei manuali (#82/#83/#90). Con ordini reali o accesso fuori dalla rete di casa si passa a `required`.
 
 ## Conseguenze
 
