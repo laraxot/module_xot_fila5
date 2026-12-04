@@ -61,6 +61,8 @@ Totale: **45** ADR, di cui **34** canonici e **11** superseded (nessun file canc
 | 0045 | Al massimo 100 `.md` in `docs/` e `.github/` di ogni pacchetto, con test e ratchet | accepted | canonico | [0045-docs-ceiling-100-md-enforced.md](0045-docs-ceiling-100-md-enforced.md) |
 | 0045 | Export XLS: un foglio per valore di colonna (schede STI) | accepted | canonico; numero doppio (stesso numero di una decisione diversa): nessuna rinumerazione | [0045-xls-multi-sheet-by-column.md](0045-xls-multi-sheet-by-column.md) |
 | 0046 | Le interfacce di contratto finiscono in `Contract`, mai in `Interface` | accepted | canonico | [0046-contracts-suffix-contract-not-interface.md](0046-contracts-suffix-contract-not-interface.md) |
+| 0047 | Autenticazione a due fattori dei pannelli scelta per dominio (`xra.php`) | accepted | canonico | [0047-mfa-mode-per-domain.md](0047-mfa-mode-per-domain.md) |
+| 0048 | I comandi console si autoregistrano: nessun provider li elenca | accepted | canonico | [0048-console-commands-are-autoregistered.md](0048-console-commands-are-autoregistered.md) |
 
 ## Note sui duplicati
 

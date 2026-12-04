@@ -13,17 +13,11 @@ use function Safe\json_decode;
 uses(TestCase::class);
 
 /*
- * Linea di base dichiarata (2026-12-02): comandi che oggi non sono registrati da nessuna parte,
- * quindi non esistono per Artisan. Fra questi `database:backup`, che le issue citano come backup
- * manuale. Si tolgono da qui quando si registrano (o si cancellano); un comando nuovo non entra.
+ * Linea di base dichiarata (2026-12-02): comandi non registrati da nessuna parte. Si tolgono da qui
+ * quando si registrano (o si cancellano); un comando nuovo non entra. I sei di Xot sono usciti con
+ * ADR Xot 0048: erano solo fuori dalla cache. Il modulo Geo non e' installato in tutti i progetti.
  */
 const COMANDI_NON_REGISTRATI_NOTI = [
-    'Modules\\Xot\\Console\\Commands\\AddStrictTypesDeclarationCommand',
-    'Modules\\Xot\\Console\\Commands\\AnalyzeComponentsCommand',
-    'Modules\\Xot\\Console\\Commands\\DatabaseBackUpCommand',
-    'Modules\\Xot\\Console\\Commands\\ImportMdbToMySQL',
-    'Modules\\Xot\\Console\\Commands\\OptimizeFilamentMemoryCommand',
-    'Modules\\Xot\\Console\\Commands\\SearchTextInDbCommand',
     'Modules\\Geo\\Console\\Commands\\SushiCommand',
 ];
 

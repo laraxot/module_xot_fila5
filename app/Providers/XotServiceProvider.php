@@ -30,13 +30,6 @@ use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
 use Modules\Xot\Actions\Health\GetHealthChecksAction;
 use Modules\Xot\Actions\PaDesignColorsAction;
-use Modules\Xot\Console\Commands\BuildTestSqliteCommand;
-use Modules\Xot\Console\Commands\CheckAccessorTwinsCommand;
-use Modules\Xot\Console\Commands\GenerateFilamentResources;
-use Modules\Xot\Console\Commands\GovernanceCommand;
-use Modules\Xot\Console\Commands\ModuleLinkCommand;
-use Modules\Xot\Console\Commands\SymlinkPublishCommand;
-use Modules\Xot\Console\Commands\ThemeLinkCommand;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Exports\Jobs\XotCreateXlsxFile;
 use Modules\Xot\Filament\Traits\HasXotTable;
@@ -97,7 +90,6 @@ class XotServiceProvider extends XotBaseServiceProvider
 
         // $this->registerExceptionHandlersRepository();
         // $this->extendExceptionHandler();
-        $this->registerCommands();
         $this->registerExportJobs();
         $this->registerFactoryNameResolver();
     }
@@ -277,28 +269,6 @@ class XotServiceProvider extends XotBaseServiceProvider
             }
 
             include_once $realPath;
-        }
-    }
-
-    /**
-     * Register console commands.
-     */
-    public function registerCommands(): void
-    {
-        if ($this->app->runningInConsole()) {
-            $this->commands([
-                GenerateFilamentResources::class,
-                CheckAccessorTwinsCommand::class,
-                BuildTestSqliteCommand::class,
-                ThemeLinkCommand::class,
-                ModuleLinkCommand::class,
-                SymlinkPublishCommand::class,
-                // `xot:governance` c'era come classe e non era registrato: lo segnalava
-                // `ConsoleComponentsCacheTest`, che pretende che ogni comando di un modulo attivo
-                // sia in Artisan. Un comando non registrato e' codice che non si puo' lanciare.
-                GovernanceCommand::class,
-                // \Modules\Xot\Console\Commands\OptimizeFilamentMemoryCommand::class,
-            ]);
         }
     }
 
