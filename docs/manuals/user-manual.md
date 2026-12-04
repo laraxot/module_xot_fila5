@@ -3,25 +3,28 @@ title: "Manuale utente Xot"
 type: user-manual
 status: active
 module: Xot
-updated: 2026-11-23
+updated: 2026-11-30
 ---
 
 # Manuale utente Xot
 
-Integra il [manuale actor-oriented](../manuale-uso-attori.md). Xot fornisce infrastruttura condivisa, basi dei moduli e convenzioni.
+Sintesi rapida. Il dettaglio con le fonti verificabili è nel
+[manuale utente](manuale-utente.md) e nel [manuale actor-oriented](../manuale-uso-attori.md).
+Xot fornisce infrastruttura condivisa, basi dei moduli e convenzioni.
 
 ## Attori e uso
 
 | Attore | Uso verificato |
 |---|---|
-| Utente normale/gruppo | Beneficia indirettamente dei contratti Xot usati dai moduli. |
-| Admin | Usa le superfici del modulo owner che estendono Xot. |
-| Super-admin | Governa le pagine infrastrutturali esposte e autorizzate. |
+| Ospite/utente autenticato | Beneficia indirettamente dei contratti Xot usati dai moduli. |
+| Gruppo/ruolo | Nessuna capacità: Xot non trasforma ruoli in permessi di business. |
+| Admin (`<modulo>::admin`) | Supera le policy del proprio modulo tramite `XotBasePolicy::before()`. |
+| Super-admin | Supera tutte le policy e apre le pagine protette da `SuperAdminOnlyTrait`. |
 
 Xot non va usato per aggirare policy del modulo owner.
 
-## Evidenza visuale reale
+## Evidenza visuale
 
-![Superficie reale di integrazione FixCity](../../../Themes/Sixteen/docs/manuals/assets/front-office-home.png)
+![Front office condiviso; Xot non espone una schermata utente autonoma](assets/front-office-home.png)
 
-Immagine reale del front office; Xot non espone una schermata utente autonoma.
+Front office condiviso; Xot non espone una schermata utente autonoma.
