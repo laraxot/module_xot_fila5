@@ -80,3 +80,15 @@ Chosen: **opzione 4**.
 - Valore errato (`'off'`) → `Spatie\LaravelData\Exceptions\CannotCastEnum` al boot.
 - `PackagesHaveContractsAndAdrTest`: nessun problema su `Xot/docs/adr`.
 - Verifica indipendente (opencode, 2026-12-02): Pest 6 passed / 11 assertions; `route:list --path=multi-factor` vuoto; issue laraxot/module_user_fila5#123 chiusa.
+
+## Aggiornamento 2026-12-04: base_trade_fila5
+
+- Segnalazione: su `http://192.168.1.40:8000/trade/admin` si finiva su `multi-factor-authentication/set-up`.
+- Cause: `config/local/trade/xra.php` senza la chiave (vale `required`); migrazione delle colonne 2FA non applicata.
+- Scritta la chiave (`optional`) il sito andava in 500: la stringa non veniva convertita nell'enum perche' `make()`
+  gira prima dei cast globali di laravel-data. Aggiunto `#[WithCast(EnumCast::class)]`.
+- Applicate in avanti, additive: `2026_12_02_000001_add_otp_expires_at_to_users_table`,
+  `2026_12_03_200000_add_app_authentication_columns_to_users_table`.
+- Verifica: login 200, `multi-factor-authentication/set-up` 404, `/trade/admin` 302 al login; Pest sui test 2FA verdi,
+  piu' `XotDataMultiFactorModeTest` (la stessa condizione senza cast riproduce l'errore).
+- Non verificato: la sezione 2FA nella pagina profilo vista da un utente collegato.

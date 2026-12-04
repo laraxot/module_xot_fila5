@@ -46,8 +46,14 @@ prima di poter lavorare, mentre per altri progetti la stessa scelta e' un requis
 
 - Ogni dominio sceglie con una riga di config; nessun progetto cambia comportamento senza volerlo.
 - `BaseUser` resta pronto (`HasAppAuthentication*`): riattivare e' solo config.
-- `optional` ha senso solo con una pagina profilo nel pannello (`->profile()` oggi spento).
-
+- `optional` si attiva dalla pagina profilo, che `XotBasePanelProvider` registra (`->profile(EditProfile::class)`).
+- Con `optional` e `required` la tabella `users` deve avere `app_authentication_secret` e
+  `app_authentication_recovery_codes` (migrazione User `2026_12_03_200000_...`, module_user_fila5#125): senza, la
+  configurazione dell'app fallisce e con `required` si resta fuori da tutti i pannelli.
+- `XotData::$multi_factor_authentication` porta `#[WithCast(EnumCast::class)]`: `make()` gira anche durante la
+  registrazione dei provider, prima dei cast globali di laravel-data, e senza cast la chiave in `xra.php` mandava in 500
+  tutto il sito («Cannot assign string to property», visto il 2026-12-04 su base_trade_fila5; test
+  `Xot/tests/Unit/Datas/XotDataMultiFactorModeTest.php`).
 ## Conferma
 
 - In revisione: un `->multiFactorAuthentication(...)` scritto direttamente in un PanelProvider si respinge con rimando a questo ADR.

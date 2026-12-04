@@ -33,9 +33,14 @@ test('the profile page exposes the MFA management schema', function (): void {
     expect($view)->toContain('$this->multiFactorAuthenticationForm');
 })->group('XOT-MFA-OPTIONAL-INV-2');
 
+const PERSONALE2022_XRA = __DIR__.'/../../../../../config/local/tv/prov/personale2022/xra.php';
+
 test('the personale2022 domain declares optional MFA in its xra.php', function (): void {
     /** @var array<string, mixed> $xra */
-    $xra = require dirname(__DIR__, 5).'/config/local/tv/prov/personale2022/xra.php';
+    $xra = require PERSONALE2022_XRA;
 
     expect($xra['multi_factor_authentication'] ?? null)->toBe('optional');
-})->group('XOT-MFA-OPTIONAL-INV-3');
+})
+    // Xot e' condiviso: il dominio esiste solo nel progetto che lo serve.
+    ->skip(! is_file(PERSONALE2022_XRA), 'dominio personale2022 non presente in questo progetto')
+    ->group('XOT-MFA-OPTIONAL-INV-3');
