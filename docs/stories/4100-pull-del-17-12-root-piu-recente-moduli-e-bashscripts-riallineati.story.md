@@ -212,3 +212,69 @@ Richiesto dall'utente: allineare la root al repository e, di conseguenza, i sing
 - Effetto collaterale della suite: `CaseCollisionsDoNotGrowTest` abbassa la soglia in
   `bashscripts/tools/audit/case-collisions-baseline.txt` quando le collisioni scendono (da 1179 a 326 alle 13:11).
   L'ho rimessa a 1179 e non l'ho committata: non fa parte dell'allineamento.
+
+## Terzo allineamento (17/12, sera tardi)
+
+Richiesto dall'utente: allineare il progetto con i repository. Qui la root aveva lavoro non committato (story Quaeris
+4500-4504: 286 file modificati e 8 nuovi), quindi il fast-forward non era possibile.
+
+- Remoti: moduli, tema Zero e bashscripts su `laraxot/dev` senza commit nuovi (0/0). La root era indietro di 71
+  commit: da `52efd95c3e` a `f1aff23277`, Rat-Man D116-D166 e gli esempi OAuth di xot-quaeris. Sono 298 file:
+  173 aggiunti, 123 modificati, 2 cancellati. Nessun `composer.*`, nessuna migrazione, nessun binario.
+- Toccati da entrambe le parti: 32 file. Con la fusione a tre vie (base la vecchia HEAD) 28 si fondono da soli. Nei 4
+  conflitti vince il blocco di upstream, perche' porta la regola nuova:
+  - `GetSurveyIdsSharedByCustomersAction`: regex D128 con la mantissa senza parte intera;
+  - `User/config/retention.php`: bordi markdown D143;
+  - `ImportCatiOutcomesAction`: ritorno con `blockers` D118;
+  - `InterviewValidationRunsTable`: le due parti avevano aggiunto la stessa chiamata `RefuseExportByRoleMatrixAction`
+    e ne resta una.
+
+  Nei primi tre si perdono correzioni di tipo locali, che PHPStan chiede di nuovo (sotto).
+- Story numerata due volte: la `4102-parita-segmento-...` era diventata `4502` in locale e `4104` upstream
+  (`bd009abe99`, cambia solo il titolo). Resta la 4104. La copia 4502, identica alla vecchia 4102, esce. Il commento
+  di `Issue111SegmentParityTest.php:30` ora cita la 4104: upstream citava ancora la 4102.
+- Metodo, senza checkout ne' merge:
+  1. backup del disco, compresi i file non tracciati, nel ramo
+     `backup/dev-lavoro-locale-prima-allineamento-17-12-sera` (`a7e97915fe`), con un indice temporaneo e
+     `commit-tree`;
+  2. contenuti di `origin/dev` scritti con `cat-file` e i permessi di `ls-tree`; i file fusi copiati dallo scratchpad;
+  3. `update-ref refs/heads/dev` e `read-tree f1aff23277`.
+
+  I 298 percorsi erano sotto lock durante la scrittura.
+- Verifica, con un indice temporaneo del disco:
+  - rispetto al backup cambiano solo i 298 percorsi upstream e la 4502;
+  - i 266 percorsi solo-upstream sono identici a `origin/dev`;
+  - 0 marker di conflitto, `php -l` pulito;
+  - restano 292 differenze locali, cioe' il lavoro delle story 4500-4504.
+- PHPStan sui 377 PHP in arrivo o modificati in locale (configurazione d'agente con `tmpDir` isolato): **419
+  errori in 34 file**.
+  - 363 sono nei test nuovi `DecisioniD116-D166` di Rat-Man: `theCodingMachineSafe` 195, `offsetAccess` su `mixed`
+    99, `argument.type` 49.
+  - Nel codice:
+    - chiavi doppie negli omoglifi: `BuildReportTemplateAction:464` e `ReportTemplateData:176` (`ι`, `υ`),
+      `ProcessCallbackAction:314-318` e `SecurityMiddleware:643-648` (small caps);
+    - `DateTimeImmutable` senza Safe: `GetNis2ScopeByDeclarationAction` 9, `DisasterRecoveryReadinessCommand` 9;
+    - `config/activitylog.php`: 7, regex senza Safe e un confronto con `*NEVER*`;
+    - i due tipi locali da rimettere: `GetSurveyIdsSharedByCustomersAction` (offset su `array{}`) e
+      `ImportCatiOutcomesAction` (`list<string>`);
+    - `CheckRegulatoryRuleDefinitionsAction:212` e `CheckRegulatoryXsdAction:179`.
+- Pest sui 63 test in arrivo: Xot 5 verdi; Quaeris 1.050 verdi e 1 rosso, `DecisioniD118Test:259`. Il caso D118 usa
+  un'efficacia `2026-12-18T00:30:00+14:00` con il periodo che inizia il 18/12. La story Quaeris 4504 confronta efficacia
+  e inizio del periodo nel giorno civile di Roma, dove quell'istante e' ancora il 17/12. La transizione e' rifiutata
+  (`period_invalid`) e `gestore-a` manca dal registro. Le due regole si contraddicono: **da decidere**.
+- Repository dei moduli: HEAD su `laraxot/dev`, sul disco il contenuto della root, piu' recente. Da committare:
+  Quaeris 311 modificati, 189 nuovi e 2 cancellati; User 16; Xot 17; Geo 5; Gdpr 1.
+- Secondo giro, prima del commit: `origin/dev` era avanti di altri 14 commit. Rat-Man ha portato D169-D174, un merge
+  di `laraxot/dev` e un commit `.` (`bd0917a97f`): toglie da `phpstan.neon` le esclusioni dei modelli Limesurvey e
+  aggiorna lo schema di `phpunit.xml`, nessun lavoro annullato. xot-quaeris ha portato l'hardening OAuth di `extras/`.
+  - Sono 60 file: 15 aggiunti e 45 modificati.
+  - Ripetuto lo stesso metodo da `f1aff23277` a `7ae6e78344`, con il backup nel ramo
+    `backup/dev-lavoro-locale-prima-allineamento-17-12-sera-giro2` (`ef021c035e`).
+  - Dei 5 file sovrapposti uno solo ha un conflitto, in `GetRegulatoryCensusPolicyByRegistryAction:473`: in locale
+    `?: []` tolto (il file usa `Safe\preg_split`), upstream `self::foldedLower()`. Tenute tutte e due le modifiche.
+  - Verifica: 0 percorsi fuori da quelli in arrivo, 0 differenze dai blob di upstream, 0 marker.
+  - PHPStan sui 25 PHP del giro: 19 errori, tutti di upstream: `GetSurveyResultsAction` 9, `DecisioniD169Test` 8, piu'
+    i 2 gia' noti. I file fusi non ne aggiungono.
+  - Pest sui 5 test nuovi: 66 verdi.
+- Commit e push di root e moduli su richiesta dell'utente (17/12, 18:50). Restano aperti nel codice arrivato i 419 +
+  17 errori PHPStan elencati sopra, e il rosso `DecisioniD118Test:259` in attesa della scelta (story Quaeris 4504).

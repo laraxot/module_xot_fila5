@@ -70,6 +70,33 @@ use function Safe\preg_match;
  * endpoint segnaposto incollato (`/healthtodo`) o sinonimo
  * (`/mock`, `/pending`) passava; locations e storico monitor senza
  * tetto dichiaravano l'impossibile. Staging reale resta 0%.
+ *
+ * D113 (#75): quarto strato: segnaposto incollato alla parola salute
+ * (`/mockhealth`, `/healthtest`) o italiano (`/bozza`, `/prova`)
+ * passava; manutenzione domenicale alle 02:30 Europe/Rome, ora
+ * inesistente a marzo e ripetuta a ottobre, non era controllata
+ * come le finestre backup. Staging reale resta 0%.
+ *
+ * D129 (#75): quinto strato: cifra interposta (`/mock2health`,
+ * `/health2test`), segnaposto italiano incollato (`/bozzahealth`),
+ * suffisso cifra (`/bozza2`, `/wip2`) e sinonimi mai elencati
+ * (`/draft`, `/stub`, `/skeleton`, `/coming-soon`) passavano;
+ * manutenzione domenica 01:30 per 120 minuti attraversava l'ora
+ * DST inesistente/ripetuta con l'inizio fuori dal buco.
+ * Staging reale resta 0%.
+ *
+ * D145 (#75): sesto strato: endpoint segnaposto in leet (`/m0ck`,
+ * `/t3st`, `/b0zza`, `/draf7`) e sinonimi ambiente/italiani mai
+ * elencati (`/sandbox`, `/playground`, `/finto`, `/provvisorio`,
+ * `/in-costruzione`) passavano come percorso locale.
+ *
+ * D177 (#75): ottavo strato: segnaposto in frase (`/to-do`,
+ * `/work-in-progress`, `/in-corso`, `/da-fare`), composto incollato
+ * (`/comingsoon`, `/underconstruction`), gerundio (`/testing`),
+ * sinonimi ambiente mai elencati (`/testbed`, `/stage`, `/stg`,
+ * `/nonprod`, `/canary`, `/pilota`, `/nightly`, `/snapshot`) e
+ * plurali italiani (`/collaudi`, `/anteprime`, `/sviluppi`)
+ * passavano come percorso locale. Staging reale resta 0%.
  */
 class GetContinuityDecisionProblemsAction
 {
@@ -89,7 +116,7 @@ class GetContinuityDecisionProblemsAction
     ];
 
     /**
-     * @param  array<string, mixed>  $decisions  contenuto di config/continuity.php
+     * @param  array<array-key, mixed>  $decisions  contenuto di config/continuity.php; una chiave numerica arriva come intero
      * @return list<string>
      */
     public function execute(array $decisions): array
@@ -143,6 +170,16 @@ class GetContinuityDecisionProblemsAction
         if ($maintOverlaps) {
             $problems[] = 'Finestra di manutenzione sopra le finestre backup: la manutenzione copre clean/run/monitor e il fermo dichiarato nasconde il backup.';
         }
+        // D113 (#75): manutenzione nel giorno e ora del cambio ora:
+        // domenica 02:30 Europe/Rome non esiste a marzo ed esiste
+        // due volte a ottobre; il fermo dichiarato salta o raddoppia.
+        $maintWeekday = $this->int($monitorSection, 'maintenance_weekday');
+        if ($backupTz !== null && \in_array($backupTz, \DateTimeZone::listIdentifiers(), true)
+            && $maintStart !== null && $maintWeekday !== null
+            && $maintWeekday >= 1 && $maintWeekday <= 7
+            && $this->inDstGapOrRepeatOnWeekday($backupTz, $maintStart, $maintWeekday, $maintMinutes ?? 0)) {
+            $problems[] = 'Finestra di manutenzione nell ora inesistente o ripetuta del cambio ora nel fuso deciso: quel giorno la manutenzione salta o parte due volte.';
+        }
 
         return [
             ...$problems,
@@ -158,7 +195,7 @@ class GetContinuityDecisionProblemsAction
      * in configurazione non deve restare un segnaposto che qualcuno crede
      * attivo (D41 #75). Il nome si stampa solo se e' un identificatore.
      *
-     * @param  array<string, mixed>  $section
+     * @param  array<array-key, mixed>  $section
      * @param  list<string>  $known
      * @return list<string>
      */
@@ -176,7 +213,7 @@ class GetContinuityDecisionProblemsAction
     }
 
     /**
-     * @param  array<string, mixed>  $decisions
+     * @param  array<array-key, mixed>  $decisions
      * @return array<string, mixed>
      */
     private function section(array $decisions, string $key): array
@@ -299,9 +336,25 @@ class GetContinuityDecisionProblemsAction
         $clean = $this->minutes($backup['clean_at'] ?? null);
         $run = $this->minutes($backup['run_at'] ?? null);
         $monitor = $this->minutes($backup['monitor_at'] ?? null);
+        // D148 (#73): anche un tetto alla distanza. Solo il minimo
+        // lasciava clean a mezzanotte, run mezz'ora dopo e monitor
+        // a fine giornata: il backup fallito si scopre quasi un
+        // giorno dopo, dentro l'RPO sulla carta e fuori nella
+        // sostanza. Finestra notturna compatta: 30-240 minuti.
+        // D164 (#73): il tetto per coppia lasciava clean a
+        // mezzanotte, run alle quattro e monitor alle otto (240 e
+        // 240, totale otto ore) e una finestra compatta a
+        // mezzogiorno passava come quella notturna decisa, con
+        // clean e run in giornata lavorativa. Anche il totale sta
+        // entro 240 minuti e le finestre fuori dalle 06:00-20:00.
+        $night = static fn (?int $minute): bool => $minute !== null
+            && ($minute >= 1200 || $minute <= 360);
         if ($clean === null || $run === null || $monitor === null
-            || $run - $clean < 30 || $monitor - $run < 30) {
-            $problems[] = 'Finestre backup non ordinate con almeno 30 minuti fra clean, run e monitor.';
+            || $run - $clean < 30 || $monitor - $run < 30
+            || $run - $clean > 240 || $monitor - $run > 240
+            || $monitor - $clean > 240
+            || ! $night($clean) || ! $night($run) || ! $night($monitor)) {
+            $problems[] = 'Finestre backup non ordinate con 30-240 minuti fra clean, run e monitor, totale entro 240 e fuori dalle 06:00-20:00.';
         }
         // D66 (#73): finestra nell'ora che il cambio ora cancella o
         // ripete nel fuso deciso. Le 02:00 Europe/Rome di fine marzo
@@ -388,6 +441,64 @@ class GetContinuityDecisionProblemsAction
     }
 
     /**
+     * Come inDstGapOrRepeat, ma solo se la transizione cade nel
+     * giorno della settimana deciso (D113 #75): la manutenzione
+     * domenicale alle 02:30 Europe/Rome e' nell'ora cancellata o
+     * ripetuta, quella del lunedi' allo stesso orario no.
+     * D129 (#75): conta l'intera finestra, non solo l'inizio:
+     * domenica 01:30 per 120 minuti attraversa il buco 02:00-03:00
+     * con l'inizio fuori. Aritmetica in minuti della settimana,
+     * con gli spostamenti di una settimana ai bordi.
+     */
+    private function inDstGapOrRepeatOnWeekday(string $timezone, int $minutes, int $weekday, int $duration): bool
+    {
+        $zone = new \DateTimeZone($timezone);
+        $now = time();
+        $transitions = $zone->getTransitions($now - 366 * 86400, $now + 366 * 86400);
+        if (! is_array($transitions)) {
+            return false;
+        }
+        $maintStart = ($weekday - 1) * 1440 + $minutes;
+        $maintEnd = $maintStart + max($duration, 1);
+        $previousOffset = null;
+        foreach ($transitions as $transition) {
+            $offset = $transition['offset'];
+            $ts = $transition['ts'];
+            if ($previousOffset !== null && $offset !== $previousOffset) {
+                // Giorno locale dell'intervallo colpito.
+                $gapWeekday = (int) gmdate('N', $ts + min($offset, $previousOffset));
+                if (abs($offset - $previousOffset) >= 86400) {
+                    if ($gapWeekday === $weekday) {
+                        return true;
+                    }
+                } else {
+                    $start = ($ts + min($offset, $previousOffset)) % 86400;
+                    $end = ($ts + max($offset, $previousOffset)) % 86400;
+                    if ($start < 0) {
+                        $start += 86400;
+                    }
+                    if ($end < 0) {
+                        $end += 86400;
+                    }
+                    if ($end <= $start) {
+                        $end += 86400;
+                    }
+                    $gapStart = ($gapWeekday - 1) * 1440 + intdiv($start, 60);
+                    $gapEnd = ($gapWeekday - 1) * 1440 + intdiv($end, 60);
+                    foreach ([-10080, 0, 10080] as $shift) {
+                        if ($maintStart + $shift < $gapEnd && $gapStart < $maintEnd + $shift) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            $previousOffset = $offset;
+        }
+
+        return false;
+    }
+
+    /**
      * @param  array<string, mixed>  $staging
      * @return list<string>
      */
@@ -461,19 +572,61 @@ class GetContinuityDecisionProblemsAction
         }
         // D100 (#75): tetti oltre ai pavimenti, come retention e copie:
         // 999 punti o 99999 giorni di storico dichiarano l'impossibile.
-        if (($this->int($monitor, 'locations') ?? 0) < 2 || ($this->int($monitor, 'locations') ?? 0) > 10) {
+        $locations = $this->int($monitor, 'locations') ?? 0;
+        if ($locations < 2 || $locations > 10) {
             $problems[] = 'Monitor fuori dai 2-10 punti di osservazione indipendenti decisi.';
         }
-        if (($this->int($monitor, 'history_days') ?? 0) < 395 || ($this->int($monitor, 'history_days') ?? 0) > 3650) {
+        $historyDays = $this->int($monitor, 'history_days') ?? 0;
+        if ($historyDays < 395 || $historyDays > 3650) {
             $problems[] = 'Storico monitor fuori dai 395-3650 giorni decisi (13 mesi richiesti dal periodo annuale REQ-29).';
         }
         $endpoint = $monitor['endpoint'] ?? null;
-        if (! is_string($endpoint) || preg_match('/\A\/[a-z0-9][a-z0-9\/_-]*\z/', $endpoint) !== 1
-            || str_contains($endpoint, '//')
+        // D145 (#75): leet ripiegato (`/m0ck`, `/t3st`, `/draf7`): la
+        // cifra che si legge come lettera dichiara quanto la parola.
+        // Si giudicano entrambe le forme: il ripiegamento non deve
+        // nascondere il suffisso cifra vero (`/test123`).
+        $endpointForms = is_string($endpoint)
+            ? [$endpoint, strtr($endpoint, ['0' => 'o', '1' => 'l', '3' => 'e', '4' => 'a', '5' => 's', '7' => 't', '8' => 'b'])]
+            : [];
+        $endpointPlaceholder = false;
+        foreach ($endpointForms as $endpointForm) {
             // D100 (#75): segnaposto incollato senza separatore
             // (`/healthtodo`) o sinonimo (`/mock`, `/pending`, `/temp`).
-            || preg_match('/(?:todo|placeholder|changeme)/', $endpoint) === 1
-            || preg_match('/(?:^|[\/_-])(?:example\d*|sample\d*|dummy\d*|tbd|xxx+|test\d*|staging|mock\d*|fake\d*|demo\d*|wip|fixme|pending|temp\d*|tmp|lorem)(?:[\/_-]|$)/', $endpoint) === 1) {
+            // D145 (#75): sinonimi ambiente/italiani (`/sandbox`,
+            // `/playground`, `/finto`, `/provvisorio`, `/simulato`).
+            $endpointPlaceholder = $endpointPlaceholder
+                || preg_match('/(?:todo|placeholder|changeme)/', $endpointForm) === 1
+                // D161 (#75): plurali (`/tests`, `/bozze`: la s finale
+                // non e' un separatore), underscore nei composti
+                // (`/in_costruzione`, `/coming_soon`) e sinonimi
+                // ambiente mai elencati (`/preprod`, `/collaudo`,
+                // `/sviluppo`, `/dev`, `/qa`, `/uat`, `/beta`,
+                // `/alpha`, `/mockup`, `/anteprima`, `/preview`,
+                // `/sperimentale`, `/trial`) dichiarano lo stesso
+                // segnaposto. `/devops`, `/alphabetic`, `/betania`
+                // restano percorsi veri: il confine di segmento resta.
+                || preg_match('/(?:^|[\/_-])(?:examples?\d*|samples?\d*|dumm(?:y|ies)\d*|tbd\d*|xxx+|tests?\d*|staging\d*|mocks?\d*|fakes?\d*|demos?\d*|wips?\d*|fixmes?\d*|pendings?\d*|temps?\d*|tmp\d*|lorem\d*|bozz[ae]\d*|prov[ae]\d*|segnapost[oi]\d*|esemp(?:io|i)\d*|da[-_]definire\d*|dadefinire\d*|drafts?\d*|stubs?\d*|skeletons?\d*|coming[-_]soon|under[-_]construction|sandbox(?:es)?\d*|playgrounds?\d*|fint[oaie]\d*|provvisor(?:io|ia|ie|i)\d*|temporane[oaie]\d*|simulat[oaie]\d*|in[-_]costruzione|lavori[-_]in[-_]corso|pre-?prod(?:uction)?\d*|collaudo\d*|sviluppo\d*|dev(?:elop(?:ment)?)?\d*|qa\d*|uat\d*|beta\d*|alpha\d*|prototip[oi]\d*|prototypes?\d*|mockups?\d*|anteprima\d*|previews?\d*|sperimental[ei]\d*|experimental\d*|trials?\d*|to[-_]do|fix[-_]me|change[-_]me|place[-_]holder|work[-_]in[-_]progress|in[-_]progress|in[-_]corso|da[-_](?:fare|completare|verificare|aggiornare|decidere|inserire|compilare)|non[-_]definit[oaie]|comingsoon|underconstruction|incostruzione|lavoriincorso|testing|mocking|testbed|stage|stg|non-?prod|canary|pilota|pilot|nightly|snapshot|release[-_]candidate|collaudi|anteprime|sviluppi|betas|alphas)(?:[\/_-]|$)/', $endpointForm) === 1
+                // D113 (#75): segnaposto incollato alla parola salute, in
+                // testa o in coda (`/mockhealth`, `/healthtest`): senza
+                // separatore il segmento non lo tradiva. `/latest` e
+                // `/contest` restano percorsi veri.
+                // D129 (#75): cifra interposta (`/mock2health`), italiano
+                // incollato (`/bozzahealth`) e draft/stub incollati.
+                // D161 (#75): anche i sinonimi nuovi incollati
+                // (`/preprodhealth`, `/healthbeta`, `/devhealth`).
+                // D177 (#75): frase (`/to-do`, `/work-in-progress`),
+                // composto incollato (`/comingsoon`), gerundio
+                // (`/testing`) e sinonimi stage/stg/nonprod/canary/
+                // pilota/nightly/snapshot/testbed, plurali italiani
+                // collaudi/anteprime/sviluppi: stesso segnaposto.
+                // `/progress`, `/corso`, `/stagecoach`, `/canarybird`
+                // restano percorsi veri: il confine di segmento resta.
+                || preg_match('/(?:healthz?|ping|status|ready)\d*(?:todo|mock|fake|demo|test|temp|pending|wip|fixme|dummy|sample|example|staging|lorem|tbd|tmp|bozza|prova|segnaposto|esempio|draft|stub|skeleton|sandbox|playground|finto|finta|provvisorio|temporaneo|simulato|preprod|collaudo|beta|alpha|dev|mockup|anteprima|preview|prototipo|sviluppo|trial|testing|stage|canary|pilota|nightly|snapshot|testbed|comingsoon)/', $endpointForm) === 1
+                || preg_match('/(?:todo|mock|fake|demo|test|temp|pending|wip|fixme|dummy|sample|example|staging|lorem|tbd|tmp|bozza|prova|segnaposto|esempio|draft|stub|skeleton|sandbox|playground|finto|finta|provvisorio|temporaneo|simulato|preprod|collaudo|beta|alpha|dev|mockup|anteprima|preview|prototipo|sviluppo|trial|testing|stage|canary|pilota|nightly|snapshot|testbed|comingsoon)\d*(?:healthz?|ping|status|ready)/', $endpointForm) === 1;
+        }
+        if (! is_string($endpoint) || preg_match('/\A\/[a-z0-9][a-z0-9\/_-]*\z/', $endpoint) !== 1
+            || str_contains($endpoint, '//')
+            || $endpointPlaceholder) {
             $problems[] = 'Endpoint monitor non valido: serve un percorso locale (deciso: /health), non un URL esterno, vuoto o segnaposto.';
         }
         $target = $monitor['availability_target_percent'] ?? null;
@@ -586,15 +739,16 @@ class GetContinuityDecisionProblemsAction
             // passavano copertura e orizzonte dichiarando un
             // calendario quasi senza feste. Un calendario vero ha
             // almeno sei festivi feriali nell'anno.
-            && \count(array_filter($holidayDays, static function (string $day): bool {
-                $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $day);
-
-                return $parsed !== false
-                    && $parsed->format('Y-m-d') === $day
-                    && $day >= date('Y-m-d')
-                    && $day <= date('Y-m-d', time() + 366 * 86400)
-                    && (int) $parsed->format('N') <= 5;
-            })) >= 6
+            // D116 (#73): sei festivi ammassati in due settimane piu'
+            // uno fra un anno passavano conteggio e orizzonte,
+            // dichiarando dieci mesi senza feste. Serve almeno un
+            // festivo feriale in ogni trimestre dell'anno dichiarato.
+            // D132 (#73): agli estremi dei trimestri (inizio del
+            // primo, fine del secondo) restano circa 180 giorni
+            // senza feste con trimestri tutti coperti: fra due
+            // festivi feriali dichiarati non ci stanno piu' di 120
+            // giorni, o mezzo anno resta senza feste sulla carta.
+            && $this->holidaysCoverYear($holidayDays)
             && max($holidayDays) >= date('Y-m-d', time() + 365 * 86400));
         // Giorni lavorativi stretti (D53 #75): '5' stringa o 2.0 non si
         // filtrano via in silenzio, i doppioni non allargano la settimana.
@@ -622,5 +776,45 @@ class GetContinuityDecisionProblemsAction
         }
 
         return $problems;
+    }
+
+    /**
+     * Festivi feriali dichiarati che coprono l'anno (D103 + D116 +
+     * D132 #73): almeno sei entro 366 giorni, almeno uno in ogni
+     * trimestre mobile (0-91, 92-183, 184-275, 276-366 giorni) e
+     * mai piu' di 120 giorni fra due festivi feriali consecutivi.
+     * Ammassati in una settimana, o agli estremi dei trimestri con
+     * mezzo anno vuoto in mezzo, non sono un calendario: l'RTO in
+     * ore lavorative si accorcia sulla carta per il resto dell'anno.
+     *
+     * @param  list<string>  $holidayDays
+     */
+    private function holidaysCoverYear(array $holidayDays): bool
+    {
+        $today = date('Y-m-d');
+        $todayParsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $today);
+        $todayTimestamp = $todayParsed === false ? time() : $todayParsed->getTimestamp();
+        $quarters = [false, false, false, false];
+        $offsets = [];
+        foreach ($holidayDays as $day) {
+            $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $day);
+            if ($parsed === false || $parsed->format('Y-m-d') !== $day
+                || $day < $today || $day > date('Y-m-d', time() + 366 * 86400)
+                || (int) $parsed->format('N') > 5) {
+                continue;
+            }
+            $offsets[] = (int) round(($parsed->getTimestamp() - $todayTimestamp) / 86400);
+            $quarter = $day <= date('Y-m-d', time() + 91 * 86400) ? 0
+                : ($day <= date('Y-m-d', time() + 183 * 86400) ? 1
+                : ($day <= date('Y-m-d', time() + 275 * 86400) ? 2 : 3));
+            $quarters[$quarter] = true;
+        }
+        sort($offsets);
+        $maxGap = 0;
+        for ($i = 1; $i < \count($offsets); $i++) {
+            $maxGap = max($maxGap, $offsets[$i] - $offsets[$i - 1]);
+        }
+
+        return \count($offsets) >= 6 && ! \in_array(false, $quarters, true) && $maxGap <= 120;
     }
 }

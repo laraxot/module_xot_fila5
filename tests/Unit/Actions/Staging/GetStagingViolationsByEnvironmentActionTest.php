@@ -10,7 +10,7 @@ use Modules\Xot\Actions\Staging\GetStagingViolationsByEnvironmentAction;
  */
 
 /**
- * @param  array<string, array{driver?: string|null, database?: string|null, host?: string|list<string>|null}>  $connections
+ * @param  array<string, array{driver?: string|null, database?: string|null, host?: string|list<string>|null, url?: string|null, urls?: list<string>, username?: string|null, port?: int|string|null, unix_socket?: string|null, password_declared?: bool, variants?: list<array{database?: string|null, host?: string|list<mixed>|null, username?: string|null, unix_socket?: string|null, url?: string|null, password_declared?: bool, port?: int|string|null}>}>  $connections  stessa forma di GetStagingViolationsByEnvironmentAction::execute()
  * @param  list<string>  $productionDatabases
  * @param  list<string>  $productionHosts
  * @param  array{secure?: bool|null, encrypt?: bool|null, http_only?: bool|null, same_site?: string|null}|null  $session

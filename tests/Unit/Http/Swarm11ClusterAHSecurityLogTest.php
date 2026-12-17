@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Tests\TestCase;
+use PHPUnit\Framework\Assert;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 use function Safe\json_encode;
 
@@ -21,6 +23,12 @@ uses(TestCase::class);
  * un segmento lungo base64 con +/= non era "da token" per il charset.
  * User-Agent tagliato a byte poteva produrre UTF-8 invalido nel contesto
  * del log; la lista IP inoltrata non aveva tetto.
+ */
+
+/**
+ * La risposta del middleware e i contesti scritti nel log (warning ed error, in ordine).
+ *
+ * @return array{0: SymfonyResponse, 1: list<array<mixed>>}
  */
 function swarm11ahHandle(Request $request): array
 {
@@ -83,6 +91,10 @@ test('user agent tagliato resta UTF-8 valido e lista IP ha un tetto (#76)', func
     ));
 
     $context = $captured[0] ?? [];
-    expect(mb_check_encoding((string) ($context['user_agent'] ?? ''), 'UTF-8'))->toBeTrue()
-        ->and(substr_count((string) ($context['x_forwarded_for'] ?? ''), ','))->toBeLessThan(10);
+    $userAgent = $context['user_agent'] ?? '';
+    $forwardedFor = $context['x_forwarded_for'] ?? '';
+    Assert::assertIsString($userAgent);
+    Assert::assertIsString($forwardedFor);
+    expect(mb_check_encoding($userAgent, 'UTF-8'))->toBeTrue()
+        ->and(substr_count($forwardedFor, ','))->toBeLessThan(10);
 });

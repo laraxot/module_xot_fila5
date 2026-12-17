@@ -8,10 +8,12 @@ use Modules\Tenant\Actions\GetTenantNameAction;
 use Spatie\Health\Checks\Check;
 use Spatie\Health\Checks\Result;
 
+use function Safe\base64_decode;
 use function Safe\inet_ntop;
 use function Safe\inet_pton;
 use function Safe\parse_url;
 use function Safe\preg_match;
+use function Safe\preg_replace;
 use function Safe\realpath as safeRealpath;
 use function Safe\scandir;
 
@@ -578,6 +580,15 @@ final class BackupConfigurationCheck extends Check
                 if ($localVisibility !== 'private') {
                     $problems[] = "il disco «{$disk}» e' pubblico o non privato (visibility deve essere private): il backup contiene dati personali";
                 }
+                // D134: directory_visibility e' la chiave che
+                // Laravel/Flysystem onorano per le cartelle del
+                // disco locale: public con visibility private
+                // dichiarata esponeva le cartelle dell'archivio.
+                if (\array_key_exists('directory_visibility', $config)
+                    && (! \is_string($config['directory_visibility'])
+                        || mb_strtolower(trim($config['directory_visibility'])) !== 'private')) {
+                    $problems[] = "il disco «{$disk}» dichiara directory_visibility non private: le cartelle del backup sarebbero esposte, il backup contiene dati personali";
+                }
                 // D95: `serve` vero (in qualunque forma) registra la
                 // rotta che serve i file del disco dal web, e un
                 // `url` dichiara l'archivio raggiungibile: entrambi
@@ -632,6 +643,14 @@ final class BackupConfigurationCheck extends Check
             if ($visibility !== 'private') {
                 $problems[] = "il disco «{$disk}» non dichiara visibility=private: un bucket pubblico o con visibility ignota espone dati personali";
             }
+            // D134: come sul locale, directory_visibility passa
+            // nella config Flysystem anche per S3: non privata
+            // dichiara cartelle esposte con visibility private.
+            if (\array_key_exists('directory_visibility', $config)
+                && (! \is_string($config['directory_visibility'])
+                    || mb_strtolower(trim($config['directory_visibility'])) !== 'private')) {
+                $problems[] = "il disco «{$disk}» dichiara directory_visibility non private: le cartelle del backup sarebbero esposte, il backup contiene dati personali";
+            }
             // Quattordicesimo giro cluster DI #73: come il canale outbound
             // #161, non solo public-*: authenticated-read/aws-exec-read/
             // log-delivery-write aprono a terzi, un Grant nelle options
@@ -652,6 +671,31 @@ final class BackupConfigurationCheck extends Check
             foreach (['GrantFullControl', 'GrantRead', 'GrantReadACP', 'GrantWriteACP'] as $grant) {
                 if (($options[$grant] ?? null) !== null) {
                     $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$grant}): il backup contiene dati personali";
+                    break;
+                }
+            }
+            // D118: stessa chiave Grant/ACL/visibility in altra
+            // grafia (grantRead, Acl, Visibility) e' la stessa
+            // dichiarazione verso terzi, nominata come la canonica.
+            foreach ($options as $optionKey => $optionValue) {
+                if (! \is_string($optionKey) || $optionValue === null
+                    || \in_array($optionKey, ['GrantFullControl', 'GrantRead', 'GrantReadACP', 'GrantWriteACP', 'ACL', 'acl', 'visibility'], true)) {
+                    continue;
+                }
+                $normalizedKey = preg_replace('/[^a-z0-9]/', '', mb_strtolower($optionKey)) ?? '';
+                if (\in_array($normalizedKey, ['grantfullcontrol', 'grantread', 'grantreadacp', 'grantwriteacp'], true)) {
+                    $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$optionKey}): il backup contiene dati personali";
+                    break;
+                }
+                if ($normalizedKey === 'acl'
+                    && (! \is_string($optionValue)
+                        || ! \in_array(mb_strtolower(trim($optionValue)), ['private', 'bucket-owner-read', 'bucket-owner-full-control'], true))) {
+                    $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$optionKey}): il backup contiene dati personali";
+                    break;
+                }
+                if ($normalizedKey === 'visibility'
+                    && (! \is_string($optionValue) || mb_strtolower(trim($optionValue)) !== 'private')) {
+                    $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$optionKey}): il backup contiene dati personali";
                     break;
                 }
             }
@@ -757,6 +801,30 @@ final class BackupConfigurationCheck extends Check
                         && hash_equals(trim($password), trim($diskConfig[$field]))) {
                         $problems[] = 'la password dell\'archivio coincide con una credenziale del bucket: va custodita fuori dal bucket, distinta da chiave, segreto e nome';
                         break 2;
+                    }
+                }
+            }
+            // D118: password uguale ad APP_KEY (anche decodificata
+            // dal prefisso base64:): chi legge .env apre l'archivio.
+            // Mai il valore nel messaggio.
+            $appKey = config('app.key');
+            if (\is_string($appKey) && trim($appKey) !== '') {
+                $appKeyCandidates = [trim($appKey)];
+                $stripped = str_starts_with(trim($appKey), 'base64:')
+                    ? substr(trim($appKey), 7) : trim($appKey);
+                $appKeyCandidates[] = $stripped;
+                try {
+                    $decoded = base64_decode($stripped, true);
+                } catch (\Throwable) {
+                    $decoded = '';
+                }
+                if ($decoded !== '') {
+                    $appKeyCandidates[] = $decoded;
+                }
+                foreach ($appKeyCandidates as $candidate) {
+                    if (hash_equals(trim($password), $candidate)) {
+                        $problems[] = 'la password dell\'archivio coincide con APP_KEY: va custodita fuori dal bucket e distinta da ogni segreto dell\'applicazione';
+                        break;
                     }
                 }
             }
@@ -965,6 +1033,11 @@ final class BackupConfigurationCheck extends Check
         }
         if (isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) {
             return ["l'endpoint del disco «{$disk}» contiene credenziali o query nell'URL: vanno in BACKUP_S3_KEY/BACKUP_S3_SECRET, non nell'endpoint"];
+        }
+        // D118: endpoint di website hosting dichiara un bucket
+        // servito dal web, anche con visibility private dichiarata.
+        if (preg_match('/(^|[.-])s3-website([.-]|$)/', $host) === 1) {
+            return ["l'endpoint del disco «{$disk}» e' un endpoint website S3: dichiara un bucket servito dal web, non un archivio privato"];
         }
         if ($this->isPlaceholder($host) || preg_match('/(^|\.)example\.(com|org|net)$/', $host) === 1
             || preg_match('/\.(invalid|test|example|localhost|local|lan|internal|home|corp|intranet)$/', $host) === 1) {
@@ -1260,6 +1333,22 @@ final class BackupConfigurationCheck extends Check
         $normalized = mb_strtolower(trim($value));
 
         return preg_match('/\A__[a-z0-9_]+__\z/', $normalized) === 1
+            // D118: segnaposto sinonimi come nel multicanale
+            // (D105): demo/fake/sample/mock/dummy/test come token.
+            // D150: anche ambienti non-prod (staging/collaudo/
+            // sandbox/preview/preprod), separatore punto (i bucket
+            // S3 lo ammettono: backup.test) e cifra attaccata al
+            // token (backup-test01, test01-backup).
+            || preg_match('/\A(demo|fake|sample|mock|dummy|tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|qa|uat|dev)\d*([-_.]|\z)/', $normalized) === 1
+            // D134: token test anche in mezzo o in coda
+            // (backup-test, backup-test-01), non solo in testa.
+            // D166: anche bozza/draft/beta/qa/uat/dev e il
+            // plurale tests/testing (backup-tests passava), e la
+            // forma attaccata senza separatore (backuptest,
+            // testbackup-01).
+            || preg_match('/[-_.](demo|fake|sample|mock|dummy|tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|qa|uat|dev)\d*([-_.]|\z)/', $normalized) === 1
+            || preg_match('/\A(backup|bucket)(tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta)\d*([-_.]|\z)/', $normalized) === 1
+            || preg_match('/\A(tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta)(backup|bucket)\d*([-_.]|\z)/', $normalized) === 1
             || \in_array($normalized, ['changeme', 'change-me', 'placeholder', 'xxx', '*', 'todo', 'tbd', 'n/a', 'null', 'none', 'undefined'], true)
             || str_contains($normalized, 'placeholder')
             || str_contains($normalized, 'example')

@@ -70,6 +70,11 @@ test('il log di sicurezza non contiene session id ne query string', function ():
  * X-Forwarded-For grezzi permettevano di forgiare righe e attribuzioni.
  */
 
+/**
+ * Passa la richiesta nel middleware e raccoglie il contesto di ogni riga di log scritta.
+ *
+ * @return array{Symfony\Component\HttpFoundation\Response, list<array<mixed>>}
+ */
 function issue76SettimoGiroHandle(Request $request, int $status = 403): array
 {
     RateLimiter::clear('security:rate_limit:default:203.0.113.98');

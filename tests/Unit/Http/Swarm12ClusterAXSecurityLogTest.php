@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Tests\TestCase;
+use PHPUnit\Framework\Assert;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 use function Safe\json_encode;
@@ -22,6 +24,7 @@ uses(TestCase::class);
  * maiuscole, doppia barra o segmento punto, e forgot/reset-password non
  * avevano bucket stretto.
  */
+/** @return array{0: SymfonyResponse, 1: list<array<mixed>>} risposta e contesti scritti nel log */
 function swarm12axHandle(Request $request): array
 {
     RateLimiter::clear('security:rate_limit:default:203.0.113.98');
@@ -76,10 +79,14 @@ test('percorso log con tetto e user agent senza controlli Unicode (#76)', functi
     ));
 
     $context = $captured[0] ?? [];
-    expect(strlen((string) ($context['url'] ?? '')))->toBeLessThanOrEqual(512)
-        ->and((string) ($context['user_agent'] ?? ''))->not->toContain("\u{0085}")
-        ->and((string) ($context['user_agent'] ?? ''))->not->toContain("\u{2028}")
-        ->and((string) ($context['user_agent'] ?? ''))->not->toContain("\u{202E}")
+    $url = $context['url'] ?? '';
+    $userAgent = $context['user_agent'] ?? '';
+    Assert::assertIsString($url);
+    Assert::assertIsString($userAgent);
+    expect(strlen($url))->toBeLessThanOrEqual(512)
+        ->and($userAgent)->not->toContain("\u{0085}")
+        ->and($userAgent)->not->toContain("\u{2028}")
+        ->and($userAgent)->not->toContain("\u{202E}")
         ->and($context['referer_host'] ?? null)->toBe('gestore.it');
 });
 

@@ -71,8 +71,15 @@ test('backup, pulizia e controllo girano ogni giorno, con i file e non solo il d
         ->first();
 
     $run = $find("'artisan' backup:run");
+    $runAt = config('continuity.backup.run_at');
+    if (! is_string($runAt)) {
+        throw new RuntimeException('continuity.backup.run_at must be a string');
+    }
+
+    [$hour, $minute] = array_map('intval', explode(':', $runAt));
+
     expect($run)->not->toBeNull()
         ->and($find("'artisan' backup:clean"))->not->toBeNull()
         ->and($find("'artisan' backup:monitor"))->not->toBeNull()
-        ->and($events->get((string) $run))->toBe('0 2 * * *');
+        ->and($events->get((string) $run))->toBe("{$minute} {$hour} * * *");
 })->skip(backupPackageMissing(...), 'spatie/laravel-backup non installato');

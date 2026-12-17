@@ -14,6 +14,14 @@ use Spatie\Backup\Tasks\Monitor\HealthChecks\MaximumStorageInMegabytes;
 use Spatie\Health\Checks\Check;
 use Spatie\Health\Checks\Result;
 use Spatie\Health\Enums\Status;
+use Webmozart\Assert\Assert;
+
+use function Safe\file_put_contents;
+use function Safe\getmypid;
+use function Safe\mkdir;
+use function Safe\rmdir;
+use function Safe\symlink;
+use function Safe\unlink;
 
 uses(TestCase::class);
 
@@ -528,7 +536,10 @@ test('quarto giro: alias dello stesso host, username vuoto, database placeholder
 test('quarto giro: exclude dentro le sorgenti, .env incluso, follow_links, temp non esclusa', function (): void {
     backupHealthyProduction();
     $include = config('backup.backup.source.files.include');
-    backupSabotage(['backup.backup.source.files.exclude' => [$include[0].'/private']], 'esclus');
+    Assert::isList($include);
+    $firstSource = $include[0] ?? null;
+    Assert::string($firstSource);
+    backupSabotage(['backup.backup.source.files.exclude' => [$firstSource.'/private']], 'esclus');
     backupSabotage(['backup.backup.source.files.include' => [...$include, base_path('.env')]], '.env');
     backupSabotage(['backup.backup.source.files.follow_links' => true], 'follow_links');
     backupSabotage(['backup.backup.source.files.exclude' => []], 'temporary_directory');
@@ -705,7 +716,9 @@ test('quinto giro: monitor con eta NAN e notifiche senza notifiable non sorvegli
 
     // La strategia con slash iniziale e la stessa classe: non un falso rosso.
     backupHealthyProduction();
-    config(['backup.cleanup.strategy' => '\\'.config('backup.cleanup.strategy')]);
+    $strategy = config('backup.cleanup.strategy');
+    Assert::string($strategy);
+    config(['backup.cleanup.strategy' => '\\'.$strategy]);
     expect(backupCheckResult()->status->equals(Status::ok()))->toBeTrue();
 });
 

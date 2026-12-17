@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use Modules\Xot\Tests\TestCase;
+use Safe\Exceptions\UrlException;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
+use function Safe\base64_decode;
 use function Safe\file_put_contents;
 use function Safe\inet_pton;
 use function Safe\json_encode;
@@ -176,9 +178,15 @@ function datiTestEmailOffenders(iterable $files, bool $allowExampleIt = false): 
             : '/(?:[A-Za-z0-9._%+-]+|"[^"@]+")@[A-Za-z0-9._-]+\.[A-Za-z]{2,}/';
         if (preg_match_all('/[A-Za-z0-9+\/]{16,}={0,2}/', $contents, $encoded) > 0) {
             foreach ($encoded[0] as $token) {
-                $decoded = base64_decode($token, true);
-                if (is_string($decoded) && ctype_print($decoded)
+                try {
+                    $decoded = base64_decode($token, true);
+                } catch (UrlException) {
+                    // Non e' base64 valido: non nasconde niente.
+                    continue;
+                }
+                if (ctype_print($decoded)
                     && preg_match($pattern, $decoded, $decodedMatch) === 1
+                    && isset($decodedMatch[0])
                     && preg_match($allowed, $decodedMatch[0]) !== 1) {
                     $offenders[] = $file->getRelativePathname().': email base64 '.$decodedMatch[0];
                 }
@@ -387,7 +395,7 @@ function datiTestFakerOffenders(iterable $files): array
                 $sorgenti .= '|'.preg_quote($nota, '/');
             }
             if (preg_match_all('/(\$\w+)\s*=\s*(?:'.$sorgenti.')\s*;/', $contents, $alias) > 0) {
-                $aliasVars = array_values(array_unique([...$aliasVars, ...$alias[1]]));
+                $aliasVars = array_values(array_unique([...$aliasVars, ...datiTestGruppo($alias, 1)]));
             }
             // Dodicesimo giro: alias via clone, parentesi o ternario e'
             // lo stesso generatore.
@@ -400,14 +408,14 @@ function datiTestFakerOffenders(iterable $files): array
                 '/(\$\w+)\s*=\s*\[\s*(?:'.$sorgenti.')\s*\]\s*\[\s*0\s*\]\s*;/',
             ] as $aliasPattern) {
                 if (preg_match_all($aliasPattern, $contents, $alias) > 0) {
-                    $aliasVars = array_values(array_unique([...$aliasVars, ...$alias[1]]));
+                    $aliasVars = array_values(array_unique([...$aliasVars, ...datiTestGruppo($alias, 1)]));
                 }
             }
         } while (count($aliasVars) > $prima);
         foreach ($aliasVars as $variabile) {
             if (preg_match_all('/'.preg_quote($variabile, '/').'\s*->\s*(?:'.$vietati.')\b/', $contents, $viaAlias) > 0) {
-                foreach ($viaAlias[0] as $chiamata) {
-                    $offenders[] = $file->getRelativePathname().': faker generatore plausibile via alias (usare un valore palesemente finto)';
+                foreach (datiTestGruppo($viaAlias, 0) as $chiamata) {
+                    $offenders[] = $file->getRelativePathname().': faker generatore plausibile via alias '.$chiamata.' (usare un valore palesemente finto)';
                 }
             }
         }
@@ -437,6 +445,19 @@ function datiTestFakerOffenders(iterable $files): array
 }
 
 /** IBAN plausibile: forma paese+controllo+BBAN e mod-97 uguale a 1. */
+/**
+ * Le catture di un gruppo di `preg_match_all()` (ordine di difetto), solo stringhe: con un
+ * pattern composto a runtime le catture arrivano come `array|null`.
+ *
+ * @return list<string>
+ */
+function datiTestGruppo(mixed $matches, int $gruppo): array
+{
+    $valori = is_array($matches) && is_array($matches[$gruppo] ?? null) ? $matches[$gruppo] : [];
+
+    return array_values(array_filter($valori, is_string(...)));
+}
+
 function datiTestIbanPlausibile(string $candidato): bool
 {
     $iban = strtoupper((string) preg_replace('/[ ._-]+/', '', $candidato));

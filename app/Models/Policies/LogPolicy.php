@@ -30,13 +30,17 @@ class LogPolicy extends XotBasePolicy
         // (massiva, replica, riordino, relazioni, export), non solo
         // le cinque di D81: sui log la sola lettura non dipende dal
         // metodo ereditato che decide sul null.
-        if (in_array($ability, ['create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny', 'forceDeleteAny', 'restoreAny', 'replicate', 'reorder', 'attach', 'associate', 'detach', 'detachAny', 'dissociate', 'dissociateAny', 'xlsExport', 'graduatoriaPdf'], true)) {
+        // D122 #49: la regola e' la sola lettura, non l'elenco: ogni
+        // abilita' diversa da view/viewAny (anche futura o custom:
+        // export, download, print, import) e' negata esplicitamente
+        // a chi bypasserebbe, senza cadere sul null.
+        if (! in_array($ability, ['viewAny', 'view'], true)) {
             // Negato esplicito a chi bypasserebbe (super-admin); per
             // gli altri decide il metodo della policy, gia' false.
             return $user->hasRole('super-admin') ? false : null;
         }
 
-        return in_array($ability, ['viewAny', 'view'], true) && $user->hasRole('super-admin') ? true : null;
+        return $user->hasRole('super-admin') ? true : null;
     }
 
     /**

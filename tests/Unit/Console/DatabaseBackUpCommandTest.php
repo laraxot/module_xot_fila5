@@ -9,7 +9,12 @@ use ReflectionMethod;
 use Webmozart\Assert\Assert;
 
 use function Safe\file_get_contents;
+use function Safe\file_put_contents;
 use function Safe\fileperms;
+use function Safe\getmypid;
+use function Safe\mkdir;
+use function Safe\rmdir;
+use function Safe\symlink;
 use function Safe\unlink;
 
 uses(TestCase::class);

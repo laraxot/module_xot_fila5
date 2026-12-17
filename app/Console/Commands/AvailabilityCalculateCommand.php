@@ -373,6 +373,45 @@ final class AvailabilityCalculateCommand extends Command
             "\u{03BF}" => 'o', "\u{03B1}" => 'a', "\u{03B5}" => 'e', "\u{03C1}" => 'p',
             "\u{03C7}" => 'x', "\u{03C5}" => 'y', "\u{03B9}" => 'i', "\u{03BA}" => 'k',
             "\u{03BD}" => 'v', "\u{03C4}" => 't', "\u{039F}" => 'O', "\u{0391}" => 'A',
+            // D179 (#167): omoglifo pieno armeno/georgiano/copto,
+            // small-caps e modifier (t\u{0585}do, t\u{10DD}do, bozz\u{0561},
+            // d\u{0561} registrare) sono lo stesso segnaposto.
+            "\u{0561}" => 'a', "\u{0565}" => 'e', "\u{056B}" => 'i',
+            "\u{0578}" => 'n', "\u{057D}" => 'u', "\u{0585}" => 'o',
+            "\u{0570}" => 'h', "\u{0574}" => 'm', "\u{0576}" => 'n',
+            "\u{057A}" => 'p', "\u{057F}" => 't', "\u{0580}" => 'r',
+            "\u{0586}" => 'f', "\u{0566}" => 'z', "\u{0569}" => 't',
+            "\u{056C}" => 'l', "\u{056D}" => 'x', "\u{056E}" => 'c',
+            "\u{056F}" => 'k', "\u{057E}" => 'v',
+            "\u{10D0}" => 'a', "\u{10D1}" => 'b', "\u{10D3}" => 'd',
+            "\u{10D4}" => 'e', "\u{10D8}" => 'i', "\u{10DA}" => 'l',
+            "\u{10DB}" => 'm', "\u{10DC}" => 'n', "\u{10DD}" => 'o',
+            "\u{10DE}" => 'p', "\u{10E0}" => 'r', "\u{10E1}" => 's',
+            "\u{10E2}" => 't', "\u{10E3}" => 'u', "\u{10EA}" => 'c',
+            "\u{10EE}" => 'x', "\u{10F0}" => 'h',
+            "\u{2C81}" => 'a', "\u{2C83}" => 'b', "\u{2C89}" => 'e',
+            "\u{2C8D}" => 'h', "\u{2C93}" => 'i', "\u{2C97}" => 'l',
+            "\u{2C99}" => 'm', "\u{2C9B}" => 'n', "\u{2C9F}" => 'o',
+            "\u{2CA1}" => 'p', "\u{2CA3}" => 'r', "\u{2CA5}" => 'c',
+            "\u{2CA7}" => 't', "\u{2CAB}" => 'x',
+            "\u{1D00}" => 'a', "\u{0299}" => 'b', "\u{1D04}" => 'c',
+            "\u{1D05}" => 'd', "\u{1D07}" => 'e', "\u{0262}" => 'g',
+            "\u{029C}" => 'h', "\u{026A}" => 'i', "\u{1D0A}" => 'j',
+            "\u{1D0B}" => 'k', "\u{029F}" => 'l', "\u{1D0D}" => 'm',
+            "\u{0274}" => 'n', "\u{1D0F}" => 'o', "\u{1D18}" => 'p',
+            "\u{0280}" => 'r', "\u{1D19}" => 'r', "\u{A731}" => 's',
+            "\u{1D1B}" => 't', "\u{1D1C}" => 'u', "\u{1D20}" => 'v',
+            "\u{1D21}" => 'w', "\u{028F}" => 'y', "\u{1D22}" => 'z',
+            "\u{1D43}" => 'a', "\u{1D47}" => 'b', "\u{1D9C}" => 'c',
+            "\u{1D48}" => 'd', "\u{1D49}" => 'e', "\u{1DA0}" => 'f',
+            "\u{1D4D}" => 'g', "\u{02B0}" => 'h', "\u{2071}" => 'i',
+            "\u{02B2}" => 'j', "\u{1D4F}" => 'k', "\u{02E1}" => 'l',
+            "\u{1D50}" => 'm', "\u{207F}" => 'n', "\u{1D52}" => 'o',
+            "\u{1D56}" => 'p', "\u{02B3}" => 'r', "\u{02E2}" => 's',
+            "\u{1D57}" => 't', "\u{1D58}" => 'u', "\u{1D5B}" => 'v',
+            "\u{02B7}" => 'w', "\u{02E3}" => 'x', "\u{02B8}" => 'y',
+            "\u{1DBB}" => 'z', "\u{0455}" => 's', "\u{0458}" => 'j',
+            "\u{04BB}" => 'h',
         ]);
         if (class_exists(\Normalizer::class)) {
             $decomposed = \Normalizer::normalize($normalized, \Normalizer::FORM_KD);
@@ -505,7 +544,171 @@ final class AvailabilityCalculateCommand extends Command
             || str_contains($normalized, 'registration to follow')
             || str_contains($normalized, 'registration overdue')
             || str_contains($normalized, 'registration unfiled')
+            // D115 (#167): not yet/never filed/submitted/recorded,
+            // to be recorded/logged/issued/approved, da
+            // verbalizzare/iscrivere/trascrivere/censire, in
+            // lavorazione/istruttoria/valutazione/revisione,
+            // registration in progress, being processed/registered,
+            // under review, pending/awaiting approval, provisional/
+            // temporary/future/suspended/postponed registration,
+            // will be registered, sara registrata/verra
+            // protocollata e reference/details to follow dichiarano
+            // la stessa registrazione assente.
+            || str_contains($normalized, 'not yet filed')
+            || str_contains($normalized, 'not yet submitted')
+            || str_contains($normalized, 'not yet recorded')
+            || str_contains($normalized, 'never filed')
+            || str_contains($normalized, 'never recorded')
+            || str_contains($normalized, 'to be recorded')
+            || str_contains($normalized, 'to be logged')
+            || str_contains($normalized, 'to be issued')
+            || str_contains($normalized, 'to be approved')
+            || str_contains($normalized, 'da verbalizzare')
+            || str_contains($normalized, 'da iscrivere')
+            || str_contains($normalized, 'da trascrivere')
+            || str_contains($normalized, 'da censire')
+            || str_contains($normalized, 'in lavorazione')
+            || str_contains($normalized, 'in istruttoria')
+            || str_contains($normalized, 'in valutazione')
+            || str_contains($normalized, 'in revisione')
+            || str_contains($normalized, 'registration in progress')
+            || str_contains($normalized, 'being processed')
+            || str_contains($normalized, 'being registered')
+            || str_contains($normalized, 'under review')
+            || str_contains($normalized, 'pending approval')
+            || str_contains($normalized, 'awaiting approval')
+            || str_contains($normalized, 'awaiting confirmation')
+            || str_contains($normalized, 'provisional registration')
+            || str_contains($normalized, 'temporary registration')
+            || str_contains($normalized, 'future registration')
+            || str_contains($normalized, 'suspended registration')
+            || str_contains($normalized, 'postponed registration')
+            || str_contains($normalized, 'will be registered')
+            || str_contains($normalized, 'sara registrata')
+            || str_contains($normalized, 'verra protocollata')
+            || str_contains($normalized, 'reference to follow')
+            || str_contains($normalized, 'details to follow')
+            // D131 (#167): not yet/never/not approved/confirmed/
+            // issued/logged/submitted, no record/reference,
+            // without registration, awaiting filing/submission,
+            // verra registrata/sara protocollata, riflessivi da
+            // registrarsi/annotarsi, da pubblicare/notificare/
+            // depositare/perfezionare/concludere, in esame/verifica,
+            // in fase di approvazione, registration on hold/
+            // deferred/void/annulled/lapsed, pre-registration,
+            // to follow nudo e coming soon/prossimamente dichiarano
+            // la stessa registrazione assente.
+            || str_contains($normalized, 'not yet approved')
+            || str_contains($normalized, 'not yet confirmed')
+            || str_contains($normalized, 'not yet issued')
+            || str_contains($normalized, 'not yet logged')
+            || str_contains($normalized, 'not yet entered')
+            || str_contains($normalized, 'never approved')
+            || str_contains($normalized, 'never submitted')
+            || str_contains($normalized, 'never confirmed')
+            || str_contains($normalized, 'never issued')
+            || str_contains($normalized, 'not approved')
+            || str_contains($normalized, 'not confirmed')
+            || str_contains($normalized, 'not issued')
+            || str_contains($normalized, 'not logged')
+            || str_contains($normalized, 'not submitted')
+            || str_contains($normalized, 'not entered')
+            || str_contains($normalized, 'no record')
+            || str_contains($normalized, 'no reference')
+            || str_contains($normalized, 'no filing')
+            || str_contains($normalized, 'without registration')
+            || str_contains($normalized, 'without reference')
+            || str_contains($normalized, 'awaiting filing')
+            || str_contains($normalized, 'awaiting submission')
+            || str_contains($normalized, 'awaiting issuance')
+            || str_contains($normalized, 'verra registrata')
+            || str_contains($normalized, 'sara protocollata')
+            || str_contains($normalized, 'sara annotata')
+            || str_contains($normalized, 'verra annotata')
+            || str_contains($normalized, 'da registrarsi')
+            || str_contains($normalized, 'da annotarsi')
+            || str_contains($normalized, 'da protocollarsi')
+            || str_contains($normalized, 'da verbalizzarsi')
+            || str_contains($normalized, 'da pubblicare')
+            || str_contains($normalized, 'da notificare')
+            || str_contains($normalized, 'da depositare')
+            || str_contains($normalized, 'da perfezionare')
+            || str_contains($normalized, 'da concludere')
+            || str_contains($normalized, 'da integrare')
+            || str_contains($normalized, 'da aggiornare')
+            || str_contains($normalized, 'da numerare')
+            || str_contains($normalized, 'da catalogare')
+            || str_contains($normalized, 'in esame')
+            || str_contains($normalized, 'in verifica')
+            || str_contains($normalized, 'in accertamento')
+            || str_contains($normalized, 'sotto esame')
+            || str_contains($normalized, 'in fase di approvazione')
+            || str_contains($normalized, 'in fase di verifica')
+            || str_contains($normalized, 'registration on hold')
+            || str_contains($normalized, 'registration deferred')
+            || str_contains($normalized, 'deferred registration')
+            || str_contains($normalized, 'registration void')
+            || str_contains($normalized, 'void registration')
+            || str_contains($normalized, 'registration annulled')
+            || str_contains($normalized, 'annulled registration')
+            || str_contains($normalized, 'registration lapsed')
+            || str_contains($normalized, 'lapsed registration')
+            || str_contains($normalized, 'registration paused')
+            || str_contains($normalized, 'pre registration')
+            || str_contains($normalized, 'to follow')
+            || str_contains($normalized, 'coming soon')
             || str_contains($normalized, 'in attesa')
+            // D147 (#167): not available/not found, will follow,
+            // available soon/coming later, a breve/quanto prima,
+            // sotto verifica/approvazione/revisione e registrazione
+            // in seguito dichiarano la stessa registrazione assente.
+            || str_contains($normalized, 'not available')
+            || str_contains($normalized, 'not found')
+            || str_contains($normalized, 'no longer valid')
+            || str_contains($normalized, 'no longer registered')
+            || str_contains($normalized, 'not valid')
+            || str_contains($normalized, 'not effective')
+            || str_contains($normalized, 'will follow')
+            || str_contains($normalized, 'available soon')
+            || str_contains($normalized, 'available later')
+            || str_contains($normalized, 'coming later')
+            || str_contains($normalized, 'a breve')
+            || str_contains($normalized, 'quanto prima')
+            || str_contains($normalized, 'al piu presto')
+            || str_contains($normalized, 'sotto verifica')
+            || str_contains($normalized, 'sotto approvazione')
+            || str_contains($normalized, 'sotto revisione')
+            || str_contains($normalized, 'registrazione in seguito')
+            // D147 (#167): awaiting generico, to be + participio,
+            // riflessivo da ...rsi (da formalizzarsi), futuro
+            // passivo sara/verra + participio (verra verbalizzata,
+            // sara emessa) e abbreviazioni n.a./s.n./s.d./n.c.
+            || preg_match('/\bawaiting\b/u', $normalized) === 1
+            || preg_match('/\bto be \p{L}+/u', $normalized) === 1
+            || preg_match('/\bda \p{L}+rsi\b/u', $normalized) === 1
+            || preg_match('/\b(?:sara|verra|saranno|verranno) \p{L}+(?:ta|to|te|ti|sa|so|se|si)\b/u', $normalized) === 1
+            || preg_match('/(^|\s)(n a|s n|s d|n c)(\s|$)/u', $normalized) === 1
+            // D163 (#167): will/shall/must be + participio, under
+            // processing/evaluation/examination/approval, not yet
+            // + parola, no entry/data/details, forthcoming/planned/
+            // scheduled/upcoming registration, future reference,
+            // deve/dovra/va + participio e n.p. dichiarano la
+            // stessa registrazione assente.
+            || preg_match('/\b(?:will|shall|must) be \p{L}+/u', $normalized) === 1
+            || preg_match('/\bunder (?:processing|evaluation|examination|approval|consideration|assessment)\b/u', $normalized) === 1
+            || preg_match('/\bnot yet \p{L}+/u', $normalized) === 1
+            || preg_match('/\bno (?:entry|data|details|information)\b/u', $normalized) === 1
+            || preg_match('/\b(?:forthcoming|planned|scheduled|upcoming) registration\b/u', $normalized) === 1
+            || str_contains($normalized, 'future reference')
+            || preg_match('/\b(?:deve|dovra|andra|va) (?:essere )?\p{L}+(?:ta|to|te|ti)\b/u', $normalized) === 1
+            || preg_match('/(^|\s)(n p|n r|s r)(\s|$)/u', $normalized) === 1
+            // D179 (#167): awaited/expected/requested/proposed/
+            // anticipated registration, registration requested/
+            // expected e s/n (senza numero) dichiarano la stessa
+            // registrazione assente.
+            || preg_match('/\b(?:awaited|expected|requested|proposed|anticipated|intended) registration\b/u', $normalized) === 1
+            || preg_match('/\bregistration (?:requested|expected|anticipated|proposed)\b/u', $normalized) === 1
+            || preg_match('/(^|\s)s\/(?:n|p)(\s|$)/u', $normalized) === 1
             || preg_match('/(^|[^\\p{L}\\p{N}])n\\/a([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
             return true;
         }
@@ -547,7 +750,12 @@ final class AvailabilityCalculateCommand extends Command
             return true;
         }
         foreach ($tokens as $token) {
-            if (\in_array($token, ['todo', 'tbd', 'tbc', 'tba', 'wip', 'unknown', 'missing', 'unavailable', 'xxx', 'placeholder', 'test', 'changeme', 'none', 'null', 'na', 'nd'], true)
+            // D179 (#167): anche unlisted/unreported/simulato/
+            // inventato/ipotetico/indefinito/indeterminato.
+            // D115 (#167): anche token unrecorded/unlogged/
+            // unsubmitted/unissued/unfiled, pending/provisional/
+            // temporary e lorem/ipsum/asdf/qwerty non registrano.
+            if (\in_array($token, ['todo', 'tbd', 'tbc', 'tba', 'wip', 'unknown', 'missing', 'unavailable', 'xxx', 'placeholder', 'test', 'changeme', 'none', 'null', 'na', 'nd', 'unrecorded', 'unlogged', 'unsubmitted', 'unissued', 'unfiled', 'pending', 'provisional', 'temporary', 'lorem', 'ipsum', 'asdf', 'qwerty', 'unapproved', 'unconfirmed', 'unverified', 'unpublished', 'unentered', 'unannounced', 'preregistration', 'prossimamente', 'awaiting', 'soon', 'shortly', 'unvalidated', 'unprocessed', 'unarchived', 'uncompleted', 'unfinished', 'undone', 'unresolved', 'unassigned', 'example', 'fake', 'dummy', 'mock', 'sample', 'absent', 'undocumented', 'unnotified', 'uncommunicated', 'blank', 'empty', 'void', 'queued', 'forthcoming', 'upcoming', 'bozza', 'fittizio', 'fittizia', 'fittizi', 'fittizie', 'unlisted', 'unreported', 'simulato', 'simulata', 'simulati', 'simulazioni', 'inventato', 'inventata', 'ipotetico', 'ipotetica', 'indefinito', 'indefinita', 'indeterminato', 'indeterminata', 'imprecisato', 'imprecisata'], true)
                 || preg_match('/^x{2,}$/', $token) === 1) {
                 return true;
             }
@@ -556,7 +764,7 @@ final class AvailabilityCalculateCommand extends Command
         // se ogni token alfabetico lo e'; «registro ... prova» resta vero.
         $alphaTokens = array_filter($tokens, static fn (mixed $token): bool => \is_string($token) && preg_match('/\\p{L}/u', $token) === 1);
         if ($alphaTokens !== []) {
-            $placeholderTokens = ['prova', 'esempio', 'bozza', 'demo', 'fittizio', 'fittizia', 'simulazione', 'segnaposto', 'temporaneo', 'temporanea', 'pending', 'dummy', 'fake', 'mock', 'sample', 'attesa', 'registrare', 'draft'];
+            $placeholderTokens = ['prova', 'esempio', 'bozza', 'demo', 'fittizio', 'fittizia', 'simulazione', 'segnaposto', 'temporaneo', 'temporanea', 'pending', 'dummy', 'fake', 'mock', 'sample', 'attesa', 'registrare', 'draft', 'example', 'abc', 'abcd', 'xyz'];
             $allPlaceholder = true;
             foreach ($alphaTokens as $token) {
                 if (! \in_array($token, $placeholderTokens, true)) {

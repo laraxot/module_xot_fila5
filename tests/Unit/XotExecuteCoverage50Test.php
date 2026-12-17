@@ -80,6 +80,7 @@ use Modules\Xot\Tests\ModuleExecuteCoverage;
 use Modules\Xot\Tests\TestCase;
 use Modules\Xot\Traits\HasCsrfToken;
 use PHPUnit\Framework\Assert;
+use Symfony\Component\Console\Application as ConsoleApplication;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -231,6 +232,8 @@ describe('Xot execute coverage floor 50', function (): void {
     test('OptimizeFilamentMemoryCommand analizza senza applicare modifiche', function (): void {
         $command = app(OptimizeFilamentMemoryCommand::class);
         $command->setLaravel(app());
+        // `--verbose` e' globale: il comando la riceve dall'applicazione, come sotto Artisan.
+        $command->setApplication(new ConsoleApplication);
 
         $ref = new \ReflectionClass($command);
         $tmp = sys_get_temp_dir().'/xot-opt-'.uniqid('', true);
@@ -273,9 +276,7 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void
-            {
-            }
+            public function up(): void {}
         };
 
         Assert::assertSame(CacheModel::class, $migration->getModelClass());
@@ -399,9 +400,7 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void
-            {
-            }
+            public function up(): void {}
         };
 
         try {
@@ -525,9 +524,7 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void
-            {
-            }
+            public function up(): void {}
         };
 
         try {
@@ -582,8 +579,7 @@ describe('Xot execute coverage floor 50', function (): void {
         } catch (\Throwable) {
         }
         try {
-            $migration->tableUpdate(static function (Blueprint $table): void {
-            });
+            $migration->tableUpdate(static function (Blueprint $table): void {});
         } catch (\Throwable) {
         }
     });
@@ -843,8 +839,7 @@ describe('Xot execute coverage floor 50', function (): void {
         $decorator->renderer(static function (\Throwable $e, Request $request): Response {
             return response('handled', 200);
         });
-        $decorator->consoleRenderer(static function (\Throwable $e, OutputInterface $output): void {
-        });
+        $decorator->consoleRenderer(static function (\Throwable $e, OutputInterface $output): void {});
         $decorator->report(new \RuntimeException('cov'));
         Assert::assertTrue($reported);
         Assert::assertSame(200, $decorator->render(Request::create('/'), new \RuntimeException('r'))->getStatusCode());
@@ -890,9 +885,7 @@ describe('Xot execute coverage floor 50', function (): void {
         } catch (\Throwable) {
         }
 
-        $chart = new class extends XotBaseChartWidget
-        {
-        };
+        $chart = new class extends XotBaseChartWidget {};
         $cref = new \ReflectionClass($chart);
         foreach (['getHeading', 'getData', 'getType', 'getOptionsArray', 'getHeight'] as $method) {
             if (! $cref->hasMethod($method)) {

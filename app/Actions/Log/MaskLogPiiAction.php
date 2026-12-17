@@ -74,6 +74,44 @@ class MaskLogPiiAction
         // verification_code/recovery_code/reset_code passavano in
         // chiaro, c'erano solo otp/totp e auth_code via `auth`.
         .'|(?:verification|recovery|backup|reset|confirmation|security|login)[_-]code'
+        // D122 #49: composte senza separatore (passcode, passkey,
+        // secretanswer, recoverykey) restavano in chiaro: `pass`
+        // chiedeva un confine o un separatore dopo di se'. Il
+        // conteggio passcode_count resta leggibile: dopo passcode
+        // c'e' `_`, carattere di parola, nessun confine.
+        .'|pass(?:code|key)s?|secretanswer|securityanswer|recoverykey'
+        // D138 #49: codici monouso camelCase (verificationCode,
+        // resetCode), prefisso camelCase generico davanti alla parola
+        // segreta (confirmPassword, csrfToken) e suffisso camelCase
+        // dopo (passwordHash, apiKeyId) restavano in chiaro: le forme
+        // elencate chiedevano un separatore o il nome esatto. I
+        // conteggi restano leggibili: tokenCount e passwordLength non
+        // finiscono con la parola segreta ne' col suffisso elencato.
+        .'|(?:verification|recovery|backup|reset|confirmation|security|login)code'
+        .'|(?:[a-z][a-z0-9]*)(?:token|secret|password|passphrase|apikey|privatekey|sessionid)(?:hash|value|id)?'
+        .'|(?:password|passwd|passphrase|secret|token|apikey|privatekey|accesskey|secretkey|masterkey|sessionid)(?:hash|value|id)'
+        .'|client[_-]?assertion'
+        // D154 #49: composte a spazio dove nessuna parola da sola
+        // e' la chiave segreta o la seconda si mette in mezzo
+        // (api key, secret key, pass word, verification code,
+        // client assertion): private key/session id erano gia'
+        // coperti, queste restavano in chiaro. Frase seme,
+        // mnemonic e code_verifier/device_code sono credenziali
+        // con nome proprio, come client_assertion in D138.
+        .'|(?:app|api|access|encryption|signing|master|consumer|shared|client|server|cookie|jwt|ssh|gpg|license|activation|product|service|account|storage|secret|security|hash|cipher)(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+key'
+        // D170 #49: il separatore dentro la composta in forma
+        // equivalente (tab, NBSP, spazi doppi, punto: api<TAB>key,
+        // verification.code, seed.phrase) e' lo stesso separatore
+        // dello spazio di D154. Nomi composti residui dove nessuna
+        // parola da sola chiude: frase segreta, codice monouso
+        // (one-time/two-factor code) e link credenziale (magic/
+        // reset link). Chiave pubblica e conteggi restano leggibili.
+        .'|pass(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+(?:word|phrase)|secret(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+phrase'
+        .'|(?:verification|recovery|backup|reset|confirmation|security|login)(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+code'
+        .'|(?:one[ \t._-]?time|two[ \t._-]?factor|2fa|mfa)(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+code'
+        .'|(?:magic|reset|login|verification|activation|invite|invitation)(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+link'
+        .'|client(?:[ \t.]|\xC2\xA0|\xE2\x80\xAF)+assertion'
+        .'|(?:seed|recovery)(?:[_ .\-]|\xC2\xA0)?phrase|mnemonic(?:(?:[_ .\-]|\xC2\xA0)?phrase)?|code(?:[_ .\-]|\xC2\xA0)?verifier|device[_-]?code'
         .'|laravel_session|PHPSESSID|JSESSIONID';
 
     /**
@@ -141,15 +179,20 @@ class MaskLogPiiAction
         // dodicesimo giro #49): `'password' => '...'`,
         // `[api_key] => ...`, `["client_secret"]=> string(14) "..."`
         // passavano in chiaro.
-        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*(?:string\(\d+\)\s*)?|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝|\s*(?:,|\||->)\s*))(?<quote>["\'`])(?:\\\\.|(?!\k<quote>).)*\k<quote>/i', '$1$2'.self::PLACEHOLDER.'$2'],
+        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*(?:string\(\d+\)\s*)?|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝|\s*(?:,|;|\||->)\s*|\t+))(?<quote>["\'`])(?:\\\\.|(?!\k<quote>).)*\k<quote>/i', '$1$2'.self::PLACEHOLDER.'$2'],
         // D106 #49: valore tra virgolette curve o caporali: il pattern
         // sopra mascherebbe solo la prima parola e la coda restava.
         ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*[:=]\s*))(?:\x{201C}|\x{00AB})[^\x{201D}\x{00BB}]*(?:\x{201D}|\x{00BB})/iu', '$1'.self::PLACEHOLDER],
+        // D122 #49: virgolette singole curve, basse e angolari
+        // singole, e valore tra parentesi con spazi (D138: anche
+        // tra angolari): il pattern
+        // nudo mascherava la prima parola e la coda restava.
+        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*[:=]\s*))(?:\x{2018}[^\x{2019}]*\x{2019}|\x{201A}[^\x{2018}]*\x{2018}|\x{201E}[^\x{201C}]*\x{201C}|\x{2039}[^\x{203A}]*\x{203A}|\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|<[^>]*>)/iu', '$1'.self::PLACEHOLDER],
         // Segreto con valore nudo. D67 #49: niente lookahead sul
         // segnaposto: `[masked]segreto` lo usava da scudo e il
         // suffisso restava in chiaro; il segnaposto si ri-maschera
         // uguale, suffisso compreso.
-        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝|\s*(?:,|\||->)\s*)["\']?)(?<value>\[masked[^\s"\',}&#]*|[^\s"\',}\];]+)/i', '$1'.self::PLACEHOLDER],
+        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝|\s*(?:,|;|\||->)\s*|\t+)["\']?)(?<value>\[masked[^\s"\',}&#]*|[^\s"\',}\];]+)/i', '$1'.self::PLACEHOLDER],
         // Query string con nomi generici (dodicesimo giro #49): `?code=`
         // e' il codice di autorizzazione OAuth nella callback, `?key=`
         // l'API key generica. Solo in query string: un `code=200` di
@@ -297,6 +340,12 @@ class MaskLogPiiAction
                 // normalizzazione NFKC prima dei pattern. Omoglifi
                 // cirillici e accenti restano fuori: limite dichiarato
                 // del filtro su pattern, l'accesso resta limitato.
+                // D154 #49: segno combinante fra lettere ASCII dentro
+                // il nome di una chiave (pass+acuto+word) si legge
+                // password in pagina ma spezzava il riconoscimento:
+                // rimosso solo fra lettere ASCII e prima di NFKC (che lo
+                // comporrebbe nella lettera), resto del log intatto.
+                $text = preg_replace('/(?<=[A-Za-z])\p{M}+(?=[A-Za-z])/u', '', $text);
                 if (class_exists(\Normalizer::class)) {
                     $normalized = \Normalizer::normalize($text, \Normalizer::FORM_KC);
                     if (is_string($normalized)) {
@@ -304,7 +353,7 @@ class MaskLogPiiAction
                     }
                 }
                 $text = preg_replace(
-                    '/[\x{00AD}\x{034F}\x{061C}\x{180E}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{206F}\x{FE00}-\x{FE0F}\x{FEFF}\x{17B4}\x{17B5}\x{1BCA0}-\x{1BCA3}\x{1D173}-\x{1D182}\x{E0001}\x{E0020}-\x{E007F}\x{E0100}-\x{E01EF}]/u',
+                    '/[\x{00AD}\x{034F}\x{061C}\x{180E}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{206F}\x{FE00}-\x{FE0F}\x{FEFF}\x{17B4}\x{17B5}\x{1BCA0}-\x{1BCA3}\x{1D173}-\x{1D182}\x{E0001}\x{E0020}-\x{E007F}\x{E0100}-\x{E01EF}\x{115F}\x{1160}\x{2800}\x{3164}\x{FFA0}\x{FFFC}\x{FFF9}-\x{FFFB}\p{Co}\p{Cn}]/u',
                     '',
                     $text,
                 );
