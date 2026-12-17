@@ -278,3 +278,41 @@ Richiesto dall'utente: allineare il progetto con i repository. Qui la root aveva
   - Pest sui 5 test nuovi: 66 verdi.
 - Commit e push di root e moduli su richiesta dell'utente (17/12, 18:50). Restano aperti nel codice arrivato i 419 +
   17 errori PHPStan elencati sopra, e il rosso `DecisioniD118Test:259` in attesa della scelta (story Quaeris 4504).
+
+## Quarto e quinto allineamento (17/12, notte)
+
+Su richiesta dell'utente, prima di correggere i rossi del codice arrivato, poi di nuovo prima del commit. Stesso
+metodo dei giri precedenti, senza checkout:
+
+1. backup del lavoro locale con un indice temporaneo;
+2. fusione a tre vie dei file sovrapposti con `git merge-file`;
+3. blob di upstream per gli altri file;
+4. `update-ref` piu' `read-tree`;
+5. verifica con un indice temporaneo.
+
+| Giro | Da → a | Commit | File | Sovrapposti | Backup |
+|---|---|---|---|---|---|
+| quarto | `0e3228e3b0` → `bda5949255` | 7 di Rat-Man (D180-D186, D188) | 54: 21 nuovi, 33 modificati | 5, nessun conflitto | `backup/dev-lavoro-locale-prima-allineamento-17-12-giro4` (`461cd4aa38`) |
+| quinto | `bda5949255` → `0700179840` | 5: `a9a85de60b` (Malebestia, #201) e 4 di Rat-Man (D183, D187, D189, D191) | 37: 12 nuovi, 25 modificati | 4, nessun conflitto | `backup/dev-lavoro-locale-prima-allineamento-17-12-giro5` (`217cd5e06b`) |
+
+Verifica di ogni giro:
+
+- 0/0 con `origin/dev`;
+- stesso insieme di file locali prima e dopo;
+- dal backup cambiano solo i file in arrivo;
+- nei file sovrapposti restano le stesse righe locali.
+
+Fusioni pulite e upstream compatibile: nei file corretti per PHPStan upstream aggiunge solo regex e commenti, e nessun
+`\DateTimeImmutable` torna indietro.
+
+Repository dei moduli:
+
+- `laraxot/dev` di Xot, Quaeris, User e Gdpr: 0/0, niente di nuovo sui remote.
+- Il contenuto nuovo arriva tutto dalla root e va nei moduli con il commit.
+- Xot ha 39 file che solo il suo repository traccia: immagini, asset dei manuali, `.github/scripts`. La root li ignora
+  (`assets/`, `commands/`, `scripts`); sono su disco, ed e' una differenza preesistente.
+- Lo specchio dei workflow in `bashscripts/ai/.github/workflows/` (`test.yml`, `guard.yml`) era gia' diverso prima di
+  questi commit: fuori da questo allineamento.
+
+Rossi del codice arrivato e correzioni: story Quaeris 4505, sezione «Quarto e quinto allineamento».
+

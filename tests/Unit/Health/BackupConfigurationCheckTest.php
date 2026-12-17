@@ -36,6 +36,8 @@ uses(TestCase::class);
  */
 function backupHealthyProduction(): void
 {
+    // Valori `*-di-esercizio`, non `*-di-prova`: dal D180 `prova` e' un segnaposto come `test` e `collaudo`, e la
+    // configurazione sana del test risultava tutta da sostituire (password DB, bucket, chiavi, archivio).
     // Cluster BD: una sorgente inesistente e' un problema, quindi la
     // fixture crea public/uploads (in produzione la crea l'applicazione).
     if (! is_dir(public_path('uploads'))) {
@@ -75,22 +77,22 @@ function backupHealthyProduction(): void
         'backup.allow_local_disk' => false,
         'backup.backup.source.databases' => ['mysql', 'user', 'limesurvey'],
         'backup.backup.destination.disks' => ['backup'],
-        'backup.backup.password' => 'una-password-di-prova',
+        'backup.backup.password' => 'una-password-di-esercizio',
         // Non `...@enteprova.invalid`, come stava qui prima: `.invalid` e' riservato (RFC 2606) e un
         // avviso spedito li' non arriva. La regola e' una sola, quella di
         // GetContinuityAlertingProblemsAction, e la condivide ContinuityAlertingCheck.
         'backup.notifications.mail.to' => 'sistemi@viveracqua.it',
-        'database.connections.mysql' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
-        'database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
-        'database.connections.limesurvey' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_survey', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
+        'database.connections.mysql' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
+        'database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
+        'database.connections.limesurvey' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_survey', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
         'mail.default' => 'smtp',
         'backup.notifications.mail.from.address' => 'backup@viveracqua.it',
         'filesystems.disks.backup' => [
             'driver' => 's3',
-            'key' => 'chiave-di-prova',
-            'secret' => 'segreto-di-prova',
+            'key' => 'chiave-di-esercizio',
+            'secret' => 'segreto-di-esercizio',
             'region' => 'eu-central-1',
-            'bucket' => 'bucket-di-prova',
+            'bucket' => 'bucket-di-esercizio',
             'endpoint' => null,
             'visibility' => 'private',
             'throw' => true,
@@ -374,10 +376,10 @@ test('archivio non verificato, non cifrato o parziale tollerato: fallisce', func
 test('disco S3 fuori UE, senza bucket o credenziali, endpoint in chiaro o pubblico: fallisce', function (): void {
     $s3 = static fn (array $overrides): array => ['filesystems.disks.backup' => array_merge([
         'driver' => 's3',
-        'key' => 'chiave-di-prova',
-        'secret' => 'segreto-di-prova',
+        'key' => 'chiave-di-esercizio',
+        'secret' => 'segreto-di-esercizio',
         'region' => 'eu-central-1',
-        'bucket' => 'bucket-di-prova',
+        'bucket' => 'bucket-di-esercizio',
         'endpoint' => null,
         'visibility' => 'private',
         'throw' => true,
@@ -417,10 +419,10 @@ test('terzo giro: cifratura ignota o debole non e cifratura', function (): void 
 test('terzo giro: endpoint fuori UE o di esempio contraddice la regione dichiarata', function (): void {
     $s3 = static fn (array $overrides): array => ['filesystems.disks.backup' => array_merge([
         'driver' => 's3',
-        'key' => 'chiave-di-prova',
-        'secret' => 'segreto-di-prova',
+        'key' => 'chiave-di-esercizio',
+        'secret' => 'segreto-di-esercizio',
         'region' => 'eu-central-1',
-        'bucket' => 'bucket-di-prova',
+        'bucket' => 'bucket-di-esercizio',
         'endpoint' => null,
         'visibility' => 'private',
         'throw' => true,
@@ -441,11 +443,11 @@ test('terzo giro: sorgenti escluse o illeggibili in silenzio sono un backup parz
 });
 
 test('terzo giro: tre connessioni sullo stesso database non sono tre database', function (): void {
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova']], 'stesso database');
-    backupSabotage(['database.connections.limesurvey' => ['driver' => 'mysql', 'host' => '', 'database' => 'quaeris_survey', 'username' => 'backup_user', 'password' => 'password-db-di-prova']], 'host');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio']], 'stesso database');
+    backupSabotage(['database.connections.limesurvey' => ['driver' => 'mysql', 'host' => '', 'database' => 'quaeris_survey', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio']], 'host');
     backupSabotage(['database.connections.user' => ['driver' => 'sqlite', 'database' => '/tmp/x.sqlite']], 'driver');
     // DB_URL scavalca host/database dichiarati: conta quello che dice l URL.
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-prova', 'url' => 'mysql://utente@db-produzione/quaeris_data']], 'stesso database');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio', 'url' => 'mysql://utente@db-produzione/quaeris_data']], 'stesso database');
 });
 
 test('terzo giro: allarmi su mailer log o mittente di esempio non arrivano', function (): void {
@@ -483,8 +485,8 @@ test('terzo giro: un secondo monitor con eta larga non si nasconde dietro il pri
  */
 test('quarto giro: endpoint locale, privato, IP o globale AWS non e un bucket UE fuori dal server', function (): void {
     $s3 = static fn (array $overrides): array => ['filesystems.disks.backup' => array_merge([
-        'driver' => 's3', 'key' => 'chiave-di-prova', 'secret' => 'segreto-di-prova',
-        'region' => 'eu-central-1', 'bucket' => 'bucket-di-prova', 'endpoint' => null, 'visibility' => 'private', 'throw' => true,
+        'driver' => 's3', 'key' => 'chiave-di-esercizio', 'secret' => 'segreto-di-esercizio',
+        'region' => 'eu-central-1', 'bucket' => 'bucket-di-esercizio', 'endpoint' => null, 'visibility' => 'private', 'throw' => true,
     ], $overrides)];
 
     foreach (['https://127.0.0.1:9000', 'https://10.0.0.5', 'https://localhost', 'https://[::1]', 'https://s3.amazonaws.com', 'https://203.0.113.10'] as $endpoint) {
@@ -501,11 +503,11 @@ test('quarto giro: password corta, placeholder con graffe o uguale al segreto S3
     backupSabotage(['backup.backup.password' => 'example-password-lunga'], 'placeholder');
 
     backupHealthyProduction();
-    config(['filesystems.disks.backup.secret' => 'una-password-di-prova']);
+    config(['filesystems.disks.backup.secret' => 'una-password-di-esercizio']);
     $message = backupCheckResult()->getNotificationMessage();
     expect(backupCheckResult()->status->equals(Status::failed()))->toBeTrue()
         ->and($message)->toContain('fuori dal bucket')
-        ->and($message)->not->toContain('una-password-di-prova');
+        ->and($message)->not->toContain('una-password-di-esercizio');
 });
 
 test('quarto giro: mailer ignoto, transport log travestito o host di esempio non recapita allarmi', function (): void {
@@ -521,16 +523,16 @@ test('quarto giro: mailer ignoto, transport log travestito o host di esempio non
 test('quarto giro: alias dello stesso host, username vuoto, database placeholder, DB_URL con query', function (): void {
     backupHealthyProduction();
     config([
-        'database.connections.mysql' => ['driver' => 'mysql', 'host' => 'localhost', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
-        'database.connections.user' => ['driver' => 'mysql', 'host' => '127.0.0.1', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
+        'database.connections.mysql' => ['driver' => 'mysql', 'host' => 'localhost', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
+        'database.connections.user' => ['driver' => 'mysql', 'host' => '127.0.0.1', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
     ]);
     expect(backupCheckResult()->getNotificationMessage())->toContain('stesso database');
 
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione.', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova']], 'stesso database');
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => '', 'password' => 'password-db-di-prova']], 'username');
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => '__DB_USER__', 'username' => 'backup_user', 'password' => 'password-db-di-prova']], 'placeholder');
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db.example.com', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-prova']], 'host');
-    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-prova', 'url' => 'mysql://utente@db-produzione/quaeris_user?database=quaeris_data']], 'DB_URL');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione.', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio']], 'stesso database');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => '', 'password' => 'password-db-di-esercizio']], 'username');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => '__DB_USER__', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio']], 'placeholder');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db.example.com', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio']], 'host');
+    backupSabotage(['database.connections.user' => ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio', 'url' => 'mysql://utente@db-produzione/quaeris_user?database=quaeris_data']], 'DB_URL');
 });
 
 test('quarto giro: exclude dentro le sorgenti, .env incluso, follow_links, temp non esclusa', function (): void {
@@ -650,8 +652,8 @@ test('quinto giro: disco locale ammesso ma root pubblica, root o dentro le sorge
 
 test('quinto giro: endpoint loopback travestito, query con token, visibility ignota, ACL pubblica, throw assente', function (): void {
     $s3 = static fn (array $overrides): array => ['filesystems.disks.backup' => array_merge([
-        'driver' => 's3', 'key' => 'chiave-di-prova', 'secret' => 'segreto-di-prova',
-        'region' => 'eu-central-1', 'bucket' => 'bucket-di-prova', 'endpoint' => null,
+        'driver' => 's3', 'key' => 'chiave-di-esercizio', 'secret' => 'segreto-di-esercizio',
+        'region' => 'eu-central-1', 'bucket' => 'bucket-di-esercizio', 'endpoint' => null,
         'visibility' => 'private', 'throw' => true,
     ], $overrides)];
 
@@ -662,24 +664,24 @@ test('quinto giro: endpoint loopback travestito, query con token, visibility ign
     backupSabotage($s3(['options' => ['ACL' => 'public-read']]), 'pubblico');
     backupSabotage($s3(['throw' => null]), 'throw');
     backupSabotage($s3(['throw' => 'false']), 'throw');
-    backupSabotage($s3(['key' => 'stessa-chiave-di-prova', 'secret' => 'stessa-chiave-di-prova']), 'credenziali');
+    backupSabotage($s3(['key' => 'stessa-chiave-di-esercizio', 'secret' => 'stessa-chiave-di-esercizio']), 'credenziali');
 });
 
 test('quinto giro: password archivio ripetuta o uguale a password DB e nome backup non e custodita fuori', function (): void {
     backupSabotage(['backup.backup.password' => str_repeat('a', 32)], 'password');
-    backupSabotage(['backup.backup.password' => 'password-db-di-prova'], 'password');
+    backupSabotage(['backup.backup.password' => 'password-db-di-esercizio'], 'password');
 
     backupHealthyProduction();
     config([
-        'backup.backup.name' => 'nome-backup-lungo-di-prova',
-        'backup.backup.password' => 'nome-backup-lungo-di-prova',
-        'backup.monitor_backups' => [['name' => 'nome-backup-lungo-di-prova', 'disks' => ['backup'], 'health_checks' => [MaximumAgeInDays::class => 1]]],
+        'backup.backup.name' => 'nome-backup-lungo-di-esercizio',
+        'backup.backup.password' => 'nome-backup-lungo-di-esercizio',
+        'backup.monitor_backups' => [['name' => 'nome-backup-lungo-di-esercizio', 'disks' => ['backup'], 'health_checks' => [MaximumAgeInDays::class => 1]]],
     ]);
     expect(backupCheckResult()->getNotificationMessage())->toContain('password');
 });
 
 test('quinto giro: credenziali DB assenti, socket, read/write e host in lista scavalcano la dichiarazione', function (): void {
-    $base = ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-prova'];
+    $base = ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'];
 
     $withoutUser = $base;
     unset($withoutUser['username']);
@@ -698,7 +700,7 @@ test('quinto giro: credenziali DB assenti, socket, read/write e host in lista sc
 });
 
 test('quinto giro: DB_URL senza porta e lo stesso database, query socket o SSL spento scavalca', function (): void {
-    $base = ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-prova', 'port' => 3307];
+    $base = ['driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio', 'port' => 3307];
 
     backupSabotage(['database.connections.user' => array_merge($base, ['url' => 'mysql://utente@db-produzione/quaeris_data'])], 'stesso database');
     backupSabotage(['database.connections.user' => array_merge($base, ['url' => 'mysql://utente@db-produzione/quaeris_user?unix_socket=/var/run/mysqld.sock'])], 'DB_URL');
@@ -749,7 +751,7 @@ test('DB_URL senza credenziali o con schema di un altro driver scavalca la dichi
     foreach ([
         'mysql://db-produzione/quaeris_data',
         'mysql://backup_user@db-produzione/quaeris_data',
-        'pgsql://backup_user:password-db-di-prova@db-produzione/quaeris_data',
+        'pgsql://backup_user:password-db-di-esercizio@db-produzione/quaeris_data',
     ] as $url) {
         backupHealthyProduction();
         config(['database.connections.mysql.url' => $url]);
@@ -761,8 +763,8 @@ test('DB_URL senza credenziali o con schema di un altro driver scavalca la dichi
 test('password archivio uguale alla password della variante write del database', function (): void {
     backupHealthyProduction();
     config([
-        'backup.backup.password' => 'password-write-di-prova-lunga',
-        'database.connections.mysql.write' => ['password' => 'password-write-di-prova-lunga'],
+        'backup.backup.password' => 'password-write-di-esercizio-lunga',
+        'database.connections.mysql.write' => ['password' => 'password-write-di-esercizio-lunga'],
     ]);
 
     $result = backupCheckResult();
@@ -786,8 +788,8 @@ test('stesso bucket con regione dichiarata diversa resta una copia sola', functi
         'backup.backup.destination.disks' => ['backup', 'backup2'],
         'backup.monitor_backups' => [['name' => 'quaeris', 'disks' => ['backup', 'backup2'], 'health_checks' => [MaximumAgeInDays::class => 1]]],
         'filesystems.disks.backup2' => [
-            'driver' => 's3', 'key' => 'altra-chiave-di-prova', 'secret' => 'altro-segreto-di-prova',
-            'region' => 'eu-west-1', 'bucket' => 'bucket-di-prova', 'endpoint' => null,
+            'driver' => 's3', 'key' => 'altra-chiave-di-esercizio', 'secret' => 'altro-segreto-di-esercizio',
+            'region' => 'eu-west-1', 'bucket' => 'bucket-di-esercizio', 'endpoint' => null,
             'visibility' => 'private', 'throw' => true,
         ],
     ]);
@@ -803,7 +805,7 @@ test('cluster AN: read/write a lista con database duplicato e un errore', functi
     backupHealthyProduction();
     config(['database.connections.user' => [
         'driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_user',
-        'username' => 'backup_user', 'password' => 'password-db-di-prova',
+        'username' => 'backup_user', 'password' => 'password-db-di-esercizio',
         'read' => [
             ['host' => 'db-produzione', 'database' => 'quaeris_user'],
             // Stesso database fisico di mysql: limesurvey/user resterebbe fuori.
@@ -819,18 +821,18 @@ test('cluster AN: read/write a lista con database duplicato e un errore', functi
 test('cluster AN: password archivio uguale alla password in DB_URL e un errore', function (): void {
     backupHealthyProduction();
     config([
-        'backup.backup.password' => 'segreto-url-di-prova-lungo',
+        'backup.backup.password' => 'segreto-url-di-esercizio-lungo',
         'database.connections.mysql' => [
             'driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_data',
-            'username' => 'backup_user', 'password' => 'password-db-di-prova',
-            'url' => 'mysql://backup_user:segreto-url-di-prova-lungo@db-produzione/quaeris_data',
+            'username' => 'backup_user', 'password' => 'password-db-di-esercizio',
+            'url' => 'mysql://backup_user:segreto-url-di-esercizio-lungo@db-produzione/quaeris_data',
         ],
     ]);
 
     $result = backupCheckResult();
     expect($result->status->equals(Status::failed()))->toBeTrue()
         ->and($result->getNotificationMessage())->toContain('credenziale del database')
-        ->and($result->getNotificationMessage())->not->toContain('segreto-url-di-prova-lungo');
+        ->and($result->getNotificationMessage())->not->toContain('segreto-url-di-esercizio-lungo');
 });
 
 test('cluster AN: APP_ENV prod con cifre non dice ok senza controllare', function (): void {
@@ -845,8 +847,8 @@ test('cluster AN: APP_ENV prod con cifre non dice ok senza controllare', functio
 test('cluster AN: host loopback travestito e lo stesso database fisico', function (): void {
     backupHealthyProduction();
     config([
-        'database.connections.mysql' => ['driver' => 'mysql', 'host' => 'localhost', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
-        'database.connections.user' => ['driver' => 'mysql', 'host' => '127.1', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-prova'],
+        'database.connections.mysql' => ['driver' => 'mysql', 'host' => 'localhost', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
+        'database.connections.user' => ['driver' => 'mysql', 'host' => '127.1', 'database' => 'quaeris_data', 'username' => 'backup_user', 'password' => 'password-db-di-esercizio'],
     ]);
 
     expect(backupCheckResult()->getNotificationMessage())->toContain('stesso database fisico');
@@ -882,8 +884,8 @@ test('cluster BD: backup fuori UE o con sorgenti e host non verificabili fallisc
     backupHealthyProduction();
     config(['database.connections.mysql' => [
         'driver' => 'mysql', 'host' => 'db-produzione', 'database' => 'quaeris_data',
-        'username' => 'backup_user', 'password' => 'password-db-di-prova',
-        'url' => 'mysql://backup_user:password-db-di-prova@db-produzione:0/quaeris_data',
+        'username' => 'backup_user', 'password' => 'password-db-di-esercizio',
+        'url' => 'mysql://backup_user:password-db-di-esercizio@db-produzione:0/quaeris_data',
     ]]);
     expect(backupCheckResult()->getNotificationMessage())->toContain('porta');
 });

@@ -412,6 +412,47 @@ final class AvailabilityCalculateCommand extends Command
             "\u{02B7}" => 'w', "\u{02E3}" => 'x', "\u{02B8}" => 'y',
             "\u{1DBB}" => 'z', "\u{0455}" => 's', "\u{0458}" => 'j',
             "\u{04BB}" => 'h',
+            // D181 (#167): omoglifo cherokee/lisu/runico (t\u{13BE}do,
+            // t\u{A4F3}do, t\u{16DF}do, bozz\u{A4EE}) e' lo stesso segnaposto.
+            "\u{13A0}" => 'd', "\u{13A1}" => 'r', "\u{13A2}" => 's',
+            "\u{13A5}" => 'i', "\u{13A6}" => 'u', "\u{13A9}" => 'y',
+            "\u{13AA}" => 'g', "\u{13AC}" => 'e', "\u{13AE}" => 'g',
+            "\u{13B3}" => 'w', "\u{13B7}" => 'm', "\u{13BB}" => 'h',
+            "\u{13BE}" => 'o', "\u{13C0}" => 'g', "\u{13C2}" => 'h',
+            "\u{13C3}" => 'l', "\u{13C5}" => 's', "\u{13C6}" => 'd',
+            "\u{13C7}" => 'z', "\u{13C9}" => 'v', "\u{13CA}" => 'j',
+            "\u{13CB}" => 'r', "\u{13CC}" => 'b', "\u{13CE}" => 'l',
+            "\u{13CF}" => 'l', "\u{13D2}" => 'r', "\u{13D4}" => 't',
+            "\u{13D5}" => 'a', "\u{13D9}" => 'v', "\u{13DA}" => 's',
+            "\u{13DC}" => 'l', "\u{13DE}" => 'l', "\u{13DF}" => 'c',
+            "\u{13E0}" => 'g', "\u{13E6}" => 'k', "\u{13EB}" => 'l',
+            "\u{13EC}" => 'e', "\u{13EE}" => 'g', "\u{13F3}" => 'w',
+            "\u{13F4}" => 'y',
+            "\u{A4EE}" => 'a', "\u{A4D0}" => 'b', "\u{A4DA}" => 'c',
+            "\u{A4D3}" => 'd', "\u{A4F0}" => 'e', "\u{A4E9}" => 'f',
+            "\u{A4D6}" => 'g', "\u{A4E6}" => 'h', "\u{A4F2}" => 'i',
+            "\u{A4D9}" => 'j', "\u{A4D7}" => 'k', "\u{A4E1}" => 'l',
+            "\u{A4DF}" => 'm', "\u{A4E0}" => 'n', "\u{A4F3}" => 'o',
+            "\u{A4D1}" => 'p', "\u{A4E2}" => 's', "\u{A4D4}" => 't',
+            "\u{A4F4}" => 'u', "\u{A4EA}" => 'w', "\u{A4E7}" => 'x',
+            "\u{A4EC}" => 'y', "\u{A4E4}" => 'z',
+            "\u{16A0}" => 'f', "\u{16A2}" => 'u', "\u{16A8}" => 'a',
+            "\u{16B1}" => 'r', "\u{16B2}" => 'k', "\u{16B7}" => 'g',
+            "\u{16B9}" => 'w', "\u{16BA}" => 'h', "\u{16BE}" => 'n',
+            "\u{16C1}" => 'i', "\u{16C3}" => 'j', "\u{16C8}" => 'p',
+            "\u{16C9}" => 'z', "\u{16CB}" => 's', "\u{16CF}" => 't',
+            "\u{16D2}" => 'b', "\u{16D6}" => 'e', "\u{16D7}" => 'm',
+            "\u{16DA}" => 'l', "\u{16DE}" => 'd', "\u{16DF}" => 'o',
+            // D186 (#167): omoglifo canadese/tifinagh (t\u{1405}do,
+            // t\u{2D53}do) e' lo stesso segnaposto.
+            "\u{1405}" => 'o', "\u{140A}" => 'a',
+            "\u{2D30}" => 'a', "\u{2D31}" => 'b', "\u{2D33}" => 'g',
+            "\u{2D37}" => 'd', "\u{2D3B}" => 'e', "\u{2D3C}" => 'f',
+            "\u{2D3D}" => 'k', "\u{2D40}" => 'h', "\u{2D49}" => 'i',
+            "\u{2D4D}" => 'l', "\u{2D4E}" => 'm', "\u{2D4F}" => 'n',
+            "\u{2D53}" => 'o', "\u{2D54}" => 'r', "\u{2D59}" => 's',
+            "\u{2D5C}" => 't', "\u{2D61}" => 'w', "\u{2D45}" => 'x',
+            "\u{2D62}" => 'y', "\u{2D63}" => 'z',
         ]);
         if (class_exists(\Normalizer::class)) {
             $decomposed = \Normalizer::normalize($normalized, \Normalizer::FORM_KD);
@@ -709,6 +750,37 @@ final class AvailabilityCalculateCommand extends Command
             || preg_match('/\b(?:awaited|expected|requested|proposed|anticipated|intended) registration\b/u', $normalized) === 1
             || preg_match('/\bregistration (?:requested|expected|anticipated|proposed)\b/u', $normalized) === 1
             || preg_match('/(^|\s)s\/(?:n|p)(\s|$)/u', $normalized) === 1
+            // D181 (#167): awaited/expected/requested filing e
+            // approval, n.n./n.i., in arrivo, incoming registration,
+            // in/under preparation, in the pipeline, accordo verbale
+            // e a voce dichiarano la stessa registrazione assente.
+            || preg_match('/\b(?:awaited|expected|requested|proposed|anticipated|intended) (?:filing|approval|confirmation)\b/u', $normalized) === 1
+            || preg_match('/\b(?:filing|approval) (?:expected|requested|awaited)\b/u', $normalized) === 1
+            || preg_match('/(^|\s)(n n|n i)(\s|$)/u', $normalized) === 1
+            || str_contains($normalized, 'in arrivo')
+            || preg_match('/\b(?:incoming registration|registration incoming)\b/u', $normalized) === 1
+            || preg_match('/\b(?:in preparation|under preparation|in the pipeline)\b/u', $normalized) === 1
+            || str_contains($normalized, 'accordo verbale')
+            || str_contains($normalized, 'a voce')
+            // D186 (#167): awaited/expected/requested submission,
+            // record, entry, protocol e reference, inbound
+            // registration, verbal/oral/handshake agreement, accordo
+            // orale, intesa/promessa verbale, off/not on record,
+            // unwritten, in transit, on its way e protocollazione/
+            // registrazione attesa dichiarano la stessa assenza.
+            || preg_match('/\b(?:awaited|expected|requested|proposed|anticipated|intended) (?:submission|record|entry|protocol|reference)\b/u', $normalized) === 1
+            || preg_match('/\b(?:submission|record|entry) (?:expected|requested|awaited)\b/u', $normalized) === 1
+            || preg_match('/\b(?:inbound registration|registration inbound)\b/u', $normalized) === 1
+            || preg_match('/\b(?:verbal|oral|handshake) agreement\b/u', $normalized) === 1
+            || str_contains($normalized, 'accordo orale')
+            || str_contains($normalized, 'intesa verbale')
+            || str_contains($normalized, 'promessa verbale')
+            || str_contains($normalized, 'off the record')
+            || str_contains($normalized, 'not on record')
+            || preg_match('/\bunwritten\b/u', $normalized) === 1
+            || str_contains($normalized, 'in transit')
+            || str_contains($normalized, 'on its way')
+            || preg_match('/\b(?:protocollazione|registrazione) attesa\b/u', $normalized) === 1
             || preg_match('/(^|[^\\p{L}\\p{N}])n\\/a([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
             return true;
         }
@@ -755,7 +827,15 @@ final class AvailabilityCalculateCommand extends Command
             // D115 (#167): anche token unrecorded/unlogged/
             // unsubmitted/unissued/unfiled, pending/provisional/
             // temporary e lorem/ipsum/asdf/qwerty non registrano.
-            if (\in_array($token, ['todo', 'tbd', 'tbc', 'tba', 'wip', 'unknown', 'missing', 'unavailable', 'xxx', 'placeholder', 'test', 'changeme', 'none', 'null', 'na', 'nd', 'unrecorded', 'unlogged', 'unsubmitted', 'unissued', 'unfiled', 'pending', 'provisional', 'temporary', 'lorem', 'ipsum', 'asdf', 'qwerty', 'unapproved', 'unconfirmed', 'unverified', 'unpublished', 'unentered', 'unannounced', 'preregistration', 'prossimamente', 'awaiting', 'soon', 'shortly', 'unvalidated', 'unprocessed', 'unarchived', 'uncompleted', 'unfinished', 'undone', 'unresolved', 'unassigned', 'example', 'fake', 'dummy', 'mock', 'sample', 'absent', 'undocumented', 'unnotified', 'uncommunicated', 'blank', 'empty', 'void', 'queued', 'forthcoming', 'upcoming', 'bozza', 'fittizio', 'fittizia', 'fittizi', 'fittizie', 'unlisted', 'unreported', 'simulato', 'simulata', 'simulati', 'simulazioni', 'inventato', 'inventata', 'ipotetico', 'ipotetica', 'indefinito', 'indefinita', 'indeterminato', 'indeterminata', 'imprecisato', 'imprecisata'], true)
+            if (\in_array($token, ['todo', 'tbd', 'tbc', 'tba', 'wip', 'unknown', 'missing', 'unavailable', 'xxx', 'placeholder', 'test', 'changeme', 'none', 'null', 'na', 'nd', 'unrecorded', 'unlogged', 'unsubmitted', 'unissued', 'unfiled', 'pending', 'provisional', 'temporary', 'lorem', 'ipsum', 'asdf', 'qwerty', 'unapproved', 'unconfirmed', 'unverified', 'unpublished', 'unentered', 'unannounced', 'preregistration', 'prossimamente', 'awaiting', 'soon', 'shortly', 'unvalidated', 'unprocessed', 'unarchived', 'uncompleted', 'unfinished', 'undone', 'unresolved', 'unassigned', 'example', 'fake', 'dummy', 'mock', 'sample', 'absent', 'undocumented', 'unnotified', 'uncommunicated', 'blank', 'empty', 'void', 'queued', 'forthcoming', 'upcoming', 'bozza', 'fittizio', 'fittizia', 'fittizi', 'fittizie', 'unlisted', 'unreported', 'simulato', 'simulata', 'simulati', 'simulazioni', 'inventato', 'inventata', 'ipotetico', 'ipotetica', 'indefinito', 'indefinita', 'indeterminato', 'indeterminata', 'imprecisato', 'imprecisata',
+                // D181 (#167): simulated/invented/hypothetical/
+                // imaginary/fabricated, unofficial/informal e plurali
+                // italiani non registrano niente.
+                'simulated', 'invented', 'hypothetical', 'imaginary', 'fabricated', 'unofficial', 'informal', 'inventati', 'inventate', 'ipotetici', 'ipotetiche', 'indefiniti', 'indefinite', 'indeterminati', 'indeterminate', 'imprecisati', 'imprecisate',
+                // D186 (#167): fictitious/fictional/pretend/sham/
+                // bogus/counterfeit/forged, falsificato/contraffatto/
+                // teorico/presunto e alleged/purported/supposed.
+                'fictitious', 'fictional', 'pretend', 'sham', 'bogus', 'counterfeit', 'forged', 'falsificato', 'falsificata', 'falsificati', 'falsificate', 'contraffatto', 'contraffatta', 'contraffatti', 'contraffatte', 'teorico', 'teorica', 'teorici', 'teoriche', 'presunto', 'presunta', 'presunti', 'presunte', 'alleged', 'purported', 'supposed'], true)
                 || preg_match('/^x{2,}$/', $token) === 1) {
                 return true;
             }

@@ -97,6 +97,13 @@ use function Safe\preg_match;
  * `/nonprod`, `/canary`, `/pilota`, `/nightly`, `/snapshot`) e
  * plurali italiani (`/collaudi`, `/anteprime`, `/sviluppi`)
  * passavano come percorso locale. Staging reale resta 0%.
+ *
+ * D183 (#75): nono strato: segnaposto incollato a data
+ * (`/testdata`, `/mockdata`), `loremipsum`, `foo`/`foobar`,
+ * `nonproduction`, `pre-release`, `releasecandidate`, `rc`,
+ * `notready`, `launching-soon`, `under-maintenance`,
+ * `in-allestimento` e `prossimamente` passavano come percorso
+ * locale. Staging reale resta 0%.
  */
 class GetContinuityDecisionProblemsAction
 {
@@ -181,10 +188,25 @@ class GetContinuityDecisionProblemsAction
             $problems[] = 'Finestra di manutenzione nell ora inesistente o ripetuta del cambio ora nel fuso deciso: quel giorno la manutenzione salta o parte due volte.';
         }
 
+        // D184 (#73): cadenze restore disallineate. Backup ogni 30
+        // giorni e prova staging ogni 90 erano ognuna nei tetti,
+        // insieme dichiarano una prova che lo staging non fa in
+        // tempo a eseguire: la prova non puo' essere piu' rada
+        // della cadenza backup dichiarata.
+        $stagingSection = $this->section($decisions, 'staging');
+        $restoreEvery = $this->int($backupSection, 'restore_test_every_days');
+        $rehearsalEvery = $this->int($stagingSection, 'restore_rehearsal_days');
+        if ($restoreEvery !== null && $rehearsalEvery !== null
+            && $restoreEvery >= 1 && $restoreEvery <= 90
+            && $rehearsalEvery >= 1 && $rehearsalEvery <= 90
+            && $rehearsalEvery > $restoreEvery) {
+            $problems[] = 'Restore backup piu frequente della prova in staging: la cadenza dichiarata non e eseguibile dallo staging.';
+        }
+
         return [
             ...$problems,
             ...$this->backupProblems($backupSection),
-            ...$this->stagingProblems($this->section($decisions, 'staging')),
+            ...$this->stagingProblems($stagingSection),
             ...$this->monitorProblems($this->section($decisions, 'monitor')),
             ...$this->disasterRecoveryProblems($drSection),
         ];
@@ -347,8 +369,11 @@ class GetContinuityDecisionProblemsAction
         // mezzogiorno passava come quella notturna decisa, con
         // clean e run in giornata lavorativa. Anche il totale sta
         // entro 240 minuti e le finestre fuori dalle 06:00-20:00.
+        // D184 (#73): bordi inclusi erano diurni travestiti da
+        // notte (monitor 06:00, clean 20:00): fuori vuol dire
+        // strettamente prima delle 06:00 o dopo le 20:00.
         $night = static fn (?int $minute): bool => $minute !== null
-            && ($minute >= 1200 || $minute <= 360);
+            && ($minute > 1200 || $minute < 360);
         if ($clean === null || $run === null || $monitor === null
             || $run - $clean < 30 || $monitor - $run < 30
             || $run - $clean > 240 || $monitor - $run > 240
@@ -605,7 +630,7 @@ class GetContinuityDecisionProblemsAction
                 // `/sperimentale`, `/trial`) dichiarano lo stesso
                 // segnaposto. `/devops`, `/alphabetic`, `/betania`
                 // restano percorsi veri: il confine di segmento resta.
-                || preg_match('/(?:^|[\/_-])(?:examples?\d*|samples?\d*|dumm(?:y|ies)\d*|tbd\d*|xxx+|tests?\d*|staging\d*|mocks?\d*|fakes?\d*|demos?\d*|wips?\d*|fixmes?\d*|pendings?\d*|temps?\d*|tmp\d*|lorem\d*|bozz[ae]\d*|prov[ae]\d*|segnapost[oi]\d*|esemp(?:io|i)\d*|da[-_]definire\d*|dadefinire\d*|drafts?\d*|stubs?\d*|skeletons?\d*|coming[-_]soon|under[-_]construction|sandbox(?:es)?\d*|playgrounds?\d*|fint[oaie]\d*|provvisor(?:io|ia|ie|i)\d*|temporane[oaie]\d*|simulat[oaie]\d*|in[-_]costruzione|lavori[-_]in[-_]corso|pre-?prod(?:uction)?\d*|collaudo\d*|sviluppo\d*|dev(?:elop(?:ment)?)?\d*|qa\d*|uat\d*|beta\d*|alpha\d*|prototip[oi]\d*|prototypes?\d*|mockups?\d*|anteprima\d*|previews?\d*|sperimental[ei]\d*|experimental\d*|trials?\d*|to[-_]do|fix[-_]me|change[-_]me|place[-_]holder|work[-_]in[-_]progress|in[-_]progress|in[-_]corso|da[-_](?:fare|completare|verificare|aggiornare|decidere|inserire|compilare)|non[-_]definit[oaie]|comingsoon|underconstruction|incostruzione|lavoriincorso|testing|mocking|testbed|stage|stg|non-?prod|canary|pilota|pilot|nightly|snapshot|release[-_]candidate|collaudi|anteprime|sviluppi|betas|alphas)(?:[\/_-]|$)/', $endpointForm) === 1
+                || preg_match('/(?:^|[\/_-])(?:examples?\d*|samples?\d*|dumm(?:y|ies)\d*|tbd\d*|xxx+|tests?\d*|staging\d*|mocks?\d*|fakes?\d*|demos?\d*|wips?\d*|fixmes?\d*|pendings?\d*|temps?\d*|tmp\d*|lorem\d*|bozz[ae]\d*|prov[ae]\d*|segnapost[oi]\d*|esemp(?:io|i)\d*|da[-_]definire\d*|dadefinire\d*|drafts?\d*|stubs?\d*|skeletons?\d*|coming[-_]soon|under[-_]construction|sandbox(?:es)?\d*|playgrounds?\d*|fint[oaie]\d*|provvisor(?:io|ia|ie|i)\d*|temporane[oaie]\d*|simulat[oaie]\d*|in[-_]costruzione|lavori[-_]in[-_]corso|pre-?prod(?:uction)?\d*|collaudo\d*|sviluppo\d*|dev(?:elop(?:ment)?)?\d*|qa\d*|uat\d*|beta\d*|alpha\d*|prototip[oi]\d*|prototypes?\d*|mockups?\d*|anteprima\d*|previews?\d*|sperimental[ei]\d*|experimental\d*|trials?\d*|to[-_]do|fix[-_]me|change[-_]me|place[-_]holder|work[-_]in[-_]progress|in[-_]progress|in[-_]corso|da[-_](?:fare|completare|verificare|aggiornare|decidere|inserire|compilare)|non[-_]definit[oaie]|comingsoon|underconstruction|incostruzione|lavoriincorso|testing|mocking|testbed|stage|stg|non-?prod|canary|pilota|pilot|nightly|snapshot|release[-_]candidate|collaudi|anteprime|sviluppi|betas|alphas|(?:test|mock|fake|demo|sample|dummy|seed|fixture|stub|draft)data|loremipsum|foo|foobar|asdf|qwerty|non-?production|pre-?release|releasecandidate|rc\d*|not[-_]?ready|(?:launching|opening|arriving)[-_]soon|under[-_]maintenance|in[-_](?:allestimento|preparazione|definizione)|prossimamente|presto[-_]disponibile)(?:[\/_-]|$)/', $endpointForm) === 1
                 // D113 (#75): segnaposto incollato alla parola salute, in
                 // testa o in coda (`/mockhealth`, `/healthtest`): senza
                 // separatore il segmento non lo tradiva. `/latest` e
@@ -621,8 +646,11 @@ class GetContinuityDecisionProblemsAction
                 // collaudi/anteprime/sviluppi: stesso segnaposto.
                 // `/progress`, `/corso`, `/stagecoach`, `/canarybird`
                 // restano percorsi veri: il confine di segmento resta.
-                || preg_match('/(?:healthz?|ping|status|ready)\d*(?:todo|mock|fake|demo|test|temp|pending|wip|fixme|dummy|sample|example|staging|lorem|tbd|tmp|bozza|prova|segnaposto|esempio|draft|stub|skeleton|sandbox|playground|finto|finta|provvisorio|temporaneo|simulato|preprod|collaudo|beta|alpha|dev|mockup|anteprima|preview|prototipo|sviluppo|trial|testing|stage|canary|pilota|nightly|snapshot|testbed|comingsoon)/', $endpointForm) === 1
-                || preg_match('/(?:todo|mock|fake|demo|test|temp|pending|wip|fixme|dummy|sample|example|staging|lorem|tbd|tmp|bozza|prova|segnaposto|esempio|draft|stub|skeleton|sandbox|playground|finto|finta|provvisorio|temporaneo|simulato|preprod|collaudo|beta|alpha|dev|mockup|anteprima|preview|prototipo|sviluppo|trial|testing|stage|canary|pilota|nightly|snapshot|testbed|comingsoon)\d*(?:healthz?|ping|status|ready)/', $endpointForm) === 1;
+                // D183 (#75): incollato a data (`/testdata`),
+                // `loremipsum`, `foo`, `nonproduction`, `rc`,
+                // `notready` e frasi di attesa: stesso segnaposto.
+                || preg_match('/(?:healthz?|ping|status|ready)\d*(?:todo|mock|fake|demo|test|temp|pending|wip|fixme|dummy|sample|example|staging|lorem|tbd|tmp|bozza|prova|segnaposto|esempio|draft|stub|skeleton|sandbox|playground|finto|finta|provvisorio|temporaneo|simulato|preprod|collaudo|beta|alpha|dev|mockup|anteprima|preview|prototipo|sviluppo|trial|testing|stage|canary|pilota|nightly|snapshot|testbed|comingsoon|nonproduction|notready|loremipsum|testdata|mockdata|prerelease|releasecandidate)/', $endpointForm) === 1
+                || preg_match('/(?:todo|mock|fake|demo|test|temp|pending|wip|fixme|dummy|sample|example|staging|lorem|tbd|tmp|bozza|prova|segnaposto|esempio|draft|stub|skeleton|sandbox|playground|finto|finta|provvisorio|temporaneo|simulato|preprod|collaudo|beta|alpha|dev|mockup|anteprima|preview|prototipo|sviluppo|trial|testing|stage|canary|pilota|nightly|snapshot|testbed|comingsoon|nonproduction|notready|loremipsum|testdata|mockdata|prerelease|releasecandidate)\d*(?:healthz?|ping|status|ready)/', $endpointForm) === 1;
         }
         if (! is_string($endpoint) || preg_match('/\A\/[a-z0-9][a-z0-9\/_-]*\z/', $endpoint) !== 1
             || str_contains($endpoint, '//')

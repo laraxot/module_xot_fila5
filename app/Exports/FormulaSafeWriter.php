@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Exports;
 
+use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Excel;
 use Maatwebsite\Excel\Files\TemporaryFile;
 use Maatwebsite\Excel\Writer;
@@ -46,7 +47,10 @@ class FormulaSafeWriter extends Writer
      * (il modulo dichiara `^3.1 || ^4.0`); tipizzato, con la 3.1 ogni download
      * Excel moriva con un fatal di dichiarazione.
      *
-     * @param  object  $export
+     * Il tipo vive nel docblock: e' il contratto della 4 installata (`Writer::write(Export ...)`). Un
+     * docblock non carica classi, quindi a runtime con la 3.1 il parametro resta senza tipo come prima.
+     *
+     * @param  Export  $export
      */
     #[\Override]
     public function write($export, TemporaryFile $temporaryFile, string $writerType): TemporaryFile

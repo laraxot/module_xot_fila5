@@ -532,16 +532,24 @@ final class BackupConfigurationCheck extends Check
      */
     private function diskProblems(): array
     {
-        $disks = $this->strings(config('backup.backup.destination.disks'));
+        $rawDisks = config('backup.backup.destination.disks');
+        $disks = $this->strings($rawDisks);
         if ($disks === []) {
             return ['nessuna destinazione per il backup (backup.destination.disks vuota)'];
         }
 
         $problems = [];
+        // D185: una destinazione non stringa o vuota nella lista
+        // non si ignora in silenzio: la lista dichiarata non e'
+        // quella verificata.
+        if (\is_array($rawDisks) && \count($rawDisks) !== \count($disks)) {
+            $problems[] = 'destinazioni del backup non valide (backup.destination.disks): ogni destinazione deve essere il nome di un disco';
+        }
         if (\count($disks) !== \count(array_unique($disks))) {
             $problems[] = 'destinazioni del backup duplicate (backup.destination.disks): la stessa copia due volte non e\' una seconda copia';
         }
         $buckets = [];
+        $localRoots = [];
         foreach ($disks as $disk) {
             $config = config("filesystems.disks.{$disk}");
             if (! \is_array($config) || ! \is_string($config['driver'] ?? null)) {
@@ -601,6 +609,22 @@ final class BackupConfigurationCheck extends Check
                 }
                 if (($config['throw'] ?? null) !== true) {
                     $problems[] = "il disco «{$disk}» non ha throw=true: gli errori di scrittura vengono ingoiati e il backup sembra riuscito";
+                }
+                // D189: come lo stesso bucket (D185), due dischi
+                // locali sulla stessa root o con root annidata
+                // sono una copia sola, anche in altra grafia
+                // (slash finale, ./, risalita): la root
+                // normalizzata e' l'identita' della destinazione.
+                if ($rootPath !== '' && str_starts_with($rootPath, '/')) {
+                    $normalizedRoot = $this->normalizePath($rootPath);
+                    foreach ($localRoots as $seenRoot) {
+                        if ($this->isPathWithin($normalizedRoot, $seenRoot)
+                            || $this->isPathWithin($seenRoot, $normalizedRoot)) {
+                            $problems[] = 'due destinazioni del backup puntano alla stessa root locale: una copia sola, non due';
+                            break;
+                        }
+                    }
+                    $localRoots[] = $normalizedRoot;
                 }
                 // D105 (#169): visibility private con permissions
                 // private leggibili da gruppo/altri (0644/0755) e'
@@ -716,10 +740,12 @@ final class BackupConfigurationCheck extends Check
                 $problems[] = "il disco «{$disk}» dichiara un url (url deve essere assente): l'archivio non deve essere raggiungibile dal web";
             }
             if ($this->present($config['bucket'] ?? null)) {
-                // Il nome del bucket e' unico: dichiarare un'altra regione
-                // sullo stesso endpoint non crea una seconda copia.
-                $bucketIdentity = mb_strtolower(trim(\is_string($config['endpoint'] ?? null) ? $config['endpoint'] : '')).'|'
-                    .mb_strtolower(trim(\is_string($config['bucket']) ? $config['bucket'] : ''));
+                // Il nome del bucket e' unico: dichiarare un'altra
+                // regione non crea una seconda copia, e nemmeno
+                // scrivere l'endpoint in altra grafia (D185:
+                // assente contro esplicito AWS, slash finale,
+                // virtual-host): stesso bucket, una copia sola.
+                $bucketIdentity = rtrim(mb_strtolower(trim(\is_string($config['bucket']) ? $config['bucket'] : '')), '.');
                 if (\in_array($bucketIdentity, $buckets, true)) {
                     $problems[] = 'due destinazioni del backup puntano allo stesso bucket: una copia sola, non due';
                 }
@@ -1330,7 +1356,35 @@ final class BackupConfigurationCheck extends Check
         if (! \is_string($value)) {
             return false;
         }
-        $normalized = mb_strtolower(trim($value));
+        // D180: la stessa grafia equivalente degli scope (#200):
+        // fullwidth si piega (NFKC), zero-width e segni combinanti
+        // si tolgono, omoglifi cirillici/greci sono quelle lettere.
+        // `backup-test` scritto in qualunque modo e' un segnaposto.
+        $normalized = trim($value);
+        if (class_exists(\Normalizer::class)) {
+            $unicode = \Normalizer::normalize($normalized, \Normalizer::FORM_KC);
+            $normalized = \is_string($unicode) ? $unicode : $normalized;
+        }
+        $normalized = strtr($normalized, [
+            "\u{0430}" => 'a', "\u{0435}" => 'e', "\u{043E}" => 'o',
+            "\u{0440}" => 'p', "\u{0441}" => 'c', "\u{0445}" => 'x',
+            "\u{0443}" => 'y', "\u{0456}" => 'i', "\u{0458}" => 'j',
+            "\u{0455}" => 's', "\u{04BB}" => 'h',
+            "\u{0410}" => 'A', "\u{0412}" => 'B', "\u{0415}" => 'E',
+            "\u{041A}" => 'K', "\u{041C}" => 'M', "\u{041D}" => 'H',
+            "\u{041E}" => 'O', "\u{0420}" => 'P', "\u{0421}" => 'C',
+            "\u{0422}" => 'T', "\u{0425}" => 'X',
+            "\u{03B1}" => 'a', "\u{03B5}" => 'e', "\u{03BF}" => 'o',
+            "\u{03C1}" => 'p', "\u{03C4}" => 't', "\u{03C5}" => 'u',
+            "\u{03C7}" => 'x', "\u{03BA}" => 'k', "\u{03BD}" => 'v',
+            "\u{03B9}" => 'i',
+        ]);
+        if (class_exists(\Normalizer::class)) {
+            $decomposed = \Normalizer::normalize($normalized, \Normalizer::FORM_KD);
+            $normalized = \is_string($decomposed) ? $decomposed : $normalized;
+        }
+        $normalized = preg_replace('/[\p{Cf}\p{Mn}\p{Me}\p{Mc}]+/u', '', $normalized) ?? $normalized;
+        $normalized = mb_strtolower(trim($normalized));
 
         return preg_match('/\A__[a-z0-9_]+__\z/', $normalized) === 1
             // D118: segnaposto sinonimi come nel multicanale
@@ -1339,16 +1393,16 @@ final class BackupConfigurationCheck extends Check
             // sandbox/preview/preprod), separatore punto (i bucket
             // S3 lo ammettono: backup.test) e cifra attaccata al
             // token (backup-test01, test01-backup).
-            || preg_match('/\A(demo|fake|sample|mock|dummy|tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|qa|uat|dev)\d*([-_.]|\z)/', $normalized) === 1
+            || preg_match('/\A(demo|fake|sample|mock|dummy|tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|prova|qa|uat|dev)\d*([-_.]|\z)/', $normalized) === 1
             // D134: token test anche in mezzo o in coda
             // (backup-test, backup-test-01), non solo in testa.
             // D166: anche bozza/draft/beta/qa/uat/dev e il
             // plurale tests/testing (backup-tests passava), e la
             // forma attaccata senza separatore (backuptest,
             // testbackup-01).
-            || preg_match('/[-_.](demo|fake|sample|mock|dummy|tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|qa|uat|dev)\d*([-_.]|\z)/', $normalized) === 1
-            || preg_match('/\A(backup|bucket)(tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta)\d*([-_.]|\z)/', $normalized) === 1
-            || preg_match('/\A(tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta)(backup|bucket)\d*([-_.]|\z)/', $normalized) === 1
+            || preg_match('/[-_.](demo|fake|sample|mock|dummy|tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|prova|qa|uat|dev)\d*([-_.]|\z)/', $normalized) === 1
+            || preg_match('/\A(backup|bucket)(tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|prova)\d*([-_.]|\z)/', $normalized) === 1
+            || preg_match('/\A(tests?|testing|staging|collaudo|sandbox|preview|preprod|bozza|draft|beta|prova)(backup|bucket)\d*([-_.]|\z)/', $normalized) === 1
             || \in_array($normalized, ['changeme', 'change-me', 'placeholder', 'xxx', '*', 'todo', 'tbd', 'n/a', 'null', 'none', 'undefined'], true)
             || str_contains($normalized, 'placeholder')
             || str_contains($normalized, 'example')
