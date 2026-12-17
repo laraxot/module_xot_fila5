@@ -53,7 +53,7 @@ Prompt non prioritari ancora citano `docs/stories/` come path primario: `10-arch
 
 ## Spot-check docs moduli
 
-Vedi [0224-docs-md-filename-date-debt.story.md](./0252-docs-md-filename-date-debt.story.md). Nessuna rinomina di massa in questa wave.
+Vedi [0252-docs-md-filename-date-debt.story.md](./0252-docs-md-filename-date-debt.story.md). Nessuna rinomina di massa in questa wave.
 
 ## Lane C (ereditata dalla wave 2026-11-16)
 

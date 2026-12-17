@@ -69,7 +69,8 @@ test('un archivio con il dump della connessione e\' ripristinabile', function ()
         ->and($data->databaseDumps)->toHaveKey('db-dumps/mysql-database.sql.gz')
         ->and($data->fileCount)->toBe(1)
         ->and($data->encrypted)->toBeFalse()
-        ->and($data->dumpFor('mysql'))->toBe('db-dumps/mysql-database.sql.gz');
+        ->and($data->dumpForDatabase('database'))->toBe('db-dumps/mysql-database.sql.gz')
+        ->and($data->dumpForDatabase('mysql'))->toBeNull();
 });
 
 test('un dump in chiaro va bene quanto uno compresso', function (): void {
@@ -80,7 +81,7 @@ test('un dump in chiaro va bene quanto uno compresso', function (): void {
     $data = app(InspectBackupArchiveAction::class)->execute($path);
 
     expect($data->isRestorable())->toBeTrue()
-        ->and($data->dumpFor('limesurvey'))->toBe('db-dumps/limesurvey-database.sql');
+        ->and($data->dumpForDatabase('database'))->toBe('db-dumps/limesurvey-database.sql');
 });
 
 test('un archivio senza dump non ripristina niente', function (): void {
@@ -128,16 +129,46 @@ test('un archivio che non c\'e\' non diventa un ripristino', function (): void {
         ->and(implode(' ', $data->problems))->toContain('non trovato');
 });
 
-test('due dump che nominano la stessa connessione non si scelgono da soli', function (): void {
+test('due dump dello stesso database non si scelgono da soli', function (): void {
     $dump = (string) gzencode('-- MySQL dump');
     $path = makeArchive('ambiguo.zip', [
-        'db-dumps/user-database.sql.gz' => $dump,
-        'db-dumps/limesurvey_user-database.sql.gz' => $dump,
+        'db-dumps/mysql-user.sql.gz' => $dump,
+        'db-dumps/mysql-limesurvey_user.sql.gz' => $dump,
     ]);
 
     $data = app(InspectBackupArchiveAction::class)->execute($path);
 
     expect($data->isRestorable())->toBeTrue()
-        ->and($data->dumpFor('user'))->toBeNull()
-        ->and($data->dumpFor('limesurvey_user'))->toBe('db-dumps/limesurvey_user-database.sql.gz');
+        ->and($data->dumpForDatabase('user'))->toBe('db-dumps/mysql-user.sql.gz')
+        ->and($data->dumpForDatabase('limesurvey_user'))->toBe('db-dumps/mysql-limesurvey_user.sql.gz');
+});
+
+test('la scelta implicita del dump e per database esatto, non per sottostringa della connessione (terzo giro #169)', function (): void {
+    $dump = (string) gzencode('-- MySQL dump\nCREATE TABLE t (id int);');
+    $path = makeArchive('tre-db.zip', [
+        'db-dumps/mysql-quaeris_data.sql.gz' => $dump,
+        'db-dumps/mysql-quaeris_user.sql.gz' => $dump,
+        'db-dumps/mysql-quaeris_limesurvey.sql.gz' => $dump,
+    ]);
+
+    $data = app(InspectBackupArchiveAction::class)->execute($path);
+
+    expect($data->isRestorable())->toBeTrue()
+        ->and($data->dumpForDatabase('quaeris_data'))->toBe('db-dumps/mysql-quaeris_data.sql.gz')
+        ->and($data->dumpForDatabase('mysql'))->toBeNull()
+        ->and($data->dumpForDatabase('user'))->toBeNull()
+        ->and($data->dumpForDatabase('data'))->toBeNull();
+});
+
+test('due dump dello stesso database rendono l archivio ambiguo (terzo giro #169)', function (): void {
+    $dump = (string) gzencode('-- MySQL dump\nCREATE TABLE t (id int);');
+    $path = makeArchive('ambiguo-db.zip', [
+        'db-dumps/mysql-quaeris_data.sql.gz' => $dump,
+        'db-dumps/mariadb-quaeris_data.sql.gz' => $dump,
+    ]);
+
+    $data = app(InspectBackupArchiveAction::class)->execute($path);
+
+    expect($data->isRestorable())->toBeFalse()
+        ->and(implode(' ', $data->problems))->toContain('ambig');
 });

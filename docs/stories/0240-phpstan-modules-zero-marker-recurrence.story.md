@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 document_type: story
 updated: 2026-12-16
 title: "PHPStan Modules bloccato da 175 file PHP con marker di merge reintrodotti in worktree"
@@ -7,9 +8,9 @@ date: 2026-12-14
 module: Xot
 epic: quality-gates
 related:
-  - ./0180-phpstan-modules-zero-mergefile-markers.story.md
-  - ./0238-merge-markers-xot-cms-recovery.story.md
-  - ../../adr/0015-mixed-solo-come-ultima-spiaggia.md
+  - 0207-phpstan-modules-zero-mergefile-markers.story.md
+  - 0203-merge-markers-xot-cms-recovery.story.md
+  - ../adr/0015-mixed-solo-come-ultima-spiaggia.md
 qmd: "bmad story phpstan modules zero merge markers recurrence HEAD laraxot/dev swarm 2026-12-14"
 ---
 

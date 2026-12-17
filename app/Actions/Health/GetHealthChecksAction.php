@@ -66,6 +66,9 @@ class GetHealthChecksAction
             // sul backup: Spatie Health rifiuta due check con lo stesso nome, e registrarlo in
             // entrambi i posti faceva fallire il boot dell'applicazione.
             // Checks\PingCheck::new()->url('https://google.com')->name('Google'),
+            // Configurazione di produzione che altrimenti non ha sintomo; fuori produzione rispondono `ok`.
+            HealthAlertConfigurationCheck::new(),   // avvisi a un indirizzo vero (module_quaeris_fila5#167)
+            SessionCookieConfigurationCheck::new(), // cookie di sessione Secure e HttpOnly (module_quaeris_fila5#76)
         ];
         $checks = [...$checks, ...$this->redisChecks(), ...$this->flareChecks(), ...$this->continuityChecks()];
 
@@ -78,6 +81,9 @@ class GetHealthChecksAction
         if (class_exists(SmtpCheck::class)) {
             $checks[] = SmtpCheck::new();
         }
+        // Il controllo backup sta solo in continuityChecks() (orario):
+        // D34 (#73) qui era registrato una seconda volta e Spatie Health
+        // rifiuta i nomi duplicati, facendo morire il boot dell'app.
 
         // CpuLoadCheck, SecurityAdvisoriesCheck, and SmtpCheck are optional packages;
         // filter to only actual Check instances so the array type is guaranteed.

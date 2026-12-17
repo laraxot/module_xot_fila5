@@ -10,5 +10,3 @@ agentdb.rvf
 # Le regole archive/consolidated restano per il resto di docs/. Ultima regola vince: queste stanno dopo `consolidated`.
 !stories/**/archive/
 !stories/**/consolidated/
-!bmad/stories/**/archive/
-!bmad/stories/**/consolidated/

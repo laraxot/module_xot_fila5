@@ -53,6 +53,15 @@ class SecurityHeadersMiddleware
         $response->headers->set('Permissions-Policy', self::permissionsPolicy());
         $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
         $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
+
+        // Risposte API autenticate (aggregati/avanzamento di un gestore,
+        // #159/#76 sesto giro): mai in cache, ne' condivisa ne' del
+        // browser. Il default `no-cache, private` lascia la copia su
+        // disco del client e la rivalida; `no-store` la vieta. Solo
+        // `api/*`: pagine e pannelli non cambiano comportamento.
+        if ($request->is('api/*')) {
+            $response->headers->set('Cache-Control', 'no-store, private');
+        }
     }
 
     public static function contentSecurityPolicy(bool $secure = false): string

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-15
 document_type: story
 updated: 2026-12-16
 title: "/health non resta a 503 per controlli di servizi che l'applicazione non usa; battito della coda schedulato; storia potata"
@@ -6,11 +7,11 @@ status: review
 date: 2026-12-15
 module: Xot
 related:
-  - ../../issue-167-uptime-runbook-and-provider-request.md
-  - ../../stories/issue-167-health-history-and-uptime-evidence.story.md
-  - ../../../app/Actions/Health/GetHealthChecksAction.php
-  - ../../../tests/Unit/Health/GetHealthChecksActionTest.php
-  - ../../../tests/Unit/Deploy/HealthChecksScheduleTest.php
+  - ../issue-167-uptime-runbook-and-provider-request.md
+  - issue-167-health-history-and-uptime-evidence.story.md
+  - ../../app/Actions/Health/GetHealthChecksAction.php
+  - ../../tests/Unit/Health/GetHealthChecksActionTest.php
+  - ../../tests/Unit/Deploy/HealthChecksScheduleTest.php
 qmd: "health 503 horizon redis flare queuecheck heartbeat model:prune keep_history_for_days REQ-29 disponibilita 99,5 issue 167"
 ---
 

@@ -29,7 +29,7 @@ pubblica usata dagli altri moduli.
 **Rinomine (`git mv`, data in `created:`)**: `wiki/redundancy-audit.md`,
 `wiki/troubleshooting/phpstan-modules-fix.md`, `wiki/troubleshooting/git-merge-conflict-inventory.md`,
 `filament/hasxtable-visibility-fix.md`, `filament/xotbaseresource-violations-fixes.md` (era «january-2026»),
-`quality-analysis/phpstan-modules-snapshot.md`, `bmad/stories/0206-module-bmad-audit-baseline.story.md`
+`quality-analysis/phpstan-modules-snapshot.md`, `stories/0234-module-bmad-audit-baseline.story.md`
 e 11 storie `bmad/stories/*-.story.md` (trattino finale residuo di una bonifica precedente) → `*.story.md`.
 
 **Duplicati rimossi** (contenuto già presente nel file canonico, differenze solo di frontmatter):

@@ -8,11 +8,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Safe\Exceptions\JsonException;
+use Safe\Exceptions\UrlException;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
-use function Safe\json_encode;
+use function Safe\mb_convert_encoding;
+use function Safe\parse_url;
 use function Safe\preg_match;
+use function Safe\preg_replace;
 
 /**
  * Middleware di sicurezza avanzato.
@@ -33,6 +37,10 @@ class SecurityMiddleware
         'auth/login' => 10,
         'auth/register' => 5,
         'password/reset' => 5,
+        // Rotte Volt reali (dodicesimo giro #76): senza bucket stretto
+        // gli invii a forgot/reset-password cadevano nel limite generico.
+        'forgot-password' => 5,
+        'reset-password' => 5,
     ];
 
     /**
@@ -89,7 +97,7 @@ class SecurityMiddleware
         if (RateLimiter::tooManyAttempts($key, $limit)) {
             Log::warning('Rate limit exceeded for IP', [
                 'ip' => $ip,
-                'endpoint' => $endpoint,
+                'endpoint' => self::safePath($endpoint),
                 'bucket' => $bucket,
                 'limit' => $limit,
             ]);
@@ -106,8 +114,23 @@ class SecurityMiddleware
     private function getRateLimitBucket(string $endpoint, bool $safeMethod): array
     {
         if (! $safeMethod) {
+            // Forma canonica del percorso (dodicesimo giro #76):
+            // `AUTH/LOGIN`, `auth//login` e `auth/./login` sono lo
+            // stesso invio sensibile e aggiravano il bucket stretto.
+            // D75 (#76): forma canonica anche per backslash/slash
+            // codificati, doppia codifica, slash fullwidth e
+            // zero-width interni: stesso invio sensibile, stesso bucket.
+            $normalized = strtolower(self::canonicalPathText($endpoint));
+            $normalized = preg_replace('#/+#', '/', $normalized) ?? $normalized;
+            $normalized = preg_replace('#(?:^|/)\./#', '/', $normalized) ?? $normalized;
+            // D89 (#76): separatore equivalente fra le parti sensibili
+            // (`auth-login`, `auth_login`, `auth.login`) e' lo stesso
+            // invio: confronto anche sulla forma compatta senza
+            // punteggiatura, come gia' per i marcatori di redazione.
+            $compact = preg_replace('/[^a-z0-9]+/', '', $normalized) ?? $normalized;
             foreach (self::STRICT_LIMITS as $pattern => $limit) {
-                if (str_contains($endpoint, $pattern)) {
+                $compactPattern = preg_replace('/[^a-z0-9]+/', '', $pattern) ?? $pattern;
+                if (str_contains($normalized, $pattern) || str_contains($compact, $compactPattern)) {
                     return [$pattern, $limit];
                 }
             }
@@ -130,18 +153,25 @@ class SecurityMiddleware
      */
     private function logSecurityEvents(Request $request, Response $response): void
     {
+        // Mai session_id ne' URL completa nel log (quinto giro #76): chi
+        // legge o esporta i log otterrebbe una sessione viva e i token
+        // che viaggiano in query o nel percorso (reset password, link
+        // firmati). Restano percorso ripulito, metodo, stato e IP.
         $securityData = [
             'ip' => $request->ip(),
-            'user_agent' => $request->userAgent(),
+            'user_agent' => self::safeUserAgent($request->userAgent()),
             'method' => $request->method(),
-            'url' => $request->fullUrl(),
+            'url' => self::safePath($request->path()),
+            'route' => $request->route()?->getName(),
             'status_code' => $response->getStatusCode(),
             'timestamp' => now(),
             'user_id' => auth()->id(),
-            'session_id' => session()->getId(),
-            'referer' => $request->header('referer'),
-            'x_forwarded_for' => $request->header('x-forwarded-for'),
-            'x_real_ip' => $request->header('x-real-ip'),
+            'referer_host' => self::refererHost($request->header('referer')),
+            // Settimo giro #76: header grezzi nel log sono forgiabili da
+            // chiunque (attribuzione falsa, righe finte): restano solo
+            // valori che sono davvero indirizzi IP.
+            'x_forwarded_for' => self::safeIpList($request->header('x-forwarded-for')),
+            'x_real_ip' => self::safeIpList($request->header('x-real-ip')),
         ];
 
         // Log solo eventi sospetti
@@ -180,8 +210,15 @@ class SecurityMiddleware
         $url = $request->fullUrl();
         $input = $request->all();
 
+        // Settimo giro #76: Safe\json_encode su UTF-8 invalido lanciava
+        // dopo la risposta e la trasformava in 500. Qui serve solo
+        // cercare pattern: i byte invalidi si sostituiscono.
+        try {
+            $jsonInput = \Safe\json_encode($input, JSON_INVALID_UTF8_SUBSTITUTE);
+        } catch (JsonException) {
+            $jsonInput = '';
+        }
         foreach ($suspiciousPatterns as $pattern) {
-            $jsonInput = json_encode($input);
             if (preg_match($pattern, $url) || preg_match($pattern, $jsonInput)) {
                 return true;
             }
@@ -235,7 +272,9 @@ class SecurityMiddleware
         // Controlla lunghezza eccessiva
         if (strlen($value) > 10000) {
             Log::warning('Suspicious input length', [
-                'key' => $key,
+                // D89 (#76): la chiave e' input attaccante, nel log va
+                // ripulita come lo User-Agent (a-capo/invisibili/tetto).
+                'key' => self::safeUserAgent($key),
                 'length' => strlen($value),
             ]);
             abort(400, 'Input too long');
@@ -251,7 +290,7 @@ class SecurityMiddleware
 
         if ($suspiciousCount > 10) {
             Log::warning('Suspicious input characters', [
-                'key' => $key,
+                'key' => self::safeUserAgent($key),
                 'suspicious_count' => $suspiciousCount,
             ]);
         }
@@ -280,6 +319,17 @@ class SecurityMiddleware
                 'size' => count($value),
             ]);
             abort(400, 'Array too large');
+        }
+
+        // Settimo giro #76: il tetto di lunghezza valeva solo per le
+        // stringhe di primo livello; annidata in un array una stringa
+        // enorme passava. La discesa e' limitata dalla profondita' sopra.
+        foreach ($value as $nestedKey => $nested) {
+            if (is_string($nested)) {
+                $this->validateStringInput($key.'.'.$nestedKey, $nested);
+            } elseif (is_array($nested)) {
+                $this->validateArrayInput($key.'.'.$nestedKey, $nested);
+            }
         }
     }
 
@@ -317,7 +367,7 @@ class SecurityMiddleware
                 Log::warning('CSRF token mismatch', [
                     'ip' => $request->ip(),
                     'method' => $request->method(),
-                    'url' => $request->fullUrl(),
+                    'url' => self::safePath($request->path()),
                     'user_id' => auth()->id(),
                 ]);
 
@@ -330,15 +380,257 @@ class SecurityMiddleware
             $referer = $request->header('referer');
             $host = $request->getHost();
 
-            if ($referer && ! str_starts_with($referer, $request->getSchemeAndHttpHost())) {
+            // Confronto esatto su scheme/host/porta, non sul prefisso:
+            // `https://host.evil.example/` e `https://host@evil.example/`
+            // iniziavano come `https://host` e passavano (#76). Referer
+            // assente resta ammesso: la protezione vera e' il token CSRF.
+            if ($referer && ! $this->refererIsSameOrigin($request, $referer)) {
                 Log::warning('Suspicious referer', [
                     'ip' => $request->ip(),
-                    'referer' => $referer,
+                    'referer_host' => self::refererHost($referer),
                     'host' => $host,
                 ]);
 
                 abort(403, 'Invalid referer');
             }
         }
+    }
+
+    /**
+     * Percorso senza query e senza segmenti-segreto: il segmento dopo
+     * reset/token/verify e qualunque segmento lungo da token diventano
+     * `{redacted}`, cosi' il log resta utile senza diventare credenziale.
+     */
+    private static function safePath(string $path): string
+    {
+        $segments = explode('/', trim($path, '/'));
+        // Settimo giro #76: le rotte vere sono reset-password/{token},
+        // verify-email/{id}/{hash}, inbound/{provider}/{token}: il
+        // marcatore puo' stare due segmenti prima del segreto, in
+        // maiuscolo o percent-encoded. Da un segmento che nomina un
+        // segreto in poi si redige tutto il resto del percorso.
+        $secretFromHere = false;
+        foreach ($segments as $index => $segment) {
+            // D75 (#76): decodifica ripetuta (doppia codifica), NFKC
+            // (fullwidth) e caratteri di formato via, prima di cercare
+            // marcatori e forme chiave=valore.
+            $decoded = strtolower(self::canonicalPathText($segment));
+            $compact = preg_replace('/[^a-z0-9]+/', '', $decoded) ?? $decoded;
+            // Dodicesimo giro #76: segreto nella stessa forma
+            // chiave=valore (`token=...`, `api_key=...`, matrix
+            // `;jsessionid=...`) ed email nel percorso finivano interi
+            // nel log: resta la chiave, il valore e' redatto.
+            if (preg_match('/^([^=:;]*?(?:token|password|secret|api[-_]?key|signature|session|auth|code|key)[^=:;]*)[:=]/i', $decoded) === 1
+                || preg_match('/;[^=;]*?(?:token|password|secret|session|auth|code|key)[^=;]*=/i', $decoded) === 1) {
+                // D75 (#76): anche `token:segreto` (due punti codificati
+                // compresi) e' chiave=valore nello stesso segmento.
+                $segments[$index] = str_contains($decoded, ';')
+                    ? explode(';', $decoded, 2)[0].';{redacted}'
+                    : (preg_split('/[:=]/', $decoded, 2)[0] ?? '').'={redacted}';
+                $secretFromHere = true;
+
+                continue;
+            }
+            if (str_contains($decoded, '@')) {
+                $segments[$index] = '{redacted}';
+
+                continue;
+            }
+            // Undicesimo giro #76: un segmento lungo e' da token in
+            // qualunque alfabeto (base64 con +/= sfuggiva al charset).
+            $hasMarker = preg_match('/(?:reset|token|verify|verification|signature|invite|invitation|confirm|inbound|password|activate|activation|unsubscribe|magic|otp|signed|download|share|callback|webhook|sso)/', $compact) === 1;
+            // D89 (#76): segreto nello stesso segmento dopo qualunque
+            // separatore equivalente (`callback-segreto`, `token_x`,
+            // `webhook.segreto`, `sso+segreto`, parentesi, pipe): se
+            // tolti marcatori e parole composte note resta altro
+            // contenuto alfanumerico, quel resto e' il segreto e il
+            // segmento intero si redige. `reset-password` e
+            // `verify-email` restano leggibili: resto vuoto o noto.
+            $markerRest = $hasMarker
+                ? (preg_replace('/(?:reset|token|verify|verification|signature|invite|invitation|confirm|inbound|password|activate|activation|unsubscribe|magic|otp|signed|download|share|callback|webhook|sso|email|link|account|user|url)/', '', $compact) ?? '')
+                : '';
+            if ($secretFromHere || strlen($segment) >= 32 || strlen($decoded) >= 32
+                || ($hasMarker && $markerRest !== '' && preg_match('/[^a-z0-9]/', $decoded) === 1)
+                // D75 (#76): segreto nello stesso segmento del marcatore
+                // dopo slash/backslash codificato (`callback%2Fsegreto`):
+                // il segmento intero si redige, non solo il successivo.
+                || ($hasMarker && preg_match('#[/\\\\:=;]#', $decoded) === 1)) {
+                $segments[$index] = '{redacted}';
+            }
+            // Marcatori che portano un segreto nel segmento dopo:
+            // password/activate/unsubscribe/invitation/magic-link/otp/
+            // signed/download/share/email-verification lasciavano un
+            // token corto intero nel log (undicesimo giro #76).
+            // D56 (#76): anche callback (ritorno SSO), webhook e sso portano
+            // un segreto nel segmento dopo; un codice corto finiva nel log.
+            // D75 (#76): marcatore con separatori (`call-back`,
+            // `web_hook`, `s.s.o`) e' lo stesso marcatore: confronto
+            // sulla forma compatta senza punteggiatura.
+            if ($hasMarker) {
+                $secretFromHere = true;
+            }
+        }
+
+        // Tetto al percorso nel log (dodicesimo giro #76): segmenti
+        // corti senza limite gonfiavano ogni riga come gli IP prima.
+        $path = '/'.implode('/', $segments);
+
+        return strlen($path) > 512 ? substr($path, 0, 512) : $path;
+    }
+
+    /**
+     * Percorso in forma canonica per confronti di sicurezza (D75 #76):
+     * decodifica percentuale ripetuta con tetto (doppia codifica), NFKC
+     * (fullwidth = stessi caratteri), caratteri di formato rimossi,
+     * backslash come slash. Solo per decidere bucket e redazione: nel
+     * log resta il segmento originale o `{redacted}`.
+     */
+    private static function canonicalPathText(string $value): string
+    {
+        for ($i = 0; $i < 3; $i++) {
+            $decoded = rawurldecode($value);
+            if ($decoded === $value) {
+                break;
+            }
+            $value = $decoded;
+        }
+        if (mb_check_encoding($value, 'UTF-8') && class_exists(\Normalizer::class)) {
+            $normalized = \Normalizer::normalize($value, \Normalizer::FORM_KC);
+            if (is_string($normalized)) {
+                $value = $normalized;
+            }
+            $value = preg_replace('/\\p{Cf}+/u', '', $value) ?? $value;
+            // D89 (#76): omoglifi cirillici/greci, small caps e accenti
+            // combinanti sono lo stesso marcatore per chi legge: NFKC
+            // non li ripiega e aggiravano redazione e bucket stretto.
+            $value = strtr($value, self::equivalentLetters());
+            $decomposed = \Normalizer::normalize($value, \Normalizer::FORM_D);
+            $value = is_string($decomposed) ? $decomposed : $value;
+            $value = preg_replace('/\p{Mn}+/u', '', $value) ?? $value;
+        }
+
+        return str_replace('\\', '/', $value);
+    }
+
+    /**
+     * Lettere equivalenti per confronti di sicurezza (D89 #76):
+     * omoglifi cirillici/greci e small caps ripiegati ad ASCII.
+     * Solo per decidere bucket e redazione, mai per riscrivere dati.
+     *
+     * @return array<string, string>
+     */
+    private static function equivalentLetters(): array
+    {
+        return [
+            "\u{0410}" => 'A', "\u{0412}" => 'B', "\u{0415}" => 'E', "\u{041A}" => 'K',
+            "\u{041C}" => 'M', "\u{041D}" => 'H', "\u{041E}" => 'O', "\u{0420}" => 'P',
+            "\u{0421}" => 'C', "\u{0422}" => 'T', "\u{0425}" => 'X',
+            "\u{0430}" => 'a', "\u{0435}" => 'e', "\u{043E}" => 'o', "\u{0440}" => 'p',
+            "\u{0441}" => 'c', "\u{0443}" => 'y', "\u{0445}" => 'x', "\u{0456}" => 'i',
+            "\u{0458}" => 'j', "\u{0455}" => 's', "\u{04BB}" => 'h',
+            "\u{0391}" => 'A', "\u{0392}" => 'B', "\u{0395}" => 'E', "\u{0397}" => 'H',
+            "\u{0399}" => 'I', "\u{039A}" => 'K', "\u{039C}" => 'M', "\u{039D}" => 'N',
+            "\u{039F}" => 'O', "\u{03A1}" => 'P', "\u{03A4}" => 'T', "\u{03A7}" => 'X',
+            "\u{03B1}" => 'a', "\u{03B5}" => 'e', "\u{03B9}" => 'i', "\u{03BA}" => 'k',
+            "\u{03BC}" => 'u', "\u{03BD}" => 'v', "\u{03BF}" => 'o', "\u{03C1}" => 'p',
+            "\u{03C4}" => 't', "\u{03C7}" => 'x',
+            "\u{1D00}" => 'a', "\u{0299}" => 'b', "\u{1D04}" => 'c', "\u{1D05}" => 'd',
+            "\u{1D07}" => 'e', "\u{A730}" => 'f', "\u{0262}" => 'g', "\u{029C}" => 'h',
+            "\u{026A}" => 'i', "\u{1D0A}" => 'j', "\u{1D0B}" => 'k', "\u{029F}" => 'l',
+            "\u{1D0D}" => 'm', "\u{0274}" => 'n', "\u{1D0F}" => 'o', "\u{1D18}" => 'p',
+            "\u{0280}" => 'r', "\u{A731}" => 's', "\u{1D1B}" => 't', "\u{1D1C}" => 'u',
+            "\u{1D20}" => 'v', "\u{1D21}" => 'w', "\u{028F}" => 'y', "\u{1D22}" => 'z',
+        ];
+    }
+
+    /** User-Agent senza controlli ne' a-capo, tagliato: non forgia righe di log. */
+    private static function safeUserAgent(?string $userAgent): ?string
+    {
+        if ($userAgent === null) {
+            return null;
+        }
+        // Byte invalidi sostituiti prima dei pattern Unicode: con
+        // Safe\\preg_replace un pattern /u su UTF-8 invalido lancerebbe
+        // dopo la risposta (dodicesimo giro #76).
+        $converted = mb_convert_encoding($userAgent, 'UTF-8', 'UTF-8');
+        $clean = is_string($converted) ? $converted : '';
+        // Anche C1, separatori di riga Unicode e override bidi
+        // forgiavano la lettura della riga di log.
+        $clean = preg_replace('/[\x00-\x1F\x7F\x{0080}-\x{009F}\x{2028}\x{2029}\x{202A}-\x{202E}\x{2066}-\x{2069}]+/u', ' ', $clean);
+        // D89 (#76): zero-width, tag Unicode, selettori di variazione e
+        // CGJ restavano invisibili nella riga di log e la forgiavano
+        // alla lettura: via come i caratteri di formato.
+        $clean = preg_replace('/[\p{Cf}\x{034F}\x{FE00}-\x{FE0F}\x{E0100}-\x{E01EF}]+/u', '', $clean) ?? $clean;
+        // Taglio a caratteri, non a byte: substr spezzava un carattere
+        // multibyte al confine e il contesto del log diventava UTF-8
+        // invalido (undicesimo giro #76).
+
+        $clean = mb_substr(trim($clean), 0, 255);
+
+        return $clean === '' ? null : $clean;
+    }
+
+    /** Solo indirizzi IP veri separati da virgola; il resto non entra nel log. */
+    private static function safeIpList(mixed $value): ?string
+    {
+        if (! is_string($value) || $value === '') {
+            return null;
+        }
+        $ips = array_filter(
+            array_map(trim(...), explode(',', $value)),
+            static fn (string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP) !== false,
+        );
+        // Tetto alla lista: un header con migliaia di IP veri gonfiava
+        // ogni riga di log (undicesimo giro #76).
+        $ips = array_slice(array_values($ips), 0, 10);
+
+        return $ips === [] ? null : implode(', ', $ips);
+    }
+
+    private static function refererHost(?string $referer): ?string
+    {
+        if ($referer === null || $referer === '') {
+            return null;
+        }
+        try {
+            $host = parse_url($referer)['host'] ?? null;
+        } catch (UrlException) {
+            return null;
+        }
+
+        if (! \is_string($host)) {
+            return null;
+        }
+        // Host in forma canonica e con tetto (dodicesimo giro #76):
+        // maiuscole e punto finale sono lo stesso host nei log.
+        $host = rtrim(strtolower(trim($host)), '.');
+
+        return $host !== '' && strlen($host) <= 253
+            && preg_match('/^[a-z0-9._\[\]:-]+$/', $host) === 1 ? $host : null;
+    }
+
+    private function refererIsSameOrigin(Request $request, string $referer): bool
+    {
+        try {
+            $parts = parse_url($referer);
+        } catch (UrlException) {
+            return false;
+        }
+        if (isset($parts['user']) || isset($parts['pass'])) {
+            return false;
+        }
+
+        $scheme = $parts['scheme'] ?? null;
+        $refererHost = $parts['host'] ?? null;
+        if (! \is_string($scheme) || ! \is_string($refererHost)) {
+            return false;
+        }
+
+        $defaultPort = $scheme === 'https' ? 443 : 80;
+        $refererPort = $parts['port'] ?? $defaultPort;
+
+        return $scheme === $request->getScheme()
+            && strcasecmp($refererHost, $request->getHost()) === 0
+            && $refererPort === $request->getPort();
     }
 }

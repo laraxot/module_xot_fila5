@@ -1,4 +1,5 @@
 ---
+created: 2026-12-11
 document_type: story
 updated: 2026-12-16
 title: "Le Resolve* tornate su dev: spostare e non copiare, guardia estesa a trait e concern (ADR 0016, #320)"
@@ -11,7 +12,7 @@ consulted: []
 informed: []
 related:
   - ../adr/0016-action-names-get-not-resolve.md
-  - ../../../../Geo/docs/adr/0008-get-by-vs-resolve-naming.md
+  - ../../../Geo/docs/adr/0008-get-by-vs-resolve-naming.md
   - ../../tests/Unit/Actions/NoResolveActionNamingTest.php
 qmd: "bmad story MADR xot ADR 0016 Resolve Action Get rinomina copia non spostamento fcacb90d63 issue 320 Resolves trait concern guardia"
 ---

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Exports;
 
-use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Excel;
 use Maatwebsite\Excel\Files\TemporaryFile;
 use Maatwebsite\Excel\Writer;
@@ -14,6 +13,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Worksheet\Iterator;
 
 use function Safe\preg_match;
+use function Safe\preg_replace;
 
 /**
  * Writer di Laravel Excel con le formule neutralizzate nei CSV. Il CSV non ha tipi: un testo che comincia per
@@ -30,15 +30,26 @@ class FormulaSafeWriter extends Writer
      */
     public static function neutralise(string $text): string
     {
-        $trimmed = ltrim($text, " \t\r");
+        // Anche newline, VT, FF, controlli e spazi Unicode prima del segno: un
+        // foglio che li ritaglia in importazione non deve trovare la formula.
+        $trimmed = preg_replace('/^[\\s\\x00-\\x1F\\x7F\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{202F}\\x{205F}\\x{3000}\\x{FEFF}]+/u', '', $text);
+        $trimmed = \is_string($trimmed) ? $trimmed : ltrim($text, " \t\r\n\v\f");
         $formula = $trimmed !== '' && \in_array($trimmed[0], ['=', '+', '-', '@'], true) && ! is_numeric($trimmed)
             && preg_match('/^\+\d[\d ]*$/D', $trimmed) !== 1;
 
         return $formula || str_starts_with($text, "\t") || str_starts_with($text, "\r") ? "'".$text : $text;
     }
 
+    /**
+     * Parametro senza tipo: in maatwebsite/excel 3.1 `Writer::write()` non lo
+     * dichiara, nella 4 e' `Export`. Senza tipo e' compatibile con entrambe
+     * (il modulo dichiara `^3.1 || ^4.0`); tipizzato, con la 3.1 ogni download
+     * Excel moriva con un fatal di dichiarazione.
+     *
+     * @param  object  $export
+     */
     #[\Override]
-    public function write(Export $export, TemporaryFile $temporaryFile, string $writerType): TemporaryFile
+    public function write($export, TemporaryFile $temporaryFile, string $writerType): TemporaryFile
     {
         // `$this->spreadsheet` e' nullable sul Writer di Maatwebsite: a questo punto del flusso e'
         // sempre valorizzato, ma se non lo fosse non ci sarebbe nessuna cella da neutralizzare, e

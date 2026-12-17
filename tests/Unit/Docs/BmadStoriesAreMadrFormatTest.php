@@ -50,8 +50,6 @@ function bmadModuleThemeStoryDirectories(): array
         $dirs = array_merge(
             $dirs,
             bmadSafeGlobDirs($root.'/*/docs/stories'),
-            // transitorio fino alla chiusura della migrazione (ADR Xot 0059, story Xot 0244)
-            bmadSafeGlobDirs($root.'/*/docs/bmad/stories'),
         );
     }
 
@@ -83,8 +81,6 @@ function bmadBasenameExtraDirectories(): array
         $repoRoot.'/docs/bmad',
         $repoRoot.'/docs/stories',
         $repoRoot.'/bashscripts/docs/stories',
-        $repoRoot.'/docs/bmad/stories',
-        $repoRoot.'/bashscripts/docs/bmad/stories',
     ] as $extra) {
         if (is_dir($extra)) {
             $dirs[] = $extra;

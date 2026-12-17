@@ -1,4 +1,5 @@
 ---
+created: 2026-12-10
 document_type: story
 updated: 2026-12-16
 title: "PHPStan da 37 errori a 0 dopo il composer update del 10/12, con codice valido su entrambe le versioni di ogni pacchetto"
@@ -8,7 +9,7 @@ module: Xot
 issues:
   - laraxot/base_quaeris_fila5#287
 related:
-  - 0191-phpstan-a-zero-dopo-il-pull-del-10-12.story.md
+  - 0219-phpstan-a-zero-dopo-il-pull-del-10-12.story.md
 qmd: "phpstan 37 errori composer update 2026-12-10 maatwebsite excel 4 FromCollection Enumerable fatal error Export class-string Safe 3.5.0 imagecolorallocate imagecolorresolve CastsAttributes HasXotFactory is_callable Factory state view getData"
 ---
 

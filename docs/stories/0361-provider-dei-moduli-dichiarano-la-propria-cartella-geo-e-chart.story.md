@@ -1,4 +1,5 @@
 ---
+created: 2026-12-15
 document_type: story
 updated: 2026-12-16
 title: "Geo e Chart dichiarano la cartella del proprio modulo: i comandi di Geo tornano in Artisan"
@@ -10,8 +11,8 @@ related:
   - module-route-files-exist-in-all-modules.story.md
   - ../../tests/Unit/Bootstrap/ModuleProvidersDeclareTheirNamespaceTest.php
   - ../../tests/Unit/Providers/CommandAutoregistrationTest.php
-  - ../../../../Geo/app/Providers/GeoServiceProvider.php
-  - ../../../../Chart/app/Providers/ChartServiceProvider.php
+  - ../../../Geo/app/Providers/GeoServiceProvider.php
+  - ../../../Chart/app/Providers/ChartServiceProvider.php
 qmd: "module_dir module_ns __DIR__ __NAMESPACE__ GeoServiceProvider ChartServiceProvider moduleDir camelCase comandi Geo assenti artisan geo:territory:import geo:territory:unassigned ADR 0048"
 ---
 

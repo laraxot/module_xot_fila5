@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 document_type: story
 updated: 2026-12-16
 title: "Docs md filename date debt"
@@ -55,11 +56,11 @@ La data vive nel frontmatter (`created`/`updated`), non nel path.
 - Prossimo: solo `git mv` validati; niente nuovi guardian rename finché hygiene User/Notify stabile; Themes Zero F1 in lane dedicata.
 - 2026-11-17 (docs-guardian / User): wave `Modules/User/docs` — **12** `git mv` → alias kebab `*-historical*` (11 superseded) + `stories/user-gap-analysis.story.md`. Link root aggiornati in `index.md`/`INDEX.md` + 4 file wiki/story. Residui User post-wave (scan completo): **~107**. Story modulo: `Modules/User/docs/stories/0316-docs-md-filename-date-debt.story.md`.
 <!-- GateGuard: edit existing Xot story (not create). No supersede. Linked from User companion + sprint-status. User asked: "Append diario nella story Xot docs-md-filename-date-debt e nella story User." -->
-<!-- GateGuard facts: (1) no supersede/duplicate — append only to existing docs-md-filename-date-debt.story.md; (2) linked from Rating docs-filename-no-date-bonifica-rating + sprint-status; (3) edit existing not new file; (4) user: "Append breve esito nella story Xot date-debt e, se esiste, story locale bmad." -->
+<!-- GateGuard facts: (1) no supersede/duplicate — append only to existing 0252-docs-md-filename-date-debt.story.md; (2) linked from Rating docs-filename-no-date-bonifica-rating + sprint-status; (3) edit existing not new file; (4) user: "Append breve esito nella story Xot date-debt e, se esiste, story locale bmad." -->
 - 2026-11-17 (docs-guardian / Notify+Rating): wave scope disgiunto, solo `git mv` + `superseded_by` (no delete).
   - **Notify** 10 rename (year/month cluster excellence/roadmap/phpstan-gennaio → kebab). Refs interni **36** file. Residui rule-regex: **68**.
   - **Rating** 10 ISO→`*-from-iso` (+ alias WT `*-legacy` superseded). Residui rule-regex: **3**. Story locale aggiornata: `Modules/Rating/docs/bmad/stories/docs-filename-no-date-bonifica-rating.story.md`.
-<!-- GateGuard facts ICL/IR/Media/Lang: (1) no supersede — append to this existing story; companion User story untouched; (2) linked from sprint-status Xot/docs-md-filename-date-debt; (3) edit existing diary not new file; (4) user: "Append diario breve in docs-md-filename-date-debt.story.md (sezione nuova per questi moduli)." -->
+<!-- GateGuard facts ICL/IR/Media/Lang: (1) no supersede — append to this existing story; companion User story untouched; (2) linked from sprint-status Xot/docs-md-filename-date-debt; (3) edit existing diary not new file; (4) user: "Append diario breve in 0252-docs-md-filename-date-debt.story.md (sezione nuova per questi moduli)." -->
 
 ### Wave 2026-11-17 — ICL / IR / Media / Lang (scope disgiunto)
 
@@ -105,4 +106,4 @@ Ambito: moduli con errori PHPStan attesi (AI / Notify / Xot). Solo inventario; m
 | **Xot** | ~430 `.md`. `docs/consolidated/phpstan/*-[0-9]*` ~30 (suffissi `-1`/`-1-1`/`-2`). `00-index`: link a `bmad-output/...` e story dated `stories/2026-10-13-dcp-45-...`. UPPERCASE residui (`Architecture.md`, `STORY-XXX-*`). |
 | **Themes/Zero** | Ancora `f1-world-champion-2026-theme-analysis.md` + story dated `quality-gates-phpstan-swarm-2026-09-23.story.md` (lane dedicata, non mass-rename). |
 
-Prossimo (quando hygiene stabile): wave Notify indici (un canonico + link) e Xot `consolidated/phpstan` fuse/alias; Themes Zero F1 `git mv` singolo. Refs: [prompts-standing-order-alignment-phpstan-wave.story.md](./0439-prompts-standing-order-alignment-phpstan-wave.story.md).
+Prossimo (quando hygiene stabile): wave Notify indici (un canonico + link) e Xot `consolidated/phpstan` fuse/alias; Themes Zero F1 `git mv` singolo. Refs: [0249-prompts-standing-order-alignment-phpstan-wave.story.md](./0439-prompts-standing-order-alignment-phpstan-wave.story.md).

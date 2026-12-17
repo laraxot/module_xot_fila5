@@ -6,6 +6,9 @@ namespace Modules\Xot\Actions\Health;
 
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\preg_match;
+use function Safe\preg_replace;
+
 /**
  * I guasti silenziosi della catena di avviso: un destinatario che non recapita, un backup sul server.
  *
@@ -18,6 +21,16 @@ use Spatie\QueueableAction\QueueableAction;
  * `ContinuityAlertingCheck`. Stesso schema di `GetDisasterRecoveryVerdictByMeasurementsAction`
  * (ADR Quaeris `dr-readiness-fail-closed-12-ore-lavorative`): il giudizio si prova senza applicazione
  * e senza database, l'accesso alla configurazione resta in un punto solo.
+ *
+ * QA avversaria quinto giro (#167): il driver `LOCAL` o con spazi (anche Unicode)
+ * passava come disco remoto, un destinatario con dominio letterale IP
+ * (`ops@[127.0.0.1]`) passava come recapito vero, e le voci non stringa in un elenco
+ * di destinatari si scartavano in silenzio. La forma `address`/`name` che Laravel
+ * accetta per i destinatari ora si legge per l'indirizzo, non per il nome.
+ *
+ * Sesto giro QA avversaria (#167/#73): domini locali o privati (`.local`,
+ * `.lan`, `.internal`, `.home`) hanno la forma di un indirizzo valido ma non
+ * recapitano fuori dal server/LAN: sono segnaposto come quelli riservati.
  */
 class GetContinuityAlertingProblemsAction
 {
@@ -33,7 +46,7 @@ class GetContinuityAlertingProblemsAction
     private const array RESERVED_DOMAINS = ['example.com', 'example.net', 'example.org'];
 
     /** @var list<string> */
-    private const array RESERVED_TLDS = ['test', 'example', 'invalid', 'localhost'];
+    private const array RESERVED_TLDS = ['test', 'example', 'invalid', 'localhost', 'local', 'lan', 'internal', 'home', 'corp', 'intranet', 'onion', 'arpa', 'alt', 'localdomain', 'i2p', 'bit', 'exit', 'bazar', 'coin', 'emc', 'lib'];
 
     /**
      * @param  mixed  $healthAlertTo  destinatario di `health.notifications.mail.to`
@@ -60,17 +73,31 @@ class GetContinuityAlertingProblemsAction
      * aggiunto perche' il primo non bastava. Un elenco con dentro un segnaposto e' un elenco che in
      * parte non recapita, e va detto per l'indirizzo che non va, non per il gruppo.
      *
+     * Pubblico perche' questa classe e' l'**unico** posto in cui si decide se un destinatario di
+     * avviso recapita: `BackupConfigurationCheck` giudica lo stesso `backup.notifications.mail.to`
+     * e prima lo faceva con una regola propria (`/@example\.(com|org|net)$/`), che diceva «ok» su
+     * `ops@qualcosa.invalid` e su `root@localhost` mentre questa classe li rifiutava. Due verdetti
+     * opposti sullo stesso valore sono peggio di nessun verdetto: chi legge il check del backup si
+     * fida del piu' indulgente.
+     *
      * @return list<string>
      */
-    private function problemiIndirizzi(mixed $valore, string $variabile, string $scopo): array
+    public function problemiIndirizzi(mixed $valore, string $variabile, string $scopo): array
     {
-        $indirizzi = $this->indirizzi($valore);
+        [$indirizzi, $vociNonValide] = $this->indirizzi($valore);
 
-        if ($indirizzi === []) {
+        if ($indirizzi === [] && $vociNonValide === 0) {
             return [\sprintf('%s non e\' impostata: %s non hanno destinatario.', $variabile, $scopo)];
         }
 
         $problemi = [];
+        if ($vociNonValide > 0) {
+            $problemi[] = \sprintf(
+                '%s contiene un destinatario non valido: %s non partono per tutti i destinatari configurati.',
+                $variabile,
+                $scopo,
+            );
+        }
         foreach ($indirizzi as $indirizzo) {
             $problema = $this->problemaIndirizzo($indirizzo, $variabile, $scopo);
             if ($problema !== null) {
@@ -82,27 +109,53 @@ class GetContinuityAlertingProblemsAction
     }
 
     /**
-     * Gli indirizzi non vuoti dentro una configurazione che puo' essere stringa, elenco o altro.
+     * Gli indirizzi dentro una configurazione che puo' essere stringa, elenco di stringhe,
+     * forma `address`/`name` (singola o in elenco) o altro; e quante voci non sono
+     * destinatari validi.
      *
-     * Quel che non e' stringa ne' elenco di stringhe non e' un indirizzo: torna vuoto, e chi chiama
-     * lo segnala come «non impostata», che e' la verita' dal punto di vista di chi aspetta l'avviso.
+     * Una voce non valida in elenco non si scarta in silenzio (QA quinto giro): chi l'ha
+     * configurata crede che anche quel destinatario riceva l'avviso. Quel che non e'
+     * stringa ne' elenco torna vuoto senza voci invalide, e chi chiama lo segnala come
+     * «non impostata», che e' la verita' dal punto di vista di chi aspetta l'avviso.
      *
-     * @return list<string>
+     * @return array{0: list<string>, 1: int}
      */
     private function indirizzi(mixed $valore): array
     {
         if (\is_string($valore)) {
-            return trim($valore) === '' ? [] : [trim($valore)];
+            return trim($valore) === '' ? [[], 0] : [[trim($valore)], 0];
         }
 
         if (! \is_array($valore)) {
-            return [];
+            return [[], 0];
         }
 
-        return array_values(array_filter(
-            array_map(static fn (mixed $v): string => \is_string($v) ? trim($v) : '', $valore),
-            static fn (string $v): bool => $v !== '',
-        ));
+        if (array_key_exists('address', $valore)) {
+            $address = $valore['address'];
+            // Cluster AN: chiavi oltre address/name (un secondo destinatario
+            // a fianco) Laravel le ignora: chi le ha configurate crede che
+            // ricevano l'avviso, e scartarle in silenzio e' il guasto.
+            $extra = \count(array_diff(array_keys($valore), ['address', 'name']));
+
+            return \is_string($address) && trim($address) !== ''
+                ? [[trim($address)], $extra]
+                : [[], $extra + 1];
+        }
+
+        $indirizzi = [];
+        $vociNonValide = 0;
+        foreach ($valore as $voce) {
+            if (\is_string($voce) && trim($voce) !== '') {
+                $indirizzi[] = trim($voce);
+            } elseif (\is_array($voce) && \is_string($voce['address'] ?? null) && trim($voce['address']) !== '') {
+                $indirizzi[] = trim($voce['address']);
+                $vociNonValide += \count(array_diff(array_keys($voce), ['address', 'name']));
+            } else {
+                $vociNonValide++;
+            }
+        }
+
+        return [$indirizzi, $vociNonValide];
     }
 
     /**
@@ -116,9 +169,17 @@ class GetContinuityAlertingProblemsAction
         }
 
         $dominio = mb_strtolower(mb_substr($indirizzo, (int) mb_strrpos($indirizzo, '@') + 1));
+        if (str_starts_with($dominio, '[')) {
+            return \sprintf(
+                '%s ha un dominio letterale IP (%s): %s non hanno un recapito fuori dal server.',
+                $variabile,
+                $indirizzo,
+                $scopo,
+            );
+        }
         if ($this->dominioRiservato($dominio)) {
             return \sprintf(
-                '%s e\' ancora un indirizzo di esempio (%s): %s non arrivano a nessuno.',
+                '%s e\' ancora un indirizzo segnaposto di esempio (%s): %s non arrivano a nessuno.',
                 $variabile,
                 $indirizzo,
                 $scopo,
@@ -128,9 +189,6 @@ class GetContinuityAlertingProblemsAction
         return null;
     }
 
-    /**
-     * Il backup deve stare su un disco che sopravvive al server. `local` e' il difetto di sviluppo.
-     */
     /**
      * Vero se il dominio e' riservato agli esempi e alla prova (RFC 2606 e 6761).
      *
@@ -146,21 +204,40 @@ class GetContinuityAlertingProblemsAction
                 return true;
             }
         }
+        // Cluster BD: example con qualunque TLD (example.it, sub.example.eu)
+        // e' lo stesso segnaposto; example-srl.it resta un dominio vero.
+        if (preg_match('/(^|\.)example\.[a-z]{2,}$/', $dominio) === 1) {
+            return true;
+        }
 
         $tld = mb_substr($dominio, (int) mb_strrpos($dominio, '.') + 1);
 
-        return \in_array($tld, self::RESERVED_TLDS, true) || \in_array($dominio, self::RESERVED_TLDS, true);
+        // Cluster AN: nessun TLD di una lettera esiste; arpa/alt/localdomain
+        // sono speciali o locali (RFC 3172/9476) e non recapitano fuori.
+        return mb_strlen($tld) < 2
+            || \in_array($tld, self::RESERVED_TLDS, true) || \in_array($dominio, self::RESERVED_TLDS, true);
     }
 
+    /**
+     * Il backup deve stare su un disco che sopravvive al server. `local` e' il difetto di sviluppo.
+     */
     private function problemaDisco(?string $driver): ?string
     {
-        if ($driver === 'local') {
+        // `LOCAL`, ` local` o con spazi Unicode e' lo stesso disco locale travestito.
+        $normalizzato = $driver === null
+            ? ''
+            : mb_strtolower(trim(preg_replace('/^\p{Z}+|\p{Z}+$/u', '', $driver)));
+
+        if ($normalizzato === 'local') {
             return 'Il disco `backup` e\' locale (BACKUP_DISK_DRIVER): un backup sullo stesso server non '
                 .'sopravvive al guasto che deve coprire (REQ-31/32).';
         }
 
-        if ($driver === null || trim($driver) === '') {
+        if ($normalizzato === '') {
             return 'Il disco `backup` non ha un driver: `backup:run` non ha dove scrivere (REQ-31/32).';
+        }
+        if ($normalizzato !== 's3') {
+            return 'Il disco `backup` usa un driver non verificato per il backup fuori dal server in UE (REQ-31/32).';
         }
 
         return null;

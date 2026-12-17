@@ -35,11 +35,14 @@ final class CheckRestoreTargetAction
             throw new \InvalidArgumentException("Il database «{$target}» non e' un bersaglio ammesso: il nome deve terminare in ".self::SUFFIX.'.');
         }
 
-        if ($target === $sourceDatabase) {
+        if (strtolower($target) === strtolower($sourceDatabase)) {
             throw new \InvalidArgumentException("Il bersaglio «{$target}» e' lo stesso database del dump.");
         }
 
-        if (\in_array($target, $this->configuredDatabases(), true)) {
+        // I nomi di schema MySQL non distinguono le maiuscole su ogni
+        // piattaforma: un bersaglio che differisce da un database
+        // dell'applicazione per sole maiuscole e' quel database.
+        if (\in_array(strtolower($target), array_map('strtolower', $this->configuredDatabases()), true)) {
             throw new \InvalidArgumentException("Il bersaglio «{$target}» e' un database dell'applicazione: il ripristino non lo tocca.");
         }
 
@@ -47,37 +50,56 @@ final class CheckRestoreTargetAction
             throw new \InvalidArgumentException("Il database «{$target}» non esiste sul server della connessione «{$connection}»: va creato vuoto prima (questo comando non crea database).");
         }
 
-        if ($this->count($connection, 'tables', 'table_schema', $target) > 0) {
-            throw new \InvalidArgumentException("Il database «{$target}» non e' vuoto: il ripristino non sovrascrive tabelle esistenti.");
+        // Vuoto vuol dire vuoto: tabelle e viste (information_schema.tables
+        // le conta entrambe), ma anche routine, eventi e trigger, che un
+        // dump puo' ridefinire senza toccare una tabella (quarto giro #170).
+        foreach ([
+            ['tables', 'table_schema'],
+            ['routines', 'routine_schema'],
+            ['events', 'event_schema'],
+            ['triggers', 'trigger_schema'],
+        ] as [$table, $column]) {
+            if ($this->count($connection, $table, $column, $target) > 0) {
+                throw new \InvalidArgumentException("Il database «{$target}» non e' vuoto: il ripristino non sovrascrive tabelle esistenti.");
+            }
         }
     }
 
     /**
+     * Database dell'applicazione da ogni connessione, DB_URL e query
+     * compresi (quinto giro #170: prima si leggeva solo il campo database e
+     * un bersaglio dichiarato via url passava). Non interpretabile = chiuso.
+     *
      * @return list<string>
      */
     private function configuredDatabases(): array
     {
-        $connections = config('database.connections');
-        if (! \is_array($connections)) {
-            return [];
+        $databases = (new GetMysqlConnectionSettingsAction)->configuredDatabases();
+        if ($databases === null) {
+            throw new \InvalidArgumentException('Configurazione database non interpretabile: non si puo\' verificare che il bersaglio non sia un database dell\'applicazione.');
         }
 
-        $names = [];
-        foreach ($connections as $settings) {
-            if (\is_array($settings) && \is_string($settings['database'] ?? null)) {
-                $names[] = $settings['database'];
-            }
-        }
-
-        return $names;
+        return $databases;
     }
 
     private function count(string $connection, string $table, string $column, string $schema): int
     {
         // `$table` e `$column` sono costanti di questa classe, mai input: il nome del database passa come parametro.
-        $row = DB::connection($connection)->selectOne("select count(*) as n from information_schema.{$table} where {$column} = ?", [$schema]);
+        // Cluster AO (#169/#170): sul PDO write, non sulla replica read. Il
+        // ripristino scrive sulla write; un bersaglio vuoto sulla replica
+        // puo' essere vivo sulla write e il DROP del dump lo cancellerebbe.
+        $row = DB::connection($connection)->usingWritePdo(
+            static fn ($conn): mixed => $conn->selectOne("select count(*) as n from information_schema.{$table} where {$column} = ?", [$schema])
+        );
         $n = data_get($row, 'n');
 
-        return \is_numeric($n) ? (int) $n : 0;
+        // Nono giro #169: un conteggio non interpretabile non e' zero.
+        // Prima tornava 0 e il bersaglio risultava vuoto/libero
+        // (fail-open proprio sulla guardia che protegge i dati vivi).
+        if (! \is_numeric($n) || (float) $n < 0 || floor((float) $n) !== (float) $n) {
+            throw new \InvalidArgumentException('Conteggio information_schema non interpretabile: non si puo\' verificare che il bersaglio sia vuoto, ripristino chiuso.');
+        }
+
+        return (int) $n;
     }
 }

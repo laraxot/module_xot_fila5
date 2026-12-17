@@ -21,7 +21,7 @@ if (! interface_exists(Export::class)) {
  * Implementa `Export` perche' `Excel::download()` della 4.x lo richiede; la 3.x non ce l'ha, e senza
  * l'alias qui sopra la classe non si carica ("Interface not found" al click su Esporta).
  *
- * @see Modules/Xot/docs/bmad/stories/0184-sheets-export-maatwebsite-3x.story.md
+ * @see Modules/Xot/docs/stories/0212-sheets-export-maatwebsite-3x.story.md
  */
 final class SheetsExport implements Export, WithMultipleSheets
 {

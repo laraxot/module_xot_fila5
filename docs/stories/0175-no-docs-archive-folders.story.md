@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 updated: 2026-12-16
 status: done
 date: 2026-11-25
@@ -10,7 +11,7 @@ module: Xot
 qmd: "story 0175 no docs archivio archive gitignore ADR 0041 pest"
 related:
   - ../adr/0041-no-docs-archive-folders.md
-  - ../../../../../docs/adr/0006-no-docs-archive-folders.md
+  - ../adr/0041-no-docs-archive-folders.md
   - ../../../../../bashscripts/ai/wiki/memories/docs-second-brain.md
   - ../../../../../.cursor/rules/no-docs-archive.mdc
 ---

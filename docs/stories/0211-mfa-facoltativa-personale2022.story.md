@@ -1,4 +1,5 @@
 ---
+created: 2026-12-03
 document_type: story
 updated: 2026-12-16
 title: "MFA facoltativa sul dominio personale2022 e attivabile dal profilo del pannello principale"
@@ -7,7 +8,7 @@ date: 2026-12-02
 module: Xot
 epic: auth/mfa
 related:
-  - 0182-mfa-configurabile-per-dominio.story.md
+  - 0210-mfa-configurabile-per-dominio.story.md
   - ../adr/0047-mfa-mode-per-domain.md
 qmd: "MFA multi factor authentication facoltativa optional personale2022 prov tv local xra.php set-up redirect profilo XotBaseMainPanelProvider dominio"
 ---

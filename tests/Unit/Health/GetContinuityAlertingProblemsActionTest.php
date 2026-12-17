@@ -107,3 +107,97 @@ test('non scambia per riservato un dominio vero che gli somiglia', function (str
     'ops@viveracqua.it',
     'ops@example.com.gestore.it',
 ]);
+
+/*
+ * Quinto giro QA avversaria (#167): alias del driver locale, dominio letterale
+ * IP, voci non stringa in elenco scartate in silenzio e forma address/name
+ * che Laravel accetta per i destinatari.
+ */
+
+test('il driver locale travestito da maiuscole o spazi resta locale', function (string $driver): void {
+    $problemi = continuitaBuona()->execute('continuita@gestore-reale.it', 'continuita@gestore-reale.it', $driver);
+
+    expect($problemi)->toHaveCount(1)
+        ->and($problemi[0])->toContain('BACKUP_DISK_DRIVER');
+})->with(['LOCAL', 'Local', ' local', 'local ', "\u{00A0}local\u{00A0}"]);
+
+test('un destinatario con dominio letterale IP non e un recapito di avviso', function (): void {
+    $problemi = continuitaBuona()->execute('ops@[127.0.0.1]', 'continuita@gestore-reale.it', 's3');
+
+    expect($problemi)->toHaveCount(1)
+        ->and($problemi[0])->toContain('HEALTH_ALERT_EMAIL');
+});
+
+test('voci non valide in elenco destinatari non si scartano in silenzio', function (): void {
+    $problemi = continuitaBuona()->problemiIndirizzi(
+        ['continuita@gestore-reale.it', 123, null],
+        'HEALTH_ALERT_EMAIL',
+        'gli avvisi',
+    );
+
+    expect($problemi)->not->toBe([]);
+});
+
+test('la forma address/name dei destinatari si legge per l indirizzo', function (): void {
+    expect(continuitaBuona()->execute(
+        ['address' => 'continuita@gestore-reale.it', 'name' => 'Continuita'],
+        [['address' => 'continuita@gestore-reale.it', 'name' => 'Continuita']],
+        's3',
+    ))->toBe([]);
+
+    $problemi = continuitaBuona()->execute(
+        ['address' => 'ops@example.com', 'name' => 'Ops'],
+        'continuita@gestore-reale.it',
+        's3',
+    );
+    expect($problemi)->toHaveCount(1)
+        ->and($problemi[0])->toContain('segnaposto');
+});
+
+test('quinto giro: driver backup locale con alias o ignoto non e fuori dal server', function (): void {
+    foreach (['LOCAL', ' local ', 'banana'] as $driver) {
+        expect(continuitaBuona()->execute('continuita@gestore-reale.it', 'continuita@gestore-reale.it', $driver))->not->toBe([]);
+    }
+    expect(continuitaBuona()->execute('continuita@gestore-reale.it', 'continuita@gestore-reale.it', 's3'))->toBe([]);
+});
+
+/* Sesto giro QA avversaria (#167/#73): domini locali/privati non recapitan
+   fuori dal server anche se la forma dell'indirizzo e' valida. */
+test('destinatari su domini locali o privati non sono recapiti veri', function (): void {
+    foreach (['ops@ente.local', 'ops@ente.lan', 'ops@ente.internal', 'ops@ente.home'] as $address) {
+        $problemi = continuitaBuona()->execute($address, 'continuita@gestore-reale.it', 's3');
+        expect($problemi)->toHaveCount(1);
+    }
+});
+
+/* Cluster AN (#167/#73): forma address con altri destinatari a fianco
+   scartati in silenzio, TLD speciali/locali e TLD di una lettera. */
+test('cluster AN: destinatari a fianco della forma address non si scartano', function (): void {
+    expect(continuitaBuona()->problemiIndirizzi(
+        ['address' => 'continuita@gestore-reale.it', 'ops@example.com'],
+        'HEALTH_ALERT_EMAIL',
+        'gli avvisi',
+    ))->not->toBe([]);
+    expect(continuitaBuona()->problemiIndirizzi(
+        [['address' => 'continuita@gestore-reale.it', 'name' => 'Ops', 'ops@example.com']],
+        'HEALTH_ALERT_EMAIL',
+        'gli avvisi',
+    ))->not->toBe([]);
+});
+
+test('cluster AN: TLD speciali, locali o di una lettera non recapitano', function (): void {
+    foreach (['ops@ente.arpa', 'ops@ente.alt', 'ops@ente.localdomain', 'ops@home.arpa', 'ops@ente.i'] as $address) {
+        $problemi = continuitaBuona()->execute($address, 'continuita@gestore-reale.it', 's3');
+        expect($problemi)->toHaveCount(1, $address);
+    }
+});
+
+/* Cluster BD (#167/#73): example con qualunque TLD e TLD non DNS
+   (i2p/bit/exit) non recapitano fuori. */
+test('cluster BD: example con altro TLD e TLD non DNS non recapitano', function (): void {
+    foreach (['ops@example.it', 'ops@sub.example.eu', 'ops@ente.i2p', 'ops@ente.bit', 'ops@ente.exit'] as $address) {
+        $problemi = continuitaBuona()->execute($address, 'continuita@gestore-reale.it', 's3');
+        expect($problemi)->toHaveCount(1, $address);
+    }
+    expect(continuitaBuona()->execute('ops@example-srl.it', 'continuita@gestore-reale.it', 's3'))->toBe([]);
+});

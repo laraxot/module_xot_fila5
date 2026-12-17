@@ -1,4 +1,6 @@
 ---
+created: 2026-11-30
+updated: 2026-12-16
 title: "Alias/superseded rimossi"
 type: digest
 status: active
@@ -10,12 +12,12 @@ qmd: "digest ceiling 100 aliases-removed"
 Rimossi 17 stub alias/superseded (consolidamento docs, lato `dev`):
 
 - `bashscripts/docs/source/docs/filament-version.md`
-- `bmad/stories/auditcoverage-guard-hardening-24.story.md`
-- `bmad/stories/gettable-methods-cleanup-independent-verification-29.story.md`
-- `bmad/stories/git-conflicts-docs-markers-24.story.md`
-- `bmad/stories/phpstan-analyse-modules-24.story.md`
-- `bmad/stories/phpstan-merge-parse-recovery-25.story.md`
-- `bmad/stories/phpstan-modules-24.story.md`
+- `stories/0230-auditcoverage-guard-hardening-24.story.md`
+- `stories/0238-gettable-methods-cleanup-independent-verification-29.story.md`
+- `stories/0231-git-conflicts-docs-markers-24.story.md`
+- `stories/0229-phpstan-analyse-modules-24.story.md`
+- `stories/0232-phpstan-merge-parse-recovery-25.story.md`
+- `stories/0233-phpstan-modules-24.story.md`
 - `bmad/stories/phpstan-zero-errors-modules.story.md`
 - `bmad/stories/st-xx-relationx-analysis-2.md`
 - `bmad/stories/story-512-test-environment-and-tracker-2.md`

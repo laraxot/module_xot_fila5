@@ -1,12 +1,13 @@
 ---
+created: 2026-12-11
 document_type: story
 updated: 2026-12-16
 title: "PHPStan Modules quality closure e audit delle cause"
 status: in-progress
 module: Xot
 related:
-  - 0191-phpstan-a-zero-dopo-il-pull-del-10-12.story.md
-  - 0192-phpstan-a-zero-dopo-il-composer-update-del-10-12.story.md
+  - 0219-phpstan-a-zero-dopo-il-pull-del-10-12.story.md
+  - 0220-phpstan-a-zero-dopo-il-composer-update-del-10-12.story.md
   - ../adr/0015-mixed-solo-come-ultima-spiaggia.md
   - ../adr/0050-view-per-convenzione-mai-dichiarata.md
 qmd: "phpstan modules quality closure swarm bmad second brain pest internalClass generics mixed"
@@ -67,7 +68,7 @@ Stessa misura (14.536, `analyse Modules`), letta per causa prima che parta lo sw
 
 ## Aggiornamento 16:50: toolchain ripristinata
 
-L'utente ha ordinato `cd laravel && composer update -W` (story [0196](0196-composer-update-w-e-toolchain-phpstan.story.md)). Esito: `exit=0`, un solo pacchetto cambiato, `laravel/framework` `13.x-dev` -> `v13.46.0`; `php artisan --version` risponde (13.46.0); `phpstan/extension-installer` ha rigenerato `GeneratedConfig` con **9 estensioni** (larastan, pest, pest-plugin-phpstan, carbon, safe-rule, deprecation-rules, invade, composer/pcre, type-coverage). I 14.536 errori della «Evidenza iniziale» sono quindi **da buttare**: andavano misurati con le estensioni. Il piano a lane va ricalcolato sul nuovo conteggio a freddo, riportato nella 0196.
+L'utente ha ordinato `cd laravel && composer update -W` (story [0196](0224-composer-update-w-e-toolchain-phpstan.story.md)). Esito: `exit=0`, un solo pacchetto cambiato, `laravel/framework` `13.x-dev` -> `v13.46.0`; `php artisan --version` risponde (13.46.0); `phpstan/extension-installer` ha rigenerato `GeneratedConfig` con **9 estensioni** (larastan, pest, pest-plugin-phpstan, carbon, safe-rule, deprecation-rules, invade, composer/pcre, type-coverage). I 14.536 errori della «Evidenza iniziale» sono quindi **da buttare**: andavano misurati con le estensioni. Il piano a lane va ricalcolato sul nuovo conteggio a freddo, riportato nella 0196.
 
 ## Esito misurato: `analyse Modules` = 0 (verifica indipendente, 2026-12-10 16:43)
 

@@ -1,4 +1,6 @@
 ---
+created: 2026-12-03
+updated: 2026-12-16
 status: "accepted"
 date: 2026-12-10
 decision-makers: [Xot, utente]
@@ -10,9 +12,9 @@ related:
   - ./0016-action-names-get-not-resolve.md
   - ./0011-contract-docblock-reference.md
   - ./0050-view-per-convenzione-mai-dichiarata.md
-  - ../bmad/stories/0194-contract-suffix-fuori-da-notify-e-guardia-statica.story.md
+  - ../stories/0222-contract-suffix-fuori-da-notify-e-guardia-statica.story.md
   - ../../../Notify/docs/adr/0005-contracts-use-contract-suffix-not-interface.md
-  - ../../../Notify/docs/bmad/stories/0019-merge-laraxot-dev-contract-not-interface.story.md
+  - ../../../Notify/docs/stories/0019-merge-laraxot-dev-contract-not-interface.story.md
   - ../../../Notify/docs/bmad/stories/0114-contract-suffix-not-interface-fix.story.md
   - ../../../../../bashscripts/ai/wiki/rules/naming-conventions.md
 ---
@@ -137,8 +139,8 @@ sulle interfacce di capacita', su una classe `InterfaceHelper` o su un commento.
 
 * Il `first` di `laraxot/dev` ricrea alberi vecchi: ogni regola di nome deve avere una guardia **statica** e senza allowlist,
   che fallisce con il nome del file anche quando l'app non parte (stessa lezione dell'ADR [0050](0050-view-per-convenzione-mai-dichiarata.md)).
-* Story: [0194](../bmad/stories/0194-contract-suffix-fuori-da-notify-e-guardia-statica.story.md) (fuori da Notify, guardia),
-  Notify [0019](../../../Notify/docs/bmad/stories/0019-merge-laraxot-dev-contract-not-interface.story.md),
+* Story: [0194](../stories/0222-contract-suffix-fuori-da-notify-e-guardia-statica.story.md) (fuori da Notify, guardia),
+  Notify [0019](../../../Notify/docs/stories/0019-merge-laraxot-dev-contract-not-interface.story.md),
   [0114](../../../Notify/docs/bmad/stories/0114-contract-suffix-not-interface-fix.story.md) (Notify) e ADR Notify
   [0005](../../../Notify/docs/adr/0005-contracts-use-contract-suffix-not-interface.md).
 * Da rivedere se un pacchetto PHP-FIG (`Psr\...`) viene esteso da codice nostro: li' il suffisso `Interface` e' quello del pacchetto.

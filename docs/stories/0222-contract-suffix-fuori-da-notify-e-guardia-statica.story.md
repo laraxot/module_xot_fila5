@@ -1,4 +1,5 @@
 ---
+created: 2026-12-11
 document_type: story
 updated: 2026-12-16
 title: "Contratti con suffisso Contract anche fuori da Notify, guardia statica su tutti i moduli e temi"
@@ -10,7 +11,7 @@ related:
   - ../adr/0046-contracts-suffix-contract-not-interface.md
   - ../../../Notify/docs/bmad/stories/0114-contract-suffix-not-interface-fix.story.md
   - ../../../Notify/docs/stories/0019-merge-laraxot-dev-contract-not-interface.story.md
-  - 0193-xotbase-subclasses-no-view-no-navigationicon.story.md
+  - 0221-xotbase-subclasses-no-view-no-navigationicon.story.md
 qmd: "contratti suffisso Contract mai Interface guardia statica MenuFilterInterface Sixteen Seo Interfaces PSR bylaw naming Psr merge first resuscitati scanner XotBase navigationSort navigationGroup"
 scope:
   - "Themes/Sixteen/app: MenuFilterInterface -> MenuFilterContract (file, 5 usi)"

@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Modules\Xot\Checks;
 
 use Modules\Xot\Actions\Health\GetContinuityAlertingProblemsAction;
+use Modules\Xot\Actions\Health\GetContinuityDecisionProblemsAction;
 use Spatie\Health\Checks\Check;
 use Spatie\Health\Checks\Result;
+
+use function Safe\preg_match;
 
 /**
  * In produzione: gli avvisi di continuita' arrivano a qualcuno, e il backup non sta sul server che copre.
@@ -29,6 +32,14 @@ class ContinuityAlertingCheck extends Check
         $result = Result::make();
 
         if (! app()->environment('production')) {
+            // APP_ENV=Production/prod-eu/live sembra produzione e non lo e' per
+            // Laravel: dire ok senza guardare gli allarmi e' un via libera falso.
+            $env = mb_strtolower(trim((string) app()->environment()));
+            if (preg_match('/(^|[-_.])(prod|production|live|prd)([-_.]|$)|^preprod/', $env) === 1) {
+                return $result->failed('APP_ENV='.$env.' non e\' production, quindi questo controllo non gira: correggere APP_ENV in production.')
+                    ->shortSummary('APP_ENV non produzione');
+            }
+
             return $result->ok('Non applicabile: la configurazione di esempio vale solo in produzione.')
                 ->shortSummary('fuori produzione');
         }
@@ -42,6 +53,21 @@ class ContinuityAlertingCheck extends Check
             config('backup.notifications.mail.to'),
             $this->stringaDiConfigurazione('filesystems.disks.backup.driver'),
         );
+
+        // Decisioni D10 (config/continuity.php): una retention accorciata o
+        // una soglia monitor indebolita da ambiente non passa in silenzio.
+        $decisioni = config('continuity');
+        $decisioni = is_array($decisioni) ? $decisioni : [];
+        $nominate = [];
+        foreach ($decisioni as $nome => $valore) {
+            if (is_string($nome)) {
+                $nominate[$nome] = $valore;
+            }
+        }
+        $problemi = [
+            ...$problemi,
+            ...app(GetContinuityDecisionProblemsAction::class)->execute($nominate),
+        ];
 
         if ($problemi === []) {
             return $result->ok('Avvisi recapitabili e backup fuori dal server.')->shortSummary('ok');

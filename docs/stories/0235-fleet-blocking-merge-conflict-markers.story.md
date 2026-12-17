@@ -82,7 +82,7 @@ il duplicato"):
   **Aggiornamento 2026-10-06**: i due helper statici sono stati poi rimossi dal sync
   di Notify; l'ultimo chiamante (`Quaeris/.../ManageNotifyThemes`) ora eredita i filtri
   da `NotifyThemesTable` — vedi
-  [story Quaeris](../../../../Quaeris/docs/stories/manage-notify-themes-table-filters-phpstan.story.md).
+  [story Quaeris](../../../Quaeris/docs/stories/manage-notify-themes-table-filters-phpstan.story.md).
   **Aggiornamento upstream 2026-10-06** (`laraxot/dev`): i due helper statici sono stati
   poi rimossi dal sync di Notify e l'ultimo chiamante (`Quaeris/.../ManageNotifyThemes`,
   modulo non presente in questo repo) eredita i filtri da `NotifyThemesTable` (story

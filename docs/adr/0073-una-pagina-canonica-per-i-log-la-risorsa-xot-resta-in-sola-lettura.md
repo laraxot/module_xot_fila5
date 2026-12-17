@@ -48,9 +48,10 @@ Chosen option: «una pagina canonica, la risorsa Xot in sola lettura», because 
 - Pagina canonica: `Activity\Filament\Pages\LogViewer`.
 - `Xot\LogResource`: resta; `LogsTable` perde `DeleteAction`, `DeleteBulkAction` e il filtro `level_name`; resta la vista (`ViewAction`).
 - Chi puo' leggere i log: solo il super-admin. `log.viewAny` non si assegna a ruoli di gestore: i file mescolano le richieste e i contatti
-  (email, telefoni) di tutti i gestori, quindi un ruolo di gestore che lo avesse leggerebbe i dati degli altri (REQ-17). Oggi e' cosi': il permesso non e'
-  nel `PermissionSeeder` e non e' nella matrice dei ruoli di Quaeris (`config/role-matrix.php`, 0 occorrenze), e `AuthorizeLogAccessAction` nega
-  se il permesso manca.
+  (email, telefoni) di tutti i gestori, quindi un ruolo di gestore che lo avesse leggerebbe i dati degli altri (REQ-17). Oggi e' cosi': il permesso e' nel
+  `PermissionSeeder` (catalogo dichiarato, #104) ma non e' assegnato a nessun ruolo di gestore e non e' nella matrice dei ruoli di Quaeris
+  (`config/role-matrix.php`, 0 occorrenze); il default `super_admin_only` di `AuthorizeLogAccessAction` lo rende inerte finche' il modo
+  `super_admin_or_permission` non viene acceso esplicitamente.
 - Resta da fare, e **non e' stato fatto**: togliere la voce «logs» dal menu dei pannelli dove c'e' Activity. Serve un browser per
   verificare il nome di rotta della pagina canonica; finche' non c'e', le due voci restano e la differenza e' che quella di Xot non puo' piu' fallire
   ne' ingannare.
@@ -85,3 +86,36 @@ Guardia: `Modules/Xot/tests/Unit/Filament/LogResourceReadOnlyTest.php` (pagine, 
 path traversal, coda). Restano esterni: prova nel browser, permessi reali, dimensione e rotazione
 dei file in produzione, e la maschera di email/telefoni nei log (il rimedio resta l'accesso
 solo super-admin deciso sopra).
+
+
+## Aggiornamento terzo giro (2026-12-16, module_quaeris_fila5#49)
+
+La maschera PII non e' piu' un residuo: dal secondo giro la pagina Activity
+maschera pagina/ricerca/download (fail-closed), e dal terzo giro anche la
+coda mostrata da questa risorsa esce mascherata. La primitiva sta in
+`Modules\Xot\Actions\Log\MaskLogPiiAction` (Activity la estende) proprio
+perche' le superfici sono due: un mascheramento solo in Activity lasciava
+questa pagina come scorciatoia col grezzo per chi ha `log.view` o il ruolo
+`xot::admin`. L'accesso resta limitato come deciso sopra; il mascheramento
+e' pattern, non anonimizzazione, e la decisione DPO su chi accede ai log
+resta esterna.
+
+## Aggiornamento D39 (2026-12-17, module_quaeris_fila5#49)
+
+Decisioni delegate da Marco, domande 4/6/7 della issue:
+
+- **Rotazione/livello (domanda 4)**: decisione di prodotto = canale `daily`,
+  14 giorni, livello `warning` in produzione; `.env.example` ora li dichiara
+  (`LOG_STACK=daily`, `LOG_LEVEL=warning`, `LOG_DAILY_DAYS=14`, prima
+  `single`/`debug`: copiato in produzione avrebbe tenuto un `laravel.log`
+  unico a livello debug). Il valore vero sul server resta da leggere li':
+  l'esempio non prova la produzione.
+- **Asset Vite (domanda 6)**: scostamento accettato esplicitamente finche'
+  la build asset di Activity non e' verificata in produzione: gli stili in
+  linea della pagina Log restano, perche' senza asset costruito la pagina
+  perderebbe il layout proprio dove serve (senza SSH). Via d'uscita resta
+  l'asset CSS Vite dichiarato nel commento della blade.
+- **Chiavi traduzione (domanda 7)**: superata. Le regole 003/008 non sono
+  piu' in `docs/rules/`; le chiavi `activity::log_viewer.*` esistenti sono
+  presidiate da `LogViewerTranslationsGuardTest` e non si rinominano senza
+  un motivo: rinominare chiavi tradotte rompe le altre lingue in silenzio.

@@ -101,6 +101,9 @@ final class InspectBackupArchiveAction
                 }
 
                 $entrySize = (int) $stat['size'];
+                if (isset($databaseDumps[$name])) {
+                    $problems[] = "Voce duplicata nell'archivio: {$name}, archivio ambiguo, non si ripristina.";
+                }
                 $databaseDumps[$name] = $entrySize;
                 $parsed = $this->parseDumpName($name);
                 if ($parsed === null) {
@@ -188,7 +191,9 @@ final class InspectBackupArchiveAction
         return [
             'driver' => $match[1],
             'database' => $match[2],
-            'id' => $match[1].'-'.$match[2],
+            // L'identita' e' il database di origine: mysql-<db> e mariadb-<db>
+            // sono due dump dello stesso database, non due scelte legittime.
+            'id' => strtolower($match[2]),
             'expected' => $expected,
         ];
     }

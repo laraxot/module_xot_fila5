@@ -47,6 +47,11 @@ final class GetBackupDumpsAction
                 throw new \RuntimeException("Il dump {$name} non ha il formato atteso (<driver>-<database>.sql.gz): non si sa verificarlo.");
             }
 
+            if (isset($dumps[$name]) || \in_array(strtolower($match[1]), array_map('strtolower', $dumps), true)) {
+                $zip->close();
+
+                throw new \RuntimeException("Piu' dump per il database «{$match[1]}»: archivio ambiguo, non si ripristina.");
+            }
             $dumps[$name] = $match[1];
         }
         $zip->close();
