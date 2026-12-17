@@ -198,6 +198,20 @@ final class BackupConfigurationCheck extends Check
     private function sourceProblems(): array
     {
         $problems = [];
+        // D192: come le destinazioni (D185), una voce malformata
+        // nelle liste sorgenti non si filtra via in silenzio: la
+        // lista dichiarata non e' quella verificata.
+        foreach ([
+            config('backup.backup.source.databases'),
+            config('backup.backup.source.files.include'),
+            config('backup.backup.source.files.exclude'),
+        ] as $rawList) {
+            if ($rawList !== null
+                && (! \is_array($rawList) || \count($rawList) !== \count($this->strings($rawList)))) {
+                $problems[] = 'liste sorgenti del backup non valide (backup.source): ogni voce deve essere una stringa non vuota';
+                break;
+            }
+        }
         $databases = $this->strings(config('backup.backup.source.databases'));
         if ($databases === []) {
             $problems[] = 'nessun database nel backup (backup.source.databases vuota)';

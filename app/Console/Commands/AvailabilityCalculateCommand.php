@@ -453,6 +453,9 @@ final class AvailabilityCalculateCommand extends Command
             "\u{2D53}" => 'o', "\u{2D54}" => 'r', "\u{2D59}" => 's',
             "\u{2D5C}" => 't', "\u{2D61}" => 'w', "\u{2D45}" => 'x',
             "\u{2D62}" => 'y', "\u{2D63}" => 'z',
+            // D190 (#167): o barrata latina e cirillica
+            // (t\u{0275}do, t\u{04E9}do) e' lo stesso segnaposto.
+            "\u{0275}" => 'o', "\u{04E8}" => 'o', "\u{04E9}" => 'o',
         ]);
         if (class_exists(\Normalizer::class)) {
             $decomposed = \Normalizer::normalize($normalized, \Normalizer::FORM_KD);
@@ -781,6 +784,33 @@ final class AvailabilityCalculateCommand extends Command
             || str_contains($normalized, 'in transit')
             || str_contains($normalized, 'on its way')
             || preg_match('/\b(?:protocollazione|registrazione) attesa\b/u', $normalized) === 1
+            // D190 (#167): awaited/expected/requested notification,
+            // dispatch, delivery, receipt, acknowledgement, response,
+            // reply, answer, decision, authorisation/authorization,
+            // certificate, document, letter, email, message, ticket,
+            // case, claim, permit e licence, notifica/risposta/
+            // ricevuta/approvazione/conferma attesa, invio/riscontro
+            // atteso, verbal/oral/spoken/handshake confirmation/
+            // approval/authorisation/deal, intesa/promessa/impegno/
+            // autorizzazione/conferma verbale e orale, stretta di
+            // mano, niente di scritto, nothing/not in writing,
+            // unminuted/not minuted/no minutes, made up, so called,
+            // self styled, en route, on the way, in viaggio, in
+            // spedizione, in consegna, out for delivery, in the
+            // post/mail e abbreviazioni n.k./u.k./n.f./n.s. dichiarano
+            // la stessa registrazione assente.
+            || preg_match('/\b(?:awaited|expected|requested|proposed|anticipated|intended) (?:notification|dispatch|delivery|receipt|acknowledgement|acknowledgment|response|reply|answer|decision|authorisation|authorization|certificate|document|letter|email|message|ticket|case|claim|permit|licence|license)\b/u', $normalized) === 1
+            || preg_match('/\b(?:notification|dispatch|delivery|receipt|response|reply|answer|decision|certificate|document|ticket|claim|permit) (?:expected|requested|awaited)\b/u', $normalized) === 1
+            || preg_match('/\b(?:notifica|risposta|ricevuta|approvazione|conferma) attesa\b/u', $normalized) === 1
+            || preg_match('/\b(?:invio|riscontro) atteso\b/u', $normalized) === 1
+            || preg_match('/\b(?:verbal|oral|spoken|handshake) (?:agreement|confirmation|approval|authorisation|authorization|deal)\b/u', $normalized) === 1
+            || preg_match('/\b(?:accordo|intesa|promessa|impegno|autorizzazione|conferma) (?:verbale|orale)\b/u', $normalized) === 1
+            || str_contains($normalized, 'stretta di mano')
+            || str_contains($normalized, 'niente di scritto')
+            || str_contains($normalized, 'nothing in writing')
+            || str_contains($normalized, 'not in writing')
+            || preg_match('/\b(?:unminuted|not minuted|no minutes|made up|so called|self styled|en route|on the way|in viaggio|in spedizione|in consegna|out for delivery|in the post|in the mail)\b/u', $normalized) === 1
+            || preg_match('/(^|\s)(n k|u k|n f|n s)(\s|$)/u', $normalized) === 1
             || preg_match('/(^|[^\\p{L}\\p{N}])n\\/a([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
             return true;
         }
@@ -835,7 +865,19 @@ final class AvailabilityCalculateCommand extends Command
                 // D186 (#167): fictitious/fictional/pretend/sham/
                 // bogus/counterfeit/forged, falsificato/contraffatto/
                 // teorico/presunto e alleged/purported/supposed.
-                'fictitious', 'fictional', 'pretend', 'sham', 'bogus', 'counterfeit', 'forged', 'falsificato', 'falsificata', 'falsificati', 'falsificate', 'contraffatto', 'contraffatta', 'contraffatti', 'contraffatte', 'teorico', 'teorica', 'teorici', 'teoriche', 'presunto', 'presunta', 'presunti', 'presunte', 'alleged', 'purported', 'supposed'], true)
+                'fictitious', 'fictional', 'pretend', 'sham', 'bogus', 'counterfeit', 'forged', 'falsificato', 'falsificata', 'falsificati', 'falsificate', 'contraffatto', 'contraffatta', 'contraffatti', 'contraffatte', 'teorico', 'teorica', 'teorici', 'teoriche', 'presunto', 'presunta', 'presunti', 'presunte', 'alleged', 'purported', 'supposed',
+                // D190 (#167): phony/false/falsified/contrived/
+                // artificial/synthetic/spurious/illusory/apocryphal/
+                // unauthentic/inauthentic/illegitimate/fraudulent/
+                // deceptive, fasullo/falso/artefatto/artificiale/
+                // sintetico/posticcio/finto/immaginario/illusorio/
+                // apocrifo/inautentico/fraudolento/ingannevole/
+                // taroccato/adulterato/manipolato, claimed/asserted/
+                // rumoured/rumored/reputed/ostensible/apparent/
+                // seeming/nominal/titular/professed, asserito/
+                // riferito/apparente/nominale/sedicente/
+                // autoproclamato e unk non registrano niente.
+                'phony', 'falsified', 'contrived', 'artificial', 'synthetic', 'spurious', 'illusory', 'apocryphal', 'unauthentic', 'inauthentic', 'illegitimate', 'fraudulent', 'deceptive', 'fasullo', 'fasulla', 'fasulli', 'fasulle', 'falso', 'falsa', 'falsi', 'artefatto', 'artefatta', 'artificiale', 'artificiali', 'sintetico', 'sintetica', 'posticcio', 'posticcia', 'finto', 'finta', 'finti', 'finte', 'immaginario', 'immaginaria', 'illusorio', 'illusoria', 'apocrifo', 'apocrifa', 'inautentico', 'inautentica', 'fraudolento', 'fraudolenta', 'ingannevole', 'ingannevoli', 'taroccato', 'taroccata', 'adulterato', 'adulterata', 'manipolato', 'manipolata', 'claimed', 'asserted', 'rumoured', 'rumored', 'reputed', 'ostensible', 'apparent', 'seeming', 'nominal', 'titular', 'professed', 'asserito', 'asserita', 'riferito', 'riferita', 'apparente', 'apparenti', 'nominale', 'nominali', 'sedicente', 'sedicenti', 'autoproclamato', 'autoproclamata', 'unk'], true)
                 || preg_match('/^x{2,}$/', $token) === 1) {
                 return true;
             }
@@ -844,7 +886,7 @@ final class AvailabilityCalculateCommand extends Command
         // se ogni token alfabetico lo e'; «registro ... prova» resta vero.
         $alphaTokens = array_filter($tokens, static fn (mixed $token): bool => \is_string($token) && preg_match('/\\p{L}/u', $token) === 1);
         if ($alphaTokens !== []) {
-            $placeholderTokens = ['prova', 'esempio', 'bozza', 'demo', 'fittizio', 'fittizia', 'simulazione', 'segnaposto', 'temporaneo', 'temporanea', 'pending', 'dummy', 'fake', 'mock', 'sample', 'attesa', 'registrare', 'draft', 'example', 'abc', 'abcd', 'xyz'];
+            $placeholderTokens = ['prova', 'esempio', 'bozza', 'demo', 'fittizio', 'fittizia', 'simulazione', 'segnaposto', 'temporaneo', 'temporanea', 'pending', 'dummy', 'fake', 'mock', 'sample', 'attesa', 'registrare', 'draft', 'example', 'abc', 'abcd', 'xyz', 'false']; // D190: false solo da solo, non il letterale JSON in un riferimento vero
             $allPlaceholder = true;
             foreach ($alphaTokens as $token) {
                 if (! \in_array($token, $placeholderTokens, true)) {
