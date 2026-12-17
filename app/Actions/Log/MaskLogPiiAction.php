@@ -48,7 +48,11 @@ class MaskLogPiiAction
      * Senza il prefisso/suffisso, `\btoken\b` non matcha `access_token`:
      * `_` e' un carattere di parola, quindi non c'e' confine.
      */
-    private const string SECRET_KEY = '(?:[\w]+[_-])*(?:password|passwd|passphrase|pass|pwd|secret|token|auth|api[_-]?key|private[_-]?key|session[_-]?id|session|authorization|credentials?|otp|totp|cvv|cvc|pin|signature|sig)(?:[_-][\w]+)*'
+    private const string SECRET_KEY = '(?:[\w]+[_-])*(?:password|passwd|passphrase|pass|pwd|secret|token|auth|api[_-]?key|private[_-]?key|session[_-]?id|session|authorization|credentials?|otp|totp|cvv|cvc|pin|signature|sig)s?(?:[_-][\w]+)*'
+        // D106 #49: plurali (passwords/tokens/api_keys), composte a
+        // spazio o punto (private key, session id, pass.word) sono
+        // la stessa chiave segreta: prima il valore restava in chiaro.
+        .'|(?:private|session)[ ._-](?:key|id)|pass\.(?:word|phrase)'
         // Chiavi *_key con prefisso noto (undicesimo giro #49): APP_KEY e
         // encryption_key/signing_key/master_key passavano in chiaro,
         // c'erano solo le forme camelCase. Prefissi elencati, non un
@@ -106,11 +110,11 @@ class MaskLogPiiAction
         ['/(?<key>\\\\"(?:'.self::SECRET_KEY.')\\\\"\\s*:\\s*\\\\")(?:\\\\\\\\.|(?!\\\\").)*?(?<tail>\\\\")/i', '$1'.self::PLACEHOLDER.'$2'],
         // Authorization: Basic <base64> / Bearer <token>: il valore dopo lo
         // schema non deve restare (mascherare solo "Basic" scopre la credenziale).
-        ['/(?<key>\bauthorization\b["\']?\s*[:=]\s*["\']?(?:Basic|Bearer)\s+)(?<value>\[masked[^\s"\',}]*|[^\s"\',}\]]+)/i', '$1'.self::PLACEHOLDER],
+        ['/(?<key>\bauthorization\b["\']?\s*[:=]\s*["\']?(?:Basic|Bearer)\s+)(?<value>\[masked[^\s"\',}]*(?:\s+[^\s"\',}\]]+)?|[^\s"\',}\]]+)/i', '$1'.self::PLACEHOLDER],
         // Authorization: <schema> <valore> con schema diverso da Basic/Bearer
         // (Token, ApiKey, ...): il pattern generico sulle chiavi segrete
         // mascherebbe solo lo schema e lascerebbe il valore (#49, quarto giro).
-        ['/(?<key>\bauthorization\b["\']?\s*[:=]\s*["\']?[A-Za-z][A-Za-z0-9_-]*\s+)(?<value>\[masked[^\s"\',}]*|[^\s"\',}\]]+)/i', '$1'.self::PLACEHOLDER],
+        ['/(?<key>\bauthorization\b["\']?\s*[:=]\s*["\']?[A-Za-z][A-Za-z0-9_-]*\s+)(?<value>\[masked[^\s"\',}]*(?:\s+[^\s"\',}\]]+)?|[^\s"\',}\]]+)/i', '$1'.self::PLACEHOLDER],
         // Authorization: Digest ..., username="...", response="<hash>":
         // solo sulle righe Digest, cosi' un response="ok" generico resta.
         ['/(?=.*\bDigest\b)(?<key>\b(?:username|response)\s*=\s*")[^"]+(?<tail>")/im', '$1'.self::PLACEHOLDER.'$2'],
@@ -137,12 +141,15 @@ class MaskLogPiiAction
         // dodicesimo giro #49): `'password' => '...'`,
         // `[api_key] => ...`, `["client_secret"]=> string(14) "..."`
         // passavano in chiaro.
-        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*(?:string\(\d+\)\s*)?|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝))(?<quote>["\'])(?:\\\\.|(?!\k<quote>).)*\k<quote>/i', '$1$2'.self::PLACEHOLDER.'$2'],
+        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*(?:string\(\d+\)\s*)?|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝|\s*(?:,|\||->)\s*))(?<quote>["\'`])(?:\\\\.|(?!\k<quote>).)*\k<quote>/i', '$1$2'.self::PLACEHOLDER.'$2'],
+        // D106 #49: valore tra virgolette curve o caporali: il pattern
+        // sopra mascherebbe solo la prima parola e la coda restava.
+        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*[:=]\s*))(?:\x{201C}|\x{00AB})[^\x{201D}\x{00BB}]*(?:\x{201D}|\x{00BB})/iu', '$1'.self::PLACEHOLDER],
         // Segreto con valore nudo. D67 #49: niente lookahead sul
         // segnaposto: `[masked]segreto` lo usava da scudo e il
         // suffisso restava in chiaro; il segnaposto si ri-maschera
         // uguale, suffisso compreso.
-        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝)["\']?)(?<value>\[masked[^\s"\',}&#]*|[^\s"\',}\];]+)/i', '$1'.self::PLACEHOLDER],
+        ['/(?<key>["\']?\b(?:'.self::SECRET_KEY.')\b["\']?\]?(?:\s*=>\s*|(?:\s|\xC2\xA0|\xE2\x80\xAF)*[:=](?:\s|\xC2\xA0|\xE2\x80\xAF)*|&#0*61;|&#0*58;|&#x0*3[ad];|%3[ad]|：|＝|\s*(?:,|\||->)\s*)["\']?)(?<value>\[masked[^\s"\',}&#]*|[^\s"\',}\];]+)/i', '$1'.self::PLACEHOLDER],
         // Query string con nomi generici (dodicesimo giro #49): `?code=`
         // e' il codice di autorizzazione OAuth nella callback, `?key=`
         // l'API key generica. Solo in query string: un `code=200` di
@@ -152,9 +159,9 @@ class MaskLogPiiAction
         // D81 #49: anche qui il segnaposto non fa da scudo al suffisso
         // («Bearer [masked]segreto» restava in chiaro: la classe del
         // token non vede la parentesi quadra).
-        ['/\bBearer(?:\s*[:=]\s*|\s+)(?:\[masked[^\s"\',}]*|[A-Za-z0-9._~\-+\/=]+)/i', 'Bearer '.self::PLACEHOLDER],
+        ['/\bBearer(?:\s*[:=]\s*|\s+)(?:\[masked[^\s"\',}]*(?:\s+[A-Za-z0-9._~\-+\/=]+)?|[A-Za-z0-9._~\-+\/=]+)/i', 'Bearer '.self::PLACEHOLDER],
         // Basic <base64> fuori dall'header Authorization
-        ['/\bBasic\s+(?:\[masked[^\s"\',}]*|[A-Za-z0-9+\/]{8,}={0,2}\b)/i', 'Basic '.self::PLACEHOLDER],
+        ['/\bBasic\s+(?:\[masked[^\s"\',}]*(?:\s+[A-Za-z0-9+\/=]+)?|[A-Za-z0-9+\/]{8,}={0,2}\b)/i', 'Basic '.self::PLACEHOLDER],
         // JWT nudo (header.payload.firma, header sempre eyJ...)
         ['/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/', '[masked-jwt]'],
         // Chiavi note per prefisso: AWS, GitHub, Slack, Stripe, Google
@@ -297,7 +304,7 @@ class MaskLogPiiAction
                     }
                 }
                 $text = preg_replace(
-                    '/[\x{00AD}\x{034F}\x{061C}\x{180E}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{206F}\x{FE00}-\x{FE0F}\x{FEFF}]/u',
+                    '/[\x{00AD}\x{034F}\x{061C}\x{180E}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{2066}-\x{206F}\x{FE00}-\x{FE0F}\x{FEFF}\x{17B4}\x{17B5}\x{1BCA0}-\x{1BCA3}\x{1D173}-\x{1D182}\x{E0001}\x{E0020}-\x{E007F}\x{E0100}-\x{E01EF}]/u',
                     '',
                     $text,
                 );

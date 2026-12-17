@@ -56,6 +56,20 @@ use function Safe\preg_match;
  * conferma monitor senza tetto non dichiaravano mai il fermo, il fuso
  * backup diverso da quello DR spostava le finestre, l'endpoint
  * segnaposto (`/todo`, doppia barra) passava come percorso locale.
+ *
+ * D91 (#75): secondo strato sulle forme equivalenti: festivo solo nel
+ * 9999 o solo di sabato (nessun festivo lavorativo nell'orizzonte RTO),
+ * giornata lavorativa di 24 ore o notturna, endpoint segnaposto con
+ * cifra (`/todo2`, `/tbd`, `/test`), manutenzione sopra le finestre
+ * backup e fuso calendario con spazi che il trim dichiarava uguale.
+ * Staging reale dimostrato resta 0%.
+ *
+ * D100 (#75): terzo strato: manutenzione a cavallo di mezzanotte
+ * (23:30 + 120 minuti copre il clean delle 01:00) o dall'istante
+ * esatto del monitor backup sfuggiva all'intervallo lineare;
+ * endpoint segnaposto incollato (`/healthtodo`) o sinonimo
+ * (`/mock`, `/pending`) passava; locations e storico monitor senza
+ * tetto dichiaravano l'impossibile. Staging reale resta 0%.
  */
 class GetContinuityDecisionProblemsAction
 {
@@ -97,10 +111,37 @@ class GetContinuityDecisionProblemsAction
         $backupSection = $this->section($decisions, 'backup');
         $drSection = $this->section($decisions, 'disaster_recovery');
         $calendarSection = is_array($drSection['working_calendar'] ?? null) ? $drSection['working_calendar'] : [];
-        $backupTz = is_string($backupSection['timezone'] ?? null) ? trim($backupSection['timezone']) : null;
-        $calendarTz = is_string($calendarSection['timezone'] ?? null) ? trim($calendarSection['timezone']) : null;
+        // D94 (#73): niente trim nemmeno qui (D80 lo tolse dal fuso
+        // backup): ' Europe/Rome ' nel calendario passava e il
+        // consumatore legge il valore com'e'. Confronto grezzo.
+        $backupTz = is_string($backupSection['timezone'] ?? null) ? $backupSection['timezone'] : null;
+        $calendarTz = is_string($calendarSection['timezone'] ?? null) ? $calendarSection['timezone'] : null;
         if ($backupTz !== null && $calendarTz !== null && $backupTz !== $calendarTz) {
             $problems[] = 'Fusi orari diversi fra backup e calendario DR: le finestre backup e le ore lavorative RTO non stanno nello stesso fuso deciso.';
+        }
+
+        // Segregazione manutenzione/backup (D91 #75): la finestra di
+        // manutenzione decisa sta dopo il monitor backup; una che copre
+        // clean/run/monitor dichiara fermo proprio mentre il backup gira
+        // e il monitor non distingue manutenzione da guasto.
+        $monitorSection = $this->section($decisions, 'monitor');
+        $maintStart = $this->minutes($monitorSection['maintenance_start'] ?? null);
+        $maintMinutes = $this->int($monitorSection, 'maintenance_max_minutes');
+        $cleanAt = $this->minutes($backupSection['clean_at'] ?? null);
+        $monitorAt = $this->minutes($backupSection['monitor_at'] ?? null);
+        // D100 (#75): intervallo circolare: 23:30 + 120 minuti copre il
+        // clean delle 01:00 del giorno dopo e l'inizio esattamente
+        // all'istante del monitor copre il monitor.
+        $maintOverlaps = false;
+        if ($maintStart !== null && $maintMinutes !== null && $cleanAt !== null && $monitorAt !== null) {
+            foreach ([-1440, 0, 1440] as $shift) {
+                if ($maintStart + $shift <= $monitorAt && $maintStart + $shift + $maintMinutes > $cleanAt) {
+                    $maintOverlaps = true;
+                }
+            }
+        }
+        if ($maintOverlaps) {
+            $problems[] = 'Finestra di manutenzione sopra le finestre backup: la manutenzione copre clean/run/monitor e il fermo dichiarato nasconde il backup.';
         }
 
         return [
@@ -162,6 +203,50 @@ class GetContinuityDecisionProblemsAction
     }
 
     /**
+     * La lista stretta di sole stringhe, null se il valore non lo e'
+     * (non array, mappa, o con una voce di altro tipo).
+     *
+     * @return list<string>|null
+     */
+    private function stringList(mixed $value): ?array
+    {
+        if (! is_array($value) || ! array_is_list($value)) {
+            return null;
+        }
+        $strings = [];
+        foreach ($value as $item) {
+            if (! is_string($item)) {
+                return null;
+            }
+            $strings[] = $item;
+        }
+
+        return $strings;
+    }
+
+    /**
+     * La lista stretta di soli interi, null se il valore non lo e':
+     * '5' stringa o 2.0 non sono interi.
+     *
+     * @return list<int>|null
+     */
+    private function intList(mixed $value): ?array
+    {
+        if (! is_array($value) || ! array_is_list($value)) {
+            return null;
+        }
+        $ints = [];
+        foreach ($value as $item) {
+            if (! is_int($item)) {
+                return null;
+            }
+            $ints[] = $item;
+        }
+
+        return $ints;
+    }
+
+    /**
      * Minuti da mezzanotte di un orario HH:MM valido, null altrimenti.
      * D80 (#73): niente trim, il consumatore legge il valore com'e' e
      * ' 01:00 ' dichiarato valido qui non e' un orario per lui.
@@ -188,16 +273,24 @@ class GetContinuityDecisionProblemsAction
         if (! is_string($timezone) || ! \in_array($timezone, \DateTimeZone::listIdentifiers(), true)) {
             $problems[] = 'Fuso orario backup (continuity.backup.timezone) non valido: gli orari clean/run/monitor non sono definiti.';
         }
-        if (($this->int($backup, 'keep_all_days') ?? 0) < 7) {
-            $problems[] = 'keep_all backup sotto i 7 giorni decisi: la pulizia puo cancellare i backup recenti.';
+        // D94 (#73): tetti oltre ai pavimenti. Retention o copie
+        // enormi riempiono il disco e il backup successivo fallisce:
+        // indeboliscono il RPO dichiarando di rafforzarlo.
+        $keepAll = $this->int($backup, 'keep_all_days') ?? 0;
+        if ($keepAll < 7 || $keepAll > 90) {
+            $problems[] = 'keep_all backup fuori dai 7-90 giorni decisi: la pulizia puo cancellare i backup recenti o non cancellare mai.';
         }
-        if (($this->int($backup, 'keep_daily_days') ?? 0) < 730) {
-            $problems[] = 'Retention backup sotto i 730 giorni giornalieri decisi (REQ-32, 24 mesi).';
+        $keepDaily = $this->int($backup, 'keep_daily_days') ?? 0;
+        if ($keepDaily < 730 || $keepDaily > 3650) {
+            $problems[] = 'Retention backup fuori dai 730-3650 giorni giornalieri decisi (REQ-32, 24 mesi).';
         }
-        if (($this->int($backup, 'keep_weekly_weeks') ?? 0) < 104
-            || ($this->int($backup, 'keep_monthly_months') ?? 0) < 24
-            || ($this->int($backup, 'keep_yearly_years') ?? 0) < 2) {
-            $problems[] = 'Retention backup sotto 24 mesi (104 settimane, 24 mensili, 2 annuali: REQ-32).';
+        $keepWeekly = $this->int($backup, 'keep_weekly_weeks') ?? 0;
+        $keepMonthly = $this->int($backup, 'keep_monthly_months') ?? 0;
+        $keepYearly = $this->int($backup, 'keep_yearly_years') ?? 0;
+        if ($keepWeekly < 104 || $keepWeekly > 520
+            || $keepMonthly < 24 || $keepMonthly > 120
+            || $keepYearly < 2 || $keepYearly > 10) {
+            $problems[] = 'Retention backup fuori dai 24 mesi decisi con tetto (104-520 settimane, 24-120 mensili, 2-10 annuali: REQ-32).';
         }
         if (($backup['space_cap_deletes_oldest'] ?? true) !== false) {
             $problems[] = 'Un tetto di spazio che cancella i backup piu vecchi puo violare i 24 mesi (REQ-32).';
@@ -226,8 +319,9 @@ class GetContinuityDecisionProblemsAction
         if (($this->int($backup, 'maximum_age_days') ?? 99) > 1 || ($this->int($backup, 'maximum_age_days') ?? 0) < 1) {
             $problems[] = 'Eta massima backup diversa da 1 giorno: il RPO di 24 ore (REQ-31) non regge.';
         }
-        if (($this->int($backup, 'copies_target') ?? 0) < 2) {
-            $problems[] = 'Obiettivo sotto le due copie backup in domini di guasto distinti.';
+        $copies = $this->int($backup, 'copies_target') ?? 0;
+        if ($copies < 2 || $copies > 5) {
+            $problems[] = 'Obiettivo fuori dalle due copie backup in domini di guasto distinti (2-5 decise).';
         }
         $restore = $this->int($backup, 'restore_test_every_days') ?? 999;
         if ($restore < 1 || $restore > 90) {
@@ -258,11 +352,8 @@ class GetContinuityDecisionProblemsAction
         }
         $previousOffset = null;
         foreach ($transitions as $transition) {
-            $offset = $transition['offset'] ?? null;
-            $ts = $transition['ts'] ?? null;
-            if (! is_int($offset) || ! is_int($ts)) {
-                continue;
-            }
+            $offset = $transition['offset'];
+            $ts = $transition['ts'];
             if ($previousOffset !== null && $offset !== $previousOffset) {
                 // Intervallo locale colpito: da ts+min(offset) a
                 // ts+max(offset) in ora locale; conta solo l'orario.
@@ -307,13 +398,13 @@ class GetContinuityDecisionProblemsAction
         // Checklist stretta (D41 #75): doppioni, voci ignote o non-stringa
         // non sono una checklist piu' completa, sono una copia divergente
         // da config/staging.php che nessuno ha deciso.
-        $checklist = $staging['promotion_checklist'] ?? null;
-        if (! is_array($checklist) || ! array_is_list($checklist)
-            || array_filter($checklist, static fn (mixed $item): bool => ! is_string($item)) !== []
+        $declaredChecklist = $staging['promotion_checklist'] ?? null;
+        $checklist = $this->stringList($declaredChecklist);
+        if ($checklist === null
             || \count($checklist) !== \count(array_unique($checklist))
             || array_diff($checklist, self::REQUIRED_CHECKLIST) !== []) {
             $problems[] = 'Checklist staging non valida: servono solo le voci decise, senza doppioni ne voci ignote.';
-            $checklist = is_array($checklist) ? array_values(array_filter($checklist, is_string(...))) : [];
+            $checklist = is_array($declaredChecklist) ? array_values(array_filter($declaredChecklist, is_string(...))) : [];
         }
         $missing = array_diff(self::REQUIRED_CHECKLIST, $checklist);
         if ($missing !== []) {
@@ -322,9 +413,8 @@ class GetContinuityDecisionProblemsAction
 
         // Weekday stretti: '5' stringa o 2.0 non si filtrano via in
         // silenzio lasciando [2] come se il venerdi' non fosse dichiarato.
-        $weekdays = $staging['promotion_weekdays'] ?? null;
-        if (! is_array($weekdays) || $weekdays === [] || ! array_is_list($weekdays)
-            || array_filter($weekdays, static fn (mixed $day): bool => ! is_int($day)) !== []
+        $weekdays = $this->intList($staging['promotion_weekdays'] ?? null);
+        if ($weekdays === null || $weekdays === []
             || \count($weekdays) !== \count(array_unique($weekdays))
             || array_diff($weekdays, [1, 2, 3, 4]) !== []) {
             $problems[] = 'Promozione staging ammessa fuori lun-gio o con giorni non validi: il venerdi e il fine settimana sono esclusi dalla decisione.';
@@ -369,16 +459,21 @@ class GetContinuityDecisionProblemsAction
         if ($confirmSamples < 2 || $confirmSamples > 5) {
             $problems[] = 'Fermo dichiarato con campioni consecutivi falliti fuori dai 2-5 decisi: troppi campioni non dichiarano mai il fermo.';
         }
-        if (($this->int($monitor, 'locations') ?? 0) < 2) {
-            $problems[] = 'Monitor con meno di 2 punti di osservazione indipendenti.';
+        // D100 (#75): tetti oltre ai pavimenti, come retention e copie:
+        // 999 punti o 99999 giorni di storico dichiarano l'impossibile.
+        if (($this->int($monitor, 'locations') ?? 0) < 2 || ($this->int($monitor, 'locations') ?? 0) > 10) {
+            $problems[] = 'Monitor fuori dai 2-10 punti di osservazione indipendenti decisi.';
         }
-        if (($this->int($monitor, 'history_days') ?? 0) < 395) {
-            $problems[] = 'Storico monitor sotto i 13 mesi (395 giorni) richiesti dal periodo annuale REQ-29.';
+        if (($this->int($monitor, 'history_days') ?? 0) < 395 || ($this->int($monitor, 'history_days') ?? 0) > 3650) {
+            $problems[] = 'Storico monitor fuori dai 395-3650 giorni decisi (13 mesi richiesti dal periodo annuale REQ-29).';
         }
         $endpoint = $monitor['endpoint'] ?? null;
         if (! is_string($endpoint) || preg_match('/\A\/[a-z0-9][a-z0-9\/_-]*\z/', $endpoint) !== 1
             || str_contains($endpoint, '//')
-            || preg_match('/(?:^|\/)(?:todo|placeholder|example|sample|dummy|changeme)(?:[\/_-]|$)/', $endpoint) === 1) {
+            // D100 (#75): segnaposto incollato senza separatore
+            // (`/healthtodo`) o sinonimo (`/mock`, `/pending`, `/temp`).
+            || preg_match('/(?:todo|placeholder|changeme)/', $endpoint) === 1
+            || preg_match('/(?:^|[\/_-])(?:example\d*|sample\d*|dummy\d*|tbd|xxx+|test\d*|staging|mock\d*|fake\d*|demo\d*|wip|fixme|pending|temp\d*|tmp|lorem)(?:[\/_-]|$)/', $endpoint) === 1) {
             $problems[] = 'Endpoint monitor non valido: serve un percorso locale (deciso: /health), non un URL esterno, vuoto o segnaposto.';
         }
         $target = $monitor['availability_target_percent'] ?? null;
@@ -403,11 +498,12 @@ class GetContinuityDecisionProblemsAction
             $problems[] = 'Report mensile di disponibilita oltre il giorno 10 (deciso: entro il 5).';
         }
         $maintenanceWeekday = $this->int($monitor, 'maintenance_weekday') ?? 0;
+        $maintenanceLead = $this->int($monitor, 'maintenance_lead_hours') ?? 0;
         if ($maintenanceWeekday < 1 || $maintenanceWeekday > 7
             || ($this->int($monitor, 'maintenance_max_minutes') ?? 9999) > 120
             || ($this->int($monitor, 'maintenance_max_minutes') ?? 0) < 1
-            || ($this->int($monitor, 'maintenance_lead_hours') ?? 0) < 48
-            || ($this->int($monitor, 'maintenance_lead_hours') ?? 0) > 720
+            || $maintenanceLead < 48
+            || $maintenanceLead > 720
             || $this->minutes($monitor['maintenance_start'] ?? null) === null) {
             $problems[] = 'Finestra di manutenzione con giorno non valido (intero 1-7), oltre 2 ore, preavviso fuori dalle 48-720 ore o inizio non valido.';
         }
@@ -470,36 +566,59 @@ class GetContinuityDecisionProblemsAction
         // lista stretta di date vere senza doppioni; 'mai' non e' un
         // calendario, e nemmeno la sua forma equivalente (D76 #75):
         // lista vuota o solo date passate dichiara nessun festivo futuro.
+        // La lista si stringe a sole stringhe prima di cercare i doppioni:
+        // array_unique su un festivo scritto come array alzava «Array to
+        // string conversion» e il controllo cadeva invece di nominarlo.
         $holidays = $calendar['holidays'] ?? null;
-        $holidaysValid = $holidays === null || (is_array($holidays) && $holidays !== [] && array_is_list($holidays)
-            && \count($holidays) === \count(array_unique($holidays))
-            && array_filter($holidays, static function (mixed $day): bool {
-                if (! is_string($day)) {
-                    return true;
-                }
+        $holidayDays = $this->stringList($holidays);
+        $holidaysValid = $holidays === null || ($holidayDays !== null && $holidayDays !== []
+            && \count($holidayDays) === \count(array_unique($holidayDays))
+            && array_filter($holidayDays, static function (string $day): bool {
                 $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $day);
 
                 return $parsed === false || $parsed->format('Y-m-d') !== $day;
             }) === []
-            && array_filter($holidays, static fn (mixed $day): bool => is_string($day) && $day >= date('Y-m-d')) !== []);
+            // D91 (#75) + D94 (#73): festivo feriale entro 366 giorni
+            // (parse stretto, niente date impossibili) e orizzonte
+            // calendario di almeno 365 giorni: una data sola domani
+            // o fra dieci anni non copre l'RTO.
+            // D103 (#73): due festivi soli (domani e fra un anno)
+            // passavano copertura e orizzonte dichiarando un
+            // calendario quasi senza feste. Un calendario vero ha
+            // almeno sei festivi feriali nell'anno.
+            && \count(array_filter($holidayDays, static function (string $day): bool {
+                $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $day);
+
+                return $parsed !== false
+                    && $parsed->format('Y-m-d') === $day
+                    && $day >= date('Y-m-d')
+                    && $day <= date('Y-m-d', time() + 366 * 86400)
+                    && (int) $parsed->format('N') <= 5;
+            })) >= 6
+            && max($holidayDays) >= date('Y-m-d', time() + 365 * 86400));
         // Giorni lavorativi stretti (D53 #75): '5' stringa o 2.0 non si
         // filtrano via in silenzio, i doppioni non allargano la settimana.
-        $days = $calendar['working_days'] ?? null;
+        $days = $this->intList($calendar['working_days'] ?? null);
         // Settimana lavorativa decisa lun-ven (D76 #75): un solo giorno
         // allunga le 12 ore lavorative RTO a settimane di calendario.
-        $daysValid = is_array($days) && array_is_list($days)
-            && array_filter($days, static fn (mixed $day): bool => ! is_int($day)) === []
+        $daysValid = $days !== null
             && \count($days) === \count(array_unique($days))
             && array_diff([1, 2, 3, 4, 5], $days) === []
             && array_diff($days, [1, 2, 3, 4, 5]) === [];
         $start = $this->minutes($calendar['day_start'] ?? null);
         $end = $this->minutes($calendar['day_end'] ?? null);
+        // D91 (#75): fascia decisa diurna (09:00-18:00): 6-12 ore fra
+        // le 06:00 e le 20:00. Una giornata di 24 ore o notturna
+        // accorcia le 12 ore RTO sulla carta. Fuso esatto, senza trim:
+        // ' Europe/Rome ' non e' il fuso che il consumatore legge.
         if (! is_string($calendar['timezone'] ?? null)
-            || ! \in_array(trim($calendar['timezone']), \DateTimeZone::listIdentifiers(), true)
+            || ! \in_array($calendar['timezone'], \DateTimeZone::listIdentifiers(), true)
             || ! $holidaysValid
             || ! $daysValid
-            || $start === null || $end === null || $end - $start < 6 * 60) {
-            $problems[] = 'Calendario lavorativo DR vuoto o fascia sotto 6 ore: le 12 ore lavorative non sono definite.';
+            || $start === null || $end === null
+            || $end - $start < 6 * 60 || $end - $start > 12 * 60
+            || $start < 6 * 60 || $end > 20 * 60) {
+            $problems[] = 'Calendario lavorativo DR vuoto o fascia fuori dalle 6-12 ore diurne (06:00-20:00): le 12 ore lavorative non sono definite.';
         }
 
         return $problems;

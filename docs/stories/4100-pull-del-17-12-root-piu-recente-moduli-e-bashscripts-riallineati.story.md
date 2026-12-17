@@ -118,7 +118,9 @@ dire chi e' piu' recente.
   `docs/` (regola `module-root-hygiene`). Da decidere con chi l'ha scritto.
 - Root: 0 avanti e 16 indietro su `origin/dev` (Rat-Man D78, D80-D84, Claude, merge #1067-#1069). Toccano Quaeris
   (102 percorsi), Geo 9, `.github` 5, Xot 3, `docs` 2, `bin` 1. Il fast-forward e' possibile.
-- Il numero 0829 e' ancora libero su `origin/dev`: l'ultima story Xot e' la 0828.
+- Il numero 0829 sembrava libero su `origin/dev` (l'ultima story Xot era la 0828), ma da 542 la sequenza e' globale:
+  la 0829 c'era gia' in radice (`docs/stories/0829-residuo-bound-...`, 05:36 UTC). Questa story, aggiunta dopo
+  (11:19 UTC, #1070), e' stata rinumerata 4100 il 17/12 (laraxot/module_quaeris_fila5#201).
 - bashscripts: `dev` = `laraxot/dev`. Le 564 modifiche non staged sono quelle decise sopra: 557 file tolti e 7
   script locali piu' recenti. Il secondo remote `origin` (aurmich) e' fermo al 12/03 e non ha storia in comune. Nei
   moduli `origin` (aurmich) non esiste piu': `fetch` risponde "Repository not found".
@@ -184,4 +186,29 @@ L'utente ha chiesto di riallineare il progetto, risolvere i conflitti e pubblica
   solo README, CHANGELOG, LICENSE e AGENTS; il resto va in `docs/`.
 - Quaeris: la story di marco non ha il numero `NNNN-`. Due suoi file citano ancora `docs/bmad/stories/` come archivio.
 - `conflict` su `laravel/framework` 13.47.0 in `Xot/composer.json`: si puo' togliere, il vendor e' a 13.48.0.
-- I tre database MySQL `*_test` (TEST-01), poi la suite completa.
+- I tre database MySQL `*_test` (TEST-01), poi la suite completa. Fatti, vedi sotto.
+
+## Secondo allineamento (17/12, sera)
+
+Richiesto dall'utente: allineare la root al repository e, di conseguenza, i singoli moduli.
+
+- Root: fast-forward da `cb2c22814c` a `915d8779a8` (59 commit di Rat-Man, Claude, Malebestia e xot-quaeris). Sono
+  223 file: Quaeris 186, `docs/` 10, `.github/` 9, Xot 7, Geo 7, `bin/` 2, User 2. Nessun marker di conflitto, nessun
+  binario, nessun `composer.json`; `php -l` pulito sui 153 PHP in arrivo. Upstream ha rinumerato questa story da 0829 a
+  4100 e la story di marco in `4101-roadmap-viveracqua-operativa.story.md` (#201): il punto sul numero mancante e'
+  chiuso.
+- Remoti dei moduli: nessun commit nuovo su `laraxot/dev`. Activity resta 1 avanti in locale: il push e' ancora
+  fermo per la protezione dei segreti di GitHub (token finti nei test), in attesa della scelta dell'utente.
+- Confronto per file (`align.py`, indice temporaneo): in Geo (7), Quaeris (187: 83 modificati, 103 nuovi, 1
+  rinominato), User (2) e Xot (8 con questa story) la versione piu' recente e' sempre quella della root. Nessun file
+  dei remoti dei moduli e' piu' nuovo. I file solo-modulo ignorati dalla root restano dove sono.
+- Database di test (TEST-01, ok dell'utente): `quaeris_data_test`, `quaeris_user_test` e `quaeris_survey_test` creati
+  vuoti su 127.0.0.1 e migrati con `migrate --env=testing` (247 migrazioni). Nessuna tabella creata fuori da quei tre.
+- Suite completa, modulo per modulo: 13.096 verdi e 2.966 rossi; la working tree e' rimasta pulita. I rossi sono quasi
+  tutti d'ambiente: User 1.974 per la collation `utf8mb4_uca1400_ai_ci`, che esiste solo in MariaDB (qui c'e' MySQL
+  8); Tenant 165 per `quaeris_data_test.tenants` assente. L'unico difetto di codice trovato e' su #111:
+  `Issue111SegmentParityTest` e' rosso in 3 casi senza date, perche' il grafico aggiunge da solo gli ultimi 12 mesi e
+  export e PDF no.
+- Effetto collaterale della suite: `CaseCollisionsDoNotGrowTest` abbassa la soglia in
+  `bashscripts/tools/audit/case-collisions-baseline.txt` quando le collisioni scendono (da 1179 a 326 alle 13:11).
+  L'ho rimessa a 1179 e non l'ho committata: non fa parte dell'allineamento.

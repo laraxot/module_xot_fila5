@@ -119,6 +119,26 @@ test('D10 #168: target DR che consumano RTO senza buffer o calendario vuoto sono
         ->toContain('Calendario lavorativo');
 });
 
+test('un festivo scritto come array e nominato come calendario non valido, il controllo non cade', function (): void {
+    // Arrange: la ricerca dei doppioni girava prima del controllo sul tipo
+    // e su una voce array alzava «Array to string conversion».
+    $holidays = [['2027-01-01'], ['2027-12-25']];
+
+    // Act
+    $problems = app(GetContinuityDecisionProblemsAction::class)->execute(['disaster_recovery' => [
+        'working_calendar' => [
+            'timezone' => 'Europe/Rome',
+            'working_days' => [1, 2, 3, 4, 5],
+            'day_start' => '09:00',
+            'day_end' => '18:00',
+            'holidays' => $holidays,
+        ],
+    ]]);
+
+    // Assert
+    expect(implode(' ', $problems))->toContain('Calendario lavorativo DR vuoto');
+});
+
 test('D10: i default sono consumati dalle config vive, non un registro orfano', function (): void {
     expect(config('backup.cleanup.default_strategy.keep_daily_backups_for_days'))->toBeGreaterThanOrEqual(730)
         ->and(config('backup.cleanup.default_strategy.keep_monthly_backups_for_months'))->toBeGreaterThanOrEqual(24)

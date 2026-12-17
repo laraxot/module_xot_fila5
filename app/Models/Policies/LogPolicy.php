@@ -26,7 +26,11 @@ class LogPolicy extends XotBasePolicy
     #[\Override]
     public function before(UserContract $user, string $ability): ?bool
     {
-        if (in_array($ability, ['create', 'update', 'delete', 'restore', 'forceDelete'], true)) {
+        // D106 #49: esplicito per ogni abilita' non-read Filament
+        // (massiva, replica, riordino, relazioni, export), non solo
+        // le cinque di D81: sui log la sola lettura non dipende dal
+        // metodo ereditato che decide sul null.
+        if (in_array($ability, ['create', 'update', 'delete', 'restore', 'forceDelete', 'deleteAny', 'forceDeleteAny', 'restoreAny', 'replicate', 'reorder', 'attach', 'associate', 'detach', 'detachAny', 'dissociate', 'dissociateAny', 'xlsExport', 'graduatoriaPdf'], true)) {
             // Negato esplicito a chi bypasserebbe (super-admin); per
             // gli altri decide il metodo della policy, gia' false.
             return $user->hasRole('super-admin') ? false : null;

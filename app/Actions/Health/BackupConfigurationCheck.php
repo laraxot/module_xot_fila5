@@ -285,8 +285,12 @@ final class BackupConfigurationCheck extends Check
                 break;
             }
         }
-        if (config('backup.backup.source.files.follow_links') === true) {
-            $problems[] = 'follow_links=true segue i symlink fuori dalle sorgenti dichiarate (backup.source.files): il backup puo\' includere altro o girare in tondo';
+        // D90 (#169): solo false vero dichiara la forma sicura, come
+        // verify_backup. 1/'true'/'false'/0/assente sono forme
+        // equivalenti o ignote che il controllo ===true lasciava
+        // passare in silenzio.
+        if (config('backup.backup.source.files.follow_links') !== false) {
+            $problems[] = 'follow_links deve essere false: seguire i symlink fuori dalle sorgenti dichiarate (backup.source.files) puo\' includere altro o girare in tondo';
         }
         if ($temporary !== '' && ($temporary === '/'
             || $this->isPathWithin($temporary, $this->normalizePath(public_path())))) {
@@ -316,8 +320,8 @@ final class BackupConfigurationCheck extends Check
                 }
             }
         }
-        if (config('backup.backup.source.files.ignore_unreadable_directories') === true) {
-            $problems[] = 'le directory illeggibili vengono ignorate in silenzio (ignore_unreadable_directories=true): backup parziale senza sintomo';
+        if (config('backup.backup.source.files.ignore_unreadable_directories') !== false) {
+            $problems[] = 'ignore_unreadable_directories deve essere false: le directory illeggibili ignorate in silenzio sono un backup parziale senza sintomo';
         }
         $name = config('backup.backup.name');
         if (! \is_string($name) || trim($name) === '') {
@@ -566,11 +570,33 @@ final class BackupConfigurationCheck extends Check
                         $problems[] = "la root del disco «{$disk}» sta in public, nella root o dentro le sorgenti del backup: l'archivio sarebbe servito dal web o conterrebbe se stesso";
                     }
                 }
-                if (\is_string($config['visibility'] ?? null) && mb_strtolower(trim($config['visibility'])) !== 'private') {
+                // D95: come sul disco S3, visibility private esplicita.
+                // Assente o non stringa (false/0/array) passava in
+                // silenzio ed e' una forma ignota, non una garanzia.
+                $localVisibility = \is_string($config['visibility'] ?? null)
+                    ? mb_strtolower(trim($config['visibility'])) : '';
+                if ($localVisibility !== 'private') {
                     $problems[] = "il disco «{$disk}» e' pubblico o non privato (visibility deve essere private): il backup contiene dati personali";
+                }
+                // D95: `serve` vero (in qualunque forma) registra la
+                // rotta che serve i file del disco dal web, e un
+                // `url` dichiara l'archivio raggiungibile: entrambi
+                // fuori dal perimetro di un disco di backup.
+                if (\array_key_exists('serve', $config) && $config['serve'] !== false) {
+                    $problems[] = "il disco «{$disk}» ha serve attivo (serve deve essere false): i file del backup sarebbero serviti dal web";
+                }
+                if (\array_key_exists('url', $config) && $config['url'] !== null && $config['url'] !== '') {
+                    $problems[] = "il disco «{$disk}» dichiara un url (url deve essere assente): l'archivio non deve essere raggiungibile dal web";
                 }
                 if (($config['throw'] ?? null) !== true) {
                     $problems[] = "il disco «{$disk}» non ha throw=true: gli errori di scrittura vengono ingoiati e il backup sembra riuscito";
+                }
+                // D105 (#169): visibility private con permissions
+                // private leggibili da gruppo/altri (0644/0755) e'
+                // un archivio esposto sul filesystem condiviso.
+                if (isset($config['permissions'])
+                    && ! $this->privatePermissionsArePrivate($config['permissions'])) {
+                    $problems[] = "il disco «{$disk}» dichiara permissions private leggibili da gruppo o altri (permissions.file.private/dir.private): l'archivio contiene dati personali";
                 }
 
                 continue;
@@ -636,6 +662,14 @@ final class BackupConfigurationCheck extends Check
             }
             if (($config['throw'] ?? null) !== true) {
                 $problems[] = "il disco «{$disk}» non ha throw=true: gli errori di scrittura sul bucket vengono ingoiati e il backup sembra riuscito";
+            }
+            // D105 (#169): come sul locale (D95), url/serve su S3
+            // dichiarano l'archivio raggiungibile dal web.
+            if (\array_key_exists('serve', $config) && $config['serve'] !== false) {
+                $problems[] = "il disco «{$disk}» ha serve attivo (serve deve essere false): i file del backup sarebbero serviti dal web";
+            }
+            if (\array_key_exists('url', $config) && $config['url'] !== null && $config['url'] !== '') {
+                $problems[] = "il disco «{$disk}» dichiara un url (url deve essere assente): l'archivio non deve essere raggiungibile dal web";
             }
             if ($this->present($config['bucket'] ?? null)) {
                 // Il nome del bucket e' unico: dichiarare un'altra regione
@@ -739,8 +773,8 @@ final class BackupConfigurationCheck extends Check
         if (config('backup.backup.verify_backup') !== true) {
             $problems[] = 'l\'archivio non viene verificato dopo la scrittura (verify_backup spento)';
         }
-        if (config('backup.backup.destination.continue_on_failure') === true) {
-            $problems[] = 'un backup parziale viene tollerato (continue_on_failure=true)';
+        if (config('backup.backup.destination.continue_on_failure') !== false) {
+            $problems[] = 'continue_on_failure deve essere false: un backup parziale non viene tollerato';
         }
 
         return $problems;
@@ -1185,6 +1219,36 @@ final class BackupConfigurationCheck extends Check
     private function isPathWithin(string $path, string $ancestor): bool
     {
         return $path === $ancestor || str_starts_with($path, rtrim($ancestor, '/').'/');
+    }
+
+    /**
+     * D105 (#169): i modi `private` dichiarati per il disco locale
+     * non devono dare lettura/scrittura/esecuzione a gruppo o altri.
+     * Forma ignota o malformata = non privato (fail-closed).
+     */
+    private function privatePermissionsArePrivate(mixed $permissions): bool
+    {
+        if (! \is_array($permissions)) {
+            return false;
+        }
+        foreach (['file', 'dir'] as $kind) {
+            $modes = $permissions[$kind] ?? null;
+            if ($modes === null) {
+                continue;
+            }
+            if (! \is_array($modes) || ! \array_key_exists('private', $modes)) {
+                return false;
+            }
+            $mode = $modes['private'];
+            if (\is_string($mode) && preg_match('/\A0?[0-7]{3,4}\z/', trim($mode)) === 1) {
+                $mode = octdec(trim($mode));
+            }
+            if (! \is_int($mode) || $mode < 0 || ($mode & 0o077) !== 0) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** Placeholder da esempio non sostituito: mai un valore vero. Non si stampa mai. */

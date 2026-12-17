@@ -385,7 +385,16 @@ final class AvailabilityCalculateCommand extends Command
         }
         $normalized = mb_strtolower(trim($normalized));
         // Cluster BD: da-registrare/in_attesa sono le stesse frasi con spazio.
-        $normalized = preg_replace('/[-_]+/u', ' ', $normalized) ?? $normalized;
+        // D93 (#167): ogni separatore equivalente (punto, barra, due
+        // punti, tab, spazi multipli) e' lo stesso spazio nelle frasi
+        // segnaposto: «da.registrare» non registra piu' di «da
+        // registrare». La barra resta per «n/a»; «n.d.» diventa «n d»,
+        // riconosciuto dalla negazione sotto.
+        $normalized = preg_replace('/[^\\p{L}\\p{N}\/]+/u', ' ', $normalized) ?? $normalized;
+        // D93 (#167): anche la barra e' un separatore («da/registrare»),
+        // tranne in «n/a» che resta riconosciuta come tale.
+        $normalized = preg_replace('/\/(?!a(?:\s|$))/u', ' ', $normalized) ?? $normalized;
+        $normalized = trim($normalized);
         if (str_contains($normalized, 'placeholder')
             || str_contains($normalized, 'da compilare')
             || str_contains($normalized, 'da definire')
@@ -426,6 +435,76 @@ final class AvailabilityCalculateCommand extends Command
             || str_contains($normalized, 'registration missing')
             || str_contains($normalized, 'registration absent')
             || str_contains($normalized, 'registration unknown')
+            // D93 (#167): «da creare/aprire/produrre/redigere/
+            // sottoscrivere/firmare/validare/confermare/approvare/
+            // presentare/inviare/trasmettere/caricare/salvare» e le
+            // forme inglesi cancelled/revoked/rejected/withdrawn/
+            // deleted/expired/invalid/incomplete, draft e to be
+            // filed/submitted/created/completed/done, forthcoming/
+            // planned/scheduled dichiarano la stessa assenza.
+            || str_contains($normalized, 'da creare')
+            || str_contains($normalized, 'da aprire')
+            || str_contains($normalized, 'da produrre')
+            || str_contains($normalized, 'da redigere')
+            || str_contains($normalized, 'da sottoscrivere')
+            || str_contains($normalized, 'da firmare')
+            || str_contains($normalized, 'da validare')
+            || str_contains($normalized, 'da confermare')
+            || str_contains($normalized, 'da approvare')
+            || str_contains($normalized, 'da presentare')
+            || str_contains($normalized, 'da inviare')
+            || str_contains($normalized, 'da trasmettere')
+            || str_contains($normalized, 'da caricare')
+            || str_contains($normalized, 'da salvare')
+            || str_contains($normalized, 'registration cancelled')
+            || str_contains($normalized, 'registration canceled')
+            || str_contains($normalized, 'registration revoked')
+            || str_contains($normalized, 'registration rejected')
+            || str_contains($normalized, 'registration withdrawn')
+            || str_contains($normalized, 'registration deleted')
+            || str_contains($normalized, 'registration expired')
+            || str_contains($normalized, 'registration invalid')
+            || str_contains($normalized, 'registration incomplete')
+            || str_contains($normalized, 'cancelled registration')
+            || str_contains($normalized, 'draft registration')
+            || str_contains($normalized, 'registration draft')
+            || str_contains($normalized, 'to be filed')
+            || str_contains($normalized, 'to be submitted')
+            || str_contains($normalized, 'to be created')
+            || str_contains($normalized, 'to be completed')
+            || str_contains($normalized, 'to be done')
+            || str_contains($normalized, 'registration forthcoming')
+            || str_contains($normalized, 'registration planned')
+            || str_contains($normalized, 'registration scheduled')
+            // D102 (#167): not/never registered, forme rovesciate
+            // (revoked/rejected/expired registration), da emettere/
+            // generare/rilasciare/ottenere/richiedere/predisporre e
+            // outstanding/awaited/to follow/overdue/unfiled
+            // dichiarano la stessa registrazione assente.
+            || str_contains($normalized, 'not registered')
+            || str_contains($normalized, 'never registered')
+            || str_contains($normalized, 'not filed')
+            || str_contains($normalized, 'revoked registration')
+            || str_contains($normalized, 'rejected registration')
+            || str_contains($normalized, 'expired registration')
+            || str_contains($normalized, 'invalid registration')
+            || str_contains($normalized, 'incomplete registration')
+            || str_contains($normalized, 'withdrawn registration')
+            || str_contains($normalized, 'deleted registration')
+            || str_contains($normalized, 'da emettere')
+            || str_contains($normalized, 'da generare')
+            || str_contains($normalized, 'da rilasciare')
+            || str_contains($normalized, 'da ottenere')
+            || str_contains($normalized, 'da richiedere')
+            || str_contains($normalized, 'da predisporre')
+            || str_contains($normalized, 'da preparare')
+            || str_contains($normalized, 'da recuperare')
+            || str_contains($normalized, 'da cercare')
+            || str_contains($normalized, 'registration outstanding')
+            || str_contains($normalized, 'registration awaited')
+            || str_contains($normalized, 'registration to follow')
+            || str_contains($normalized, 'registration overdue')
+            || str_contains($normalized, 'registration unfiled')
             || str_contains($normalized, 'in attesa')
             || preg_match('/(^|[^\\p{L}\\p{N}])n\\/a([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
             return true;
@@ -461,11 +540,14 @@ final class AvailabilityCalculateCommand extends Command
         // D79 (#167): anche annullata/revocata/cancellata/respinta/
         // decaduta/posticipata/differita/invalidata/scaduta: una
         // registrazione annullata non esclude niente.
-        if (preg_match('/(^|[^\\p{L}\\p{N}])(non|mai|senza|nessun[oaie]?|assent[ei]|mancant[ei]|manca|mancano|sconosciut[oaie]|ignot[oaie]|anonim[oaie]|inesistent[ei]|vuot[oaie]|irreperibil[ei]|priv[oaie]|sprovvist[oaie]|pendent[ei]|rinviat[oaie]|rimandat[oaie]|provvisori[oaie]|futur[oaie]|sospes[oaie]|annullat[oaie]|revocat[oaie]|cancellat[oaie]|respint[oaie]|decadut[oaie]|posticipat[oaie]|differit[oaie]|invalidat[oaie]|scadut[oaie]|in corso|n\\.\\s?d\\.?)([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
+        // D93 (#167): anche rifiutata/rigettata/ritirata/eliminata/
+        // rimossa/incompleta/parziale/inefficace/nulla e «n d» (ex
+        // «n.d.» dopo la normalizzazione dei separatori).
+        if (preg_match('/(^|[^\\p{L}\\p{N}])(non|mai|senza|nessun[oaie]?|assent[ei]|mancant[ei]|manca|mancano|sconosciut[oaie]|ignot[oaie]|anonim[oaie]|inesistent[ei]|vuot[oaie]|irreperibil[ei]|priv[oaie]|sprovvist[oaie]|pendent[ei]|rinviat[oaie]|rimandat[oaie]|provvisori[oaie]|futur[oaie]|sospes[oaie]|annullat[oaie]|revocat[oaie]|cancellat[oaie]|respint[oaie]|decadut[oaie]|posticipat[oaie]|differit[oaie]|invalidat[oaie]|scadut[oaie]|rifiutat[oaie]|rigettat[oaie]|ritirat[oaie]|eliminat[oaie]|rimoss[oaie]|incomplet[oaie]|parzial[ei]|inefficac[ei]|null[oaie]|in corso|n d|n\\.\\s?d\\.?)([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
             return true;
         }
         foreach ($tokens as $token) {
-            if (\in_array($token, ['todo', 'tbd', 'xxx', 'placeholder', 'test', 'changeme', 'none', 'null', 'na', 'nd'], true)
+            if (\in_array($token, ['todo', 'tbd', 'tbc', 'tba', 'wip', 'unknown', 'missing', 'unavailable', 'xxx', 'placeholder', 'test', 'changeme', 'none', 'null', 'na', 'nd'], true)
                 || preg_match('/^x{2,}$/', $token) === 1) {
                 return true;
             }
@@ -474,7 +556,7 @@ final class AvailabilityCalculateCommand extends Command
         // se ogni token alfabetico lo e'; «registro ... prova» resta vero.
         $alphaTokens = array_filter($tokens, static fn (mixed $token): bool => \is_string($token) && preg_match('/\\p{L}/u', $token) === 1);
         if ($alphaTokens !== []) {
-            $placeholderTokens = ['prova', 'esempio', 'bozza', 'demo', 'fittizio', 'fittizia', 'simulazione', 'segnaposto', 'temporaneo', 'temporanea', 'pending', 'dummy', 'fake', 'mock', 'sample', 'attesa', 'registrare'];
+            $placeholderTokens = ['prova', 'esempio', 'bozza', 'demo', 'fittizio', 'fittizia', 'simulazione', 'segnaposto', 'temporaneo', 'temporanea', 'pending', 'dummy', 'fake', 'mock', 'sample', 'attesa', 'registrare', 'draft'];
             $allPlaceholder = true;
             foreach ($alphaTokens as $token) {
                 if (! \in_array($token, $placeholderTokens, true)) {
