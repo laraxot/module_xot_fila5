@@ -128,11 +128,8 @@ final class BackupConfigurationCheck extends Check
         }
 
         $problems = [
-<<<<<<< .merge_file_THG73b
             ...$this->unknownKeyProblems(),
             ...$this->scalarValueProblems(),
-=======
->>>>>>> .merge_file_PUnapE
             ...$this->tenantProblems(),
             ...$this->sourceProblems(),
             ...$this->connectionProblems(),
@@ -381,26 +378,17 @@ final class BackupConfigurationCheck extends Check
         // D192: come le destinazioni (D185), una voce malformata
         // nelle liste sorgenti non si filtra via in silenzio: la
         // lista dichiarata non e' quella verificata.
-<<<<<<< .merge_file_THG73b
         // D200: strings() ripuliva gli spazi ai bordi e il
         // controllo vedeva «mysql» dove il runtime cerca
         // « mysql »; anche il doppione esatto e' dichiarazione
         // ambigua, non una seconda voce.
-=======
->>>>>>> .merge_file_PUnapE
         foreach ([
             config('backup.backup.source.databases'),
             config('backup.backup.source.files.include'),
             config('backup.backup.source.files.exclude'),
         ] as $rawList) {
-<<<<<<< .merge_file_THG73b
             if ($rawList !== null && $this->malformedStringList($rawList)) {
                 $problems[] = 'liste sorgenti del backup non valide (backup.source): ogni voce deve essere una stringa non vuota, senza spazi ai bordi o doppioni';
-=======
-            if ($rawList !== null
-                && (! \is_array($rawList) || \count($rawList) !== \count($this->strings($rawList)))) {
-                $problems[] = 'liste sorgenti del backup non valide (backup.source): ogni voce deve essere una stringa non vuota';
->>>>>>> .merge_file_PUnapE
                 break;
             }
         }
@@ -572,7 +560,6 @@ final class BackupConfigurationCheck extends Check
                 $problems[] = "la connessione «{$connection}» del backup usa il driver «{$driver}», non verificato per il dump dei database richiesti";
 
                 continue;
-<<<<<<< .merge_file_THG73b
             }
 
             // Base + varianti read/write: Laravel le fonde sopra la base, quindi
@@ -601,36 +588,6 @@ final class BackupConfigurationCheck extends Check
                 $problems[] = "la connessione «{$connection}» del backup non dichiara una password valida: il dump non puo' autenticarsi";
             }
 
-=======
-            }
-
-            // Base + varianti read/write: Laravel le fonde sopra la base, quindi
-            // un database/username/socket dichiarato li' scavalca la dichiarazione.
-            $variants = $this->connectionVariants($config);
-
-            $usernames = [];
-            $passwords = [];
-            foreach ($variants as $variant) {
-                if (\array_key_exists('username', $variant)) {
-                    $usernames[] = $variant['username'];
-                }
-                if (\array_key_exists('password', $variant)) {
-                    $passwords[] = $variant['password'];
-                }
-                if ($this->present($variant['unix_socket'] ?? null)) {
-                    $problems[] = "la connessione «{$connection}» del backup dichiara unix_socket: il socket scavalca l'host dichiarato e il dump puo' venire da un altro server";
-                    break;
-                }
-            }
-            if ($usernames === [] || array_filter($usernames, fn (mixed $u): bool => ! $this->present($u) || $this->isPlaceholder($u)) !== []) {
-                $problems[] = "la connessione «{$connection}» del backup non dichiara uno username valido: il dump non puo' autenticarsi";
-            }
-            if ($passwords === [] || array_filter($passwords, fn (mixed $pw): bool => ! $this->present($pw) || $this->isPlaceholder($pw)) !== []) {
-                // Mai il valore nel messaggio: e' una password, anche se segnaposto.
-                $problems[] = "la connessione «{$connection}» del backup non dichiara una password valida: il dump non puo' autenticarsi";
-            }
-
->>>>>>> .merge_file_PUnapE
             // Cluster BD: un host vuoto/non stringa in lista viene scelto a
             // caso da Laravel e punta a localhost; scartarlo in silenzio
             // (strings()) dichiarava sano un dump dall'host sbagliato.
@@ -771,18 +728,10 @@ final class BackupConfigurationCheck extends Check
     {
         $rawDisks = config('backup.backup.destination.disks');
         $disks = $this->strings($rawDisks);
-<<<<<<< .merge_file_THG73b
-=======
-        if ($disks === []) {
-            return ['nessuna destinazione per il backup (backup.destination.disks vuota)'];
-        }
-
->>>>>>> .merge_file_PUnapE
         $problems = [];
         // D185: una destinazione non stringa o vuota nella lista
         // non si ignora in silenzio: la lista dichiarata non e'
         // quella verificata.
-<<<<<<< .merge_file_THG73b
         // D200: « backup » con spazi ai bordi veniva letto
         // ripulito qui e cercato esatto dal runtime.
         if ($rawDisks !== null && $this->malformedStringList($rawDisks)) {
@@ -790,10 +739,6 @@ final class BackupConfigurationCheck extends Check
         }
         if ($disks === []) {
             return [...$problems, 'nessuna destinazione per il backup (backup.destination.disks vuota)'];
-=======
-        if (\is_array($rawDisks) && \count($rawDisks) !== \count($disks)) {
-            $problems[] = 'destinazioni del backup non valide (backup.destination.disks): ogni destinazione deve essere il nome di un disco';
->>>>>>> .merge_file_PUnapE
         }
         if (\count($disks) !== \count(array_unique($disks))) {
             $problems[] = 'destinazioni del backup duplicate (backup.destination.disks): la stessa copia due volte non e\' una seconda copia';
@@ -833,16 +778,10 @@ final class BackupConfigurationCheck extends Check
                 // D95: come sul disco S3, visibility private esplicita.
                 // Assente o non stringa (false/0/array) passava in
                 // silenzio ed e' una forma ignota, non una garanzia.
-<<<<<<< .merge_file_THG73b
                 // D204: forma esatta, non ripulita: « PRIVATE » si
                 // leggeva private qui e il runtime lo usa esatto,
                 // come le voci di lista con spazi di D200.
                 if (($config['visibility'] ?? null) !== 'private') {
-=======
-                $localVisibility = \is_string($config['visibility'] ?? null)
-                    ? mb_strtolower(trim($config['visibility'])) : '';
-                if ($localVisibility !== 'private') {
->>>>>>> .merge_file_PUnapE
                     $problems[] = "il disco «{$disk}» e' pubblico o non privato (visibility deve essere private): il backup contiene dati personali";
                 }
                 // D134: directory_visibility e' la chiave che
@@ -850,12 +789,7 @@ final class BackupConfigurationCheck extends Check
                 // disco locale: public con visibility private
                 // dichiarata esponeva le cartelle dell'archivio.
                 if (\array_key_exists('directory_visibility', $config)
-<<<<<<< .merge_file_THG73b
                     && $config['directory_visibility'] !== 'private') {
-=======
-                    && (! \is_string($config['directory_visibility'])
-                        || mb_strtolower(trim($config['directory_visibility'])) !== 'private')) {
->>>>>>> .merge_file_PUnapE
                     $problems[] = "il disco «{$disk}» dichiara directory_visibility non private: le cartelle del backup sarebbero esposte, il backup contiene dati personali";
                 }
                 // D95: `serve` vero (in qualunque forma) registra la
@@ -914,12 +848,8 @@ final class BackupConfigurationCheck extends Check
             } elseif (\is_string($config['key']) && \is_string($config['secret']) && hash_equals(trim($config['key']), trim($config['secret']))) {
                 $problems[] = "le credenziali del disco «{$disk}» hanno chiave e segreto uguali: non sono credenziali vere (BACKUP_S3_KEY/BACKUP_S3_SECRET)";
             }
-<<<<<<< .merge_file_THG73b
             // D204: regione in forma esatta, non ripulita.
             $region = $config['region'] ?? null;
-=======
-            $region = \is_string($config['region'] ?? null) ? mb_strtolower(trim($config['region'])) : '';
->>>>>>> .merge_file_PUnapE
             // Regioni UE reali: `eu-west-99` non esiste; eu-west-2 (Londra) ed
             // eu-central-2 (Zurigo) esistono ma non sono UE (cluster BD).
             if (! \in_array($region, ['eu-central-1', 'eu-west-1', 'eu-west-3', 'eu-north-1', 'eu-south-1', 'eu-south-2'], true)) {
@@ -929,25 +859,15 @@ final class BackupConfigurationCheck extends Check
             if ($this->present($endpoint)) {
                 $problems = [...$problems, ...$this->endpointProblems($disk, \is_string($endpoint) ? trim($endpoint) : '')];
             }
-<<<<<<< .merge_file_THG73b
             // D204: visibility in forma esatta, non ripulita.
             if (($config['visibility'] ?? null) !== 'private') {
-=======
-            $visibility = \is_string($config['visibility'] ?? null) ? mb_strtolower(trim($config['visibility'])) : '';
-            if ($visibility !== 'private') {
->>>>>>> .merge_file_PUnapE
                 $problems[] = "il disco «{$disk}» non dichiara visibility=private: un bucket pubblico o con visibility ignota espone dati personali";
             }
             // D134: come sul locale, directory_visibility passa
             // nella config Flysystem anche per S3: non privata
             // dichiara cartelle esposte con visibility private.
             if (\array_key_exists('directory_visibility', $config)
-<<<<<<< .merge_file_THG73b
                 && $config['directory_visibility'] !== 'private') {
-=======
-                && (! \is_string($config['directory_visibility'])
-                    || mb_strtolower(trim($config['directory_visibility'])) !== 'private')) {
->>>>>>> .merge_file_PUnapE
                 $problems[] = "il disco «{$disk}» dichiara directory_visibility non private: le cartelle del backup sarebbero esposte, il backup contiene dati personali";
             }
             // Quattordicesimo giro cluster DI #73: come il canale outbound
@@ -961,12 +881,7 @@ final class BackupConfigurationCheck extends Check
             }
             $options = \is_array($config['options'] ?? null) ? $config['options'] : [];
             foreach ([$config['acl'] ?? null, $options['ACL'] ?? null, $options['acl'] ?? null] as $acl) {
-<<<<<<< .merge_file_THG73b
                 if ($acl !== null && ! \in_array($acl, ['private', 'bucket-owner-read', 'bucket-owner-full-control'], true)) {
-=======
-                if ($acl !== null && (! \is_string($acl)
-                    || ! \in_array(mb_strtolower(trim($acl)), ['private', 'bucket-owner-read', 'bucket-owner-full-control'], true))) {
->>>>>>> .merge_file_PUnapE
                     $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.ACL): il backup contiene dati personali";
                     break;
                 }
@@ -991,32 +906,17 @@ final class BackupConfigurationCheck extends Check
                     break;
                 }
                 if ($normalizedKey === 'acl'
-<<<<<<< .merge_file_THG73b
                     && ! \in_array($optionValue, ['private', 'bucket-owner-read', 'bucket-owner-full-control'], true)) {
                     $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$optionKey}): il backup contiene dati personali";
                     break;
                 }
                 if ($normalizedKey === 'visibility' && $optionValue !== 'private') {
-=======
-                    && (! \is_string($optionValue)
-                        || ! \in_array(mb_strtolower(trim($optionValue)), ['private', 'bucket-owner-read', 'bucket-owner-full-control'], true))) {
-                    $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$optionKey}): il backup contiene dati personali";
-                    break;
-                }
-                if ($normalizedKey === 'visibility'
-                    && (! \is_string($optionValue) || mb_strtolower(trim($optionValue)) !== 'private')) {
->>>>>>> .merge_file_PUnapE
                     $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.{$optionKey}): il backup contiene dati personali";
                     break;
                 }
             }
             $optionsVisibility = $options['visibility'] ?? null;
-<<<<<<< .merge_file_THG73b
             if ($optionsVisibility !== null && $optionsVisibility !== 'private') {
-=======
-            if ($optionsVisibility !== null
-                && (! \is_string($optionsVisibility) || mb_strtolower(trim($optionsVisibility)) !== 'private')) {
->>>>>>> .merge_file_PUnapE
                 $problems[] = "il disco «{$disk}» e' pubblico via ACL o Grant (options.visibility): il backup contiene dati personali";
             }
             if (($config['throw'] ?? null) !== true) {
@@ -1146,15 +1046,10 @@ final class BackupConfigurationCheck extends Check
                 }
             }
         }
-<<<<<<< .merge_file_THG73b
         // D204: encryption in forma esatta, non ripulita:
         // « AES256 » si leggeva aes256 qui e il runtime lo usa
         // esatto, come le voci di lista con spazi di D200.
         $encryption = config('backup.backup.encryption');
-=======
-        $encryption = config('backup.backup.encryption');
-        $encryption = \is_string($encryption) ? mb_strtolower(trim($encryption)) : '';
->>>>>>> .merge_file_PUnapE
         if (! \in_array($encryption, ['default', 'aes256'], true)) {
             $problems[] = 'l\'archivio non e\' cifrato in AES-256 (backup.encryption deve essere default o aes256, non none/aes128/valori ignoti)';
         } elseif (! \defined('ZipArchive::EM_AES_256')) {
@@ -1171,63 +1066,6 @@ final class BackupConfigurationCheck extends Check
 
         return $problems;
     }
-<<<<<<< .merge_file_THG73b
-
-    /**
-     * Conservazione REQ-32: giornalieri per 730 giorni e mensili per 24 mesi,
-     * nessun tetto di spazio che cancelli prima (null, mai 0 o un tetto).
-     *
-     * @return list<string>
-     */
-    private function retentionProblems(): array
-    {
-        $problems = [];
-        if (! \is_string(config('backup.cleanup.strategy')) || ltrim(config('backup.cleanup.strategy'), '\\') !== self::DEFAULT_STRATEGY) {
-            $problems[] = 'strategia di pulizia del backup ignota (backup.cleanup.strategy): la conservazione di 24 mesi non e\' garantita';
-        }
-        $strategy = config('backup.cleanup.default_strategy');
-        $strategy = \is_array($strategy) ? $strategy : [];
-        $periods = [];
-        foreach (['keep_all_backups_for_days', 'keep_daily_backups_for_days', 'keep_weekly_backups_for_weeks', 'keep_monthly_backups_for_months', 'keep_yearly_backups_for_years'] as $key) {
-            $value = $strategy[$key] ?? null;
-            if (! \is_int($value) || $value < 0) {
-                $problems[] = "periodo di conservazione non valido ({$key} deve essere un intero >= 0)";
-                $value = null;
-            }
-            $periods[$key] = $value;
-        }
-        // I periodi DefaultStrategy sono consecutivi: la copertura giornaliera e'
-        // keep_all + keep_daily, non il solo keep_daily.
-        $all = $periods['keep_all_backups_for_days'];
-        $daily = $periods['keep_daily_backups_for_days'];
-        if ($all !== null && $daily !== null && $all + $daily < 730) {
-            $problems[] = 'conservazione giornaliera di '.($all + $daily).' giorni, sotto i 730 giorni (keep_all_backups_for_days + keep_daily_backups_for_days): REQ-32 chiede 24 mesi';
-        }
-        $monthly = $periods['keep_monthly_backups_for_months'];
-        if ($monthly !== null && $monthly < 24) {
-            $problems[] = 'conservazione mensile sotto 24 mesi (keep_monthly_backups_for_months)';
-        }
-        // D41 (#73): i pavimenti decisi (continuity D10) valgono sulla
-        // retention REALE, non solo sulla copia dichiarata: keep_all 0,
-        // settimanali 1 o annuali 0 passavano purche' giornalieri e
-        // mensili bastassero sulla carta.
-        if ($all !== null && $all < 7) {
-            $problems[] = 'conservazione keep_all_backups_for_days sotto i 7 giorni decisi: la pulizia puo cancellare i backup recenti';
-        }
-        $weekly = $periods['keep_weekly_backups_for_weeks'];
-        if ($weekly !== null && $weekly < 104) {
-            $problems[] = 'conservazione keep_weekly_backups_for_weeks sotto le 104 settimane decise (REQ-32, 24 mesi)';
-        }
-        $yearly = $periods['keep_yearly_backups_for_years'];
-        if ($yearly !== null && $yearly < 2) {
-            $problems[] = 'conservazione keep_yearly_backups_for_years sotto i 2 anni decisi (REQ-32, 24 mesi)';
-        }
-        if (! \array_key_exists('delete_oldest_backups_when_using_more_megabytes_than', $strategy)
-            || $strategy['delete_oldest_backups_when_using_more_megabytes_than'] !== null) {
-            $cap = $strategy['delete_oldest_backups_when_using_more_megabytes_than'] ?? null;
-            $shown = \is_numeric($cap) ? $cap.' MB' : 'valore non numerico';
-            $problems[] = "tetto di spazio sulla conservazione ({$shown}): delete_oldest_backups_when_using_more_megabytes_than deve essere null, mai 0 o un tetto che cancella prima dei 24 mesi";
-=======
 
     /**
      * Conservazione REQ-32: giornalieri per 730 giorni e mensili per 24 mesi,
@@ -1289,59 +1127,6 @@ final class BackupConfigurationCheck extends Check
     }
 
     /**
-     * Monitor REQ-31: deve guardare questo backup, su questi dischi, con eta'
-     * massima di un giorno (RPO 24 ore).
-     *
-     * @return list<string>
-     */
-    private function monitorProblems(): array
-    {
-        $monitors = config('backup.monitor_backups');
-        if (! \is_array($monitors) || $monitors === []) {
-            return ['monitor del backup assente (backup.monitor_backups vuota): un backup che smette di girare non avvisa nessuno'];
-        }
-
-        $name = config('backup.backup.name');
-        $destinationDisks = $this->strings(config('backup.backup.destination.disks'));
-        $problems = [];
-        $found = false;
-        foreach ($monitors as $monitor) {
-            if (! \is_array($monitor) || ($monitor['name'] ?? null) !== $name) {
-                continue;
-            }
-            // Tutti i monitor di questo backup, non il primo: un secondo con eta'
-            // larga non si nasconde dietro il primo corretto.
-            $found = true;
-            $monitorDisks = $this->strings($monitor['disks'] ?? null);
-            if (array_diff($destinationDisks, $monitorDisks) !== []) {
-                $problems[] = 'il monitor del backup guarda dischi diversi dalla destinazione (backup.monitor_backups)';
-            }
-            $checks = \is_array($monitor['health_checks'] ?? null) ? $monitor['health_checks'] : [];
-            $maxAge = $checks[self::MAXIMUM_AGE_CHECK] ?? null;
-            if ((! \is_int($maxAge) && ! \is_float($maxAge)) || ! is_finite((float) $maxAge) || $maxAge <= 0) {
-                $problems[] = 'eta\' massima del backup non dichiarata (MaximumAgeInDays deve essere <= 1, RPO 24 ore)';
-            } elseif ($maxAge > 1) {
-                $shown = rtrim(rtrim(number_format((float) $maxAge, 2, '.', ''), '0'), '.');
-                $problems[] = "eta' massima del backup di {$shown} giorni, oltre l'RPO di 24 ore (MaximumAgeInDays deve essere <= 1)";
-            }
-            // D41 (#73): senza osservare lo spazio il disco si riempie in
-            // silenzio finche' il backup fallisce; il tetto che cancella
-            // resta vietato (retention), questo e' solo l'allarme.
-            $maxStorage = $checks[self::MAXIMUM_STORAGE_CHECK] ?? null;
-            if ((! \is_int($maxStorage) && ! \is_float($maxStorage)) || ! is_finite((float) $maxStorage) || $maxStorage <= 0) {
-                $problems[] = 'spazio backup non osservato dal monitor (MaximumStorageInMegabytes deve essere positivo): il disco si riempie in silenzio';
-            }
-        }
-        if (! $found) {
-            return ['il monitor del backup non guarda questo backup (backup.monitor_backups con altro nome)'];
->>>>>>> .merge_file_PUnapE
-        }
-
-        return $problems;
-    }
-
-    /**
-<<<<<<< .merge_file_THG73b
      * Monitor REQ-31: deve guardare questo backup, su questi dischi, con eta'
      * massima di un giorno (RPO 24 ore).
      *
@@ -1432,8 +1217,6 @@ final class BackupConfigurationCheck extends Check
     }
 
     /**
-=======
->>>>>>> .merge_file_PUnapE
      * Allarmi: destinatario reale e canale mail sulle notifiche di fallimento.
      *
      * @return list<string>
@@ -1477,7 +1260,6 @@ final class BackupConfigurationCheck extends Check
 
         $notifications = config('backup.notifications.notifications');
         $notifications = \is_array($notifications) ? $notifications : [];
-<<<<<<< .merge_file_THG73b
         // D208: anche una notifica extra con canali malformati
         // accanto alle tre richieste buone e' una dichiarazione
         // mai letta per intero, non solo le tre di fallimento.
@@ -1520,10 +1302,6 @@ final class BackupConfigurationCheck extends Check
                 $problems[] = 'canali di notifica del backup non validi (backup.notifications): ogni canale deve essere una stringa non vuota, senza spazi ai bordi o doppioni';
                 break;
             }
-=======
-        foreach (self::FAILURE_NOTIFICATIONS as $notification) {
-            $channels = $this->strings($notifications[$notification] ?? null);
->>>>>>> .merge_file_PUnapE
             if (! \in_array('mail', $channels, true)) {
                 $problems[] = 'notifiche di fallimento del backup senza canale mail (backup.notifications)';
                 break;
@@ -1912,7 +1690,6 @@ final class BackupConfigurationCheck extends Check
     }
 
     /**
-<<<<<<< .merge_file_THG73b
      * D200: una lista config e' valida solo se ogni voce e' gia'
      * nella forma esatta che il runtime usa: stringa non vuota,
      * senza spazi ai bordi (strings() li ripuliva solo qui) e
@@ -1933,8 +1710,6 @@ final class BackupConfigurationCheck extends Check
     }
 
     /**
-=======
->>>>>>> .merge_file_PUnapE
      * @return list<string>
      */
     private function strings(mixed $value): array

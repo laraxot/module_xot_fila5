@@ -456,7 +456,6 @@ final class AvailabilityCalculateCommand extends Command
             // D190 (#167): o barrata latina e cirillica
             // (t\u{0275}do, t\u{04E9}do) e' lo stesso segnaposto.
             "\u{0275}" => 'o', "\u{04E8}" => 'o', "\u{04E9}" => 'o',
-<<<<<<< .merge_file_cdxPLg
             // D197 (#167): click bilabiale (t\u{0298}do) e' lo stesso segnaposto.
             "\u{0298}" => 'o',
             // D201 (#167): cerchi con punto/croce/barra e affini
@@ -467,8 +466,6 @@ final class AvailabilityCalculateCommand extends Command
             "\u{29BF}" => 'o', "\u{29BE}" => 'o', "\u{25C9}" => 'o',
             "\u{25CE}" => 'o', "\u{25CB}" => 'o', "\u{25EF}" => 'o',
             "\u{10FF}" => 'o', "\u{2770}" => 'o',
-=======
->>>>>>> .merge_file_qGUvDo
         ]);
         if (class_exists(\Normalizer::class)) {
             $decomposed = \Normalizer::normalize($normalized, \Normalizer::FORM_KD);
@@ -824,7 +821,6 @@ final class AvailabilityCalculateCommand extends Command
             || str_contains($normalized, 'not in writing')
             || preg_match('/\b(?:unminuted|not minuted|no minutes|made up|so called|self styled|en route|on the way|in viaggio|in spedizione|in consegna|out for delivery|in the post|in the mail)\b/u', $normalized) === 1
             || preg_match('/(^|\s)(n k|u k|n f|n s)(\s|$)/u', $normalized) === 1
-<<<<<<< .merge_file_cdxPLg
             // D197 (#167): awaited/expected/requested waiver,
             // exemption, extension, renewal, review, inspection,
             // audit, report, statement, declaration, form,
@@ -951,9 +947,6 @@ final class AvailabilityCalculateCommand extends Command
             || preg_match('/\b(?:not (?:checked|reviewed|audited|inspected|examined|assessed|evaluated|tested|proven|demonstrated|evidenced|formalised|documented|sure|certain)|(?:lacking|insufficient|inadequate) (?:documentation|evidence|proof)|(?:verbal|oral|spoken|handshake) only|ufficios[oaie]|extraufficiale|accordo tra gentiluomini|(?:in )?fase di formalizzazione|nothing written|off the books|under the counter|piu o meno|more or less|all incirca|grossomodo|sommariamente|a spanne|ballpark|guesstimate|approximation|approximate|approssimat[oaie]|approssimazione|indicativ[oaie]|orientativ[oaie]|presumibile|likely|unlikely|probable|improbabile|possibile|possible|possibly|potrebbe|might|could be|may be|chissa|who knows|uncertain|unsure|incert[oaie]|incertezza|uncertainty|a memoria|from memory|by heart|a mente|ricordo|mi ricordo|i recall|recollection|sulla fiducia|on trust|trust me|fidati|parola d onore|word of honour|word of honor|honour system|honor system|registrazione (?:verbale|orale|informale)|protocollo verbale|minuta|attesa (?:registrazione|protocollo|riferimento|documento)|etcetera|and so on|e cosi via|e via dicendo|eccetera|blah blah|yadda yadda|dolor|niente|nothing|nil|zero|pagina bianca|white page|in pausa|in ritardo|fuori termine|oltre termine|late registration|registrazione tardiva)\b/u', $normalized) === 1
             || preg_match('/(^|\s)(t b [dfr]|n [otuwyz]|s [ou]|u t|w o|w out)(\s|$)/u', $normalized) === 1
             || preg_match('/(^|[^\\p{L}\\p{N}])[ns]\\/a([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
-=======
-            || preg_match('/(^|[^\\p{L}\\p{N}])n\\/a([^\\p{L}\\p{N}]|$)/u', $normalized) === 1) {
->>>>>>> .merge_file_qGUvDo
             return true;
         }
         /** @var list<string> $tokens */
@@ -1019,7 +1012,6 @@ final class AvailabilityCalculateCommand extends Command
                 // seeming/nominal/titular/professed, asserito/
                 // riferito/apparente/nominale/sedicente/
                 // autoproclamato e unk non registrano niente.
-<<<<<<< .merge_file_cdxPLg
                 'phony', 'falsified', 'contrived', 'artificial', 'synthetic', 'spurious', 'illusory', 'apocryphal', 'unauthentic', 'inauthentic', 'illegitimate', 'fraudulent', 'deceptive', 'fasullo', 'fasulla', 'fasulli', 'fasulle', 'falso', 'falsa', 'falsi', 'artefatto', 'artefatta', 'artificiale', 'artificiali', 'sintetico', 'sintetica', 'posticcio', 'posticcia', 'finto', 'finta', 'finti', 'finte', 'immaginario', 'immaginaria', 'illusorio', 'illusoria', 'apocrifo', 'apocrifa', 'inautentico', 'inautentica', 'fraudolento', 'fraudolenta', 'ingannevole', 'ingannevoli', 'taroccato', 'taroccata', 'adulterato', 'adulterata', 'manipolato', 'manipolata', 'claimed', 'asserted', 'rumoured', 'rumored', 'reputed', 'ostensible', 'apparent', 'seeming', 'nominal', 'titular', 'professed', 'asserito', 'asserita', 'riferito', 'riferita', 'apparente', 'apparenti', 'nominale', 'nominali', 'sedicente', 'sedicenti', 'autoproclamato', 'autoproclamata', 'unk',
                 // D197 (#167): untrue/misleading/dishonest/deceitful/
                 // insincere/baseless/groundless/unfounded/unsupported/
@@ -1068,10 +1060,6 @@ final class AvailabilityCalculateCommand extends Command
                 // D213 (#167): lettera ripetuta (aaa, zzz, aaaa,
                 // bbbb) e' lo stesso segnaposto da tastiera.
                 || preg_match('/^([a-z])\1{2,}$/', $token) === 1) {
-=======
-                'phony', 'falsified', 'contrived', 'artificial', 'synthetic', 'spurious', 'illusory', 'apocryphal', 'unauthentic', 'inauthentic', 'illegitimate', 'fraudulent', 'deceptive', 'fasullo', 'fasulla', 'fasulli', 'fasulle', 'falso', 'falsa', 'falsi', 'artefatto', 'artefatta', 'artificiale', 'artificiali', 'sintetico', 'sintetica', 'posticcio', 'posticcia', 'finto', 'finta', 'finti', 'finte', 'immaginario', 'immaginaria', 'illusorio', 'illusoria', 'apocrifo', 'apocrifa', 'inautentico', 'inautentica', 'fraudolento', 'fraudolenta', 'ingannevole', 'ingannevoli', 'taroccato', 'taroccata', 'adulterato', 'adulterata', 'manipolato', 'manipolata', 'claimed', 'asserted', 'rumoured', 'rumored', 'reputed', 'ostensible', 'apparent', 'seeming', 'nominal', 'titular', 'professed', 'asserito', 'asserita', 'riferito', 'riferita', 'apparente', 'apparenti', 'nominale', 'nominali', 'sedicente', 'sedicenti', 'autoproclamato', 'autoproclamata', 'unk'], true)
-                || preg_match('/^x{2,}$/', $token) === 1) {
->>>>>>> .merge_file_qGUvDo
                 return true;
             }
         }
