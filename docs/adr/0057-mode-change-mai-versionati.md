@@ -1,4 +1,7 @@
 ---
+title: "I mode change dei file (`100755 => 100644`) non si versionano mai, in nessun progetto"
+created: 2026-12-15
+updated: 2026-12-16
 status: "accepted"
 date: 2026-12-15
 decision-makers: [team back office]
@@ -6,7 +9,7 @@ consulted: [ADR Xot 0049]
 informed: [tutti i moduli e i temi Laraxot, tutti i progetti sotto _bases]
 qmd: "0057 mode change mai versionati core.fileMode false 100755 100644 chmod executable bit git config locale batte globale git init clone filemode true passaparola jarvis hook vietati CI guard.yml mode-change"
 related:
-  - ../bmad/stories/0360-mode-change-mai-versionati.story.md
+  - ../stories/0360-mode-change-mai-versionati.story.md
   - ../../../../../docs/rules/no-mode-changes-rule.md
   - ./0049-adopt-madr-4.md
 ---
@@ -134,7 +137,7 @@ file cancellato e modifica di solo contenuto. Il job **non e' stato eseguito su 
 ## More Information
 
 Regola operativa: [docs/rules/no-mode-changes-rule.md](../../../../../docs/rules/no-mode-changes-rule.md). Story:
-[0360](../bmad/stories/0360-mode-change-mai-versionati.story.md). Wiki: `bashscripts/ai/wiki/rules/git-workflow.md`
+[0360](../stories/0360-mode-change-mai-versionati.story.md). Wiki: `bashscripts/ai/wiki/rules/git-workflow.md`
 (sezione «Mode change: mai versionati»).
 
 Da rivedere se: (a) la riga `filemode = true` ricompare dopo i flussi di sync, e allora si valuta `GIT_CONFIG_COUNT`;

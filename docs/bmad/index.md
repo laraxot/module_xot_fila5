@@ -1,4 +1,6 @@
 ---
+created: 2026-12-01
+updated: 2026-12-16
 qmd: "xot bmad index md"
 title: "Xot - indice BMAD"
 module: Xot
@@ -21,7 +23,7 @@ Xot fornisce fondazioni Laraxot, classi base, contratti e regole condivise.
 
 ## BMAD e conoscenza
 
-- [stories/](stories/) — story BMAD del modulo
+- [stories/](../stories/) — story BMAD del modulo
 - [brainstorming.md](brainstorming.md) — esplorazione opportunità
 - [wiki/](../wiki/) — knowledge base
 - [raw/](../raw/) — note grezze, se presenti

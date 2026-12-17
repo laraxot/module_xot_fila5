@@ -164,5 +164,189 @@ test('senza fermi e senza manutenzione la disponibilita e 100%', function (): vo
         [],
     );
 
-    expect($result['availability_percent'])->toBe(100.0)->and($result['compliant'])->toBeTrue();
+    expect($result['availability_percent'])->toBe(100.0)
+        ->and($result['compliant'])->toBeTrue()
+        ->and($result['counted_downtime_days'])->toBe(0);
+});
+
+/*
+ * I giorni di fermo sono l'unita' dell'art. 12 delle Norme Tecniche (30 euro per ogni giorno di non fruibilita'): non
+ * si ricavano dalla percentuale ne' dai secondi. Due ore in due giorni diversi valgono due giorni di penale quanto due
+ * fermi da dodici ore, e la stessa percentuale puo' corrispondere a un giorno o a trenta.
+ */
+test('i giorni di fermo si contano per giorno di calendario, non per 24 ore di fermo', function (): void {
+    $action = new GetAvailabilityByDowntimeIntervalsAction;
+    $period = [availabilityAt('2027-01-01 00:00'), availabilityAt('2028-01-01 00:00')];
+
+    $dueGiorniBrevi = $action->execute($period[0], $period[1], [
+        downtime('2027-03-02 10:00', '2027-03-02 11:00'),
+        downtime('2027-07-09 10:00', '2027-07-09 11:00'),
+    ], []);
+
+    $unGiornoLungo = $action->execute($period[0], $period[1], [
+        downtime('2027-03-02 00:00', '2027-03-02 02:00'),
+    ], []);
+
+    expect($dueGiorniBrevi['counted_downtime_days'])->toBe(2)
+        ->and($unGiornoLungo['counted_downtime_days'])->toBe(1)
+        ->and($dueGiorniBrevi['counted_downtime_seconds'])->toBe($unGiornoLungo['counted_downtime_seconds']);
+});
+
+test('un fermo a cavallo della mezzanotte tocca due giorni, uno che finisce alle 00:00 in punto no', function (): void {
+    $action = new GetAvailabilityByDowntimeIntervalsAction;
+    $period = [availabilityAt('2027-01-01 00:00'), availabilityAt('2028-01-01 00:00')];
+
+    $aCavallo = $action->execute($period[0], $period[1], [downtime('2027-03-02 23:30', '2027-03-03 00:30')], []);
+    $finoAMezzanotte = $action->execute($period[0], $period[1], [downtime('2027-03-02 23:30', '2027-03-03 00:00')], []);
+
+    expect($aCavallo['counted_downtime_days'])->toBe(2)
+        ->and($finoAMezzanotte['counted_downtime_days'])->toBe(1);
+});
+
+test('una finestra esclusa spezza il fermo in due tronconi e i giorni restano due', function (): void {
+    $result = (new GetAvailabilityByDowntimeIntervalsAction)->execute(
+        availabilityAt('2027-01-01 00:00'),
+        availabilityAt('2028-01-01 00:00'),
+        [downtime('2027-03-02 22:00', '2027-03-03 04:00')],
+        [maintenance('2027-03-02 23:00', '2027-03-03 03:00', '2027-02-25 09:00')],
+    );
+
+    // Resta un'ora prima della finestra (il 2) e un'ora dopo (il 3): due giorni di non fruibilita'.
+    expect($result['counted_downtime_seconds'])->toBe(120 * 60)
+        ->and($result['excluded_downtime_seconds'])->toBe(240 * 60)
+        ->and($result['counted_downtime_days'])->toBe(2);
+});
+
+/*
+ * Il giorno e' quello del calendario nel fuso del periodo dichiarato, non un blocco di 24 ore: nella notte in cui
+ * scatta l'ora legale il 29 marzo dura 23 ore, e un fermo che la attraversa tocca comunque tre giorni.
+ */
+test('il cambio dell ora non sposta il conto dei giorni', function (): void {
+    $result = (new GetAvailabilityByDowntimeIntervalsAction)->execute(
+        availabilityAt('2027-03-01 00:00'),
+        availabilityAt('2027-04-01 00:00'),
+        [downtime('2027-03-27 23:00', '2027-03-29 01:00')],
+        [],
+    );
+
+    expect($result['counted_downtime_days'])->toBe(3)
+        ->and($result['counted_downtime_seconds'])->toBe(25 * 3600);
+});
+
+/*
+ * QA avversaria terzo giro (#167): «preventivamente comunicate» non ammette anticipo zero, e la
+ * precisione sotto il secondo non si tronca in silenzio (un fermo a cavallo della mezzanotte
+ * perderebbe un giorno di penale, una comunicazione a 48 ore meno mezzo secondo passerebbe).
+ */
+test('anticipo di comunicazione zero non e preventivo e non esclude', function (): void {
+    $result = (new GetAvailabilityByDowntimeIntervalsAction)->execute(
+        availabilityAt('2027-01-01 00:00'),
+        availabilityAt('2027-01-11 00:00'),
+        [downtime('2027-01-05 01:00', '2027-01-05 03:00')],
+        [maintenance('2027-01-05 00:00', '2027-01-05 04:00', '2027-01-05 00:00')],
+        0,
+    );
+
+    expect($result['ok'])->toBeFalse()
+        ->and($result['availability_percent'])->toBeNull()
+        ->and($result['compliant'])->toBeFalse();
+});
+
+test('frazioni di secondo non si troncano in silenzio', function (): void {
+    $action = new GetAvailabilityByDowntimeIntervalsAction;
+    $period = [availabilityAt('2027-01-01 00:00'), availabilityAt('2028-01-01 00:00')];
+
+    $fractionalDowntime = $action->execute($period[0], $period[1], [
+        downtime('2027-03-02 23:59:59.500', '2027-03-03 00:00:00.500'),
+    ], []);
+
+    $fractionalCommunication = $action->execute(
+        availabilityAt('2027-01-01 00:00'),
+        availabilityAt('2027-01-11 00:00'),
+        [downtime('2027-01-05 01:00', '2027-01-05 03:00')],
+        [maintenance('2027-01-05 00:00', '2027-01-05 04:00', '2027-01-03 00:00:00.500')],
+    );
+
+    expect($fractionalDowntime['ok'])->toBeFalse()
+        ->and($fractionalDowntime['availability_percent'])->toBeNull()
+        ->and($fractionalCommunication['ok'])->toBeFalse()
+        ->and($fractionalCommunication['availability_percent'])->toBeNull();
+});
+
+/*
+ * Quinto giro QA avversaria (#167): DTO forgiati a runtime. `registered` come
+ * stringa «false» e' truthy in PHP e escludeva il fermo; una chiave mancante
+ * o un tipo sbagliato facevano crashare il calcolatore invece di un problema
+ * nominato fail-closed.
+ */
+
+test('dto forgiati non escludono e non crashano: sono problemi nominati', function (): void {
+    $action = new GetAvailabilityByDowntimeIntervalsAction;
+    $period = [availabilityAt('2027-01-01 00:00'), availabilityAt('2027-01-11 00:00')];
+    $down = [downtime('2027-01-05 01:00', '2027-01-05 03:00')];
+    // DTO forgiati a runtime: passano da mixed perche' i tipi dichiarati li vietano.
+    $forged = static fn (mixed $value): mixed => $value;
+
+    /** @var list<array{start: DateTimeImmutable, end: DateTimeImmutable, communicated_at: ?DateTimeImmutable, registered: bool}> $forgedRegistered */
+    $forgedRegistered = $forged([[
+        'start' => availabilityAt('2027-01-05 00:00'),
+        'end' => availabilityAt('2027-01-05 04:00'),
+        'communicated_at' => availabilityAt('2027-01-02 00:00'),
+        'registered' => 'false',
+    ]]);
+    $result = $action->execute($period[0], $period[1], $down, $forgedRegistered);
+    expect($result['ok'])->toBeFalse()
+        ->and($result['availability_percent'])->toBeNull()
+        ->and($result['compliant'])->toBeFalse();
+
+    /** @var list<array{start: DateTimeImmutable, end: DateTimeImmutable}> $missingEnd */
+    $missingEnd = $forged([['start' => availabilityAt('2027-01-05 01:00')]]);
+    $result = $action->execute($period[0], $period[1], $missingEnd, []);
+    expect($result['ok'])->toBeFalse()->and($result['availability_percent'])->toBeNull();
+
+    /** @var list<array{start: DateTimeImmutable, end: DateTimeImmutable}> $stringStart */
+    $stringStart = $forged([['start' => '2027-01-05 01:00', 'end' => availabilityAt('2027-01-05 03:00')]]);
+    $result = $action->execute($period[0], $period[1], $stringStart, []);
+    expect($result['ok'])->toBeFalse()->and($result['availability_percent'])->toBeNull();
+
+    /** @var list<array{start: DateTimeImmutable, end: DateTimeImmutable, communicated_at: ?DateTimeImmutable, registered: bool}> $extraKey */
+    $extraKey = $forged([[
+        'start' => availabilityAt('2027-01-05 00:00'),
+        'end' => availabilityAt('2027-01-05 04:00'),
+        'communicated_at' => availabilityAt('2027-01-02 00:00'),
+        'registered' => true,
+        'excludable' => true,
+    ]]);
+    $result = $action->execute($period[0], $period[1], $down, $extraKey);
+    expect($result['ok'])->toBeFalse()->and($result['availability_percent'])->toBeNull();
+});
+
+test('molti fermi e finestre alternati: la sottrazione resta esatta', function (): void {
+    // Istanti assoluti da timestamp: `modify('+N seconds')` in un fuso con
+    // cambio ora fa aritmetica di parete e sposterebbe un intervallo.
+    $startTimestamp = availabilityAt('2027-01-01 00:00')->getTimestamp();
+    $at = static fn (int $offset): DateTimeImmutable => new SafeDateTimeImmutable('@'.($startTimestamp + $offset));
+    $downtimeIntervals = [];
+    $maintenanceWindows = [];
+    for ($i = 0; $i < 2000; $i++) {
+        $downtimeIntervals[] = ['start' => $at($i * 7200), 'end' => $at($i * 7200 + 3600)];
+        $maintenanceWindows[] = [
+            'start' => $at($i * 7200 + 1800),
+            'end' => $at($i * 7200 + 5400),
+            'communicated_at' => availabilityAt('2026-12-20 00:00'),
+            'registered' => true,
+        ];
+    }
+
+    $result = (new GetAvailabilityByDowntimeIntervalsAction)->execute(
+        $at(0),
+        $at(2000 * 7200),
+        $downtimeIntervals,
+        $maintenanceWindows,
+    );
+
+    // Di ogni fermo di un'ora, mezz'ora e' in finestra esclusa e mezz'ora conta.
+    expect($result['ok'])->toBeTrue()
+        ->and($result['counted_downtime_seconds'])->toBe(2000 * 1800)
+        ->and($result['excluded_downtime_seconds'])->toBe(2000 * 1800);
 });

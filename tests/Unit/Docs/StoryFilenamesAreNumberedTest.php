@@ -20,12 +20,9 @@ function numberedStoryDirectories(): array
     $repo = dirname($laravel);
     $patterns = [
         $repo.'/docs/stories',
-        $repo.'/docs/bmad/stories',
-        $repo.'/bashscripts/docs/bmad/stories',
+        $repo.'/bashscripts/docs/stories',
         $laravel.'/Modules/*/docs/stories',
-        $laravel.'/Modules/*/docs/bmad/stories',
         $laravel.'/Themes/*/docs/stories',
-        $laravel.'/Themes/*/docs/bmad/stories',
     ];
 
     $dirs = [];
@@ -51,6 +48,16 @@ function numberedStoryFiles(string $dir): array
 
 it('finds the story folders', function (): void {
     expect(count(numberedStoryDirectories()))->toBeGreaterThan(10);
+});
+
+it('keeps docs/bmad/stories empty', function (): void {
+    $laravel = dirname(__DIR__, 5);
+    $strays = [];
+    foreach ([dirname($laravel).'/docs', $laravel.'/Modules/*/docs', $laravel.'/Themes/*/docs'] as $docs) {
+        $strays = [...$strays, ...array_filter(glob($docs.'/bmad/stories/*'), is_string(...))];
+    }
+
+    Assert::assertSame([], $strays, 'docs/bmad/stories non si usa piu\': sposta in docs/stories (ADR Xot 0059)');
 });
 
 it('starts every story file with four digits', function (): void {

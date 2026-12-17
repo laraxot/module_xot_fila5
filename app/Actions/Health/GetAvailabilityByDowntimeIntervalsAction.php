@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Health;
 
+use DateInterval;
 use DateTimeImmutable;
+use DateTimeZone;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -22,7 +24,18 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * Fail-closed: periodo o intervalli non validi, o un periodo interamente coperto da manutenzione esclusa, non danno
  * una percentuale dichiarabile (`availability_percent` null), non un 100% di cortesia. La percentuale si tronca a due
- * decimali, non si arrotonda: 99,497% si dichiara 99,49% e non e' conforme alla soglia del 99,50%.
+ * decimali, non si arrotonda: 99,497% si dichiara 99,49% e non e' conforme alla soglia del 99,50%. L'anticipo di
+ * comunicazione deve essere positivo («preventivamente» con anticipo zero non e' preventivo) e gli orari devono
+ * avere precisione al secondo: una frazione di secondo troncata in silenzio sposterebbe giorni di penale e
+ * confini di anticipo, quindi e' un problema, non un arrotondamento (QA avversaria terzo giro, #167).
+ *
+ * Oltre alla percentuale esce `counted_downtime_days`: i **giorni di calendario** toccati dal fermo contato. La
+ * percentuale e' l'unita' del REQ-29, ma l'art. 12 delle Norme Tecniche prezza il fermo a 30 euro «per ogni giorno di
+ * non fruibilita' della piattaforma», e un giorno non si ricava da una percentuale — due fermi da un'ora in due giorni
+ * diversi valgono due giorni di penale quanto due fermi da dodici ore. Il giorno si conta nel fuso del periodo
+ * dichiarato (quello di `$periodStart`), perche' «giorno naturale e consecutivo» e' un giorno di calendario, non un
+ * blocco di 24 ore: un fermo dalle 23:30 alle 00:30 tocca due giorni. La fine dell'intervallo e' esclusa, quindi un
+ * fermo che finisce alle 00:00:00 in punto non tocca il giorno dopo.
  */
 final class GetAvailabilityByDowntimeIntervalsAction
 {
@@ -33,7 +46,7 @@ final class GetAvailabilityByDowntimeIntervalsAction
     /**
      * @param  list<array{start: DateTimeImmutable, end: DateTimeImmutable}>  $downtimeIntervals  fermi misurati dal monitor esterno
      * @param  list<array{start: DateTimeImmutable, end: DateTimeImmutable, communicated_at: ?DateTimeImmutable, registered: bool}>  $maintenanceWindows
-     * @return array{ok: bool, compliant: bool, availability_percent: ?float, period_seconds: int, denominator_seconds: int, counted_downtime_seconds: int, excluded_maintenance_seconds: int, excluded_downtime_seconds: int, ineligible_maintenance_windows: int, problems: list<string>}
+     * @return array{ok: bool, compliant: bool, availability_percent: ?float, period_seconds: int, denominator_seconds: int, counted_downtime_seconds: int, counted_downtime_days: int, excluded_maintenance_seconds: int, excluded_downtime_seconds: int, ineligible_maintenance_windows: int, problems: list<string>}
      */
     public function execute(
         DateTimeImmutable $periodStart,
@@ -42,15 +55,39 @@ final class GetAvailabilityByDowntimeIntervalsAction
         array $maintenanceWindows,
         int $maintenanceLeadHours = 48,
     ): array {
-        $problems = [];
+        $problems = $this->shapeProblems($downtimeIntervals, $maintenanceWindows);
+        if ($problems !== []) {
+            return [
+                'ok' => false,
+                'compliant' => false,
+                'availability_percent' => null,
+                'period_seconds' => 0,
+                'denominator_seconds' => 0,
+                'counted_downtime_seconds' => 0,
+                'counted_downtime_days' => 0,
+                'excluded_maintenance_seconds' => 0,
+                'excluded_downtime_seconds' => 0,
+                'ineligible_maintenance_windows' => 0,
+                'problems' => $problems,
+            ];
+        }
+
         $periodSeconds = $periodEnd->getTimestamp() - $periodStart->getTimestamp();
 
         if ($periodSeconds <= 0) {
             $problems[] = 'Il periodo di misura non e\' valido: la fine non e\' dopo l\'inizio.';
         }
 
-        if ($maintenanceLeadHours < 0) {
-            $problems[] = 'L\'anticipo minimo di comunicazione della manutenzione non puo\' essere negativo.';
+        if ($maintenanceLeadHours <= 0) {
+            $problems[] = 'L\'anticipo minimo di comunicazione della manutenzione deve essere positivo: con anticipo zero la comunicazione non e\' preventiva.';
+        }
+
+        if ($maintenanceLeadHours > intdiv(PHP_INT_MAX, 3600)) {
+            $problems[] = 'L\'anticipo minimo di comunicazione della manutenzione e\' assurdo: non si calcola in silenzio.';
+        }
+
+        if ($this->hasFractionalSeconds($periodStart, $periodEnd, $downtimeIntervals, $maintenanceWindows)) {
+            $problems[] = 'Gli orari devono avere precisione al secondo: una frazione di secondo non si tronca in silenzio.';
         }
 
         $downtime = $this->validIntervals($downtimeIntervals, 'fermo', $problems);
@@ -77,8 +114,11 @@ final class GetAvailabilityByDowntimeIntervalsAction
         $excludedMaintenance = $this->mergedWithin($eligibleMaintenance, $period);
         $excludedMaintenanceSeconds = $this->totalSeconds($excludedMaintenance);
         $downtimeWithin = $this->mergedWithin($downtime, $period);
-        $excludedDowntimeSeconds = $this->overlapSeconds($downtimeWithin, $excludedMaintenance);
-        $countedDowntimeSeconds = $this->totalSeconds($downtimeWithin) - $excludedDowntimeSeconds;
+        // Il fermo contato si ricava togliendo le finestre escluse, non sottraendo due totali: dagli intervalli che
+        // restano escono sia i secondi sia i giorni di calendario, e i due numeri non possono divergere.
+        $countedDowntime = $this->subtract($downtimeWithin, $excludedMaintenance);
+        $countedDowntimeSeconds = $this->totalSeconds($countedDowntime);
+        $excludedDowntimeSeconds = $this->totalSeconds($downtimeWithin) - $countedDowntimeSeconds;
         $denominatorSeconds = max(0, $periodSeconds) - $excludedMaintenanceSeconds;
 
         if ($problems === [] && $denominatorSeconds <= 0) {
@@ -87,8 +127,9 @@ final class GetAvailabilityByDowntimeIntervalsAction
 
         $percent = null;
         if ($problems === []) {
-            $raw = ($denominatorSeconds - $countedDowntimeSeconds) / $denominatorSeconds * 100;
-            $percent = floor($raw * 100) / 100;
+            // Troncamento a due decimali in aritmetica intera: il confine 99,50% non dipende
+            // dalla rappresentazione binaria di un float.
+            $percent = (float) (intdiv(($denominatorSeconds - $countedDowntimeSeconds) * 10000, $denominatorSeconds) / 100);
         }
 
         return [
@@ -98,11 +139,85 @@ final class GetAvailabilityByDowntimeIntervalsAction
             'period_seconds' => max(0, $periodSeconds),
             'denominator_seconds' => max(0, $denominatorSeconds),
             'counted_downtime_seconds' => $countedDowntimeSeconds,
+            'counted_downtime_days' => $this->calendarDays($countedDowntime, $periodStart->getTimezone()),
             'excluded_maintenance_seconds' => $excludedMaintenanceSeconds,
             'excluded_downtime_seconds' => $excludedDowntimeSeconds,
             'ineligible_maintenance_windows' => $ineligible,
             'problems' => $problems,
         ];
+    }
+
+    /**
+     * La forma dichiarata nei tipi, verificata a runtime: chi chiama con un DTO forgiato
+     * (array da JSON non ripulito, `registered` stringa) deve ricevere un problema nominato,
+     * non un'esclusione silenziosa ne' un crash.
+     *
+     * @param  list<mixed>  $downtimeIntervals
+     * @param  list<mixed>  $maintenanceWindows
+     * @return list<string>
+     */
+    private function shapeProblems(array $downtimeIntervals, array $maintenanceWindows): array
+    {
+        $problems = [];
+
+        foreach ($downtimeIntervals as $interval) {
+            $interval = \is_array($interval) ? $interval : [];
+            $keys = array_keys($interval);
+            sort($keys);
+            if ($keys !== ['end', 'start']
+                || ! ($interval['start'] ?? null) instanceof DateTimeImmutable
+                || ! ($interval['end'] ?? null) instanceof DateTimeImmutable) {
+                $problems[] = 'Un intervallo di fermo non ha la forma prevista (start ed end come orari): nessuna percentuale e\' dichiarabile.';
+            }
+        }
+
+        foreach ($maintenanceWindows as $window) {
+            $window = \is_array($window) ? $window : [];
+            $keys = array_keys($window);
+            sort($keys);
+            $communicatedAt = $window['communicated_at'] ?? null;
+            if ($keys !== ['communicated_at', 'end', 'registered', 'start']
+                || ! ($window['start'] ?? null) instanceof DateTimeImmutable
+                || ! ($window['end'] ?? null) instanceof DateTimeImmutable
+                || ($communicatedAt !== null && ! $communicatedAt instanceof DateTimeImmutable)
+                || ! \is_bool($window['registered'] ?? null)) {
+                $problems[] = 'Una finestra di manutenzione non ha la forma prevista (start, end, communicated_at, registered booleano): nessuna percentuale e\' dichiarabile.';
+            }
+        }
+
+        return $problems;
+    }
+
+    /**
+     * @param  list<array{start: DateTimeImmutable, end: DateTimeImmutable}>  $downtimeIntervals
+     * @param  list<array{start: DateTimeImmutable, end: DateTimeImmutable, communicated_at: ?DateTimeImmutable, registered: bool}>  $maintenanceWindows
+     */
+    private function hasFractionalSeconds(
+        DateTimeImmutable $periodStart,
+        DateTimeImmutable $periodEnd,
+        array $downtimeIntervals,
+        array $maintenanceWindows,
+    ): bool {
+        $instants = [$periodStart, $periodEnd];
+        foreach ($downtimeIntervals as $interval) {
+            $instants[] = $interval['start'];
+            $instants[] = $interval['end'];
+        }
+        foreach ($maintenanceWindows as $window) {
+            $instants[] = $window['start'];
+            $instants[] = $window['end'];
+            if ($window['communicated_at'] !== null) {
+                $instants[] = $window['communicated_at'];
+            }
+        }
+
+        foreach ($instants as $instant) {
+            if ($instant->format('u') !== '000000') {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -188,18 +303,74 @@ final class GetAvailabilityByDowntimeIntervalsAction
     }
 
     /**
+     * Gli intervalli di `$a` tolto cio' che cade dentro `$b`: il fermo che resta dopo aver escluso le finestre di
+     * manutenzione escludibili. Entrambi gli elenchi arrivano gia' fusi e ordinati da `mergedWithin()`, quindi una
+     * finestra puo' spezzare un fermo in due tronconi, e i tronconi restano separati: servono per contare i giorni.
+     *
      * @param  list<array{0: int, 1: int}>  $a
      * @param  list<array{0: int, 1: int}>  $b
+     * @return list<array{0: int, 1: int}>
      */
-    private function overlapSeconds(array $a, array $b): int
+    private function subtract(array $a, array $b): array
     {
-        $total = 0;
-        foreach ($a as [$aStart, $aEnd]) {
-            foreach ($b as [$bStart, $bEnd]) {
-                $total += max(0, min($aEnd, $bEnd) - max($aStart, $bStart));
+        // Lineare: gli intervalli di $a sono disgiunti e ordinati, quindi il cursore non
+        // torna mai indietro e una finestra gia' superata non serve piu' (QA quinto giro:
+        // la forma quadratica con intervalli alternati teneva il comando fermo).
+        $result = [];
+        $holeIndex = 0;
+        $holeCount = \count($b);
+        foreach ($a as [$start, $end]) {
+            $cursor = $start;
+            while ($holeIndex < $holeCount && $b[$holeIndex][1] <= $cursor) {
+                $holeIndex++;
+            }
+
+            for ($i = $holeIndex; $i < $holeCount && $b[$i][0] < $end; $i++) {
+                [$holeStart, $holeEnd] = $b[$i];
+                if ($holeStart > $cursor) {
+                    $result[] = [$cursor, $holeStart];
+                }
+
+                $cursor = max($cursor, $holeEnd);
+                if ($cursor >= $end) {
+                    break;
+                }
+            }
+
+            if ($cursor < $end) {
+                $result[] = [$cursor, $end];
             }
         }
 
-        return $total;
+        return $result;
+    }
+
+    /**
+     * Quanti giorni di calendario distinti toccano questi intervalli, nel fuso dato: e' l'unita' della penale
+     * dell'art. 12 (30 euro per ogni giorno di non fruibilita'). La fine e' esclusa, quindi si guarda l'ultimo secondo
+     * dentro l'intervallo e non il primo fuori. Il passo e' `P1D`, non 86.400 secondi: nel giorno del cambio dell'ora
+     * un giorno di calendario dura 23 o 25 ore.
+     *
+     * @param  list<array{0: int, 1: int}>  $intervals
+     */
+    private function calendarDays(array $intervals, DateTimeZone $timezone): int
+    {
+        /** @var array<string, true> $days */
+        $days = [];
+        $step = new DateInterval('P1D');
+
+        foreach ($intervals as [$start, $end]) {
+            $cursor = (new \Safe\DateTimeImmutable('@'.$start))->setTimezone($timezone);
+            $lastDay = (new \Safe\DateTimeImmutable('@'.($end - 1)))->setTimezone($timezone)->format('Y-m-d');
+
+            $day = $cursor->format('Y-m-d');
+            while ($day <= $lastDay) {
+                $days[$day] = true;
+                $cursor = $cursor->add($step);
+                $day = $cursor->format('Y-m-d');
+            }
+        }
+
+        return \count($days);
     }
 }

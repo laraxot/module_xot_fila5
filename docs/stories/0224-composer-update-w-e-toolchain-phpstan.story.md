@@ -1,4 +1,5 @@
 ---
+created: 2026-12-11
 document_type: story
 updated: 2026-12-16
 title: "composer update -W ordinato dall'utente e ripristino della toolchain PHPStan (estensioni Larastan/Pest, fatal di mcamara)"
@@ -7,9 +8,9 @@ date: 2026-12-10
 module: Xot
 decision-makers: [utente]
 related:
-  - 0195-phpstan-modules-quality-closure.story.md
-  - 0192-phpstan-a-zero-dopo-il-composer-update-del-10-12.story.md
-  - 0194-contract-suffix-fuori-da-notify-e-guardia-statica.story.md
+  - 0223-phpstan-modules-quality-closure.story.md
+  - 0220-phpstan-a-zero-dopo-il-composer-update-del-10-12.story.md
+  - 0222-contract-suffix-fuori-da-notify-e-guardia-statica.story.md
 qmd: "composer update -W laravel framework 13.x-dev mcamara laravel-localization RouteCacheCommand AbstractRouteCollection extension-installer GeneratedConfig stub larastan pest phpstan 14536 errori toolchain"
 scope:
   - "laravel/composer.lock e laravel/vendor/ (solo tramite il comando ordinato: composer update -W)"

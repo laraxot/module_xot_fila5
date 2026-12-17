@@ -1,4 +1,6 @@
 ---
+created: 2026-10-07
+updated: 2026-12-16
 qmd: "xot decision log md"
 type: decision-log
 title: "Decision Log — Xot"
@@ -8,12 +10,17 @@ links: {github_issue: #XXX, discussion: #XXX}
 
 ## Decisions
 
+### 2026-12-16: `composer update -W` installa laravel/framework 13.48.0
+- **Choose**: tenere il `conflict` su `13.47.0` e accettare la 13.48.0 portata da `composer update -W` (75 update, 0 rimozioni).
+- **Because**: in 13.48.0 `RouteCacheCommand::buildRouteCacheFile(RouteCollection $routes)` torna alla firma che mcamara 2.4.2 ridefinisce. `package:discover` e `filament:upgrade` sono partiti. La 13.47.0 resta esclusa.
+- **Verifica**: confronto delle due firme nel vendor dopo l'update; `InstalledVendorSatisfiesXotConstraintsTest`.
+
 ### 2026-12-15: `laravel/framework` 13.47.0 escluso con `conflict`
 - **Choose**: `"conflict": {"laravel/framework": "13.47.0"}` in `Modules/Xot/composer.json`, con il merge-plugin che lo porta nella root.
 - **Over**: abbassare il vincolo in `require`; `composer update --with` una sola volta; una patch in vendor a `mcamara/laravel-localization`; aspettare la correzione a monte.
 - **Because**: la 13.47.0 (laravel/framework#62857) allarga il tipo di `RouteCacheCommand::buildRouteCacheFile()`. Il comando di mcamara 2.4.2 (modulo Lang) lo ridefinisce col tipo vecchio, quindi ogni `php artisan` muore in errore fatale, compresi Pest e PHPStan. Il `conflict` esclude solo quella versione, sopravvive a `composer update -W` e lascia passare la prossima release. La 13.46.0 non ha advisory noti.
 - **Togliere quando**: una release di Laravel contiene laravel/framework#62967, oppure mcamara pubblica la firma nuova.
-- **Verifica**: il dry-run mostra `v13.47.0 => v13.46.0`; la guardia `InstalledVendorSatisfiesXotConstraintsTest` controlla anche `conflict`. Story: [0240](bmad/stories/0240-laravel-13-47-0-in-conflict-per-mcamara-localization.story.md).
+- **Verifica**: il dry-run mostra `v13.47.0 => v13.46.0`; la guardia `InstalledVendorSatisfiesXotConstraintsTest` controlla anche `conflict`. Story: [0240](stories/0269-laravel-13-47-0-in-conflict-per-mcamara-localization.story.md).
 
 ### 2026-11-24: Vietato `require` di `Modules/Xot/routes/empty.php`
 - **Choose**: stub locale minimo in `routes/web.php` / `routes/api.php` quando non ci sono rotte; ADR `docs/adr/no-shared-empty-route-file.md`.

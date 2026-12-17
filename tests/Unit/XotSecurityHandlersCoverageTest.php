@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\RateLimiter;
 use Mockery;
 use Modules\Xot\Exceptions\Handlers\HandlersRepository;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
@@ -49,7 +50,13 @@ describe('Xot security handlers deep', function (): void {
         Log::shouldReceive('warning')->once();
 
         $ip = '203.0.113.99';
-        Cache::put("rate_limit:ip:{$ip}", 60, 60);
+        // Il contatore e' quello di RateLimiter sul gruppo dell'indirizzo (dal 10/11,
+        // `security:rate_limit:{gruppo}:{ip}`): la vecchia chiave `rate_limit:ip:{ip}`
+        // non la legge piu' nessuno. Un GET su /api/flood sta nel gruppo `default`,
+        // 300 richieste al minuto: la trecentunesima e' 429.
+        for ($attempt = 0; $attempt < 300; $attempt++) {
+            RateLimiter::hit("security:rate_limit:default:{$ip}", 60);
+        }
         $request = Request::create('/api/flood', 'GET', [], [], [], ['REMOTE_ADDR' => $ip]);
 
         try {
@@ -68,17 +75,13 @@ describe('Xot security handlers deep', function (): void {
         Process::fake();
 
         $repo = new HandlersRepository;
-        $repo->addReporter(static function (\InvalidArgumentException $e): void {
-        });
-        $repo->addReporter(static function (\Throwable $e): void {
-        });
-        $repo->addReporter(static function (): void {
-        }); // no params → false
+        $repo->addReporter(static function (\InvalidArgumentException $e): void {});
+        $repo->addReporter(static function (\Throwable $e): void {});
+        $repo->addReporter(static function (): void {}); // no params → false
         $repo->addRenderer(static function (\RuntimeException $e): string {
             return 'r';
         });
-        $repo->addConsoleRenderer(static function (string $e): void {
-        }); // builtin type → true
+        $repo->addConsoleRenderer(static function (string $e): void {}); // builtin type → true
 
         $a = new \InvalidArgumentException('a');
         $b = new \RuntimeException('b');

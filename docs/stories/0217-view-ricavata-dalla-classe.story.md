@@ -1,4 +1,5 @@
 ---
+created: 2026-12-10
 document_type: story
 updated: 2026-12-16
 title: "La vista si ricava dalla classe: niente $view dichiarata dove la base astratta XotBase la risolve"
@@ -156,4 +157,4 @@ distinte, e l'ADR lo dice. Lezione: prima di numerare un ADR o una story in Xot,
   con `@include` per le viste condivise (Notify 10, Cms 2), `VideoEntry` su `XotBaseEntry`, 2 stub vuoti cancellati.
 - Regressioni trovate dalla foto di `getView()` e riparate: `$cluster` di `PortfolioPage`, `XotBaseWidget::$view` (login 500),
   stub `setting.blade.php`, `SendTelegram`. Dettaglio nell'addendum dell'ADR 0050.
-- Resta: [story 0190](0190-una-sola-regola-di-nome-della-vista.story.md).
+- Resta: [story 0190](0218-una-sola-regola-di-nome-della-vista.story.md).

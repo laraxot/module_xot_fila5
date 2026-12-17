@@ -1,4 +1,5 @@
 ---
+created: 2026-12-14
 document_type: story
 updated: 2026-12-16
 title: "Dashboard vuote: le viste stub vincono sulla vista di Filament"
@@ -6,7 +7,7 @@ status: review
 date: 2026-12-14
 module: Xot
 related:
-  - ../../../../Quaeris/docs/bmad/stories/054-audit-issue-chiuse-riapertura.story.md
+  - ../../../Quaeris/docs/stories/0054-audit-issue-chiuse-riapertura.story.md
 qmd: "bmad dashboard vuota GetViewByClass XotBaseDashboard stub dashboard.blade.php x-filament::page"
 ---
 

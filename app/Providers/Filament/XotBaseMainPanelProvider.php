@@ -54,7 +54,7 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
 
         // Stessa modalita' MFA del dominio dei pannelli modulo: qui c'e' il profilo, da cui la si attiva se facoltativa.
         // @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
-        // @see Modules/Xot/docs/bmad/stories/0183-mfa-facoltativa-personale2022.story.md
+        // @see Modules/Xot/docs/stories/0211-mfa-facoltativa-personale2022.story.md
         $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)
             ->execute($panel, XotData::make()->multi_factor_authentication);
 

@@ -1,4 +1,6 @@
 ---
+created: 2026-11-30
+updated: 2026-12-16
 title: "Overflow history (ceiling 100)"
 type: digest
 status: active
@@ -809,7 +811,7 @@ Modules have scattered folder patterns:
 ---
 title: "Xot - 5.262-docs-consolidation-modules-20261006.story.md"
 
-title: "Xot - 5.262-docs-consolidation-modules.story.md"
+title: "Xot - 0404-docs-consolidation-modules.story.md"
 module: Xot
 bmad: true
 status: active
@@ -1120,7 +1122,7 @@ struttura `docs/wiki/` non più canonica.
 consumare un report stabile senza fare parsing del testo umano. Inoltre
 `--stamp` aggiorna `last_verified` e `confidence` solo sulle pagine senza
 
-### `bmad/stories/5.262-docs-consolidation-modules.story.md` — BMAD Story 5.262: Consolidate docs/ structure in Modules
+### `stories/0404-docs-consolidation-modules.story.md` — BMAD Story 5.262: Consolidate docs/ structure in Modules
 
 
 # BMAD Story 5.262: Consolidate docs/ structure in Modules
@@ -1143,11 +1145,11 @@ All 18 modules successfully consolidated with 0 orphan .md files remaining.
 
 #### By Tier
 
-### `bmad/stories/8.24-merge-conflict-resolution-fleet-swarm.story.md` — Story 8.24: Risolvi merge conflict marker residui fleet-wide
+### `stories/0430-merge-conflict-resolution-fleet-swarm.story.md` — Story 8.24: Risolvi merge conflict marker residui fleet-wide
 
 
 ---
-title: "Xot - 8.24-merge-conflict-resolution-fleet-swarm.story.md"
+title: "Xot - 0430-merge-conflict-resolution-fleet-swarm.story.md"
 module: Xot
 bmad: true
 status: done
@@ -1321,7 +1323,7 @@ gia' incluso in quel conteggio o e' nuovo (creato dopo).
 
 `find Modules/Xot -iname "*.md" | grep -E '[0-9]{
 
-### `bmad/stories/docs-md-filename-date-debt.story.md` — Docs md filename date debt
+### `stories/0252-docs-md-filename-date-debt.story.md` — Docs md filename date debt
 
 
 # Docs md filename date debt
@@ -1473,7 +1475,7 @@ temporale.
 13 file con marker di conflitto Git (`<<<<<<<`/`=======`/`>>>>>>>`) mai risolti,
 prodotti da un merge/pull automatico (probabile il loo
 
-### `bmad/stories/fleet-blocking-merge-conflict-markers.story.md` — Marker di conflitto Git irrisolti — bloccavano tutta la fleet
+### `stories/0236-fleet-blocking-merge-conflict-markers.story.md` — Marker di conflitto Git irrisolti — bloccavano tutta la fleet
 
 
 # Marker di conflitto Git irrisolti — bloccavano tutta la fleet
@@ -1517,7 +1519,7 @@ incompleto → doppia catch-all e race. ECC: routing FO non vive in `app/Provide
 ## Acceptance criteria
 
 
-### `bmad/stories/gettable-methods-cleanup-independent-verification-.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+### `stories/0237-gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
 # Verifica indipendente — hook `getTable*` nelle List page
@@ -1538,7 +1540,7 @@ Scansione `grep`-based (definizioni reali di funzione, non commenti) su
 Prima di correggerle ho controllato lock/claim (`bashscripts/lock/`, `docs/chat/*.md`,
 story esistenti per soggetto) e trovato la
 
-### `bmad/stories/gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+### `stories/0237-gettable-methods-cleanup-independent-verification.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
 # Verifica indipendente — hook `getTable*` nelle List page
@@ -1759,7 +1761,7 @@ tradotto a italiano).
 
 ## Vincoli risp
 
-### `bmad/stories/no-shared-empty-route-file.story.md` — Story — no shared empty route file
+### `stories/0254-no-shared-empty-route-file.story.md` — Story — no shared empty route file
 
 
 # Story — no shared empty route file
@@ -1883,7 +1885,7 @@ artisan): un marker qui blocca la fleet, non solo il modulo.
   AssetAction, ShowArtisanErrorLogAction
 
 
-### `bmad/stories/phpstan-filterbuilder-schema.story.md` — Scopo
+### `stories/0255-phpstan-filterbuilder-schema.story.md` — Scopo
 
 
 # Scopo
@@ -1946,7 +1948,7 @@ Come team di manutenzione, vogliamo eseguire `./vendor/bin/phpstan analyse Modul
 - [x] Second brain aggiornato con learnings e regole.
 - [x] PHPStan completo finale senza errori; gate richiesti riportati.
 
-### `bmad/stories/phpstan-fleet-remediation.story.md` — PHPStan fleet remediation — 2026-10-06
+### `stories/0244-phpstan-fleet-remediation.story.md` — PHPStan fleet remediation — 2026-10-06
 
 
 # PHPStan fleet remediation — 2026-10-06
@@ -1975,7 +1977,7 @@ Come team di manutenzione, vogliamo eseguire `./vendor/bin/phpstan analyse Modul
 ---
 title: "Xot - phpstan-l10-job-media-notify-20261006.story.md"
 
-title: "Xot - phpstan-l10-job-media-notify.story.md"
+title: "Xot - 0245-phpstan-l10-job-media-notify.story.md"
 module: Xot
 bmad: true
 status: active
@@ -1992,7 +1994,7 @@ Three medium-sized, integration-heavy modules require PHPStan L10 remediation:
 - **Job**: batch/queue logic with action contracts and queue payload type narrowing
 - **Media**: file operations without filesystem error ignores; preserve error handling intent  
 
-### `bmad/stories/phpstan-l10-job-media-notify.story.md` — BMAD Story: PHPStan L10 Job, Media, Notify
+### `stories/0245-phpstan-l10-job-media-notify.story.md` — BMAD Story: PHPStan L10 Job, Media, Notify
 
 
 # BMAD Story: PHPStan L10 Job, Media, Notify
@@ -2047,7 +2049,7 @@ Confrontate base e varianti dell’indice. È stata mantenuta la variante integr
 - [x] Verifica `php -l` superata.
 - [ ] PHPStan globale finale: eseguito dal coordinamento principale.
 
-### `bmad/stories/phpstan-modules-level10.story.md` — PHPStan Level 10 — correzione fleet moduli
+### `stories/0246-phpstan-modules-level10.story.md` — PHPStan Level 10 — correzione fleet moduli
 
 
 # PHPStan Level 10 — correzione fleet moduli
@@ -2069,7 +2071,7 @@ sintattici, non il criterio funzionale del lavoro.
   rilasciato dal proprietario.
 - Worktree contiene modifiche preesistenti: ogni 
 
-### `bmad/stories/phpstan-modules-remediation.story.md` — Story: remediation PHPStan globale dei moduli
+### `stories/0247-phpstan-modules-remediation.story.md` — Story: remediation PHPStan globale dei moduli
 
 
 # Story: remediation PHPStan globale dei moduli
@@ -2157,7 +2159,7 @@ rompe.
 - Lock sessione: `bashscripts/lock/phpstan-modules-swarm-session.lock`
 - Claim: `docs/chat/CLAIM-phps
 
-### `bmad/stories/phpstan-modules-zero-swarm.story.md` — PHPStan Modules zero — swarm Quick Flow
+### `stories/0259-phpstan-modules-zero-swarm.story.md` — PHPStan Modules zero — swarm Quick Flow
 
 
 # PHPStan Modules zero — swarm Quick Flow
@@ -2203,7 +2205,7 @@ gli errori, swarm in parallelo in ordine random, BMAD + second brain.
 Prima run completa (post transient `audit-coverage` parse T_SL): **71 file_errors**
 
 
-### `bmad/stories/phpstan-ptv-incentivi-indennitaresponsabilita.story.md` — PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
+### `stories/0264-phpstan-ptv-incentivi-indennitaresponsabilita.story.md` — PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
 
 
 # PHPStan L10 — Ptv, Incentivi, IndennitaResponsabilita swarm
@@ -2321,11 +2323,11 @@ esporre credenziali né confondere il completamento con l'implementazione.
 - [x] Normalizzatore fail-closed deduplica chiavi, impone `APP_ENV=testing` e suffix `_test`, senza leggere `.env` o stampare valori.
 - [x] Test fixture verifica idempotenza, duplicati, rifiuto di segreti letterali 
 
-### `bmad/stories/swarm-phpstan-modular-docs-org.story.md` — BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
+### `stories/0403-swarm-phpstan-modular-docs-org.story.md` — BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
 
 
 ---
-title: "Xot - swarm-phpstan-modular-docs-org.story.md"
+title: "Xot - 0403-swarm-phpstan-modular-docs-org.story.md"
 module: Xot
 bmad: true
 status: active
@@ -2344,7 +2346,7 @@ SWARM-PHPSTAN-001
 ## Task
 1. Moduli target: Xot, User, Rating, Performance, Progressioni, Ptv, IndennitaCondizioniLavoro, IndennitaResponsabilita
 
-### `bmad/stories/theme-three-docs-index-refresh.story.md` — Theme Three — indice docs completo e navigazione coerente
+### `stories/0265-theme-three-docs-index-refresh.story.md` — Theme Three — indice docs completo e navigazione coerente
 
 
 # Theme Three — indice docs completo e navigazione coerente
@@ -10273,7 +10275,7 @@ Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli d
 - Test PHP in `tests/`: 286 file.
 - Aree applicative principali: `Actions`, `Filament`, `Mo
 
-### `bmad/stories/auditcoverage-guard-hardening-24.story.md` — auditcoverage-guard-hardening-2026-09-24
+### `stories/0230-auditcoverage-guard-hardening-24.story.md` — auditcoverage-guard-hardening-2026-09-24
 
 # auditcoverage-guard-hardening-2026-09-24
 
@@ -10291,7 +10293,7 @@ dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
    - `[ -d "$pkg" ] || continue`: il glob senza match dava un falso `GITIGNORE incompleto`.
    Test sandbox (repo bare + upstream con `tests/AuditCoverage`, Xot senza harness): entrambi rilevati, exit 1.
 
-### `bmad/stories/gettable-methods-cleanup-independent-verification-29.story.md` — Verifica indipendente — hook `getTable*` nelle List page
+### `stories/0238-gettable-methods-cleanup-independent-verification-29.story.md` — Verifica indipendente — hook `getTable*` nelle List page
 
 
 # Verifica indipendente — hook `getTable*` nelle List page

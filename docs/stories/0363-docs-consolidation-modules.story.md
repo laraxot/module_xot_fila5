@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 status: active
 updated: 2026-12-16
 title: "BMAD Story 5.262: Consolidate docs/ structure in Modules"
@@ -11,7 +12,7 @@ tags: [documentation]
 ---
 title: "Xot - 5.262-docs-consolidation-modules-20261006.story.md"
 
-title: "Xot - 5.262-docs-consolidation-modules.story.md"
+title: "Xot - 0404-docs-consolidation-modules.story.md"
 module: Xot
 bmad: true
 status: active

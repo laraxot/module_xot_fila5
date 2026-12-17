@@ -92,7 +92,12 @@ test('fuori dalla produzione il check e\' sempre ok: in sviluppo il segnaposto e
 
 test('in produzione il segnaposto fa fallire il check, un indirizzo vero no', function (): void {
     app()->detectEnvironment(static fn (): string => 'production');
-    config(['health.notifications.mail.to' => 'ops@example.com']);
+    // Gli altri due valori del check vanno buoni, altrimenti il verdetto misura loro.
+    config([
+        'health.notifications.mail.to' => 'ops@example.com',
+        'backup.notifications.mail.to' => 'backup@viveracqua.it',
+        'filesystems.disks.backup.driver' => 's3',
+    ]);
 
     $result = ContinuityAlertingCheck::new()->run();
     expect($result->status->equals(Status::failed()))->toBeTrue()
@@ -109,4 +114,13 @@ test('registrato da GetHealthChecksAction', function (): void {
     );
 
     expect($classes)->toContain(ContinuityAlertingCheck::class);
+});
+
+test('quinto giro: APP_ENV alias produzione non dice ok senza guardare gli allarmi', function (): void {
+    foreach (['Production', 'prod-eu', 'live'] as $env) {
+        app()->detectEnvironment(static fn (): string => $env);
+        $result = ContinuityAlertingCheck::new()->run();
+        expect($result->status->equals(Status::failed()))->toBeTrue()
+            ->and($result->getNotificationMessage())->toContain('APP_ENV');
+    }
 });

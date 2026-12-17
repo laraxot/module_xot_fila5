@@ -1,4 +1,5 @@
 ---
+created: 2026-12-15
 document_type: story
 updated: 2026-12-16
 title: "I mode change non si versionano mai: core.fileMode=false in ogni repo e un controllo in CI"
@@ -10,8 +11,8 @@ consulted: []
 informed: [tutti i moduli e i temi Laraxot]
 related:
   - ../adr/0057-mode-change-mai-versionati.md
-  - ../../../../../../docs/rules/no-mode-changes-rule.md
-  - ../../../../../../.github/workflows/guard.yml
+  - ../../../../../docs/rules/no-mode-changes-rule.md
+  - ../../../../../.github/workflows/guard.yml
 qmd: "bmad story 0360 mode change mai versionati core.fileMode false 100755 100644 passaparola jarvis kling-chatgpt-plugin guard.yml mode-change hook vietati"
 ---
 

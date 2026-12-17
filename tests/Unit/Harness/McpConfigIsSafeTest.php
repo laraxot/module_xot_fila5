@@ -14,7 +14,7 @@ use function Safe\preg_match;
  * un tool che muove soldi. La sicurezza sta quindi nel file: niente segreti, versioni fisse, host remoti solo ufficiali,
  * Kraken solo nei gruppi simulati. Source-level (niente app): legge solo il JSON.
  *
- * @see Modules/Trade/docs/bmad/stories/mcp-server-laravel-mcp.story.md
+ * @see Modules/Trade/docs/stories/mcp-server-laravel-mcp.story.md
  */
 
 const MCP_ALLOWED_COMMANDS = ['qmd', 'npx', 'php', 'kraken-mcp'];

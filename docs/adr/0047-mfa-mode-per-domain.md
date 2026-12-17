@@ -1,4 +1,6 @@
 ---
+created: 2026-12-03
+updated: 2026-12-16
 status: accepted
 date: 2026-12-02
 decision-makers:
@@ -8,7 +10,7 @@ title: "Autenticazione a due fattori dei pannelli scelta per dominio (xra.php)"
 type: decision
 qmd: "ADR Xot 0047 MFA multi factor authentication due fattori dominio xra.php disabled optional required XotBasePanelProvider ApplyMultiFactorAuthenticationToPanelAction"
 related:
-  - ../bmad/stories/0182-mfa-configurabile-per-dominio.story.md
+  - ../stories/0210-mfa-configurabile-per-dominio.story.md
   - 0049-mfa-challenge-on-every-panel-entry.md
 ---
 

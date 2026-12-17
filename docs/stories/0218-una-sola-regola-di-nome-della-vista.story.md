@@ -1,4 +1,5 @@
 ---
+created: 2026-12-10
 document_type: story
 updated: 2026-12-16
 title: "Una sola regola di nome per la vista: unire ripiego piatto e GetViewByClassAction"
@@ -7,7 +8,7 @@ date: 2026-12-09
 module: Xot
 related:
   - ../adr/0050-view-per-convenzione-mai-dichiarata.md
-  - 0189-view-ricavata-dalla-classe.story.md
+  - 0217-view-ricavata-dalla-classe.story.md
 qmd: "vista per convenzione ripiego piatto filament.pages classe-kebab GetViewByClassAction executeInHierarchy checkPrev nome vuoto XotBasePage unificare"
 ---
 

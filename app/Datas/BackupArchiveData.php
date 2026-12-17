@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Datas;
 
+use function Safe\preg_match;
+
 /**
  * Che cosa contiene un archivio di backup, misurato PRIMA di scrivere sul database.
  *
@@ -37,19 +39,48 @@ final readonly class BackupArchiveData
     }
 
     /**
-     * La voce del dump di una connessione, se una sola la nomina.
+     * La voce del dump di un database di origine, per nome esatto.
      *
-     * spatie/laravel-backup scrive un file per connessione sotto `db-dumps/` e ne mette il nome
-     * nel nome del file. Due voci che contengono lo stesso nome (`user` dentro `limesurvey_user`)
-     * non si scelgono da sole: chi chiama deve passare la voce con `--dump`.
+     * spatie/laravel-backup scrive `db-dumps/<tipo>-<database>.sql.gz`
+     * (database_dump_filename_base=database): il nome nel file e' il database,
+     * non la connessione. La scelta per sottostringa della connessione
+     * (terzo giro #169) con tre dump `mysql-<database>` non sceglieva nulla
+     * per la connessione `mysql` e sceglieva per caso per `user`/`limesurvey`
+     * solo perche' i database si chiamano quaeris_user/quaeris_limesurvey:
+     * un database rinominato avrebbe fatto ripristinare il dump sbagliato.
      */
-    public function dumpFor(string $connection): ?string
+    public function dumpForDatabase(string $database): ?string
     {
-        $matches = array_values(array_filter(
-            array_keys($this->databaseDumps),
-            static fn (string $entry): bool => str_contains(basename($entry), $connection),
-        ));
+        $matches = [];
+        foreach (array_keys($this->databaseDumps) as $entry) {
+            if (self::databaseOfEntry($entry) === $database) {
+                $matches[] = $entry;
+            }
+        }
 
-        return count($matches) === 1 ? $matches[0] : null;
+        return \count($matches) === 1 ? $matches[0] : null;
+    }
+
+    /**
+     * Risolve --dump: voce esatta dello zip oppure nome esatto del database
+     * nell'archivio, come promette il runbook. Null se assente o ambiguo.
+     */
+    public function resolveDump(string $dump): ?string
+    {
+        if (isset($this->databaseDumps[$dump])) {
+            return $dump;
+        }
+
+        return $this->dumpForDatabase($dump);
+    }
+
+    /** Database di origine dichiarato dal nome della voce, o null se il formato non e' quello atteso. */
+    public static function databaseOfEntry(string $entry): ?string
+    {
+        if (preg_match('#^db-dumps/[A-Za-z0-9_]+-([A-Za-z0-9_$]+)\\.sql(\\.gz)?$#', $entry, $match) !== 1 || ! isset($match[1])) {
+            return null;
+        }
+
+        return $match[1];
     }
 }

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 updated: 2026-12-16
 title: "Story senza numero resuscitate dal sync orphan: migrate e numerate, duplicati identici rimossi"
 type: story
@@ -106,5 +107,5 @@ saltato per sync in corso). Senza Lang: 0 offender (verifica con lo stesso crite
 - Wrapper portato nello strumento versionato `bashscripts/tools/docs/renumber-resurrected-stories.py` (`dee2c14`);
   `plan` dopo l'apply = vuoto (idempotente).
 - Gate: `pest Modules/Xot/tests/Unit/Docs/StoryFilenamesAreNumberedTest.php` → **3 passed**.
-- Restano a mano: `docs/bmad/stories/0000-template.story.md` diverso da quello di `docs/stories/` in 13 owner, e la
+- Restano a mano: `docs/stories/0000-template.story.md` diverso da quello di `docs/stories/` in 13 owner, e la
   sottocartella Xot `docs/bmad/stories/5.258-reports`.

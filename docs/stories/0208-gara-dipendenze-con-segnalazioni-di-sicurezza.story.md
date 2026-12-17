@@ -1,4 +1,5 @@
 ---
+created: 2026-12-04
 document_type: story
 updated: 2026-12-16
 title: "Dipendenze con segnalazioni di sicurezza: aggiornate di patch"
@@ -6,7 +7,7 @@ status: done
 date: 2026-12-02
 module: Xot
 related:
-  - ../../../../CloudStorage/docs/bmad/stories/0001-boot-classmap-google-apiclient.story.md
+  - ../../../CloudStorage/docs/stories/0001-boot-classmap-google-apiclient.story.md
 qmd: "composer audit filament symfony vulnerabilita lock patch dependabot issue 68 REQ-33"
 ---
 

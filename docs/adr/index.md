@@ -70,6 +70,7 @@ Totale: **45** ADR, di cui **34** canonici e **11** superseded (nessun file canc
 | 0053 | const solo come ultima spiaggia: enum per gli stati, config per i valori regolabili, il proprietario per il resto, @see su cio' che resta | accepted | canonico | [0053-const-solo-come-ultima-spiaggia.md](0053-const-solo-come-ultima-spiaggia.md) |
 | 0057 | I mode change (`100755 => 100644`) non si versionano mai, in nessun progetto: `core.fileMode=false` in locale in ogni repo e un job in CI, niente hook | accepted | canonico | [0057-mode-change-mai-versionati.md](0057-mode-change-mai-versionati.md) |
 | 0058 | Lo staging si dichiara isolato per configurazione, e senza l'elenco della produzione non si apre: `xot:staging:check` esce 1 su debug acceso, database senza suffisso `_staging` o mailer che consegna davvero | accepted | canonico | [0058-staging-isolato-per-configurazione-e-fail-closed.md](0058-staging-isolato-per-configurazione-e-fail-closed.md) |
+| D10 | Continuita': default tecnici decisi da Rat-Man (backup, staging, monitor, DR), evidenze esterne mai dichiarate | accepted | canonico | [continuita-decisioni-default-d10.md](continuita-decisioni-default-d10.md) |
 | 0073 | Una pagina canonica per i log (Activity `LogViewer`): la risorsa Xot `LogResource` resta, in sola lettura, senza cancellazioni ne' filtro morto; i log li legge solo il super-admin | accepted | canonico | [0073-una-pagina-canonica-per-i-log-la-risorsa-xot-resta-in-sola-lettura.md](0073-una-pagina-canonica-per-i-log-la-risorsa-xot-resta-in-sola-lettura.md) |
 
 ## Note sui duplicati

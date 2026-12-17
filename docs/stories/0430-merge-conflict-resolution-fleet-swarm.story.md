@@ -1,4 +1,5 @@
 ---
+created: 2026-12-01
 status: active
 updated: 2026-12-16
 title: "Story 8.24: Risolvi merge conflict marker residui fleet-wide"
@@ -7,12 +8,6 @@ type: note
 tags: [documentation]
 ---
 
-=======
----
-title: "Xot - 8.24-merge-conflict-resolution-fleet-swarm.story.md"
-module: Xot
-bmad: true
-status: active
 # Story 8.24: Risolvi merge conflict marker residui fleet-wide
 
 ## Stato: done

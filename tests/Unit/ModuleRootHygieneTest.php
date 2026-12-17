@@ -31,7 +31,7 @@ uses(TestCase::class)->group('no-xot-db');
  *
  * Il dataset e' per modulo: il messaggio d'errore nomina modulo e violazione.
  *
- * @see Modules/Xot/docs/bmad/stories/module-root-hygiene.story.md
+ * @see Modules/Xot/docs/stories/module-root-hygiene.story.md
  */
 if (! function_exists('moduleRootHygieneModules')) {
     /**

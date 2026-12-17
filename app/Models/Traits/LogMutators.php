@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Models\Traits;
 
+use Modules\Xot\Actions\Log\MaskLogPiiAction;
 use Safe\Exceptions\SafeExceptionInterface;
 
 use function Safe\fclose;
@@ -29,6 +30,11 @@ trait LogMutators
      * di uscire dalla cartella dei log (`..`, link simbolici verso l'esterno),
      * come fa `GetLogFilePathAction` nella pagina canonica di Activity.
      * File assente o fuori perimetro: stringa vuota, nessun errore esposto.
+     *
+     * Il contenuto esce MASCHERATO ({@see MaskLogPiiAction}, fail-closed):
+     * questa vista non deve essere la scorciatoia col grezzo rispetto alla
+     * pagina Activity, dove pagina, ricerca e download mascherano
+     * (module_quaeris_fila5#49, terzo giro).
      */
     public function getFileContent(): string
     {
@@ -48,11 +54,22 @@ trait LogMutators
             $handle = fopen($path, 'rb');
 
             try {
-                if ($size > self::MAX_CONTENT_BYTES) {
+                $truncated = $size > self::MAX_CONTENT_BYTES;
+                if ($truncated) {
                     fseek($handle, $size - self::MAX_CONTENT_BYTES);
                 }
 
-                return stream_get_contents($handle);
+                $content = stream_get_contents($handle);
+                if ($truncated) {
+                    // Prima riga parziale: la chiave di un segreto puo' stare
+                    // prima del taglio e il frammento del valore dopo, senza
+                    // chiave da mascherare. Via la riga parziale; senza
+                    // newline nella finestra non esce niente (#49).
+                    $newline = strpos($content, "\n");
+                    $content = $newline === false ? '' : substr($content, $newline + 1);
+                }
+
+                return app(MaskLogPiiAction::class)->execute($content);
             } finally {
                 fclose($handle);
             }

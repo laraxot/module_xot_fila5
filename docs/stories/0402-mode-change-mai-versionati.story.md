@@ -1,4 +1,5 @@
 ---
+created: 2026-12-15
 document_type: story
 updated: 2026-12-16
 title: "I mode change non si versionano mai: core.fileMode=false in ogni repo e un controllo in CI"
@@ -9,9 +10,9 @@ decision-makers: [team back office]
 consulted: []
 informed: [tutti i moduli e i temi Laraxot]
 related:
-  - ../../adr/0057-mode-change-mai-versionati.md
-  - ../../../../../../docs/rules/no-mode-changes-rule.md
-  - ../../../../../../.github/workflows/guard.yml
+  - ../adr/0057-mode-change-mai-versionati.md
+  - ../../../../../docs/rules/no-mode-changes-rule.md
+  - ../../../../../.github/workflows/guard.yml
 qmd: "bmad story 0240 mode change mai versionati core.fileMode false 100755 100644 passaparola jarvis kling-chatgpt-plugin guard.yml mode-change hook vietati"
 ---
 
@@ -45,7 +46,7 @@ Come si impedisce che un mode change entri in un commit, in ogni progetto, senza
 ## Decision Outcome
 
 Chosen option: "`core.fileMode=false` in ogni repo piu' un job in CI", because rispetta «nessun hook» e vale anche dove
-la config non arriva. Decisione completa e confronto: [ADR Xot 0057](../../adr/0057-mode-change-mai-versionati.md).
+la config non arriva. Decisione completa e confronto: [ADR Xot 0057](../adr/0057-mode-change-mai-versionati.md).
 
 ### Consequences
 

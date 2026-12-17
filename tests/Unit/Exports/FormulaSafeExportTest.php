@@ -40,6 +40,11 @@ it('neutralises text a spreadsheet would run and keeps numbers', function (strin
     ["'=1+1", "'=1+1"],
     ['-3', '-3'],
     ['-3.5', '-3.5'],
+    ["\n=1+1", "'\n=1+1"],
+    ["\v@SUM(A1)", "'\v@SUM(A1)"],
+    ["\f-2+3", "'\f-2+3"],
+    ["\u{00A0}=1+1", "'\u{00A0}=1+1"],
+    ["\ntesto", "\ntesto"],
     ['testo', 'testo'],
     ['', ''],
 ]);

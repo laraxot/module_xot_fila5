@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 status: active
 updated: 2026-12-16
 title: "BMAD Story: PHPStan L10 Job, Media, Notify"
@@ -11,7 +12,7 @@ tags: [documentation]
 ---
 title: "Xot - phpstan-l10-job-media-notify-20261006.story.md"
 
-title: "Xot - phpstan-l10-job-media-notify.story.md"
+title: "Xot - 0245-phpstan-l10-job-media-notify.story.md"
 module: Xot
 bmad: true
 status: active

@@ -14,7 +14,7 @@ use function Safe\exec;
  * SheetsExport deve caricarsi con maatwebsite/excel 4.x (Concerns\Export esiste) e 3.x (non esiste).
  * Test puro, nessun DB; la 3.x e' simulata in un processo separato con un autoloader che non trova Export.
  *
- * @see Modules/Xot/docs/bmad/stories/0184-sheets-export-maatwebsite-3x.story.md
+ * @see Modules/Xot/docs/stories/0212-sheets-export-maatwebsite-3x.story.md
  */
 
 test('il multi-foglio vale come Export su entrambe le versioni', function (): void {

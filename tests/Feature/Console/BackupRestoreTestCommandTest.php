@@ -39,21 +39,29 @@ afterEach(function (): void {
 /**
  * Bersaglio ammesso senza toccare un server: la vera CheckRestoreTargetAction
  * (final, non mockabile) legge una information_schema finta in cui il database
- * esiste ed e' vuoto; la stessa query sulle tabelle, dopo il ripristino,
- * risponde 3 (il conteggio stampato dal comando).
+ * esiste ed e' vuoto; dopo il ripristino la verifica (#170) elenca le tabelle
+ * trovate nel bersaglio, che devono coprire quelle attese dal dump.
  */
-function restoreTestAllowTarget(): void
+/**
+ * @param  list<string>  $restoredTables  tabelle che la verifica post-ripristino (#170) trova nel bersaglio
+ */
+function restoreTestAllowTarget(array $restoredTables = ['t', 'altra', 'terza']): void
 {
-    $tableCounts = [0, 3];
     $connection = Mockery::mock();
+    $connection->shouldReceive('usingWritePdo')->andReturnUsing(
+        static fn (callable $callback): mixed => $callback($connection)
+    );
     $connection->shouldReceive('selectOne')->andReturnUsing(
-        static function (string $query) use (&$tableCounts): object {
+        static function (string $query): object {
             if (str_contains($query, 'information_schema.schemata')) {
                 return (object) ['n' => 1];
             }
 
-            return (object) ['n' => array_shift($tableCounts) ?? 3];
+            return (object) ['n' => 0];
         }
+    );
+    $connection->shouldReceive('select')->andReturnUsing(
+        static fn (): array => array_map(static fn (string $name): object => (object) ['name' => $name], $restoredTables)
     );
     DB::shouldReceive('connection')->andReturn($connection);
     // La facade mockata resta in piedi fino al tearDown: disconnect/purge/getConnections non devono esplodere li'.
@@ -160,6 +168,7 @@ test('con --execute manda il dump a mysql nel bersaglio, con la password nell\'a
 
         return ($command[0] ?? null) === 'mysql'
             && end($command) === RESTORE_TEST_TARGET
+            && ($command[1] ?? null) === '--no-defaults'
             && in_array('--host=db.example', $command, true)
             && in_array('--user=utente', $command, true)
             && ! str_contains(implode(' ', $command), 'segreto-del-server')
@@ -167,7 +176,174 @@ test('con --execute manda il dump a mysql nel bersaglio, con la password nell\'a
     }, 1);
 });
 
+test('un dump senza CREATE TABLE non e\' una prova: rifiutato in dry-run e con --execute, senza scrivere (#170)', function (bool $execute): void {
+    $this->tempDir = Fixture::make([Fixture::ENTRY => gzencode("-- dump vuoto: nessun CREATE TABLE\n")]);
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => $execute,
+    ]);
+
+    expect($exit)->toBe(1)
+        ->and(Artisan::output())->toContain('senza CREATE TABLE')
+        ->and(Artisan::output())->not->toContain('ripristinato in');
+    Process::assertNothingRan();
+})->with([false, true]);
+
+test('mysql che esce bene ma non crea le tabelle attese non e\' un successo (#170)', function (array $restored): void {
+    restoreTestAllowTarget(array_values(array_filter($restored, 'is_string')));
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(1)
+        ->and(Artisan::output())->toContain('Verifica post-ripristino fallita')
+        ->and(Artisan::output())->not->toContain('ripristinato in');
+})->with([
+    'bersaglio rimasto vuoto' => [[]],
+    'tabella attesa assente, altre presenti' => [['altra', 'terza']],
+]);
+
 test('la password dell\'archivio non si passa da riga di comando', function (): void {
     expect(fn () => Artisan::call('backup:restore-test', ['archive' => $this->tempDir, '--password' => 'x']))
         ->toThrow(InvalidOptionException::class);
+});
+
+test('rifiuta anche gli ambienti chiamati prod o live, non solo production (terzo giro #170)', function (string $env): void {
+    app()->detectEnvironment(static fn (): string => $env);
+
+    $exit = Artisan::call('backup:restore-test', ['archive' => $this->tempDir]);
+
+    expect($exit)->toBe(1);
+    Process::assertNothingRan();
+})->with(['prod', 'live']);
+
+test('una connessione non MySQL non e un bersaglio di prova (terzo giro #170)', function (): void {
+    config()->set('database.connections.mysql.driver', 'pgsql');
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(1)
+        ->and(Artisan::output())->toContain('MySQL');
+    Process::assertNothingRan();
+});
+
+test('il bersaglio non puo essere un database applicativo con maiuscole diverse (terzo giro #170)', function (): void {
+    config()->set('database.connections.mysql.database', 'Esempio_Dati_Restore_Test');
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(1)
+        ->and(Artisan::output())->toContain('database dell\'applicazione');
+    Process::assertNothingRan();
+});
+
+test('la verifica post-ripristino non fallisce per sole maiuscole nel nome tabella (terzo giro #170)', function (): void {
+    restoreTestAllowTarget(['T']);
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(0);
+});
+
+test('due --map sullo stesso bersaglio con maiuscole diverse sono un errore (quarto giro #170)', function (): void {
+    restoreTestAllowTarget();
+    $archive = Fixture::make([
+        'db-dumps/mysql-esempio_dati.sql.gz' => gzencode("CREATE TABLE t (id int);\n"),
+        'db-dumps/mysql-esempio_utenti.sql.gz' => gzencode("CREATE TABLE u (id int);\n"),
+    ]);
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $archive,
+        '--map' => ['esempio_dati:Prova_Restore_Test', 'esempio_utenti:prova_restore_test'],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(1)->and(Artisan::output())->toContain('--map ripetuto');
+    Process::assertNothingRan();
+});
+
+test('bersaglio con routine o eventi non e vuoto anche senza tabelle (quarto giro #170)', function (): void {
+    $connection = Mockery::mock();
+    $connection->shouldReceive('usingWritePdo')->andReturnUsing(
+        static fn (callable $callback): mixed => $callback($connection)
+    );
+    $connection->shouldReceive('selectOne')->andReturnUsing(
+        static function (string $query): object {
+            if (str_contains($query, 'information_schema.schemata')) {
+                return (object) ['n' => 1];
+            }
+            if (str_contains($query, 'information_schema.routines')) {
+                return (object) ['n' => 1];
+            }
+
+            return (object) ['n' => 0];
+        }
+    );
+    $connection->shouldReceive('select')->andReturn([]);
+    DB::shouldReceive('connection')->andReturn($connection);
+    DB::shouldReceive('disconnect')->andReturnNull();
+    DB::shouldReceive('purge')->andReturnNull();
+    DB::shouldReceive('getConnections')->andReturn([]);
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(1)->and(Artisan::output())->toContain('non e\' vuoto');
+    Process::assertNothingRan();
+});
+
+test('bersaglio riempito fra controllo e ripristino ferma la scrittura (quarto giro #170)', function (): void {
+    $tablesChecks = 0;
+    $connection = Mockery::mock();
+    $connection->shouldReceive('usingWritePdo')->andReturnUsing(
+        static fn (callable $callback): mixed => $callback($connection)
+    );
+    $connection->shouldReceive('selectOne')->andReturnUsing(
+        static function (string $query) use (&$tablesChecks): object {
+            if (str_contains($query, 'information_schema.schemata')) {
+                return (object) ['n' => 1];
+            }
+            if (str_contains($query, 'information_schema.tables')) {
+                $tablesChecks++;
+
+                // Primo controllo: vuoto. Ricontrollo subito prima di scrivere: pieno.
+                return (object) ['n' => $tablesChecks > 1 ? 1 : 0];
+            }
+
+            return (object) ['n' => 0];
+        }
+    );
+    $connection->shouldReceive('select')->andReturn([(object) ['name' => 't']]);
+    DB::shouldReceive('connection')->andReturn($connection);
+    DB::shouldReceive('disconnect')->andReturnNull();
+    DB::shouldReceive('purge')->andReturnNull();
+    DB::shouldReceive('getConnections')->andReturn([]);
+
+    $exit = Artisan::call('backup:restore-test', [
+        'archive' => $this->tempDir,
+        '--map' => ['esempio_dati:'.RESTORE_TEST_TARGET],
+        '--execute' => true,
+    ]);
+
+    expect($exit)->toBe(1)->and(Artisan::output())->toContain('non e\' vuoto');
+    Process::assertNothingRan();
 });

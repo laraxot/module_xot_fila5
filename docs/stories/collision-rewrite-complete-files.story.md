@@ -9,7 +9,7 @@ owner: Xot (tooling e regole trasversali; i file toccati appartengono ai moduli 
 tags: [merge-collisions, rewrite, bmad, multi-agent, docs-organization]
 related:
   - ../bmad/stories/merge-marker-fleet-residue.story.md
-  - ../bmad/stories/8.24-merge-conflict-resolution-fleet-swarm.story.md
+  - 0430-merge-conflict-resolution-fleet-swarm.story.md
   - ./dcp-201-nomi-dei-file-md-senza-date-e-senza-suffissi.story.md
   - ./phpstan-modules-zero-errors.story.md
   - ../../../../../docs/wiki/how-to/git-merge-marker-sweep.md
