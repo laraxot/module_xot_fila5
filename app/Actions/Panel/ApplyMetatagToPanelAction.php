@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Xot\Actions\Panel;
+
+use Filament\Panel;
+use Illuminate\Support\Facades\Log;
+use Modules\Xot\Datas\MetatagData;
+use Spatie\QueueableAction\QueueableAction;
+
+/**
+ * Applica a un pannello Filament colori, logo, nome, favicon letti da `MetatagData`; in caso di errore logga e
+ * restituisce il pannello.
+ */
+class ApplyMetatagToPanelAction
+{
+    use QueueableAction;
+
+    public function execute(Panel &$panel): Panel
+    {
+        try {
+            $metatag = MetatagData::make();
+
+            return $panel
+                ->colors($metatag->getFilamentColors())
+                ->brandLogo($metatag->getBrandLogo())
+                ->brandName($metatag->getBrandName())
+                ->darkModeBrandLogo($metatag->getDarkModeBrandLogo())
+                ->brandLogoHeight($metatag->getBrandLogoHeight())
+                ->favicon($metatag->getFavicon());
+        } catch (\Exception $e) {
+            // Log l'errore ma non bloccare l'applicazione
+            Log::error('Error applying metatag to panel: '.$e->getMessage());
+
+            return $panel;
+        }
+    }
+}

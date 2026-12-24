@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\Xot\Tests\Unit\Actions\File;
+
+use Illuminate\Support\Facades\File;
+use Modules\Xot\Actions\File\GetComponentsAction;
+use Modules\Xot\Tests\TestCase;
+use PHPUnit\Framework\Assert;
+
+uses(TestCase::class);
+
+it('gets and caches components correctly', function (): void {
+    $tempDir = sys_get_temp_dir().'/test_comps_'.uniqid();
+    File::makeDirectory($tempDir);
+
+    File::copy(__DIR__.'/../../../Fixtures/Components/TestComp.php', $tempDir.'/TestComp.php');
+
+    $action = app(GetComponentsAction::class);
+    $result = $action->execute($tempDir, 'Modules/Xot/Tests/Fixtures/Components', 'prefix-');
+
+    Assert::assertCount(1, $result);
+    $first = $result->toCollection()->first();
+    Assert::assertNotNull($first);
+    Assert::assertSame('prefix-test-comp', $first->name);
+    $jsonCache = $tempDir.'/_components.json';
+    Assert::assertTrue(File::exists($jsonCache));
+    $result2 = $action->execute($tempDir, 'Modules/Xot/Tests/Fixtures/Components', 'prefix-');
+    Assert::assertCount(1, $result2);
+    File::deleteDirectory($tempDir);
+});
+
+it('skips abstract classes', function (): void {
+    $tempDir = sys_get_temp_dir().'/test_comps_abstract_'.uniqid();
+    File::makeDirectory($tempDir);
+
+    File::copy(__DIR__.'/../../../Fixtures/Components/AbstractComp.php', $tempDir.'/AbstractComp.php');
+
+    $action = app(GetComponentsAction::class);
+    $result = $action->execute($tempDir, 'Modules/Xot/Tests/Fixtures/Components', 'prefix-');
+
+    Assert::assertCount(0, $result);
+    File::deleteDirectory($tempDir);
+});

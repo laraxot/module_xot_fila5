@@ -1,0 +1,30 @@
+{
+    "name": "Xot",
+    "alias": "xot",
+    "description": "Modulo Xot, cuore di Laraxot: classi base XotBase, trait e convenzioni condivise che ogni modulo Laraxot eredita. Laravel 13, Filament 5.",
+    "keywords": [
+        "laraxot",
+        "laravel",
+        "laravel-module",
+        "nwidart",
+        "filament",
+        "filament-5",
+        "livewire",
+        "php",
+        "architecture",
+        "foundation",
+        "base-classes"
+    ],
+    "priority": 2,
+    "active": 1,
+    "order": 2,
+    "providers": [
+        "Modules\\Xot\\Providers\\XotServiceProvider",
+        "Modules\\Xot\\Providers\\Filament\\AdminPanelProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": [],
+    "minimumCoreVersion": "10.0",
+    "phpVersion": "^8.3"
+}
