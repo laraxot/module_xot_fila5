@@ -37,7 +37,7 @@ modulo, e l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qu
   e `public_html/themes/<Tema>` sono symlink relativi; `AssetAction` restituisce solo l'URL, non copia.
 - [Workflow asset dei temi](theme-assets-workflow.md) — `npm run build` scrive direttamente nella
   `public/` del tema; non esiste più `npm run copy`.
-- [Comandi `xot:module-link` / `xot:theme-link`](console/commands/xot-asset-links.md) — creano o
+- [Comandi `xot:module-link` / `xot:theme-link`](wiki/reference/raccolta-funzionalita.md#xot-asset-links-5aa6fc089a) — creano o
   riparano i symlink.
 - [Regola symlink dei temi](wiki/rules/theme-public-symlink.md).
 

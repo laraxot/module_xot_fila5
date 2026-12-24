@@ -104,7 +104,7 @@ Ogni risorsa concreta segue il pattern: `Resource.php` + `Pages/` + `Schemas/For
 
 | Shard | Stato | Link |
 |---|---|---|
-| Mappa inventario + confini | Active | [architecture/module-boundary.md](architecture/module-boundary.md) |
+| Mappa inventario + confini | Active | [architecture/module-boundary.md](../wiki/reference/raccolta-storie-e-requisiti.md#module-boundary-b02a929320) |
 | Filtro composito vs columnSpan | Decided | [architecture/composite-filter-column-span.md](architecture/composite-filter-column-span.md) |
 | Sync moduli CLI | Superseded | [architecture/sync-modules-cli.md](architecture/sync-modules-cli.md) |
 | Regola risorsa vs form | Active | [architectural-rule-resource-vs-form.md](architectural-rule-resource-vs-form.md) |

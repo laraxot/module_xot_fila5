@@ -12380,7 +12380,7 @@ Queste convenzioni devono essere seguite per mantenere la coerenza del codice in
 * [README.md](docs/implementazione/isee/README.md)
 * [README.md](docs/it/README.md)
 * [README.md](laravel/vendor/mockery/mockery/docs/README.md)
-* [README.md](../../../Chart/docs/README.md)
+* [README.md](../../../../Chart/docs/README.md)
 * [README.md](../../../Reporting/docs/README.md)
 * [README.md](../../../Gdpr/docs/phpstan/README.md)
 * [README.md](../../../../Gdpr/docs/README.md)
@@ -14699,7 +14699,7 @@ Questa documentazione è essenziale per tutti gli sviluppatori che lavorano al p
 * [README.md](docs/implementazione/isee/README.md)
 * [README.md](docs/it/README.md)
 * [README.md](laravel/vendor/mockery/mockery/docs/README.md)
-* [README.md](../../../Chart/docs/README.md)
+* [README.md](../../../../Chart/docs/README.md)
 * [README.md](../../../Reporting/docs/README.md)
 * [README.md](../../../Gdpr/docs/phpstan/README.md)
 * [README.md](../../../../Gdpr/docs/README.md)
@@ -19708,7 +19708,7 @@ Questo documento fornisce una panoramica del sistema di gestione delle eccezioni
 * [README.md](docs/implementazione/isee/README.md)
 * [README.md](docs/it/README.md)
 * [README.md](laravel/vendor/mockery/mockery/docs/README.md)
-* [README.md](../../../Chart/docs/README.md)
+* [README.md](../../../../Chart/docs/README.md)
 * [README.md](../../../Reporting/docs/README.md)
 * [README.md](../../../Gdpr/docs/phpstan/README.md)
 * [README.md](../../../../Gdpr/docs/README.md)
@@ -40787,7 +40787,7 @@ This document provides guidelines for using strict typing in PHP within a Larave
   ?>
   ```
 - `mixed` solo ultima spiaggia: JSON / metadata / config bag vendor / firma vendor (Filament `formatStateUsing`, `ValidationRule::validate`). Preferire union, shape `array{…}`, `Assert::isInstanceOf`. Niente `@var mixed` per zittire PHPStan.
-- Collegato: [coverage Theme Zero](../../../Themes/Zero/docs/php-quality-gates-rule.md), campagna [strict-types-mixed-campaign](../../../../docs/chat/strict-types-mixed-campaign.md).
+- Collegato: [coverage Theme Zero](../../../Themes/Zero/docs/php-quality-gates-rule.md), campagna [strict-types-mixed-campaign](../../../../../../docs/chat/strict-types-mixed-campaign.md).
 
 ### 2. Function and Method Signatures
 - Use type hints for parameters and return types in all function and method declarations.
@@ -40838,7 +40838,7 @@ coerciti dal template. `XotBaseComponent` non si converte: solo la vista.
 - `resources/views/filament/wizard/submit-button.blade.php`
 - `resources/views/pdf/spatie-test.blade.php`
 
-Campagna: [strict-types-mixed-campaign](../../../../docs/chat/strict-types-mixed-campaign.md).
+Campagna: [strict-types-mixed-campaign](../../../../../../docs/chat/strict-types-mixed-campaign.md).
 
 
 <a id="php-strict-types-5ad6ad22d7"></a>
@@ -42465,7 +42465,7 @@ Questa regola è fondamentale per garantire la portabilità della documentazione
 3. **MAI utilizzare percorsi che non tengono conto della posizione relativa del file sorgente**:
    ```markdown
    [ERRATO](Modules/Xot/docs/README.md) <!-- Da un file nella root -->
-   [ERRATO](README.md) <!-- Da un file in un modulo, senza contare correttamente i livelli -->
+   [ERRATO](../../README.md) <!-- Da un file in un modulo, senza contare correttamente i livelli -->
    ```
 
 ## Come Calcolare Correttamente i Percorsi Relativi
@@ -43954,7 +43954,7 @@ qmd: "rules xot"
 
 ### Collegamenti
 - [Performance: pattern e anti-pattern Action Filament](../../Performance/docs/organizzativa-migration-errors.md)
-- [Indice e collegamenti root](../../../docs/links.md)
+- [Indice e collegamenti root](#links-53870392a0)
 
 ## Regole sulle colonne delle tabelle Filament
 - Le colonne delle tabelle Filament devono corrispondere esattamente a quelle del modello e della migrazione.
@@ -44569,7 +44569,7 @@ Questi standard si applicano a tutti i moduli del progetto e devono essere segui
 * [README.md](docs/implementazione/isee/readme.md)
 * [README.md](docs/it/readme.md)
 * [README.md](laravel/vendor/mockery/mockery/docs/readme.md)
-* [README.md](../../../Chart/docs/README.md)
+* [README.md](../../../../Chart/docs/README.md)
 * [README.md](../../../reporting/docs/readme.md)
 * [README.md](../../../gdpr/docs/phpstan/readme.md)
 * [README.md](../../../../Gdpr/docs/README.md)
@@ -45543,7 +45543,7 @@ Questi standard si applicano a tutti i moduli del progetto e devono essere segui
 * [README.md](docs/implementazione/isee/README.md)
 * [README.md](docs/it/README.md)
 * [README.md](laravel/vendor/mockery/mockery/docs/README.md)
-* [README.md](../../../Chart/docs/README.md)
+* [README.md](../../../../Chart/docs/README.md)
 * [README.md](../../../Reporting/docs/README.md)
 * [README.md](../../../Gdpr/docs/phpstan/README.md)
 * [README.md](../../../../Gdpr/docs/README.md)

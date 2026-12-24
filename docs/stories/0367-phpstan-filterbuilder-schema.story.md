@@ -9,7 +9,7 @@ status: done
 qmd: "phpstan filterbuilder form schema BaseFilter CanonicalBladeViewPathTest"
 related:
   - ../bmad/filament-filter-schema-to-form.md
-  - ../architecture/canonical-blade-view-path.md
+  - ../wiki/reference/raccolta-interfaccia.md#canonical-blade-view-path-ba86ae04e8
   - ../../../User/docs/stories/0253-phpstan-filter-form-schema.story.md
 ---
 

@@ -12,7 +12,7 @@ qmd: "ECC indice Xot verification gates esito phpstan saturazione swarm action n
 <!-- supersedes: indice senza nota saturazione PHPStan; linked-from: ecc-ptvx-workflow SKILL, workflows.md; user: "fa tutto in parallelo utilizzando swarm + subagents + bmad + ecc + second brain" -->
 
 Collega le verifiche ECC al workflow PTVX (BMAD → lock → fix → PHPStan/Pest → docs).
-Ordine sintetico: [workflows.md](./workflows.md).
+Ordine sintetico: [workflows.md](../wiki/reference/raccolta-funzionalita.md#workflows-edc5c27424).
 
 Su worktree condiviso: prima di PHPStan rispettare saturazione HARD
 ([37-phpstan](../../../../../bashscripts/docs/prompts/quality-gates.md),

@@ -11,7 +11,7 @@ decision-makers: [owner]
 consulted: []
 informed: []
 related:
-  - ../../../Geo/docs/no-phpstan-probe-policy.md
+  - ../../../Geo/docs/wiki/reference/raccolta-verifiche.md#no-phpstan-probe-policy-27ab24eef6
   - ../../tests/Unit/Docs/BmadStoriesAreMadrFormatTest.php
   - 0226-resolve-action-tornate-copia-non-spostamento.story.md
 qmd: "bmad story MADR composer dumpautoload psr-4 does not comply fixture probe PhpstanTraitProbes duplicati helper test issue 36 strict-psr deploy_master view:cache"

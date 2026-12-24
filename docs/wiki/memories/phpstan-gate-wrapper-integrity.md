@@ -8,7 +8,7 @@ tags: [phpstan, quality-gates, harness, testing, root-cause]
 qmd: "phpstan modules gate wrappers run full tree real exit code cwd no module exclusions"
 related:
   - ../../stories/0392-phpstan-gate-wrapper-completeness.story.md
-  - ./phpstan-modules-zero-standing-order.md
+  - ../reference/raccolta-verifiche.md#phpstan-modules-zero-standing-order-470eb105ab
 ---
 
 # Gate PHPStan: script senza falsa vittoria

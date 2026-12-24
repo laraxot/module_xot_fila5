@@ -45,6 +45,6 @@ Gate: `phpstan analyse Modules/<Mod>` → `method.deprecated` = 0 sui moduli sop
 
 ## Related
 - [0255-phpstan-filterbuilder-schema.story.md](../stories/0255-phpstan-filterbuilder-schema.story.md)
-- [filament-5-11-2-filter-form-naming.story.md](../stories/filament-5-11-2-filter-form-naming.story.md) — storia ping-pong vendor
-- [phpstan-modules-swarm-random.story.md](stories/phpstan-modules-swarm-random.story.md)
+- [filament-5-11-2-filter-form-naming.story.md](../wiki/reference/raccolta-storie-e-requisiti.md#filament-5-11-2-filter-form-naming-story-ca6ba03cc0) — storia ping-pong vendor
+- [phpstan-modules-swarm-random.story.md](../wiki/reference/raccolta-storie-e-requisiti.md#phpstan-modules-swarm-random-story-c9a3685c36)
 - [0247-phpstan-modules-remediation.story.md](../stories/0247-phpstan-modules-remediation.story.md)

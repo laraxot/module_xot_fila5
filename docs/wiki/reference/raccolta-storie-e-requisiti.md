@@ -2180,7 +2180,7 @@ Fase BMAD: planning (epic). Questo file e' solo un piano: nessun PHP toccato, ne
 
 Ordine permanente dell'utente (2026-10-20): "migliora qualità codice , fa tutto con bmad + second brain + filament blueprint" (testo originale in [code-quality-wave.md](raccolta-storie-e-requisiti.md#code-quality-wave-0295a84754)). Lo leggo cosi':
 
-- **BMAD**: ogni wave ha una story nel modulo owner (`laravel/Modules/<M>/docs/stories/`, [policy](../../../../../bashscripts/docs/modular-bmad-story-policy.md)); questo epic e' trasversale e sta in Xot. Collegamenti: [docs-organization-xot](raccolta-storie-e-requisiti.md#docs-organization-xot-story-0207682045), [debug-leftovers-cleanup-xot](raccolta-storie-e-requisiti.md#debug-leftovers-cleanup-xot-story-bbc9282a2c), [epic dei Service](../../../../../bmad-output/epic-services-to-queueable-actions.md) e [test-database-guard](raccolta-storie-e-requisiti.md#test-database-guard-story-06099aa1e0) (sezione 3). Le story di wave stanno nel modulo owner, `laravel/Modules/<M>/docs/stories/`.
+- **BMAD**: ogni wave ha una story nel modulo owner (`laravel/Modules/<M>/docs/stories/`, [policy](../../../../../bashscripts/docs/modular-bmad-story-policy.md)); questo epic e' trasversale e sta in Xot. Collegamenti: [docs-organization-xot](raccolta-storie-e-requisiti.md#docs-organization-xot-story-0207682045), [debug-leftovers-cleanup-xot](raccolta-storie-e-requisiti.md#debug-leftovers-cleanup-xot-story-bbc9282a2c), [epic dei Service](../../../../../../bmad-output/epic-services-to-queueable-actions.md) e [test-database-guard](raccolta-storie-e-requisiti.md#test-database-guard-story-06099aa1e0) (sezione 3). Le story di wave stanno nel modulo owner, `laravel/Modules/<M>/docs/stories/`.
 - **Second brain**: a fine di ogni wave memoria (`memory/`) e wiki; l'indicizzazione QMD la lancia l'owner, non questo piano.
 - **Filament blueprint**: nel repo e' il contratto scritto a mano `laravel/Modules/<M>/docs/bmad/filament-blueprint.md` (13 moduli su 19 ce l'hanno, [esempio Xot](../../bmad/filament-blueprint.md)). Il pacchetto `filament/blueprint` **non e' installato** (assente da `composer.json`, `composer.lock` e `vendor/filament`).
 
@@ -2260,7 +2260,7 @@ Ogni fix W1 nasce con il suo test (TDD), ma i test girano solo dopo W0.
 - Blueprint mancanti in Chart, CloudStorage, Limesurvey, Quaeris, Setting (202 file Filament, tutti sessione B): si scrive il contratto prima del refactor.
 - Livewire/Volt legacy (circa 31): resta nell'epic [livewire-to-filament-widgets](raccolta-storie-e-requisiti.md#livewire-to-filament-widgets-objective-f45f174e74).
 
-**W4: silenziamenti.** 69 `@phpstan-ignore` (HasXotTable 25, Xot 44) verso 0 correggendo la causa, mai con altri ignore; 24 trait zombie (`trait.unused`) da cancellare con i loro test (regola 25), non da silenziare; 1106 `@var` inline, di cui 190 restringono a una classe (euristica; `treatPhpDocTypesAsCertain: false` li rende meno pericolosi); 11 Service travestiti da Action (`execute(): void` vuoto) nell'[epic dei Service](../../../../../bmad-output/epic-services-to-queueable-actions.md); 25 `catch` vuoti, i peggiori nell'autorizzazione (`SurveyPdfPolicy.php:35,63,144`, `UserPermissionBasePolicy.php:38`).
+**W4: silenziamenti.** 69 `@phpstan-ignore` (HasXotTable 25, Xot 44) verso 0 correggendo la causa, mai con altri ignore; 24 trait zombie (`trait.unused`) da cancellare con i loro test (regola 25), non da silenziare; 1106 `@var` inline, di cui 190 restringono a una classe (euristica; `treatPhpDocTypesAsCertain: false` li rende meno pericolosi); 11 Service travestiti da Action (`execute(): void` vuoto) nell'[epic dei Service](../../../../../../bmad-output/epic-services-to-queueable-actions.md); 25 `catch` vuoti, i peggiori nell'autorizzazione (`SurveyPdfPolicy.php:35,63,144`, `UserPermissionBasePolicy.php:38`).
 
 **W5: stile, per ultimo.** Pint su 301 file, 12 file oltre 500 righe (ora 11), 467 `mixed`. Solo su file fermi da oltre 30 minuti, mai in parallelo a un'altra lane sullo stesso modulo: e' la wave che genera piu' diff e piu' conflitti.
 
@@ -4397,7 +4397,7 @@ qmd: "piano consolidamento file readme.md duplicati xot"
 3. `Modules/Xot/docs/filament/readme.md` → Consolidare in `README.md`
 4. `Modules/Xot/docs/standards/readme.md` → Consolidare in `README.md`
 5. `Modules/Xot/docs/troubleshooting/readme.md` → Consolidare in `README.md`
-6. `Modules/Xot/packages/coolsam/panel-modules/readme.md` → Consolidare in `README.md`
+6. `Modules/Xot/packages/coolsam/panel-modules/README.md` → Consolidare in `README.md`
 
 ### Modulo Notify
 7. `Modules/Notify/docs/readme.md` → Consolidare in `README.md`
@@ -22949,7 +22949,7 @@ Nessun uso reale di `AddressField` (non esiste); il comportamento in altri proge
 
 ## Nota di verifica (2026-10-20, progetto Quaeris)
 D221-2 si e' verificata come previsto. Dopo il pull dei sottomoduli nel progetto Quaeris, `./vendor/bin/phpstan analyse Modules` si fermava su `Cannot override final method XotBaseResource::getFormSchemaOld()`: sei override, mai migrati perche' il cambio di base era stato fatto e migrato in un altro progetto. Migrati qui con lo stesso metodo di DCP-184 (contenuto spostato nella `*Form`, poi override tolto):
-- Chart: [getformschemaold-final-chart-resources](../../../Chart/docs/stories/getformschemaold-final-chart-resources.story.md) (`ChartResource`, `MixedChartResource`).
+- Chart: [getformschemaold-final-chart-resources](../../../../Chart/docs/stories/getformschemaold-final-chart-resources.story.md) (`ChartResource`, `MixedChartResource`).
 - Quaeris: [getformschemaold-final-quaeris-resources](../../../Quaeris/docs/stories/getformschemaold-final-quaeris-resources.story.md) (`ContactResource`, `QuestionChartResource`, `PdfStyleResource`, `CustomerResource`).
 Per chi cambia una firma della base: il conteggio degli override va fatto in ogni progetto che monta Xot, non solo in quello dove si lavora.
 
@@ -24169,7 +24169,7 @@ e nomi con date che spezzano retrieval. Serve **mappa link prima di ogni rename*
 
 1. Inventario: `find Modules/Activity/docs -name '*[A-Z]*' ! -name 'README.md' ! -name 'CHANGELOG.md'` + nomi `*202*`.
 2. Per ogni candidato: stub alias kebab → canon **oppure** `git mv` solo se link map aggiornata e conteggio link rotti non aumenta (script come docs-organization-xot).
-3. Aggiornare `Modules/Activity/docs/INDEX.md` / `README.md` spine.
+3. Aggiornare `Modules/Activity/docs/index.md` / `README.md` spine.
 4. Nessuna cancellazione di storia senza stub.
 
 ## Acceptance
@@ -24347,7 +24347,7 @@ Nella repo root `EnvPage` e' identica almeno dal 2026-03-10 (commit `269b05ee60`
 
 ## La pagina funzionante che esiste gia'
 
-Notify → Impostazioni: `Modules\Notify\Filament\Pages\SettingPage`, URL `/notify/admin/setting-page`. Estende `XotBasePage`, monta `EnvWidget::make(['only' => [...]])` in `getHeaderWidgets()`, vista vuota. E' lo schema documentato e usato per SMS (2026-09-17) e mail (2026-09-20): story [quaeris-envwidget-mail-config-fields](../../../Quaeris/docs/stories/quaeris-envwidget-mail-config-fields.md), base_quaeris_fila5#200, discussion #201. Geo ha una sua `SettingPage` (`/geo/admin/setting-page`).
+Notify → Impostazioni: `Modules\Notify\Filament\Pages\SettingPage`, URL `/notify/admin/setting-page`. Estende `XotBasePage`, monta `EnvWidget::make(['only' => [...]])` in `getHeaderWidgets()`, vista vuota. E' lo schema documentato e usato per SMS (2026-09-17) e mail (2026-09-20): story [quaeris-envwidget-mail-config-fields](../../../../Quaeris/docs/stories/quaeris-envwidget-mail-config-fields.md), base_quaeris_fila5#200, discussion #201. Geo ha una sua `SettingPage` (`/geo/admin/setting-page`).
 
 ## Regole e documentazione trovate
 
@@ -25610,7 +25610,7 @@ status: active
 3. `Modules/Xot/docs/filament/readme.md` → Consolidare in `README.md`
 4. `Modules/Xot/docs/standards/readme.md` → Consolidare in `README.md`
 5. `Modules/Xot/docs/troubleshooting/readme.md` → Consolidare in `README.md`
-6. `Modules/Xot/packages/coolsam/panel-modules/readme.md` → Consolidare in `README.md`
+6. `Modules/Xot/packages/coolsam/panel-modules/README.md` → Consolidare in `README.md`
 
 ### Modulo Notify
 7. `Modules/Notify/docs/readme.md` → Consolidare in `README.md`
@@ -28490,7 +28490,7 @@ Fase BMAD: Dev, wave W0 (solo documentazione). Questa story prepara la wave W2 (
 
 ## Richiesta
 
-Ordine dell'utente (2026-10-20): "i services vanno tutti convertiti in spatie queable actions, capisci il perche' capisci il senso". Lo stato finale chiesto e' la cartella `laravel/Modules/Xot/app/Services/` inesistente, non solo l'assenza di classi `*Service`. Epic: [epic-services-to-queueable-actions](../../../../../bmad-output/epic-services-to-queueable-actions.md).
+Ordine dell'utente (2026-10-20): "i services vanno tutti convertiti in spatie queable actions, capisci il perche' capisci il senso". Lo stato finale chiesto e' la cartella `laravel/Modules/Xot/app/Services/` inesistente, non solo l'assenza di classi `*Service`. Epic: [epic-services-to-queueable-actions](../../../../../../bmad-output/epic-services-to-queueable-actions.md).
 
 ## Stato misurato il 2026-10-20 alle 12:44 UTC (volatile)
 

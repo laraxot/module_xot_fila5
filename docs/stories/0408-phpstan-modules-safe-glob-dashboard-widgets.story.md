@@ -10,7 +10,7 @@ decision-makers:
   - cursor-auto
 related:
   - ../adr/0015-mixed-solo-come-ultima-spiaggia.md
-  - ../wiki/memories/phpstan-modules-zero-standing-order.md
+  - ../wiki/reference/raccolta-verifiche.md#phpstan-modules-zero-standing-order-470eb105ab
   - ./0228-dashboard-vuote-viste-stub.story.md
 qmd: "phpstan modules safe glob dashboard widgets argument.type mixed string narrowing"
 ---

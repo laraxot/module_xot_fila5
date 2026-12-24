@@ -62,7 +62,7 @@ Questi standard si applicano a tutti i moduli del progetto e devono essere segui
 * [README.md](../../../xot/docs/filament/README.md)
 * [README.md](../../../xot/docs/phpstan/README.md)
 * [README.md](../../../xot/docs/exceptions/README.md)
-* [README.md](readme.md)
+* [README.md](../wiki/reference/raccolta-funzionalita.md#readme-c3185c252e)
 * [README.md](../../../xot/docs/conventions/README.md)
 * [README.md](../../../xot/docs/development/README.md)
 * [README.md](../../../dental/docs/README.md)

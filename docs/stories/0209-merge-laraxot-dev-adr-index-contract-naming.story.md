@@ -50,7 +50,7 @@ Il sync del 2026-12-02 ha lasciato aperto il merge `laraxot/dev` (7a3edc901) su 
 - Il merge **aggiunge ~20 ADR non numerati** duplicati dei numerati (`agent-harness.md` ↔ `0018-agent-harness.md`,
   `pest-over-phpunit.md`, `one-model-one-migration.md`, ...): violano ADR 0040. Da decidere se eliminarli dal risultato del merge.
 - `docs/adr/0044-getxlsfields-mixed-contract.md` contiene marker `.merge_file_` **committati in HEAD** (righe 76-91).
-- `docs/adr/INDEX.md`/`README.md`/`index.md`, `docs/digests/*`: in sospeso. Proposta: `INDEX.md` puntatore
+- `docs/adr/index.md`/`README.md`/`index.md`, `docs/digests/*`: in sospeso. Proposta: `INDEX.md` puntatore
   (upstream, 0 link rotti contro 11), `index.md` upstream + righe 0042-0046 mancanti.
 
 ### Consequences

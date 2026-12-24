@@ -4,7 +4,7 @@ type: index
 status: active
 owner: Xot
 created: 2026-11-23
-updated: 2026-12-02
+updated: 2026-12-24
 qmd: "xot adr indice decisioni canonico superseded numerazione doppia BMAD MADR 0039 0040 0041 no docs archive story filenames NNNN"
 ---
 

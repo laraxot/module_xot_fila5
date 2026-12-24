@@ -234,7 +234,7 @@ All resources, forms, tables, infolists, widgets and actions must follow the v5 
 - [Story audit modulo](./stories/module-bmad-audit.story.md)
 - [PHPStan Modules zero (swarm Quick Flow)](./stories/phpstan-modules-zero-swarm.story.md) — campagna attiva `Xot/phpstan-modules-zero-swarm`
 - [ECC](../ecc/00-index.md)
-- [Purpose root](../purpose.md)
+- [Purpose root](../wiki/reference/raccolta-funzionalita.md#purpose-8379d77865)
 
 ### `bmad/7.1-bmad-docs-audit-report.md` — BMAD Docs Audit: Moduli e Temi
 
@@ -395,7 +395,7 @@ Xot è il **kernel Laraxot**: classi base (`XotBaseResource`, `XotBasePage`,
 `XotBasePolicy`, `XotBaseMigration`, `XotBaseServiceProvider`), Actions riusabili
 (Spatie Queueable), contratti (`UserContract`), guardie di test. Esiste perché ogni
 modulo non debba reinventare Filament/policy/migrazioni: un'unica regola, scritta una volta
-([purpose.md](../purpose.md)). Per questo il rischio di Xot è la **dipendenza al contrario**
+([purpose.md](../wiki/reference/raccolta-funzionalita.md#purpose-8379d77865)). Per questo il rischio di Xot è la **dipendenza al contrario**
 (il core che conosce i moduli feature) e le **regole implicite** che ereditano tutti.
 
 ## Metodo
@@ -695,7 +695,7 @@ bmad-help
 3. `Modules/Xot/docs/filament/readme.md` → Consolidare in `README.md`
 4. `Modules/Xot/docs/standards/readme.md` → Consolidare in `README.md`
 5. `Modules/Xot/docs/troubleshooting/readme.md` → Consolidare in `README.md`
-6. `Modules/Xot/packages/coolsam/panel-modules/readme.md` → Consolidare in `README.md`
+6. `Modules/Xot/packages/coolsam/panel-modules/README.md` → Consolidare in `README.md`
 
 ### Modulo Notify
 7. `Modules/Notify/docs/readme.md` → Consolidare in `README.md`
@@ -9387,7 +9387,7 @@ Articolo di riferimento https://gist.github.com/meorajrul/b57803bf1b4ddfd2f93e6a
 
 ## [2026-10-14] docs | studio del codice, ingressi e link
 
-- Confronto di README, indice e wiki di primo livello con il codice: `README.md` e `00-index.md` riscritti con conteggi e percorsi verificati; story [2026-10-14-docs-xot-studio-e-ingressi](../stories/docs-xot-studio-e-ingressi.story.md).
+- Confronto di README, indice e wiki di primo livello con il codice: `README.md` e `00-index.md` riscritti con conteggi e percorsi verificati; story [2026-10-14-docs-xot-studio-e-ingressi](../wiki/reference/raccolta-storie-e-requisiti.md#docs-xot-studio-e-ingressi-story-9286ccb3c0).
 - `phpstan analyse Modules/Xot`: exit 0, nessun errore (2026-10-14). Pest su `tests/Unit/Docs` non parte: 10 falliti, 0 asserzioni, `SQLiteDatabaseDoesNotExistException` (dettagli nel README, sezione Limiti).
 - Marcati `stale` con motivo: `wiki/architecture.md`, `wiki/architecture.md`, `standards/README.md`, `standards/README.md`, `governance/docs-structure.md`.
 - Annotati come `target mancante` i link non risolti di `wiki/index.md` (50), di questo log (45, in 32 righe), `wiki

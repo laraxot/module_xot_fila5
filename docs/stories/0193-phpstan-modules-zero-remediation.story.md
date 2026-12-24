@@ -78,7 +78,7 @@ Restavano due errori reali, entrambi in test source-level:
 
 - `ExportXlsByCollection` dichiara `@contract docs/contracts/export-xls-by-collection.md`, ma il
   contratto vive in `archive/docs-legacy/contracts/export-xls-by-collection.md` (la consolidazione
-  docs di Xot lo ha spostato; `docs/contracts/INDEX.md` e `README.md` puntano gia' all'archivio).
+  docs di Xot lo ha spostato; `docs/contracts/index.md` e `README.md` puntano gia' all'archivio).
   Nessun test fallisce (il gate valida solo i file `type: contract` presenti), ma il riferimento
   machine-readable e' sospeso. Va ripristinato dal proprietario della consolidazione docs di Xot.
 - `AppMiddlewareTest` resta condiviso tra host: negli host con `app/` minimale le classi `App\`

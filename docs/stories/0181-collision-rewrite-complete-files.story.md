@@ -28,7 +28,7 @@ Una collisione di merge e' un punto in cui due storie dello stesso file si sono 
 ## Misura iniziale (2026-11-06 07:42, dopo il sync delle 07:38-07:39)
 
 - **24 file con marcatori** `<<<<<<< .merge_file_*` committati dal sync: User 14 (13 modelli PHP piu' `docs/`), Tenant 2 (`TenantSetting`, `TenantSubscription`), Cms 3, Activity 2, AI 2, Xot 1. Zero `.merge_file_*` come file.
-- **14 nomi `.md` doppi** (`X.md` accanto a `X-1.md`, `-2`, `-2-1`): User archive e bug-fixes, Xot consolidated e laragon, docs/chat/swarm, Media. Dettaglio e regole in [dcp-201](./dcp-201-nomi-dei-file-md-senza-date-e-senza-suffissi.story.md).
+- **14 nomi `.md` doppi** (`X.md` accanto a `X-1.md`, `-2`, `-2-1`): User archive e bug-fixes, Xot consolidated e laragon, docs/chat/swarm, Media. Dettaglio e regole in [dcp-201](../wiki/reference/raccolta-storie-e-requisiti.md#dcp-201-nomi-dei-file-md-senza-date-e-senza-suffissi-story-2df3003c9b).
 - Causa radice invariata: `merge_remote_repo_2.sh` (`git merge -s resolve`, `git add -A && git commit -am .`) committa i marcatori rimasti e non gestisce le rinomine.
 
 ## Metodo (vale per ogni file)

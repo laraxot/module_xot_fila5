@@ -5177,17 +5177,17 @@ Per dichiarare «siamo a zero» serve il comando senza argomenti.
 
 ## Collegamenti
 
-- [phpstan-modules-fix.md](./wiki/troubleshooting/phpstan-modules-fix.md) — ricette
+- [phpstan-modules-fix.md](../troubleshooting/phpstan-modules-fix.md) — ricette
 - [phpstan-best-practices.md](./wiki/phpstan-best-practices.md) — pattern Pest
 - [18.59](./stories/18.59.phpstan-repo-wide-zero-2026-09-21.story.md) — drift 23→0 del 2026-09-21
 - [phpstan-journey.md](../../../../bashscripts/ai/wiki/second-brain/phpstan-journey.md) — second brain
-- [CloudStorage coverage](../../CloudStorage/docs/coverage.md) — incidente require-dev Symplify
+- [CloudStorage coverage](../../../../CloudStorage/docs/coverage.md) — incidente require-dev Symplify
 - [contract-suffix memory](../../../../bashscripts/ai/wiki/memories/contract-suffix-no-interfaces-folder.md) — religione `*Contract`
-- [phpstan-modules-fix.md](./wiki/troubleshooting/phpstan-modules-fix.md): ricette
+- [phpstan-modules-fix.md](../troubleshooting/phpstan-modules-fix.md): ricette
 - [phpstan-best-practices.md](./wiki/phpstan-best-practices.md): pattern Pest
 - [18.59](./stories/18.59.phpstan-repo-wide-zero-2026-09-21.story.md): drift 23→0 del 2026-09-21
 - [phpstan-journey.md](../../../../bashscripts/ai/wiki/second-brain/phpstan-journey.md): second brain
-- [CloudStorage coverage](../../CloudStorage/docs/coverage.md): incidente require-dev Symplify
+- [CloudStorage coverage](../../../../CloudStorage/docs/coverage.md): incidente require-dev Symplify
 - [contract-suffix memory](../../../../bashscripts/ai/wiki/memories/contract-suffix-no-interfaces-folder.md): religione `*Contract`
 
 
@@ -6826,7 +6826,7 @@ Modules/Notify/resources/views/emails/templates/widgets/newfeaturestart.blade.ph
 Modules/Notify/tests/Feature/emailtemplatestest.php
 Modules/Notify/tests/Feature/jsoncomponentstest.php
 Modules/Tenant/tests/Unit/domaintest.php
-Modules/User/tests/Feature/Database/migrations/UserMigrationSyntaxTest.php
+Modules/User/tests/Feature/Database/Migrations/UserMigrationSyntaxTest.php
 Modules/Xot/lang/en/labels/backend/takeaway/ingredient.php
 Modules/Xot/tests/pest.php
 ```

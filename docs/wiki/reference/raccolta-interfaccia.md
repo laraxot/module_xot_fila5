@@ -3938,7 +3938,7 @@ Questa documentazione si applica a tutti i moduli che utilizzano Filament per il
 * [README.md](docs/implementazione/isee/README.md)
 * [README.md](docs/it/README.md)
 * [README.md](laravel/vendor/mockery/mockery/docs/README.md)
-* [README.md](../../../Chart/docs/README.md)
+* [README.md](../../../../Chart/docs/README.md)
 * [README.md](../../../Reporting/docs/README.md)
 * [README.md](../../../Gdpr/docs/phpstan/README.md)
 * [README.md](../../../../Gdpr/docs/README.md)
