@@ -3,7 +3,7 @@ title: "Actions, Data objects e Behavioral Contract"
 type: rule
 status: active
 module: Xot
-qmd: "queueable action spatie execute contract behavioral @contract Get Resolve Datas MetatagData getFilamentColors filament_primary GetViewByModelClassAction DiffAssocRecursiveAction cast actions no services"
+qmd: "format number locale kilograms percentage FormatNumberAction queueable action spatie execute contract behavioral @contract Get Resolve Datas MetatagData getFilamentColors filament_primary GetViewByModelClassAction DiffAssocRecursiveAction cast actions no services"
 updated: 2026-11-25
 ---
 
@@ -25,6 +25,13 @@ Le Action di lettura/derivazione si chiamano `Get*` (`GetViewByModelClassAction`
 `SafeIntCastAction`, `SafeFloatCastAction`, `SafeBooleanCastAction`, `SafeArrayCastAction`, `SafeArrayByModelCastAction`, `SafeObjectCastAction`,
 `SafeEloquentCastAction`, `SafeAttributeCastAction`: sostituiscono i cast nudi da `mixed` (vedi [code-quality-2.md](code-quality-2.md)).
 In Xot restano solo Action trasversali al framework: l'Action di dominio sta nel modulo del dominio.
+
+**Numeri per le persone:** `Actions/Number/FormatNumberAction` e' l'unico percorso per formattare numeri in testi, messaggi e viste, sempre nella lingua
+corrente (`app()->getLocale()`; `Number::format()` senza `locale` usa `en`). Regola dei decimali: al massimo N cifre, zeri finali tolti
+(`60000.000` → «60.000», `12.5` → «12,5»). `kilograms()` per i pesi (`KG_MAX_DECIMALS` = 3, il grammo; `0` per totali e limiti dei riepiloghi),
+`percentage()` per le percentuali (un decimale, simbolo secondo la lingua: «17,6%» / «17.6%»). Nelle colonne e nelle voci Filament la stessa regola e'
+`->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)`, mai `->numeric(3)` (tre decimali fissi: «60.000,000») ne' `number_format()` con
+separatori scritti a mano.
 
 ## Data object
 
@@ -65,7 +72,10 @@ copia del template nella foglia: sarebbe l'ennesima copia dello stesso file.
 `MetatagData::getFilamentColors()` e' la palette dei pannelli: parte da `PaDesignColorsAction::filamentPalette()` (verde PA come `primary`, blu istituzionale come `info`,
 `danger`/`gray`/`success`/`warning` standard; i due hex stanno in `PaDesignColorEnum`). Un progetto con un proprio marchio cambia solo il colore primario con la chiave
 `filament_primary` di `config/local/<tenant>/metatag.php`, senza toccare la palette PA: un nome di palette Tailwind (`'red'`, consigliato: tonalita' calibrate per il contrasto dei
-pulsanti) oppure un esadecimale `'#dc2626'`; un valore che non e' ne' l'uno ne' l'altro viene ignorato e resta la palette PA. La usano `ApplyMetatagToPanelAction`, il
+pulsanti), un esadecimale `'#dc2626'` oppure la palette completa `[50 => ..., 950 => ...]` (tutti gli 11 shade); un valore che non e' nessuno dei tre viene ignorato e resta la palette PA.
+La palette completa serve quando il colore del marchio deve essere proprio lo shade 600 dei pulsanti: un esadecimale genera una scala a luminosita' fissa
+(lo shade 600 non e' il colore dato) e, se il bianco non raggiunge il contrasto AA sul 600, Filament ripiega su un pulsante chiaro con testo scuro.
+Esempio: `config/local/roosko/metatag.php`, teal con `#0f766e` sul 600. Lo stesso marchio colora il banner dei cookie (Gdpr `GetCookieBannerColorsAction`). La usano `ApplyMetatagToPanelAction`, il
 `FrontPanelProvider` di Cms e le opzioni di `MetatagPage`. Esempio in questo progetto: `config/local/laravelpizza/metatag.php` ha `'filament_primary' => 'red'` (il rosso del
 marchio, come il sito).
 
