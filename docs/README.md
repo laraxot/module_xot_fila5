@@ -43,6 +43,7 @@ modulo, e l'**indice canonico** della cartella `docs/` (`00-index.md` rimanda qu
 
 ## Filament
 
+- [Hub del pannello principale `/admin`](filament/main-panel-hub.md): una scheda per pannello di modulo, nomi da `<modulo>::module.*`.
 - [XotBasePage, form e vista generica](filament/xotbasepage-form-and-generic-view.md).
 
 ## Qualità, test, PHPStan

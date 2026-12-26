@@ -26,12 +26,12 @@ non un difetto.
 
 - URL di accesso: `/xot/admin/login` (pagina di login del pannello, screenshot `login`).
 - Il pannello richiede autenticazione; dopo il login l'utente va alla dashboard.
-- **Dashboard e ruoli:** `MainDashboard::mount()` (`app/Filament/Pages/MainDashboard.php`)
-  mostra i moduli per cui l'utente ha il ruolo `<modulo>::admin`
-  (`User/app/Models/Traits/HasModules.php`). Se l'utente non ha nessun modulo,
-  la dashboard reindirizza alla home pubblica `/{locale}`. Con un solo modulo
-  reindirizza direttamente a `/<modulo>/admin`. Nella prova l'utente sintetico non
-  aveva ruoli `<modulo>::admin`: la dashboard non è stata catturata (vedi Difetti).
+- **Pannello principale e ruoli:** `MainDashboard` (`app/Filament/Pages/MainDashboard.php`)
+  mostra una scheda per ogni pannello di modulo che l'utente può aprire (ruolo `<modulo>::admin`),
+  con il nome del lavoro e una riga di descrizione presi da `<modulo>::module.name` / `.description`
+  e il pulsante «Apri» ([hub del pannello principale](../filament/main-panel-hub.md)). Se l'utente
+  non ha nessun pannello, la pagina reindirizza alla home pubblica `/{locale}`; con un solo
+  pannello va diretta a `/<modulo>/admin`.
 - **Una sola voce Dashboard** (#1284, story Quaeris 6167, 2026-12-23): la dashboard del
   pannello è `MainDashboard` (slug `dashboard`, rotta `/`). `Pages/Dashboard.php` ha
   `$isDiscovered = false`: prima la scoperta automatica la registrava sulla stessa rotta e il
