@@ -34,6 +34,7 @@ use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
+use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Webmozart\Assert\Assert;
 
@@ -168,6 +169,8 @@ abstract class XotBasePanelProvider extends PanelProvider
                 // Header di sicurezza (CSP, HSTS, X-Frame-Options): i pannelli non usano il
                 // gruppo `web`, quindi SecurityMiddleware non li raggiungeva (REQ-33, #76).
                 SecurityHeadersMiddleware::class,
+                // Ditta corrente per ruoli Spatie: prima di Authenticate.
+                SetPermissionsTeamIdMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,

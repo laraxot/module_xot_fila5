@@ -30,6 +30,7 @@ use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Filament\Pages\MainDashboard;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
+use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 
 abstract class XotBaseMainPanelProvider extends PanelProvider
@@ -109,6 +110,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 // Questo provider non estende XotBasePanelProvider: il panel id `admin`
                 // va elencato qui, nello stesso punto dei pannelli modulo.
                 SecurityHeadersMiddleware::class,
+                // Ditta corrente per ruoli Spatie: prima di Authenticate.
+                SetPermissionsTeamIdMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,

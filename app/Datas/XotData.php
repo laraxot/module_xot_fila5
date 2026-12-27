@@ -310,6 +310,14 @@ class XotData extends Data implements Wireable
             throw new \Exception('add user_id to fillable on class '.$profileClass);
         }
 
+        // Utente non persistito (id vuoto): profilo vuoto in
+        // memoria, nessuna query ne' riga spuria con user_id ''.
+        if ($user_id === '') {
+            Assert::implementsInterface($profile, ProfileContract::class);
+
+            return $profile;
+        }
+
         /** @var ProfileContract */
         $res = $profile->firstOrCreate(['user_id' => $user_id]);
         Assert::implementsInterface($res, ProfileContract::class);

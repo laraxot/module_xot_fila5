@@ -59,6 +59,18 @@ class MainDashboard extends XotBaseDashboard
         $panels = $this->getModulePanels();
 
         if ($panels === []) {
+            // Pannello aggregato (es. Fabrino): le risorse dei
+            // moduli stanno nel menu di questo pannello e l'utente
+            // ha un ruolo applicativo dichiarato dalla base: resta
+            // qui, non viene buttato sulla home pubblica.
+            $user = auth()->user();
+            $panelRoles = config('permission.panel_admin_roles', []);
+            if ($user !== null && method_exists($user, 'hasAnyRole')
+                && is_array($panelRoles) && $panelRoles !== []
+                && $user->hasAnyRole($panelRoles)) {
+                return;
+            }
+
             $url = '/'.app()->getLocale();
             if ($this->isRoutable($url)) {
                 redirect($url);
