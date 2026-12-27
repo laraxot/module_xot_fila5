@@ -95,7 +95,7 @@ trait HasXotTable
     /**
      * La pagina di elenco mostra gia' un CreateAction in testata?
      *
-     * @see Modules/Xot/docs/filament/README.md
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
      */
     protected function pageHeaderHasCreateAction(): bool
     {

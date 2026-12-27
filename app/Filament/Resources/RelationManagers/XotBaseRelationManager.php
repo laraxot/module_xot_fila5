@@ -49,7 +49,7 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
      * dalla classe del modello («Crea un ticket comment per iniziare» sul pannello italiano; audit
      * laraxot/base_fixcity_fila5#783). Si imposta sulla tabella perche' getModelLabel() statico e' deprecato.
      *
-     * @see Modules/Xot/docs/filament/README.md
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
      */
     public function table(Table $table): Table
     {
@@ -59,7 +59,7 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
     /**
      * Da chiamare anche nei relation manager che ridefiniscono table() per intero.
      *
-     * @see Modules/Xot/docs/filament/README.md
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
      */
     protected function applyTranslatedModelLabels(Table $table): Table
     {
@@ -97,7 +97,7 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
      * di una Resource stanno in un file solo); senza chiave quello di Filament (nome della relazione, «Ticket Comments»
      * in inglese anche sul pannello italiano: audit laraxot/base_fixcity_fila5#783).
      *
-     * @see Modules/Xot/docs/filament/README.md
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
      */
     #[\Override]
     public static function getTitle(Model $ownerRecord, string $pageClass): string
