@@ -47,6 +47,10 @@ function envWidgetLoginAs(bool $isSuperAdmin): void
 }
 
 beforeEach(function (): void {
+    // Il widget si apre solo in locale (EnvWidget::canView): i test girano in `testing`, quindi senza questa riga
+    // mount() e submit() rispondevano 403 prima di provare qualunque cosa.
+    $this->app['env'] = 'local';
+
     // Un file di ambiente **usa e getta**, non quello della macchina.
     //
     // Qui c'era `base_path('.env')`: questi test scrivevano sul file vero e lo
@@ -87,6 +91,9 @@ afterEach(function (): void {
     if (is_string($this->envPath) && File::exists($this->envPath)) {
         File::delete($this->envPath);
     }
+    // i test sui segreti impostano $_ENV e il singleton di EnvData: niente residui per gli altri test
+    unset($_ENV['MAIL_PASSWORD']);
+    (new \ReflectionProperty(EnvData::class, 'instance'))->setValue(null, null);
 });
 
 it('persists a changed field to the env file when the form is submitted', function (): void {
@@ -200,8 +207,11 @@ it('does not drop a field that is selected but missing from the GROUPS map', fun
 it('refuses to write the env file for a user who is not super-admin', function (): void {
     envWidgetLoginAs(false);
 
+    // mount() blocca gia' chi non e' super-admin (EnvWidget::canView); submit() ricontrolla per chi chiama Livewire
+    // direttamente con uno stato costruito a mano.
+    expect(fn () => (new EnvWidget)->mount())->toThrow(HttpException::class);
+
     $widget = new EnvWidget;
-    $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
 
     expect(fn () => $widget->submit())->toThrow(HttpException::class);
@@ -264,4 +274,44 @@ it('writes an empty value when a select or a text field is cleared', function ()
     ]);
 
     expect(File::get($this->envPath))->not->toContain('tls')->toContain('MAIL_ENCRYPTION=')->toContain('MAIL_HOST=mailpit');
+});
+
+/**
+ * Segreti mai inviati al browser (Modules/Xot/docs/env-page-secrets.md): EnvData legge $_ENV una volta sola
+ * (singleton), quindi il test imposta $_ENV e azzera l'istanza prima di mount().
+ */
+function envWidgetWithSecret(string $value): EnvWidget
+{
+    $_ENV['MAIL_PASSWORD'] = $value;
+    (new \ReflectionProperty(EnvData::class, 'instance'))->setValue(null, null);
+
+    $widget = new EnvWidget;
+    $widget->mount();
+
+    return $widget;
+}
+
+it('never puts a saved secret in the form state sent to the browser', function (): void {
+    $widget = envWidgetWithSecret('smtp-secret-'.uniqid('', true));
+
+    expect($widget->data['mail_password'])->toBe('')
+        ->and($widget->configuredSecrets)->toContain('mail_password');
+});
+
+it('keeps the saved secret when the field is left empty on submit', function (): void {
+    File::append($this->envPath, "MAIL_PASSWORD=\"kept-secret\"\n");
+    $widget = envWidgetWithSecret('kept-secret');
+    $widget->data['mail_host'] = 'smtp.example.test';
+    $widget->submit();
+
+    expect(File::get($this->envPath))->toContain('MAIL_PASSWORD="kept-secret"')
+        ->and(File::get($this->envPath))->toContain('MAIL_HOST="smtp.example.test"');
+});
+
+it('writes a new secret when one is typed', function (): void {
+    $widget = envWidgetWithSecret('old-secret');
+    $widget->data['mail_password'] = 'new-secret';
+    $widget->submit();
+
+    expect(File::get($this->envPath))->toContain('MAIL_PASSWORD="new-secret"');
 });
