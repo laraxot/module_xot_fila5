@@ -49,13 +49,30 @@ abstract class XotBaseResource extends FilamentResource
      * («Visualizza Ticket») anche dove il pannello dice «Segnalazioni» (audit laraxot/base_fixcity_fila5#783).
      *
      * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function getModelLabel(): string
     {
         $key = static::getKeyTrans('model.label');
         $label = trans($key);
 
-        return is_string($label) && $label !== $key && $label !== '' ? $label : parent::getModelLabel();
+        // «<risorsa>.model» e' il valore di comodo che il vecchio salvataggio automatico scriveva: non e' un'etichetta.
+        return is_string($label) && $label !== $key && $label !== '' && ! str_ends_with($label, '.model') ? $label : parent::getModelLabel();
+    }
+
+    /**
+     * Titolo dell'elenco e briciole: `<risorsa>.model.plural` se tradotto («Contatti»), altrimenti la voce di menu
+     * (che in molti file di lingua e' al singolare o e' un titolo di sezione, es. «Gestione Notifiche»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public static function getPluralModelLabel(): string
+    {
+        $key = static::getKeyTrans('model.plural');
+        $label = trans($key);
+
+        return is_string($label) && $label !== $key && $label !== '' ? $label : static::getNavigationLabel();
     }
 
     protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
@@ -99,12 +116,22 @@ abstract class XotBaseResource extends FilamentResource
      *
      * Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
      * chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function createActionLabel(): ?string
     {
-        $label = static::trans('actions.create.label');
+        // `model.create` per il genere giusto («Nuova pagina»: Filament direbbe «Nuovo Pagina»), poi `actions.create.label`.
+        foreach (['model.create', 'actions.create.label'] as $key) {
+            $label = static::trans($key);
+            $isPlaceholder = $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:')
+                || in_array(mb_strtolower($label), ['create', 'crea', 'new', 'nuovo'], true);
+            if (! $isPlaceholder) {
+                return $label;
+            }
+        }
 
-        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || strcasecmp($label, 'create') === 0 ? null : $label;
+        return null;
     }
 
     public static function getModuleName(): string
@@ -415,6 +442,8 @@ abstract class XotBaseResource extends FilamentResource
 
     /**
      * @return array<string, PageRegistration>
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function getPages(): array
     {
@@ -437,8 +466,14 @@ abstract class XotBaseResource extends FilamentResource
 
         $pages = [];
         $pages['index'] = $index::route('/');
-        $pages['create'] = $create::route('/create');
-        $pages['edit'] = $edit::route('/{record}/edit');
+        // Solo le pagine la cui classe esiste: una risorsa in sola lettura (registri) toglie Create/Edit e non ha ne'
+        // rotta ne' pulsante (vedi Modules/Xot/docs/back-office-internal-pages.md).
+        if (class_exists($create)) {
+            $pages['create'] = $create::route('/create');
+        }
+        if (class_exists($edit)) {
+            $pages['edit'] = $edit::route('/{record}/edit');
+        }
 
         if (class_exists($view)) {
             $pages['view'] = $view::route('/{record}');
