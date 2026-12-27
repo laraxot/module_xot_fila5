@@ -70,6 +70,11 @@ use Webmozart\Assert\Assert;
  */
 trait HasXotTable
 {
+    /**
+     * Il componente Livewire che mostra la tabella, letto in table(): serve a pageHeaderHasCreateAction().
+     */
+    protected ?HasTable $xotTableLivewire = null;
+
     use HasTableLayoutPage;
 
     protected static bool $canReplicate = false;
@@ -85,6 +90,29 @@ trait HasXotTable
         }
 
         $this->mountTableLayoutFromSession();
+    }
+
+    /**
+     * La pagina di elenco mostra gia' un CreateAction in testata?
+     *
+     * @see Modules/Xot/docs/filament/README.md
+     */
+    protected function pageHeaderHasCreateAction(): bool
+    {
+        // La tabella di una Resource (XotBaseResourceTable) non e' la pagina: la pagina e' il componente Livewire che la
+        // mostra, salvato in table().
+        $page = $this instanceof ListRecords ? $this : $this->xotTableLivewire;
+        if (! $page instanceof ListRecords) {
+            return false;
+        }
+
+        foreach ($page->getCachedHeaderActions() as $action) {
+            if ($action instanceof CreateAction) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -113,7 +141,10 @@ trait HasXotTable
         // Niente "Nuovo" se la risorsa non ha la pagina `create` (es. moderazione commenti):
         // il pulsante portava a una rotta inesistente.
         $createPageResource = $this->createPageResourceClass();
-        if ($createPageResource === null || array_key_exists('create', $createPageResource::getPages())) {
+        // Niente secondo "Nuovo" se la pagina lo ha gia' in testata (XotBaseListRecords::getHeaderActions()): sulle liste
+        // comparivano due pulsanti identici uno sopra l'altro (audit UI/UX, laraxot/base_fixcity_fila5#783).
+        if (! $this->pageHeaderHasCreateAction()
+            && ($createPageResource === null || array_key_exists('create', $createPageResource::getPages()))) {
             // Rispetta canCreate() della risorsa (es. registri in sola lettura): prima il pulsante compariva
             // sempre e portava a una pagina 403.
             $actions[] = CreateAction::make()
@@ -289,6 +320,8 @@ trait HasXotTable
         ));
 
         $columns = $this->layoutView->getTableColumns($tableColumns, $this->getGridTableColumns());
+
+        $this->xotTableLivewire = $table->getLivewire();
 
         $table = $table
             ->recordTitleAttribute($this->getTableRecordTitleAttribute())

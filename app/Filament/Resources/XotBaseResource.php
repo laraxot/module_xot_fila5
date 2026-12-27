@@ -42,6 +42,21 @@ abstract class XotBaseResource extends FilamentResource
 
     protected static ?string $model = null;
 
+    /**
+     * Nome del modello dal file lingua della Resource (`<modulo>::<risorsa>.model.label`, es. «segnalazione»).
+     * Senza la chiave resta il comportamento di Filament (nome della classe, «Ticket»), che finiva nei titoli
+     * («Visualizza Ticket») anche dove il pannello dice «Segnalazioni» (audit laraxot/base_fixcity_fila5#783).
+     *
+     * @see Modules/Xot/docs/filament/README.md
+     */
+    public static function getModelLabel(): string
+    {
+        $key = static::getKeyTrans('model.label');
+        $label = trans($key);
+
+        return is_string($label) && $label !== $key && $label !== '' ? $label : parent::getModelLabel();
+    }
+
     protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
 
     /**
