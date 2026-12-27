@@ -50,6 +50,8 @@ use Modules\Xot\Actions\Filament\PlainTextFromFilamentValueAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Actions\Model\ModelHasColumnAction;
 use Modules\Xot\Datas\FilamentFeaturesData;
+use Modules\Xot\Enums\RecordActionPlacementEnum;
+use Modules\Xot\Filament\Actions\XotBaseAction;
 use Modules\Xot\Filament\Links\RecordAnchor;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use ReflectionMethod;
@@ -319,6 +321,11 @@ trait HasXotTable
             static fn (mixed $column): bool => $column instanceof Column || $column instanceof ColumnGroup || $column instanceof LayoutComponent,
         ));
 
+        $mobileColumns = $this->layoutView->isListLayout() ? $this->getTableMobileColumns() : [];
+        if ($mobileColumns !== []) {
+            $tableColumns = self::keepColumnsOnMobile($tableColumns, $mobileColumns);
+        }
+
         $columns = $this->layoutView->getTableColumns($tableColumns, $this->getGridTableColumns());
 
         $this->xotTableLivewire = $table->getLivewire();
@@ -361,6 +368,12 @@ trait HasXotTable
             // Modules/UI/docs/stories/mobile-ux-pass.story.md
             ->stackedOnMobile()
             ->paginated($this->getTablePaginated());
+
+        if ($mobileColumns !== []) {
+            // Riga compatta sotto `sm` (resources/css/panel-shell.css): codice, stato e azioni sulla prima riga, il
+            // resto (gia' ridotto da getTableMobileColumns()) sulla seconda.
+            $table = $table->extraAttributes(['class' => 'fi-ta-compact-on-mobile'], merge: true);
+        }
 
         // Configurazioni opzionali personalizzabili
         $sortColumn = $this->getDefaultTableSortColumn();
@@ -584,7 +597,11 @@ trait HasXotTable
      * - l'azione primaria (vedi, altrimenti modifica) e' un'icona con tooltip;
      * - le altre azioni CRUD (modifica, elimina, ripristina, duplica, scollega) stanno in un menu "⋮": niente
      *   cestino rosso ripetuto su ogni riga, e la conferma dell'eliminazione resta quella di Filament;
-     * - le azioni di dominio scritte dalle singole tabelle restano come sono, tra l'icona e il menu.
+     * - le azioni di dominio scritte dalle singole tabelle restano come sono, tra l'icona e il menu, a meno che non
+     *   dichiarino la loro posizione (XotBaseAction + HasRecordActionPlacement): `inRecordActionsMenu()` le mette nel
+     *   menu, in una sezione sopra modifica/elimina; `primaryRecordAction()` ne fa l'icona primaria al posto di
+     *   «vedi»/«modifica», che restano icona sulle righe dove l'azione di dominio non e' visibile e voce di menu sulle
+     *   altre (al massimo un'icona primaria per riga).
      *
      * Vale anche per le tabelle che ridefiniscono `getTableActions()` con `EditAction::make()` e `DeleteAction::make()`:
      * prima ognuna le disegnava a modo suo (pulsanti pieni «Modifica»/«Elimina», icone colorate, «Vedi»). Una tabella
@@ -601,32 +618,106 @@ trait HasXotTable
             return $actions;
         }
 
-        $primaryKey = self::primaryRecordActionKey($actions);
-        $result = [];
-        $grouped = [];
+        $crudPrimaryKey = self::primaryRecordActionKey($actions);
+        $domainPrimary = self::domainPrimaryRecordAction($actions);
+        $primary = [];
+        $inline = [];
+        $domainMenu = [];
+        $crudMenu = [];
 
         foreach ($actions as $key => $action) {
-            if ($key === $primaryKey && $action instanceof Action) {
-                $result[$key] = $action->iconButton()
-                    ->tooltip(static fn (Action $action): string => PlainTextFromFilamentValueAction::cast($action->getLabel()));
+            if ($action === $domainPrimary) {
+                $primary = [$key => self::asPrimaryRecordAction($action), ...$primary];
+
+                continue;
+            }
+
+            if ($key === $crudPrimaryKey && $action instanceof Action) {
+                if (! $domainPrimary instanceof Action) {
+                    $primary[$key] = self::asPrimaryRecordAction($action);
+
+                    continue;
+                }
+
+                // Con un'azione primaria di dominio «vedi»/«modifica» resta l'icona solo sulle righe dove quella non
+                // c'e' (es. «Riprova» solo sulle trasmissioni fallite); sulle altre righe passa nel menu.
+                $crudMenu[] = $action->getClone()
+                    ->grouped()
+                    ->hidden(static fn (mixed $record): bool => ! self::isRecordActionVisibleFor($domainPrimary, $record));
+                $primary[$key] = self::asPrimaryRecordAction($action)
+                    ->hidden(static fn (mixed $record): bool => self::isRecordActionVisibleFor($domainPrimary, $record));
+
+                continue;
+            }
+
+            if ($action instanceof XotBaseAction && $action->getRecordActionPlacement() === RecordActionPlacementEnum::MENU) {
+                $domainMenu[] = $action->grouped();
 
                 continue;
             }
 
             if (self::isSecondaryCrudAction($action)) {
-                $grouped[] = $action->grouped();
+                $crudMenu[] = $action->grouped();
 
                 continue;
             }
 
-            $result[$key] = $action;
+            $inline[$key] = $action;
         }
+
+        $result = [...$primary, ...$inline];
+        $grouped = ($domainMenu !== [] && $crudMenu !== [])
+            // Due sezioni separate da una riga: prima le azioni di dominio, poi modifica/elimina.
+            ? [ActionGroup::make($domainMenu)->dropdown(false), ActionGroup::make($crudMenu)->dropdown(false)]
+            : [...$domainMenu, ...$crudMenu];
 
         if ($grouped !== []) {
             $result['xot_record_actions'] = self::recordActionsMenu($grouped);
         }
 
         return $result;
+    }
+
+    /**
+     * Icona con tooltip (l'etichetta dell'azione): la forma dell'azione primaria di riga.
+     */
+    private static function asPrimaryRecordAction(Action $action): Action
+    {
+        return $action->iconButton()
+            ->tooltip(static fn (Action $action): string => PlainTextFromFilamentValueAction::cast($action->getLabel()));
+    }
+
+    /**
+     * La prima azione che si dichiara primaria (HasRecordActionPlacement::primaryRecordAction()).
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     */
+    private static function domainPrimaryRecordAction(array $actions): ?Action
+    {
+        foreach ($actions as $action) {
+            if ($action instanceof XotBaseAction && $action->getRecordActionPlacement() === RecordActionPlacementEnum::PRIMARY) {
+                return $action;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * L'azione e' visibile (e permessa) per questa riga? Si valuta su una copia, come fa Filament per ogni riga
+     * (`getClone()->record($record)`), per non toccare lo stato dell'azione registrata nella tabella. Le righe senza
+     * modello (`->records()` con array) non hanno azioni di dominio da autorizzare: li' resta «vedi».
+     */
+    private static function isRecordActionVisibleFor(Action $action, mixed $record): bool
+    {
+        if (! $record instanceof Model) {
+            return false;
+        }
+
+        $probe = $action->getClone();
+        $probe->record($record);
+
+        return ! $probe->isHidden();
     }
 
     /**
@@ -667,6 +758,42 @@ trait HasXotTable
         }
 
         return false;
+    }
+
+    /**
+     * Le colonne che restano sul telefono (sotto `sm`, 640 px), per nome: di norma codice, stato e quantita' o
+     * posizione. Le altre si vedono da `sm` in su e nella pagina di dettaglio. Vuoto (default): la scheda impilata di
+     * `stackedOnMobile()` con tutte le colonne, come prima.
+     *
+     * L'ordine resta quello della tabella: la prima colonna rimasta e' il titolo della riga compatta, i badge le stanno
+     * accanto, le altre vanno a capo con la loro etichetta. Una colonna che ha gia' `visibleFrom()`/`hiddenFrom()` resta com'e'.
+     *
+     * @return list<string>
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    protected function getTableMobileColumns(): array
+    {
+        return [];
+    }
+
+    /**
+     * @param  list<Column|ColumnGroup|LayoutComponent>  $columns
+     * @param  list<string>  $mobileColumns
+     * @return list<Column|ColumnGroup|LayoutComponent>
+     */
+    private static function keepColumnsOnMobile(array $columns, array $mobileColumns): array
+    {
+        foreach ($columns as $column) {
+            if ($column instanceof Column
+                && ! in_array($column->getName(), $mobileColumns, true)
+                && $column->getVisibleFrom() === null
+                && $column->getHiddenFrom() === null) {
+                $column->visibleFrom('sm');
+            }
+        }
+
+        return $columns;
     }
 
     /**
@@ -933,13 +1060,11 @@ trait HasXotTable
     private function createPageResourceClass(): ?string
     {
         $resourceClass = null;
+        $tableHost = $this->xotTableHostAsObject();
         if ($this instanceof ListRecords) {
             $resourceClass = $this->getResource();
-        } else {
-            $tableHost = $this->xotTableHostAsObject();
-            if (method_exists($tableHost, 'getResource') && (new ReflectionMethod($tableHost, 'getResource'))->isStatic()) {
-                $resourceClass = $tableHost->getResource();
-            }
+        } elseif (method_exists($tableHost, 'getResource') && (new ReflectionMethod($tableHost, 'getResource'))->isStatic()) {
+            $resourceClass = $tableHost->getResource();
         }
 
         return is_string($resourceClass) && is_a($resourceClass, Resource::class, true) ? $resourceClass : null;

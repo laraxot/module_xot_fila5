@@ -54,6 +54,88 @@
 }
 
 /*
+ * Riga compatta sul telefono per le liste che dichiarano le loro colonne da telefono (HasXotTable::getTableMobileColumns(),
+ * classe `fi-ta-compact-on-mobile`). La scheda impilata di Filament mette ogni campo su due righe (etichetta, valore) e
+ * le azioni su una riga a parte: una riga di magazzino occupava quasi tutto lo schermo. Qui, sotto 640 px:
+ * - prima riga: il titolo (la prima colonna rimasta che non e' un badge), i badge accanto, le azioni in fondo a destra;
+ * - seconda riga: gli altri campi rimasti, con l'etichetta davanti al valore.
+ * Le colonne nascoste sul telefono (`sm:fi-visible`) restano escluse: questo foglio non e' in un layer e vincerebbe sul
+ * `display: none` di Filament.
+ */
+@media (max-width: 39.99rem) {
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row:not(.fi-collapsed) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.75rem;
+        row-gap: 0.25rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row::after {
+        content: '';
+        order: 2;
+        flex-basis: 100%;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell {
+        padding: 0;
+        order: 3;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell:not([class*='fi-visible']):has(> .fi-ta-cell-label) {
+        display: flex;
+        align-items: baseline;
+        gap: 0.375rem;
+        min-width: 0;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell > .fi-ta-cell-label {
+        padding-top: 0;
+        font-weight: 400;
+        white-space: nowrap;
+    }
+
+    /* Campo di testo vuoto (es. kg non ancora pesati): niente etichetta senza valore. */
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell:has(.fi-ta-text):not(:has(.fi-ta-text-item)) {
+        display: none;
+    }
+
+    /* Titolo e badge: niente etichetta, sulla prima riga. */
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > :nth-child(1 of .fi-ta-cell:not([class*='fi-visible']):has(> .fi-ta-cell-label):not(:has(.fi-badge))) {
+        order: 0;
+        font-weight: 600;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell:has(> .fi-ta-cell-label):has(.fi-badge) {
+        order: 1;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > :nth-child(1 of .fi-ta-cell:not([class*='fi-visible']):has(> .fi-ta-cell-label):not(:has(.fi-badge))) > .fi-ta-cell-label,
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell:has(> .fi-ta-cell-label):has(.fi-badge) > .fi-ta-cell-label {
+        display: none;
+    }
+
+    /* Azioni (icona primaria e menu "⋮") in fondo alla prima riga; la selezione, se c'e', in testa. */
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell:has(> .fi-ta-actions) {
+        order: 2;
+        margin-inline-start: auto;
+        padding: 0;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-cell:has(> .fi-ta-actions) > .fi-ta-actions {
+        width: auto;
+        flex-wrap: nowrap;
+    }
+
+    .fi-ta-compact-on-mobile .fi-ta-table > tbody > tr.fi-ta-row > .fi-ta-selection-cell {
+        position: static;
+        order: -1;
+        padding: 0;
+    }
+}
+
+/*
  * Ricerca globale (FilamentFeaturesData: `global_search`).
  * - Le categorie dei risultati sono i nomi delle risorse, gia' scritti come vanno mostrati (come i titoli:
  *   XotBaseResource::$hasTitleCaseModelLabel). Filament le mette in `capitalize`: «Formulari (FIR) · Rifiuti E Registri».
