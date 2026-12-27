@@ -49,8 +49,8 @@ it('returns a deterministic navigation sort without writing anything', function 
     $first = RoleResource::getNavigationSort();
     $second = RoleResource::getNavigationSort();
 
-    expect($first)->toBe($second)
-        ->and($first === null || is_int($first))->toBeTrue();
+    // getNavigationSort() e' tipizzato ?int: basta che due chiamate diano lo stesso valore.
+    expect($first)->toBe($second);
 });
 
 it('has no rand() left in the navigation trait', function (): void {

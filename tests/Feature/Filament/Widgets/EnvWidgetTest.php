@@ -294,7 +294,7 @@ function envWidgetWithSecret(string $value): EnvWidget
 it('never puts a saved secret in the form state sent to the browser', function (): void {
     $widget = envWidgetWithSecret('smtp-secret-'.uniqid('', true));
 
-    expect($widget->data['mail_password'])->toBe('')
+    expect($widget->data['mail_password'] ?? null)->toBe('')
         ->and($widget->configuredSecrets)->toContain('mail_password');
 });
 
