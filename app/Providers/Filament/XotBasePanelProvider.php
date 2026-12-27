@@ -30,6 +30,7 @@ use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\FilamentFeaturesData;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\GlobalSearch\PanelsGlobalSearchProvider;
 use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
@@ -268,7 +269,7 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->spaUrlExceptions(fn (): array => [...$features->spa_url_exceptions, ...$this->getSpaUrlExceptions()]);
 
         if ($this->globalSearch || $features->global_search) {
-            $panel->globalSearch();
+            $panel->globalSearch($features->global_search_panels === [] ? true : PanelsGlobalSearchProvider::class);
             if ($features->global_search_key_bindings !== []) {
                 $panel->globalSearchKeyBindings($features->global_search_key_bindings)
                     ->globalSearchFieldKeyBindingSuffix();

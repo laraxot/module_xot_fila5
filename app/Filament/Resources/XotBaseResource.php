@@ -15,6 +15,7 @@ use Filament\Resources\Resource as FilamentResource;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
+use Filament\Support\Contracts\HasLabel;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
@@ -382,6 +383,34 @@ abstract class XotBaseResource extends FilamentResource
     public static function getNavigationBadgeColor(): string|array|null
     {
         return 'gray';
+    }
+
+    /**
+     * Dettagli di un risultato della ricerca globale ({@see getGlobalSearchResultDetails()}) con le etichette del file
+     * lingua della risorsa (`fields.<campo>.label`), le stesse delle colonne della tabella. I valori vuoti si saltano:
+     * un dettaglio «Targa: » senza targa è solo rumore nel menu dei risultati. Gli enum mostrano la loro etichetta.
+     *
+     *     return static::globalSearchDetails(['fir_number' => $record->fir?->number, 'status' => $record->status]);
+     *
+     * @param  array<string, \BackedEnum|\Stringable|string|int|float|null>  $values  campo => valore
+     * @return array<string, string> etichetta tradotta => valore
+     */
+    public static function globalSearchDetails(array $values): array
+    {
+        $details = [];
+        foreach ($values as $field => $value) {
+            $text = match (true) {
+                $value instanceof HasLabel => $value->getLabel(),
+                $value instanceof \BackedEnum => (string) $value->value,
+                default => $value === null ? null : (string) $value,
+            };
+            $text = $text instanceof Htmlable ? $text->toHtml() : $text;
+            if ($text !== null && $text !== '') {
+                $details[static::trans('fields.'.$field.'.label')] = $text;
+            }
+        }
+
+        return $details;
     }
 
     /**

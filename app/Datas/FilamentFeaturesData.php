@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Datas;
 
 use Filament\Tables\Enums\FiltersLayout;
+use Modules\Xot\Filament\GlobalSearch\PanelsGlobalSearchProvider;
 use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\Providers\Filament\XotBasePanelProvider;
 use Spatie\LaravelData\Data;
@@ -17,6 +18,7 @@ use Spatie\LaravelData\Data;
  *         'unsaved_changes_alerts' => true,
  *         'spa' => true,
  *         'global_search_key_bindings' => ['mod+k'],
+ *         'global_search_panels' => ['roosko::admin', 'waste::admin'],
  *     ],
  *
  * Ogni default e' il comportamento di prima: un progetto che non scrive nulla non cambia. Le scelte stanno nel file del
@@ -32,6 +34,8 @@ final class FilamentFeaturesData extends Data
     /**
      * @param  list<string>  $spa_url_exceptions  URL (anche con `*`) da aprire sempre a pagina intera, in aggiunta a quelli del pannello
      * @param  list<string>  $global_search_key_bindings  scorciatoie Mousetrap (`mod+k`, `/`): valgono solo con la ricerca globale accesa
+     * @param  list<string>  $global_search_panels  id dei pannelli (`waste::admin`) che si cercano insieme: da uno di loro la ricerca
+     *                                              guarda anche negli altri ({@see PanelsGlobalSearchProvider}); vuoto = solo il pannello aperto
      */
     public function __construct(
         /** Intervallo di aggiornamento della campanella (`30s`, `60s`); `null` = nessun polling. */
@@ -44,6 +48,7 @@ final class FilamentFeaturesData extends Data
         /** Ricerca globale accesa in tutti i pannelli (oltre a quelli che la accendono da soli con `$globalSearch`). */
         public bool $global_search = false,
         public array $global_search_key_bindings = [],
+        public array $global_search_panels = [],
         /** Disposizione dei filtri delle tabelle XotBase: valore di `FiltersLayout` (`dropdown`, `above_content`, ...). */
         public string $table_filters_layout = 'dropdown',
     ) {}

@@ -52,3 +52,19 @@
 .fi-ta-table.fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > .fi-ta-actions.fi-align-start {
     justify-content: flex-start;
 }
+
+/*
+ * Ricerca globale (FilamentFeaturesData: `global_search`).
+ * - Le categorie dei risultati sono i nomi delle risorse, gia' scritti come vanno mostrati (come i titoli:
+ *   XotBaseResource::$hasTitleCaseModelLabel). Filament le mette in `capitalize`: «Formulari (FIR) · Rifiuti E Registri».
+ * - Sotto 640 px la scorciatoia da tastiera (CTRL+K) non serve e toglieva al campo quasi tutto lo spazio per il testo.
+ */
+.fi-global-search-result-group-header {
+    text-transform: none;
+}
+
+@media (max-width: 39.99rem) {
+    .fi-global-search-field .fi-input-wrp-suffix {
+        display: none;
+    }
+}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Filament\Panel;
 use Modules\Xot\Datas\FilamentFeaturesData;
 use Modules\Xot\Datas\XotData;
+use Modules\Xot\Filament\GlobalSearch\PanelsGlobalSearchProvider;
 use Modules\Xot\Providers\Filament\AdminPanelProvider;
 use Modules\Xot\Tests\XotBaseTestCase;
 
@@ -62,4 +63,13 @@ it('reads the table filters layout with a safe fallback', function (): void {
     expect(FilamentFeaturesData::from([])->tableFiltersLayout()->value)->toBe('dropdown')
         ->and(FilamentFeaturesData::from(['table_filters_layout' => 'modal'])->tableFiltersLayout()->value)->toBe('modal')
         ->and(FilamentFeaturesData::from(['table_filters_layout' => 'boh'])->tableFiltersLayout()->value)->toBe('dropdown');
+});
+
+it('searches the listed panels together only when the project lists them', function (): void {
+    config(['xra.filament' => ['global_search' => true]]);
+    expect(xotFeaturesPanel()->getGlobalSearchProvider())->not->toBeInstanceOf(PanelsGlobalSearchProvider::class);
+
+    config(['xra.filament' => ['global_search' => true, 'global_search_panels' => ['xot::admin', 'user::admin']]]);
+    expect(xotFeaturesPanel()->getGlobalSearchProvider())->toBeInstanceOf(PanelsGlobalSearchProvider::class)
+        ->and(FilamentFeaturesData::make()->global_search_panels)->toBe(['xot::admin', 'user::admin']);
 });
