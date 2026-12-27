@@ -19,6 +19,10 @@ Regola: `docs/` ha al massimo 100 file `.md` ricorsivi e 10 sottocartelle ricors
 - [panels-per-tenant.md](panels-per-tenant.md): hub `/admin` (super-admin compreso), pannelli disattivati e componenti nascosti per tenant, titolo della sidebar, logo dei pannelli, favicon assoluta, badge
 - [auto-label-write.md](auto-label-write.md): navigare i pannelli non scrive file di lingua, ordine del menu senza `rand`
 
+## Adapter gateway
+
+- [wiki/gateway-adapters.md](wiki/gateway-adapters.md): trait agnostico `ReadsGatewaySchema`, ruoli e chiavi vietate da `xra.gateway` (fail-closed), valori di Fabrino da incollare nel suo tenant
+
 ## Wiki consolidata (lossless, con provenienza)
 
 - [wiki/architecture-01.md](wiki/architecture-01.md) (2 fonti)
