@@ -77,6 +77,20 @@ abstract class XotBaseResource extends FilamentResource
         return 'fix:'.$tmp;
     }
 
+    /**
+     * Etichetta di «Nuovo …» della risorsa (`<modulo>::<risorsa>.actions.create.label`), o `null` per usare quella
+     * di Filament. Una sola regola per il pulsante dell'intestazione dell'elenco e per lo stato vuoto della tabella.
+     *
+     * Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
+     * chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
+     */
+    public static function createActionLabel(): ?string
+    {
+        $label = static::trans('actions.create.label');
+
+        return $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:') || strcasecmp($label, 'create') === 0 ? null : $label;
+    }
+
     public static function getModuleName(): string
     {
         return Str::before(Str::after(static::class, 'Modules\\'), '\\');
