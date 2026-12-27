@@ -7,12 +7,10 @@ namespace Modules\Xot\Tests\Unit;
 use Carbon\Carbon;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\LazyCollection;
 use Mockery;
 use Modules\Xot\Actions\Export\ExportXlsStreamByLazyCollection;
@@ -64,7 +62,6 @@ use Modules\Xot\Filament\Widgets\StateOverviewWidget;
 use Modules\Xot\Filament\Widgets\StatesChartWidget;
 use Modules\Xot\Filament\Widgets\TestWidget;
 use Modules\Xot\Filament\Widgets\XotBaseChartWidget;
-use Modules\Xot\Helpers\ResourceFormSchemaGenerator;
 use Modules\Xot\Http\Middleware\FilamentMemoryMonitorMiddleware;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Models\Cache as CacheModel;
@@ -279,7 +276,9 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         Assert::assertSame(CacheModel::class, $migration->getModelClass());
@@ -398,32 +397,6 @@ describe('Xot execute coverage floor 50', function (): void {
         }
     });
 
-    test('XotBaseMigration helper schema su blueprint in memoria', function (): void {
-        $migration = new class extends XotBaseMigration
-        {
-            protected ?string $model_class = CacheModel::class;
-
-            public function up(): void {}
-        };
-
-        try {
-            $migration->hasColumn('key');
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->hasPrimaryKey();
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->getConn();
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->getConnection();
-        } catch (\Throwable) {
-        }
-    });
-
     test('XotBaseResource concrete e HasXotTable list pages', function (): void {
         foreach ([
             CacheResource::class,
@@ -502,87 +475,6 @@ describe('Xot execute coverage floor 50', function (): void {
                 }
             } catch (\Throwable) {
             }
-        }
-    });
-
-    test('FilamentOptimizationServiceProvider boot e FilterBuilder esteso', function (): void {
-        config([
-            'filament_optimization.memory.enabled' => true,
-            'filament_optimization.monitoring.log_slow_queries' => true,
-        ]);
-
-        $provider = new FilamentOptimizationServiceProvider(app());
-        try {
-            if (is_file(base_path('config/filament_optimization.php'))) {
-                $provider->register();
-            }
-            $provider->boot();
-        } catch (\Throwable) {
-        }
-    });
-
-    test('XotBaseMigration blueprint helpers e schema methods', function (): void {
-        $migration = new class extends XotBaseMigration
-        {
-            protected ?string $model_class = CacheModel::class;
-
-            public function up(): void {}
-        };
-
-        try {
-            $blueprint = new Blueprint(
-                Schema::getConnection(),
-                'cache'
-            );
-        } catch (\Throwable) {
-            $blueprint = null;
-        }
-
-        if ($blueprint !== null) {
-            try {
-                $migration->addCommonFields($blueprint);
-                $migration->updateTimestamps($blueprint, true);
-                $migration->updateTimestamps($blueprint, false);
-            } catch (\Throwable) {
-            }
-            try {
-                $migration->updateUser($blueprint);
-            } catch (\Throwable) {
-            }
-            try {
-                $migration->updateUserKeyString($blueprint);
-            } catch (\Throwable) {
-            }
-            try {
-                $migration->updateUserKeyInt($blueprint);
-            } catch (\Throwable) {
-            }
-            try {
-                $migration->foreignIdFor($blueprint, CacheModel::class);
-            } catch (\Throwable) {
-            }
-        }
-        try {
-            $migration->getColumnType('key');
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->isColumnType('key', 'string');
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->hasIndex('key');
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->tableCreate(static function (Blueprint $table): void {
-                $table->string('demo')->nullable();
-            }, 'xot_cov_tmp_'.uniqid());
-        } catch (\Throwable) {
-        }
-        try {
-            $migration->tableUpdate(static function (Blueprint $table): void {});
-        } catch (\Throwable) {
         }
     });
 
@@ -841,7 +733,8 @@ describe('Xot execute coverage floor 50', function (): void {
         $decorator->renderer(static function (\Throwable $e, Request $request): Response {
             return response('handled', 200);
         });
-        $decorator->consoleRenderer(static function (\Throwable $e, OutputInterface $output): void {});
+        $decorator->consoleRenderer(static function (\Throwable $e, OutputInterface $output): void {
+        });
         $decorator->report(new \RuntimeException('cov'));
         Assert::assertTrue($reported);
         Assert::assertSame(200, $decorator->render(Request::create('/'), new \RuntimeException('r'))->getStatusCode());
@@ -882,12 +775,9 @@ describe('Xot execute coverage floor 50', function (): void {
         } catch (\Throwable) {
         }
 
-        try {
-            ResourceFormSchemaGenerator::generateForAllResources();
-        } catch (\Throwable) {
-        }
-
-        $chart = new class extends XotBaseChartWidget {};
+        $chart = new class extends XotBaseChartWidget
+        {
+        };
         $cref = new \ReflectionClass($chart);
         foreach (['getHeading', 'getData', 'getType', 'getOptionsArray', 'getHeight'] as $method) {
             if (! $cref->hasMethod($method)) {

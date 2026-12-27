@@ -48,12 +48,19 @@ describe('XotBaseTransition', function (): void {
         {
             public static string $name = 'test_transition';
 
+            /** @var list<RecordNotificationData> */
+            public array $sent = [];
+
             public function sendRecipientNotification(RecordNotificationData $recipient, array $data): void
             {
+                $this->sent[] = $recipient;
             }
         };
 
         $transition->sendNotifications();
+
+        // Ogni destinatario dichiarato riceve una notifica, nessuno in piu'
+        Assert::assertCount(count($transition->getNotificationRecipients()), $transition->sent);
     });
 
     it('has getNotificationRecipients method', function (): void {
@@ -99,11 +106,18 @@ describe('XotBaseTransition', function (): void {
                 ];
             }
 
+            /** @var list<RecordNotificationData> */
+            public array $sent = [];
+
             public function sendRecipientNotification(RecordNotificationData $recipient, array $data): void
             {
+                $this->sent[] = $recipient;
             }
         };
 
         $transition->sendNotifications();
+
+        Assert::assertCount(1, $transition->sent);
+        Assert::assertSame('mail', $transition->sent[0]->channel);
     });
 });

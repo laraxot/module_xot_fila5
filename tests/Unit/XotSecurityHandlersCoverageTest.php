@@ -49,13 +49,14 @@ describe('Xot security handlers deep', function (): void {
         Cache::store('array')->flush();
         Log::shouldReceive('warning')->once();
 
+        // Il middleware conta con RateLimiter per gruppo di indirizzi (ADR security-middleware-rate-limit): una GET
+        // cade nel gruppo `default` (300 al minuto). Prima il test riempiva la vecchia chiave `rate_limit:ip:*`,
+        // che il middleware non legge piu', e la richiesta passava.
         $ip = '203.0.113.99';
         // Contatore attuale del middleware: RateLimiter, gruppo "default" per le pagine aperte in GET
         $limit = (new \ReflectionClassConstant(SecurityMiddleware::class, 'DEFAULT_LIMIT'))->getValue();
         Assert::assertIsInt($limit);
-        for ($i = 0; $i < $limit; $i++) {
-            RateLimiter::increment("security:rate_limit:default:{$ip}", 60);
-        }
+        RateLimiter::increment("security:rate_limit:default:{$ip}", 60, $limit);
         $request = Request::create('/api/flood', 'GET', [], [], [], ['REMOTE_ADDR' => $ip]);
 
         try {
@@ -74,13 +75,17 @@ describe('Xot security handlers deep', function (): void {
         Process::fake();
 
         $repo = new HandlersRepository;
-        $repo->addReporter(static function (\InvalidArgumentException $e): void {});
-        $repo->addReporter(static function (\Throwable $e): void {});
-        $repo->addReporter(static function (): void {}); // no params → false
+        $repo->addReporter(static function (\InvalidArgumentException $e): void {
+        });
+        $repo->addReporter(static function (\Throwable $e): void {
+        });
+        $repo->addReporter(static function (): void {
+        }); // no params → false
         $repo->addRenderer(static function (\RuntimeException $e): string {
             return 'r';
         });
-        $repo->addConsoleRenderer(static function (string $e): void {}); // builtin type → true
+        $repo->addConsoleRenderer(static function (string $e): void {
+        }); // builtin type → true
 
         $a = new \InvalidArgumentException('a');
         $b = new \RuntimeException('b');
