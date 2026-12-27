@@ -2073,7 +2073,10 @@ ordinati per `navigation_sort`) con un pannello `<modulo>::admin` registrato, pe
 `Datas/ModulePanelData`. La usano l'hub, il redirect di `mount()` e `Widgets/ModulesOverviewWidget` (che prima aveva descrizioni
 scritte nel codice e moduli finti di ripiego).
 
-Il super-admin senza ruoli `<modulo>::admin` resta com'era: nessuna scheda, redirect alla home pubblica.
+Il super-admin vede ogni pannello di modulo anche senza ruoli `<modulo>::admin` (dal 2026-12-27, regola unica
+`GetModulesNavigationItems::canOpenModulePanel()` per menu e hub): prima finiva sulla home pubblica senza un punto
+d'ingresso. I pannelli disattivati con `xra.disabled_panels` non sono registrati e non compaiono. Dettagli:
+[pannelli per tenant](../panels-per-tenant.md).
 
 ## Convenzione delle traduzioni del modulo
 

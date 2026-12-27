@@ -3353,6 +3353,9 @@ Restituisce il percorso su disco di un asset: sotto la document root per gli URL
 
 Applica a un componente Filament la label letta dalle traduzioni del modulo. Marcata WIP.
 
+> Rimossa il 2026-12-27: copia morta della action di Lang, senza riferimenti (vedi [auto-label-write](../auto-label-write.md)).
+> La sola action attiva è `Modules\Lang\Actions\Filament\AutoLabelAction`.
+
 Codice: `app/Actions/Filament/AutoLabelAction.php:21-115`.
 
 ## Input

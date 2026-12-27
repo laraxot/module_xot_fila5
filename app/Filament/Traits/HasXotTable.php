@@ -344,7 +344,7 @@ trait HasXotTable
             ->toolbarActions([...$this->getTableToolbarActions(), ...$this->getTableBulkActions()])
             ->recordActionsPosition($this->getTableRecordActionsPosition())
             // Azioni allineate a sinistra (default): l'icona primaria resta nella stessa colonna anche nelle righe dove
-            // il menu «Azioni» non c'e' (nessuna azione secondaria permessa), invece di spostarsi a destra.
+            // il menu "⋮" non c'e' (nessuna azione secondaria permessa), invece di spostarsi a destra.
             ->recordActionsAlignment($this->getTableRecordActionsAlignment())
             ->emptyStateIcon($this->getTableEmptyStateIcon())
             ->emptyStateHeading(fn (): string => $this->isTableNarrowed($table)
@@ -494,6 +494,58 @@ trait HasXotTable
     }
 
     /**
+     * Variante piu' stretta del vocabolario di riga, per le tabelle con molte azioni di dominio: restano in vista solo le
+     * azioni `$primary` (di norma `edit`, grigia) e tutte le altre, di dominio comprese, vanno nel menu "⋮". Le azioni
+     * raggruppate tornano alla vista di voce di menu (etichetta e icona) anche se erano `iconButton()`.
+     *
+     * Si compone con `normalizeTableRecordActions()`, che gira comunque su `getTableActions()`: l'azione primaria
+     * diventa l'icona con tooltip e il menu, gia' fatto, resta com'e'. Il menu e' lo stesso dei due percorsi
+     * (`recordActionsMenu()`).
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     * @param  list<string>  $primary  chiavi delle azioni che restano visibili sulla riga
+     * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    public static function groupSecondaryRecordActions(array $actions, array $primary = ['edit']): array
+    {
+        $visible = array_map(
+            // Matita grigia: sulla riga il colore primario segnala solo cio' che va fatto, non ogni comando.
+            static fn (Action|ActionGroup $action): Action|ActionGroup => $action instanceof Action ? $action->color('gray') : $action,
+            array_intersect_key($actions, array_flip($primary)),
+        );
+        $grouped = [];
+        foreach (array_diff_key($actions, $visible) as $action) {
+            $grouped[] = $action instanceof Action ? $action->grouped() : $action;
+        }
+
+        if ($grouped === []) {
+            return $visible;
+        }
+
+        return [...$visible, 'more' => self::recordActionsMenu($grouped)];
+    }
+
+    /**
+     * Il menu "⋮" delle azioni di riga, uguale per `normalizeTableRecordActions()` e `groupSecondaryRecordActions()`:
+     * icona grigia con etichetta e tooltip tradotti (`xot::actions.more`).
+     *
+     * @param  array<int|string, Action|ActionGroup>  $grouped
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    private static function recordActionsMenu(array $grouped): ActionGroup
+    {
+        return ActionGroup::make($grouped)
+            ->icon('heroicon-m-ellipsis-vertical')
+            ->label((string) __('xot::actions.more'))
+            ->tooltip((string) __('xot::actions.more'))
+            ->color('gray')
+            ->iconButton();
+    }
+
+    /**
      * Azione di riga con `return_to`: dalla pagina view/edit si torna all'elenco sulla stessa riga
      * (`#record-N`, vedi IDColumn). L'URL di destinazione e' quello che Filament assegnerebbe
      * comunque; dove non ce n'e' uno (modale, widget) resta `null`.
@@ -530,7 +582,7 @@ trait HasXotTable
     /**
      * Un solo vocabolario per le azioni di riga di tutte le tabelle XotBase (audit UI/UX Roosko, base_roosko_fila5#35):
      * - l'azione primaria (vedi, altrimenti modifica) e' un'icona con tooltip;
-     * - le altre azioni CRUD (modifica, elimina, ripristina, duplica, scollega) stanno in un menu «Azioni»: niente
+     * - le altre azioni CRUD (modifica, elimina, ripristina, duplica, scollega) stanno in un menu "⋮": niente
      *   cestino rosso ripetuto su ogni riga, e la conferma dell'eliminazione resta quella di Filament;
      * - le azioni di dominio scritte dalle singole tabelle restano come sono, tra l'icona e il menu.
      *
@@ -540,6 +592,8 @@ trait HasXotTable
      *
      * @param  array<int|string, Action|ActionGroup>  $actions
      * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
      */
     protected function normalizeTableRecordActions(array $actions): array
     {
@@ -569,9 +623,7 @@ trait HasXotTable
         }
 
         if ($grouped !== []) {
-            $result['xot_record_actions'] = ActionGroup::make($grouped)
-                ->color('gray')
-                ->tooltip((string) __('filament-actions::group.trigger.label'));
+            $result['xot_record_actions'] = self::recordActionsMenu($grouped);
         }
 
         return $result;

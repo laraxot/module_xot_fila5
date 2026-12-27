@@ -3,7 +3,7 @@ title: "Tabelle XotBase: filtri, azioni di riga, barra e stato vuoto"
 type: reference
 module: Xot
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 qmd: "HasXotTable filtri dropdown reimposta grigio azioni di riga ActionGroup icona primaria tooltip selettore lista griglia toolbar stato vuoto empty state traduzioni"
 related:
   - ../../app/Filament/Traits/HasXotTable.php
@@ -47,13 +47,19 @@ una tabella lo ridefinisce con `EditAction::make()` / `DeleteAction::make()`:
 | Azione | Come appare |
 |---|---|
 | primaria: la prima `ViewAction`, altrimenti la prima `EditAction` | icona con tooltip (`iconButton()`) |
-| altre CRUD: modifica, elimina, elimina definitivamente, ripristina, duplica, scollega, dissocia | voci del menu «Azioni» (`ActionGroup` grigio, icona a tre punti) |
+| altre CRUD: modifica, elimina, elimina definitivamente, ripristina, duplica, scollega, dissocia | voci del menu "⋮" (`ActionGroup` grigio, icona a tre punti, etichetta e tooltip `xot::actions.more`) |
 | azioni di dominio (`Action::make()`, `*TableAction`) | come le scrive la tabella, tra l'icona e il menu |
 
 - L'eliminazione non e' mai un pulsante rosso pieno su ogni riga; la conferma resta quella di `DeleteAction`.
 - L'eliminazione di gruppo resta tra le azioni di massa (`getTableBulkActions()`).
 - Azioni allineate a sinistra (`getTableRecordActionsAlignment()`): l'icona primaria non si sposta nelle righe senza menu.
 - **Opt-out:** `shouldNormalizeTableRecordActions(): bool` → `false` per una tabella che disegna da se' le azioni.
+- **Tabelle con molte azioni di dominio:** `getTableActions()` restituisce
+  `static::groupSecondaryRecordActions([...], primary: ['edit'])`. Restano in vista solo le azioni `primary` (matita
+  grigia) e tutte le altre, di dominio comprese, vanno nello stesso menu "⋮" (`recordActionsMenu()`, unico per i due
+  percorsi). La normalizzazione gira dopo e non cambia il menu: rende la matita un'icona con tooltip. Esempi: tabella
+  utenti del modulo User (vedi, verifica email, password, disattiva nel menu), lista eventi del modulo Meetup. Prima
+  la tabella utenti aveva cinque icone per riga.
 
 ## Barra della tabella
 

@@ -17,11 +17,12 @@ use function Pest\Laravel\actingAs;
 
 uses(TestCase::class);
 
-// Chi non ha ruoli riceve 403 dal pannello: senza moduli ci arriva il super-admin.
+// Chi non ha ruoli riceve 403 dal pannello: senza moduli ci arriva il ruolo `admin` (il super-admin vede invece ogni
+// pannello di modulo, Modules/Xot/docs/panels-per-tenant.md).
 beforeEach(function (): void {
     $user = UserFactory::new()->createOne();
     // Il ruolo non c'e' su un database di test appena migrato: lo si crea, come fa il seeder dei ruoli.
-    $user->assignRole(Role::query()->firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']));
+    $user->assignRole(Role::query()->firstOrCreate(['name' => 'admin', 'guard_name' => 'web']));
     actingAs($user);
 });
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Providers\Filament;
 
 use Filament\Auth\Pages\Login;
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -29,12 +30,18 @@ use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Datas\FilamentFeaturesData;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Webmozart\Assert\Assert;
 
+/**
+ * Provider di base dei pannelli dei moduli (`{modulo}::admin` e pannelli trasversali).
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
+ */
 abstract class XotBasePanelProvider extends PanelProvider
 {
     protected string $module;
@@ -84,6 +91,34 @@ abstract class XotBasePanelProvider extends PanelProvider
      */
     protected bool $hasTenancy = false;
 
+    /**
+     * Il pannello non si registra se il tenant lo elenca in `xra.disabled_panels`: il modulo resta installato, ma niente
+     * rotte, voce di menu, scheda nell'hub o link. L'id si calcola senza costruire il pannello (stessa regola di `panel()`).
+     * Il pannello e' un `XotPanel`, che sa togliere i componenti di `xra.hidden_panel_components`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    #[\Override]
+    public function register(): void
+    {
+        if (\in_array($this->getPanelId(), XotData::make()->disabled_panels, true)) {
+            return;
+        }
+
+        Filament::registerPanel(fn (): Panel => $this->panel(XotPanel::make()));
+    }
+
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public function getPanelId(): string
+    {
+        return $this->panelId ?? Str::lower($this->module).'::admin';
+    }
+
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public function panel(Panel $panel): Panel
     {
         $moduleNamespace = $this->getModuleNamespace();
@@ -118,7 +153,7 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->globalSearch($this->globalSearch)
             ->readOnlyRelationManagersOnResourceViewPagesByDefault(false)
             ->navigation($this->navigation)
-            ->id($this->panelId ?? $moduleLow.'::admin')
+            ->id($this->getPanelId())
             ->path($this->panelPath ?? $moduleLow.'/admin')
             ->middleware([
                 EncryptCookies::class,
@@ -202,6 +237,12 @@ abstract class XotBasePanelProvider extends PanelProvider
                 ->discoverPages($path.'/Pages', $namespace.'\\Pages')
                 ->discoverWidgets($path.'/Widgets', $namespace.'\\Widgets')
                 ->discoverClusters($path.'/Clusters', $namespace.'\\Clusters');
+        }
+
+        // Pagine di prova e integrazioni di altri progetti tolte per questo tenant (xra.hidden_panel_components).
+        $hidden = $xot->hidden_panel_components[$this->getPanelId()] ?? [];
+        if ($hidden !== [] && $panel instanceof XotPanel) {
+            $panel->hiddenComponents($hidden);
         }
 
         return $panel;

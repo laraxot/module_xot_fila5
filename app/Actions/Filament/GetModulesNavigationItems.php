@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Filament;
 
+use Filament\Facades\Filament;
 use Filament\Navigation\NavigationItem;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
@@ -23,6 +24,8 @@ use function Safe\json_encode;
 /**
  * Classe per gestire gli elementi di navigazione per i moduli.
  * Ottimizzata per ridurre memory usage.
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 class GetModulesNavigationItems
 {
@@ -32,6 +35,8 @@ class GetModulesNavigationItems
      * Ottiene gli elementi di navigazione per i moduli.
      *
      * @return array<int, NavigationItem> Array di elementi di navigazione
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
      */
     public function execute(): array
     {
@@ -96,18 +101,29 @@ class GetModulesNavigationItems
                         return false;
                     }
 
-                    // Verifichiamo che il metodo hasRole esista
-                    if (! method_exists($user, 'hasRole')) {
-                        return false;
-                    }
-
-                    return (bool) $user->hasRole($role);
+                    // Un pannello disattivato per il tenant (`xra.disabled_panels`) non e' registrato: niente voce che porta a un 404.
+                    return isset(Filament::getPanels()[$role]) && self::canOpenModulePanel($user, $role);
                 });
 
             $navs[] = $nav;
         }
 
         return $navs;
+    }
+
+    /**
+     * Chi vede il pannello di un modulo nel menu e nell'hub di `/admin`: il ruolo `<modulo>::admin` oppure il
+     * super-admin, che entra in ogni pannello (`BaseUser::canAccessPanel()`) e prima restava senza voci ne' schede.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public static function canOpenModulePanel(Authenticatable $user, string $panelId): bool
+    {
+        if (! method_exists($user, 'hasRole')) {
+            return false;
+        }
+
+        return (bool) $user->hasRole($panelId) || (bool) $user->hasRole('super-admin');
     }
 
     /**

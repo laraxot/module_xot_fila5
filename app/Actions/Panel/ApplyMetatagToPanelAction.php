@@ -10,8 +10,10 @@ use Modules\Xot\Datas\MetatagData;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * Applica a un pannello Filament colori, logo, nome, favicon letti da `MetatagData`; in caso di errore logga e
- * restituisce il pannello.
+ * Applica a un pannello Filament colori, logo (chiaro e scuro, `panel_logo*` se impostati, altrimenti quelli del sito),
+ * nome e favicon (URL assoluto) letti da `MetatagData`; in caso di errore logga e restituisce il pannello.
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 class ApplyMetatagToPanelAction
 {
@@ -24,10 +26,10 @@ class ApplyMetatagToPanelAction
 
             return $panel
                 ->colors($metatag->getFilamentColors())
-                ->brandLogo($metatag->getBrandLogo())
+                ->brandLogo($metatag->getPanelBrandLogo())
                 ->brandName($metatag->getBrandName())
-                ->darkModeBrandLogo($metatag->getDarkModeBrandLogo())
-                ->brandLogoHeight($metatag->getBrandLogoHeight())
+                ->darkModeBrandLogo($metatag->getPanelDarkModeBrandLogo())
+                ->brandLogoHeight($metatag->getPanelBrandLogoHeight())
                 ->favicon($metatag->getFavicon());
         } catch (\Exception $e) {
             // Log l'errore ma non bloccare l'applicazione

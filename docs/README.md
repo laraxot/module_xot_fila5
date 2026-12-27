@@ -16,6 +16,8 @@ Regola: `docs/` ha al massimo 100 file `.md` ricorsivi e 10 sottocartelle ricors
 
 - [wiki/filament-table-vocabulary.md](wiki/filament-table-vocabulary.md): filtri, azioni di riga, barra della tabella, stato vuoto (HasXotTable)
 - [wiki/filament-panel-features.md](wiki/filament-panel-features.md): funzioni dei pannelli da `xra.filament`, marchio sul telefono
+- [panels-per-tenant.md](panels-per-tenant.md): hub `/admin` (super-admin compreso), pannelli disattivati e componenti nascosti per tenant, titolo della sidebar, logo dei pannelli, favicon assoluta, badge
+- [auto-label-write.md](auto-label-write.md): navigare i pannelli non scrive file di lingua, ordine del menu senza `rand`
 
 ## Wiki consolidata (lossless, con provenienza)
 

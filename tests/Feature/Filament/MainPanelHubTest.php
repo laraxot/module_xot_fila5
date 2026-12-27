@@ -125,3 +125,19 @@ it('goes straight to the only panel the user can open', function (): void {
     Livewire::test(MainDashboard::class)
         ->assertRedirect('/'.Filament::getPanels()[strtolower($modules[0]).'::admin']->getPath());
 });
+
+it('lists every module panel for the super-admin, who holds no module role', function (): void {
+    // Modules/Xot/docs/panels-per-tenant.md: senza schede il super-admin finiva sulla home pubblica, senza punto d'ingresso.
+    $modules = hubModulesWithPanel();
+    if (count($modules) < 2) {
+        $this->markTestSkipped('Servono due moduli con un pannello <modulo>::admin.');
+    }
+
+    $user = UserFactory::new()->createOne();
+    $user->assignRole(Role::query()->firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']));
+
+    $listed = array_map(static fn ($panel): string => $panel->module, app(GetAccessibleModulePanelsAction::class)->execute($user));
+
+    expect($listed)->toContain($modules[0])
+        ->and($listed)->toContain($modules[1]);
+});
