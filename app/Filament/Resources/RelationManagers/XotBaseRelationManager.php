@@ -57,8 +57,15 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
     }
 
     /**
-     * Da chiamare anche nei relation manager che ridefiniscono table() per intero.
-     *
+     * Le etichette valgono anche per i relation manager che ridefiniscono table() per intero: qui la tabella nasce,
+     * prima di table(), quindi chi vuole un'etichetta sua la puo' ancora impostare.
+     */
+    protected function makeTable(): Table
+    {
+        return $this->applyTranslatedModelLabels(parent::makeTable());
+    }
+
+    /**
      * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
      */
     protected function applyTranslatedModelLabels(Table $table): Table
@@ -361,7 +368,8 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
             ->icon('heroicon-o-plus')
             ->iconButton()
             ->tooltip(static::trans('actions.create.tooltip'))
-            ->visible(static fn (?Model $_record): bool => $me->canCreate());
+            // Senza campi si apriva una finestra vuota con il solo «Salva»: chi non ha un modulo non crea da qui.
+            ->visible(static fn (?Model $_record): bool => $me->canCreate() && $me->getFormSchema() !== []);
 
         return $actions;
     }

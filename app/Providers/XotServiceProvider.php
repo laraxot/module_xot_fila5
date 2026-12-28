@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Providers;
 
 use Composer\Autoload\ClassLoader;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\Exports\Jobs\CreateXlsxFile;
 use Filament\Actions\Imports\Importer;
@@ -79,6 +80,7 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerEvents();
         // $this->registerExceptionHandler(); // guardare come fa sentry
         $this->registerTimezone();
+        $this->registerCreateActionHeading();
         $this->registerFilamentMacros();
         $this->registerPaFilamentColors();
         $this->registerBulkDeleteAuthorization();
@@ -241,6 +243,19 @@ class XotServiceProvider extends XotBaseServiceProvider
         DB::prohibitDestructiveCommands($this->app->isProduction());
     }
 
+    /**
+     * «Aggiungi cambio di stato», non «Aggiungi Cambio Di Stato»: Filament mette le maiuscole a ogni parola anche in
+     * italiano. Stessa scelta di XotBaseResource::$hasTitleCaseModelLabel, per le finestre dei relation manager.
+     */
+    public function registerCreateActionHeading(): void
+    {
+        CreateAction::configureUsing(
+            fn (CreateAction $action): CreateAction => $action->modalHeading(
+                static fn (CreateAction $action): string => (string) __('filament-actions::create.single.modal.heading', ['label' => $action->getModelLabel()]),
+            ),
+        );
+    }
+
     public function registerTimezone(): void
     {
         Assert::string(
@@ -257,13 +272,16 @@ class XotServiceProvider extends XotBaseServiceProvider
         Carbon::setLocale($locale);
         date_default_timezone_set($timezone);
 
-        DateTimePicker::configureUsing(fn (DateTimePicker $component) => $component->timezone($timezone));
+        // native(false) come sotto: anche data e ora insieme si leggevano mm/dd/yyyy, AM/PM e con i secondi.
+        DateTimePicker::configureUsing(
+            fn (DateTimePicker $component) => $component->timezone($timezone)->displayFormat($date_format.' H:i')->seconds(false)->native(false),
+        );
         DatePicker::configureUsing(
             // native(false): il campo nativo del browser ignora displayFormat e mostra il formato della lingua del
             // browser (mm/dd/yyyy con un browser inglese), anche in una pagina italiana (#114).
             fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format)->native(false),
         );
-        TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
+        TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone)->displayFormat('H:i'));
         TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
         // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
         // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).

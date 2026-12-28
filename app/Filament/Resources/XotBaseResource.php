@@ -19,6 +19,7 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
@@ -389,7 +390,9 @@ abstract class XotBaseResource extends FilamentResource
             // Pannello con tenancy (es. ristoratore): si contano solo i record del tenant corrente,
             // con la query della risorsa. La stima di information_schema conta le righe di tutti i
             // tenant: numero sbagliato e dato di altri tenant esposto.
-            $count = Filament::getTenant() !== null
+            // Lo stesso quando il modello ha un filtro globale proprio (ditta dell'utente collegato):
+            // il menu mostrava quante righe hanno tutte le ditte insieme.
+            $count = Filament::getTenant() !== null || static::modelHasRowScope()
                 ? static::getEloquentQuery()->count()
                 : app(CountAction::class)->execute(static::getModel());
 
@@ -399,6 +402,14 @@ abstract class XotBaseResource extends FilamentResource
 
             return '--';
         }
+    }
+
+    /** Il modello ha un filtro globale diverso dal cestino (SoftDeletes). */
+    protected static function modelHasRowScope(): bool
+    {
+        $model = static::getModel();
+
+        return array_diff(array_keys((new $model)->getGlobalScopes()), [SoftDeletingScope::class]) !== [];
     }
 
     /**

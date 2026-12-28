@@ -133,6 +133,21 @@ trait ReadsGatewaySchema
     }
 
     /**
+     * Id utente del payload: testo, perche' gli utenti Laraxot hanno chiavi UUID; null se assente o non valido.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    protected function payloadUserId(array $payload): ?string
+    {
+        $value = $payload['user_id'] ?? null;
+        if (is_int($value) && $value > 0) {
+            return (string) $value;
+        }
+
+        return is_string($value) && preg_match('/^[A-Za-z0-9-]{1,36}$/', $value) === 1 && $value !== '0' ? $value : null;
+    }
+
+    /**
      * Testo non vuoto del payload, ripulito, al massimo `$max` caratteri; null altrimenti (mai troncato in silenzio).
      *
      * @param  array<string, mixed>  $payload
