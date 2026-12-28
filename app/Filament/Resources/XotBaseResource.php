@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
 use Modules\Xot\Actions\Filament\GetResourceClassNameByModelClassAction;
@@ -396,7 +397,7 @@ abstract class XotBaseResource extends FilamentResource
                 ? static::getEloquentQuery()->count()
                 : app(CountAction::class)->execute(static::getModel());
 
-            return $count > 0 ? number_format($count, 0) : null;
+            return $count > 0 ? Number::format($count, locale: app()->getLocale()) : null;
         } catch (\Throwable $e) {
             report($e);
 
