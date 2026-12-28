@@ -33,7 +33,9 @@ class XotBaseRouteServiceProvider extends RouteServiceProvider
      */
     public function boot(): void
     {
-        if (self::class === static::class) { return; }
+        if (static::class === self::class) {
+            return;
+        }
         Config::set('extra_conn', Request::segment(2)); // Se configurato va a prendere db diverso
         parent::boot();
     }
@@ -87,7 +89,7 @@ class XotBaseRouteServiceProvider extends RouteServiceProvider
     protected function mapApiRoutes(): void
     {
         if ($this->name === '') {
-            throw new \Exception('name is empty on ['.static::class.']');
+            return;
         }
         Route::prefix('api')
             ->middleware('api')

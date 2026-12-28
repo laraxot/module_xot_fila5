@@ -31,12 +31,12 @@ use Modules\Xot\Datas\FilamentFeaturesData;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\GlobalSearch\PanelsGlobalSearchProvider;
-use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
+use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
-use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
+use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Webmozart\Assert\Assert;
 
 /**
@@ -102,7 +102,10 @@ class XotBasePanelProvider extends PanelProvider
      */
     #[\Override]
     public function register(): void
-    { if (self::class===static::class) { return; }
+    {
+        if (static::class === self::class || ! isset($this->module)) {
+            return;
+        }
         if (\in_array($this->getPanelId(), XotData::make()->disabled_panels, true)) {
             return;
         }
@@ -122,7 +125,10 @@ class XotBasePanelProvider extends PanelProvider
      * @see Modules/Xot/docs/panels-per-tenant.md
      */
     public function panel(Panel $panel): Panel
-    { if (self::class===static::class) { return ; }
+    {
+        if (static::class === self::class) {
+            return $panel;
+        }
         $moduleNamespace = $this->getModuleNamespace();
         $moduleLow = Str::lower($this->module);
         $xot = XotData::make();

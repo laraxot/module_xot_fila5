@@ -31,15 +31,25 @@ use Modules\Xot\Filament\Pages\Auth\PanelLogin;
 use Modules\Xot\Filament\Pages\MainDashboard;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
-use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
+use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 
 class XotBaseMainPanelProvider extends PanelProvider
 {
     protected bool $topNavigation = false;
 
+    public function register(): void
+    {
+        if (static::class === self::class) {
+            return;
+        } parent::register();
+    }
+
     public function panel(Panel $panel): Panel
-    { if (self::class===static::class) { return ; }
+    {
+        if (static::class === self::class) {
+            return $panel;
+        }
         $panel->id('admin')
             ->path('admin')
             // Anche il panel root deve segnare la sessione dopo la challenge MFA.
