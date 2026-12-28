@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Gate;
 final class GlobalSearchProbe
 {
     /**
-     * @param  class-string<Resource>  $resource
+     * @param  class-string<resource>  $resource
      * @param  list<string>  $abilities
      * @return list<GlobalSearchResult>
      */
@@ -50,7 +50,7 @@ final class GlobalSearchProbe
      */
     public static function actingWith(array $abilities): void
     {
-        Auth::setUser(new GlobalSearchProbeUser(['id' => 1]));
+        Auth::setUser(new GlobalSearchProbeUser(['id' => 1, 'current_team_id' => 1]));
         Gate::before(static fn (mixed $_user, string $ability): bool => \in_array($ability, $abilities, true));
     }
 }

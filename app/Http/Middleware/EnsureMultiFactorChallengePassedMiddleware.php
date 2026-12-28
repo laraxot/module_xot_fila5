@@ -12,6 +12,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Modules\Xot\Actions\Auth\IsPrivilegedAccountAction;
 use Modules\Xot\Contracts\UserContract;
 use Symfony\Component\HttpFoundation\Response;
@@ -53,6 +54,9 @@ class EnsureMultiFactorChallengePassedMiddleware
 {
     public const string SESSION_KEY = 'xot.multi_factor_verified_user';
 
+    /** Pagina profilo del pannello principale: e' una pagina normale, non il profilo di Filament. */
+    private const string PROFILE_PAGE_ROUTE = 'pages.my-profile-page';
+
     /** @param  Closure(Request): Response  $next */
     public function handle(Request $request, Closure $next): Response
     {
@@ -74,7 +78,7 @@ class EnsureMultiFactorChallengePassedMiddleware
             if ($this->isEnrollmentRoute($request)) {
                 return $next($request);
             }
-            $profileUrl = $panel?->getProfileUrl();
+            $profileUrl = $this->enrollmentUrl($panel);
             if ($profileUrl !== null) {
                 return new RedirectResponse($profileUrl);
             }
@@ -164,6 +168,20 @@ class EnsureMultiFactorChallengePassedMiddleware
             && app(IsPrivilegedAccountAction::class)->execute($user);
     }
 
+    /**
+     * Dove attivare il secondo fattore. Il pannello principale usa `profile(null)`: senza questa pagina il
+     * privilegiato rimbalzava all'infinito tra il pannello e il login.
+     */
+    private function enrollmentUrl(?Panel $panel): ?string
+    {
+        if ($panel === null) {
+            return null;
+        }
+        $page = 'filament.'.$panel->getId().'.'.self::PROFILE_PAGE_ROUTE;
+
+        return $panel->getProfileUrl() ?? (Route::has($page) ? route($page) : null);
+    }
+
     /** Rotte che servono a completare l'enrollment o a uscire: profilo (sezione MFA), set-up, logout, Livewire. */
     private function isEnrollmentRoute(Request $request): bool
     {
@@ -171,6 +189,7 @@ class EnsureMultiFactorChallengePassedMiddleware
 
         return str_contains($name, 'livewire')
             || str_ends_with($name, 'auth.profile')
+            || str_ends_with($name, self::PROFILE_PAGE_ROUTE)
             || str_ends_with($name, 'auth.multi-factor-authentication.set-up-required')
             || str_ends_with($name, 'auth.logout');
     }

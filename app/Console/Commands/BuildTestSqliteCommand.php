@@ -116,6 +116,18 @@ class BuildTestSqliteCommand extends Command
         sort($paths);
         array_unshift($paths, database_path('migrations'));
 
+        // Prima come in produzione: tutte le cartelle insieme, in ordine di data. Con la cartella del progetto per prima, una
+        // migrazione di `database/migrations` che aggiunge una colonna alle tabelle dei moduli non le trovava ancora e
+        // restava segnata come eseguita. Se il passaggio unico inciampa si riparte modulo per modulo.
+        try {
+            $this->callSilent('migrate', ['--force' => true, '--path' => $paths, '--realpath' => true]);
+            $this->line('  tutte le migrazioni in ordine di data <fg=green>ok</>');
+
+            return [];
+        } catch (Throwable $e) {
+            $this->line(sprintf('  passaggio unico <fg=yellow>interrotto</> (%s): modulo per modulo', $this->firstLine($e->getMessage())));
+        }
+
         $failures = [];
 
         foreach ($paths as $path) {
