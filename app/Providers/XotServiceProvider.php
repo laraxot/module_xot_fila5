@@ -18,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Tables\Columns\Column;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Table;
@@ -282,7 +283,10 @@ class XotServiceProvider extends XotBaseServiceProvider
             fn (DatePicker $component) => $component->timezone($timezone)->displayFormat($date_format)->native(false),
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone)->displayFormat('H:i'));
-        TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        // Cella vuota: un trattino. Con la riga cliccabile ogni cella e' un link, e un link senza testo non ha nome per
+        // chi usa un lettore di schermo (WCAG 2.4.4 e 4.1.2). La singola colonna puo' dichiarare un altro placeholder().
+        TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone)->placeholder('—'));
+        IconColumn::configureUsing(fn (IconColumn $column) => $column->placeholder('—'));
         // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
         // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).
         Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
