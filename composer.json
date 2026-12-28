@@ -22,7 +22,7 @@
         "php": "^8.3",
         "awobaz/compoships": "^3.0",
         "calebporzio/sushi": "^2.5",
-        "coolsam/panel-modules": "*",
+        "coolsam/modules": "^5.4",
         "doctrine/dbal": "*",
         "filament/filament": "^5.12.7",
         "filament/spatie-laravel-media-library-plugin": "*",
