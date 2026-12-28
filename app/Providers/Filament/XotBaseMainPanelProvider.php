@@ -34,12 +34,12 @@ use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 
-abstract class XotBaseMainPanelProvider extends PanelProvider
+class XotBaseMainPanelProvider extends PanelProvider
 {
     protected bool $topNavigation = false;
 
     public function panel(Panel $panel): Panel
-    {
+    { if (self::class===static::class) { return ; }
         $panel->id('admin')
             ->path('admin')
             // Anche il panel root deve segnare la sessione dopo la challenge MFA.

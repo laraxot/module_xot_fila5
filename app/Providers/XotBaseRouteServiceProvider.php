@@ -18,7 +18,7 @@ use Laravel\Mcp\Server;
  * `<?php` (e `declare(strict_types=1);`) quando il modulo non espone route. Niente `require` di un file vuoto di
  * un altro modulo.
  */
-abstract class XotBaseRouteServiceProvider extends RouteServiceProvider
+class XotBaseRouteServiceProvider extends RouteServiceProvider
 {
     public string $name = '';
 
@@ -33,6 +33,7 @@ abstract class XotBaseRouteServiceProvider extends RouteServiceProvider
      */
     public function boot(): void
     {
+        if (self::class === static::class) { return; }
         Config::set('extra_conn', Request::segment(2)); // Se configurato va a prendere db diverso
         parent::boot();
     }

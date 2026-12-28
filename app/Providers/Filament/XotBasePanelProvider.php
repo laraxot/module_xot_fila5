@@ -44,7 +44,7 @@ use Webmozart\Assert\Assert;
  *
  * @see Modules/Xot/docs/panels-per-tenant.md
  */
-abstract class XotBasePanelProvider extends PanelProvider
+class XotBasePanelProvider extends PanelProvider
 {
     protected string $module;
 
@@ -102,7 +102,7 @@ abstract class XotBasePanelProvider extends PanelProvider
      */
     #[\Override]
     public function register(): void
-    {
+    { if (self::class===static::class) { return; }
         if (\in_array($this->getPanelId(), XotData::make()->disabled_panels, true)) {
             return;
         }
@@ -122,7 +122,7 @@ abstract class XotBasePanelProvider extends PanelProvider
      * @see Modules/Xot/docs/panels-per-tenant.md
      */
     public function panel(Panel $panel): Panel
-    {
+    { if (self::class===static::class) { return ; }
         $moduleNamespace = $this->getModuleNamespace();
         $moduleLow = Str::lower($this->module);
         $xot = XotData::make();
