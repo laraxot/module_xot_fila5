@@ -9,6 +9,7 @@ use Filament\Auth\Pages\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
@@ -144,7 +145,12 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 PanelsRenderHook::HEAD_END,
                 fn (): string => app(GetSidebarStateScriptAction::class)->execute(),
             );
-        $navs = app(GetModulesNavigationItems::class)->execute();
+        // Hook, non chiamata diretta all'action: le basi figlie
+        // (es. Fabrino) filtrano i moduli tecnici sovrascrivendo
+        // getModulesNavigationItems(); chiamando l'action qui quel
+        // filtro era codice morto e i moduli tecnici restavano nel
+        // menu del titolare.
+        $navs = $this->getModulesNavigationItems();
         /*  4 debug
         $navs=[
             NavigationItem::make('Analytics')
@@ -177,5 +183,20 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
         ]);
 
         return $panel;
+    }
+
+    /**
+     * Voci di menu verso i pannelli dei moduli.
+     *
+     * Punto di estensione per le basi: sovrascrivere per filtrare
+     * o raggruppare (Fabrino nasconde i moduli tecnici e mette le
+     * voci nel gruppo «Moduli»). Default: tutte quelle accessibili
+     * all'utente secondo GetModulesNavigationItems.
+     *
+     * @return array<int, NavigationItem>
+     */
+    protected function getModulesNavigationItems(): array
+    {
+        return app(GetModulesNavigationItems::class)->execute();
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Pages;
 
 use Filament\Actions\Action;
+use Filament\Facades\Filament;
 use Filament\Panel;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -63,11 +64,7 @@ class MainDashboard extends XotBaseDashboard
             // moduli stanno nel menu di questo pannello e l'utente
             // ha un ruolo applicativo dichiarato dalla base: resta
             // qui, non viene buttato sulla home pubblica.
-            $user = auth()->user();
-            $panelRoles = config('permission.panel_admin_roles', []);
-            if ($user !== null && method_exists($user, 'hasAnyRole')
-                && is_array($panelRoles) && $panelRoles !== []
-                && $user->hasAnyRole($panelRoles)) {
+            if ($this->isAggregatedPanelUser()) {
                 return;
             }
 
@@ -86,9 +83,36 @@ class MainDashboard extends XotBaseDashboard
 
     public function getSubheading(): ?string
     {
-        return __($this->getModulePanels() === []
-            ? 'xot::main_dashboard.sections.no_modules.description'
-            : 'xot::main_dashboard.subheading');
+        if ($this->getModulePanels() !== []) {
+            return __('xot::main_dashboard.subheading');
+        }
+
+        // Pannello aggregato: dire «Nessun modulo da mostrare» al
+        // titolare che ha menu e widget pieni e' falso e spaventa
+        // (screenshot Fabrino 27/12/2026). Nessun sottotitolo: a
+        // parlare sono i widget della giornata, non un avviso.
+        if ($this->isAggregatedPanelUser()) {
+            return null;
+        }
+
+        return __('xot::main_dashboard.sections.no_modules.description');
+    }
+
+    /**
+     * Utente di un pannello aggregato: nessun pannello di modulo da
+     * aprire, ma un ruolo applicativo dichiarato dalla base in
+     * config('permission.panel_admin_roles'). Le risorse stanno nel
+     * menu di questo stesso pannello, quindi dashboard e widget
+     * sono la sua home vera, non una pagina vuota.
+     */
+    private function isAggregatedPanelUser(): bool
+    {
+        $user = auth()->user();
+        $panelRoles = config('permission.panel_admin_roles', []);
+
+        return $user !== null && method_exists($user, 'hasAnyRole')
+            && is_array($panelRoles) && $panelRoles !== []
+            && $user->hasAnyRole($panelRoles);
     }
 
     public function content(Schema $schema): Schema
@@ -151,13 +175,20 @@ class MainDashboard extends XotBaseDashboard
     }
 
     /**
-     * Ottiene i widget da visualizzare nella dashboard.
+     * Widget della dashboard: quelli registrati nel pannello.
      *
-     * @return array<string, mixed>
+     * Prima restituiva sempre []: content() includeva il componente
+     * widget ma la lista era vuota per costruzione, quindi i widget
+     * scoperti dalla base (es. Fabrino «Oggi» e sezioni) non
+     * comparivano mai e il titolare vedeva una pagina bianca con
+     * «Nessun modulo da mostrare». Comportamento Filament standard:
+     * i widget del pannello corrente, ognuno gated dal suo canView.
+     *
+     * @return array<int, class-string>
      */
     public function getWidgets(): array
     {
-        return [];
+        return Filament::getWidgets();
     }
 
     /**
