@@ -12,6 +12,8 @@ use Modules\Xot\Tests\Fixtures\Models\TestConcreteXotBaseModel;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
+use function Safe\md5_file;
+
 uses(TestCase::class);
 
 /*
