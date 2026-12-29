@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
 use Modules\Xot\Actions\Security\GetCspNonceAction;
@@ -12,6 +13,7 @@ use Modules\Xot\Tests\TestCase;
 use Symfony\Component\HttpFoundation\Response;
 
 use function Safe\preg_match;
+use function Safe\tempnam;
 
 /*
  * Header di sicurezza su pannelli e API (REQ-33 della gara Viveracqua, module_quaeris_fila5#76).
@@ -222,6 +224,56 @@ test('la CSP strict col nonce e applicata e connect-src e stessa origine piu hos
     expect($reportOnly)->toBe('')
         ->and($csp)->toContain("script-src-attr 'none'");
 });
+
+/**
+ * CSP di una pagina con il file `hot` di Vite indicato, nell'ambiente indicato.
+ */
+function cspWithViteHotFile(string $environment, string $hot): string
+{
+    $hotFile = tempnam(sys_get_temp_dir(), 'vite-hot-');
+    File::put($hotFile, $hot);
+    $previousEnvironment = app()->environment();
+    $previousHotFile = Vite::hotFile();
+
+    try {
+        app()->detectEnvironment(static fn (): string => $environment);
+        Vite::useHotFile($hotFile);
+        $response = new Response('ok');
+        SecurityHeadersMiddleware::apply($response, Request::create('/it'));
+
+        return (string) $response->headers->get('Content-Security-Policy');
+    } finally {
+        app()->detectEnvironment(static fn (): string => $previousEnvironment);
+        Vite::useHotFile($previousHotFile);
+        File::delete($hotFile);
+    }
+}
+
+test('con `php artisan dev` in locale la CSP ammette il server di Vite, che serve gli stili da un\'altra porta', function (): void {
+    $csp = cspWithViteHotFile('local', "http://127.0.0.1:5173\n");
+
+    foreach (['script-src', 'style-src', 'font-src', 'img-src', 'connect-src'] as $directive) {
+        expect(preg_match('#(?:^|; )'.$directive.' [^;]* http://127\.0\.0\.1:5173(?: |;)#', $csp))->toBe(1, $directive);
+    }
+    // Ricarica a caldo: Vite usa un WebSocket sulla stessa porta.
+    expect($csp)->toContain(' ws://127.0.0.1:5173;')
+        ->and(explode(';', $csp)[1])->not->toContain("'unsafe-inline'");
+});
+
+test('un file hot non apre la CSP fuori dal locale, ne\' verso un altro host', function (string $environment, string $hot): void {
+    expect(cspWithViteHotFile($environment, $hot))
+        ->not->toContain('5173')
+        ->not->toContain('ws:')
+        ->toContain("connect-src 'self' https://stats.quaerisofficina.it;");
+})->with([
+    'produzione' => ['production', 'http://127.0.0.1:5173'],
+    'staging' => ['staging', 'http://localhost:5173'],
+    'altro host' => ['local', 'http://vite.example.test:5173'],
+    'host che inizia come il locale' => ['local', 'http://localhost.example.test:5173'],
+    'direttiva iniettata' => ['local', 'http://127.0.0.1:5173; script-src *'],
+    'seconda riga' => ['local', "http://127.0.0.1:5173\nhttps://example.test"],
+    'vuoto' => ['local', ''],
+]);
 
 test('endpoint report CSP solo da config https valida, mai direttive iniettate', function (): void {
     config(['xra.csp_report_uri' => 'https://report.example.test/csp']);

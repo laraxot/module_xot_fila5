@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace Modules\Xot\Http\Middleware;
 
 use Illuminate\Http\Request;
-use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Vite;
+use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Symfony\Component\HttpFoundation\Response;
 
 use function Safe\preg_match;
+use function Safe\preg_replace;
 
 /**
  * Header di sicurezza (CSP, HSTS, X-Frame-Options, ...) su ogni risposta, e nient'altro.
@@ -170,24 +173,26 @@ class SecurityHeadersMiddleware
             // unsafe-eval resta anche in strict: Alpine compila x-* con Function (fase 3 ADR).
             ? "script-src 'self' 'nonce-".$nonce."' 'unsafe-eval' ".self::SCRIPT_HOSTS
             : "script-src 'self' 'unsafe-inline' 'unsafe-eval' ".self::SCRIPT_HOSTS;
+        $viteOrigin = self::viteDevOrigin();
+        $vite = $viteOrigin === null ? '' : ' '.$viteOrigin;
         $csp = [
             "default-src 'self'",
             // CDN ammesse solo per percorso di pacchetto pinnato con SRI (SCRIPT_HOSTS,
             // guard CdnPinningGuardTest senza eccezioni dal 2026-12-27).
-            $scriptSrc,
+            $scriptSrc.$vite,
             // Leaflet CSS della mappa UI da unpkg, solo quel pacchetto e quella versione.
             // Font da Bunny (UE, nessun IP a Google): le viste lo usano gia', ma la CSP non lo
             // ammetteva e bloccava i layout che lo caricano (audit sicurezza 2026-12-26).
             // jsdelivr esce da style/font: nessuna vista web lo carica, solo un layout mail.
-            "style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://unpkg.com/leaflet@1.9.4/",
-            "font-src 'self' https://fonts.bunny.net",
-            "img-src 'self' data: https: blob:",
+            "style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://unpkg.com/leaflet@1.9.4/".$vite,
+            "font-src 'self' https://fonts.bunny.net".$vite,
+            "img-src 'self' data: https: blob:".$vite,
             "media-src 'self' blob:",
             // Solo stessa origine: tile e geocoding OSM passano dal proxy Geo (ADR Geo 0003),
             // Livewire/Reverb sono same-origin. https:/wss: nudi lasciavano esfiltrare a
             // qualunque host uno script iniettato (audit sicurezza/FO 2026-12-26 corsia B).
             // Matomo del gestore: tracker POST verso il suo host esatto, nient'altro.
-            "connect-src 'self' https://stats.quaerisofficina.it",
+            "connect-src 'self' https://stats.quaerisofficina.it".$vite.preg_replace('#^ http#', ' ws', $vite),
             "frame-src 'none'",
             "object-src 'none'",
             "base-uri 'self'",
@@ -214,6 +219,22 @@ class SecurityHeadersMiddleware
         }
 
         return implode('; ', $csp);
+    }
+
+    /**
+     * Origine del server di sviluppo di Vite (`php artisan dev`), che serve stili e moduli da un'altra porta: senza, la
+     * CSP li blocca e le pagine escono senza stili. Solo in locale, solo a Vite acceso e solo da questa macchina: un
+     * file `hot` rimasto su un server non apre nulla.
+     */
+    private static function viteDevOrigin(): ?string
+    {
+        if (! app()->isLocal() || ! Vite::isRunningHot()) {
+            return null;
+        }
+
+        $origin = trim(File::get(Vite::hotFile()));
+
+        return preg_match('#^https?://(?:127\.0\.0\.1|localhost):\d+$#D', $origin) === 1 ? $origin : null;
     }
 
     /** Endpoint report CSP del gestore: solo https senza caratteri che aprirebbero direttive. */
