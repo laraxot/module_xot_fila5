@@ -11,7 +11,7 @@ namespace Modules\Xot\Contracts;
  * In 4.x `Excel::download(Export $export)` vuole l'interfaccia, e `WithMultipleSheets` non la estende;
  * in 3.x `download(object $export)` accetta qualsiasi oggetto. L'alias rende `SheetsExport` valido in entrambe.
  *
- * @see Modules/Xot/docs/digests/stories-log.md
+ * @see Modules/Xot/docs/wiki/digests/stories-log.md
  */
 interface ExcelExportPolyfillContract
 {

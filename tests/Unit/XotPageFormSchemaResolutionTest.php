@@ -25,7 +25,6 @@ test('senza override getFormSchema restituisce schema vuoto', function (): void 
     $fixture = new class extends XotBasePage
     {
         protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document';
-
     };
 
     $method = new ReflectionMethod($fixture, 'resolveFormSchemaForXotPage');

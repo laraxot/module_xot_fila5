@@ -29,13 +29,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -43,13 +43,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Xls Import Action',
+            'label' => 'Crea XLS import action',
         ],
         'edit' => [
-            'label' => 'Modifica Xls Import Action',
+            'label' => 'Modifica XLS import action',
         ],
         'delete' => [
-            'label' => 'Elimina Xls Import Action',
+            'label' => 'Elimina XLS import action',
         ],
     ],
 ];

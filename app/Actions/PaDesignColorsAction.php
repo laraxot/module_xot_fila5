@@ -43,6 +43,10 @@ final class PaDesignColorsAction
     /**
      * Colori Filament per il panel UI.
      *
+     * `Color::hex()` tiene solo la tinta e ricalcola luminosita' e saturazione: #007A52 diventava rgb(0,157,95),
+     * sotto 4,5:1 col testo bianco, e Filament ripiegava su un verde menta con testo scuro. `generateV3Palette()`
+     * tiene l'hex del marchio alla tonalita' 500 e i pulsanti primari lo usano davvero.
+     *
      * @return array<string, array<int, string>>
      */
     public function filamentPalette(): array
@@ -50,8 +54,8 @@ final class PaDesignColorsAction
         return [
             'danger' => Color::Red,
             'gray' => Color::Zinc,
-            'info' => Color::hex(self::INSTITUTIONAL_BLUE_HEX),
-            'primary' => Color::hex(self::PRIMARY_HEX),
+            'info' => Color::generateV3Palette(self::INSTITUTIONAL_BLUE_HEX),
+            'primary' => Color::generateV3Palette(self::PRIMARY_HEX),
             'success' => Color::Green,
             'warning' => Color::Orange,
         ];

@@ -12,6 +12,7 @@ namespace Modules\Xot\Filament\Actions\Header;
 use Filament\Resources\Pages\Page;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Export\ExportXlsByCollection;
 use Modules\Xot\Actions\GetTransKeyAction;
@@ -35,6 +36,7 @@ class ExportTreeXlsAction extends XotBaseAction
             // ->icon('fas-file-excel')
             ->icon('xot-files.xls')
             ->action(static function (Page $livewire, Model $record, array $_data) {
+                app(EnsureRecentIdentityConfirmationAction::class)->execute();
                 $tableFilters = [
                     'id' => $record->getKey(),
                 ];

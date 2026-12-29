@@ -1,4 +1,5 @@
 ---
+created: 2026-12-15
 title: "Una pagina canonica per i log: la risorsa Xot resta, in sola lettura"
 document_type: decision
 updated: 2026-12-16
@@ -116,7 +117,7 @@ Decisioni delegate da Marco, domande 4/6/7 della issue:
   perderebbe il layout proprio dove serve (senza SSH). Via d'uscita resta
   l'asset CSS Vite dichiarato nel commento della blade.
 - **Chiavi traduzione (domanda 7)**: superata. Le regole 003/008 non sono
-  piu' in `docs/rules/`; le chiavi `activity::log_viewer.*` esistenti sono
+  piu' in `docs/adr/rules/`; le chiavi `activity::log_viewer.*` esistenti sono
   presidiate da `LogViewerTranslationsGuardTest` e non si rinominano senza
   un motivo: rinominare chiavi tradotte rompe le altre lingue in silenzio.
 

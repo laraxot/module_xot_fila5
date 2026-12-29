@@ -7,11 +7,11 @@ return [
         'name' => 'Stato Sistema',
         'plural' => 'Stato Sistema',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Monitoraggio e diagnostica del sistema',
         ],
-        'label' => 'Zustand',
-        'sort' => '14',
+        'label' => 'Anwendungsstatus',
+        'sort' => 10,
         'icon' => 'xot-health',
     ],
     'fields' => [
@@ -106,6 +106,7 @@ return [
             'label' => 'Aggiorna',
             'success' => 'Stato aggiornato con successo',
             'error' => 'Errore durante l\'aggiornamento dello stato',
+            'tooltip' => 'Führt alle Prüfungen erneut aus',
         ],
         'export' => [
             'label' => 'Esporta Report',
@@ -177,12 +178,13 @@ return [
             'security_breach' => 'Rilevata potenziale violazione sicurezza',
         ],
     ],
-    'title' => 'Zustand',
+    'title' => 'Anwendungsstatus',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'page' => [
         'last_check' => [
             'label' => 'Letzte Prüfung',
-        ],
+        ], 'never_run' => ['heading' => 'Noch keine Prüfung ausgeführt', 'description' => 'Klicken Sie auf „Aktualisieren“, um die Prüfungen auszuführen und die Ergebnisse hier zu sehen.'],
     ],
+    'heading' => 'Anwendungsstatus',
 ];

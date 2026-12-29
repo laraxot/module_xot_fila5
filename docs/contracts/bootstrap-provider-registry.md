@@ -1,3 +1,10 @@
+---
+title: "Bootstrap provider registry contract"
+type: note
+created: 2026-11-23
+updated: 2026-12-28
+---
+
 # Bootstrap provider registry contract
 
 ```yaml

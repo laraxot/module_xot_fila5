@@ -18,7 +18,7 @@ class ExportButton
     public function execute(): Action
     {
         return Action::make('export')
-            ->tooltip('export XLS')
+            ->tooltip(__('xot::hardcoded_ui.export_xls'))
             ->icon('xot-files.xls')
             // ->visible(null != $year)
             ->action(static fn (): never => throw new \LogicException('ExportButton action not implemented'));

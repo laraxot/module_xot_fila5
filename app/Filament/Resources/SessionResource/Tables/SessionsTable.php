@@ -6,9 +6,11 @@ namespace Modules\Xot\Filament\Resources\SessionResource\Tables;
 
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Models\Session;
+use Override;
 
 class SessionsTable extends XotBaseResourceTable
 {
@@ -32,5 +34,14 @@ class SessionsTable extends XotBaseResourceTable
             'user_agent' => TextColumn::make('user_agent')->searchable()->limit(60)->wrap()->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->searchable()->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('xot::sessions.table.empty_heading'))
+            ->emptyStateDescription(__('xot::sessions.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

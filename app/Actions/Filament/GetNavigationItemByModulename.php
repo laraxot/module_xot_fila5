@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Modules\GetTenantModulesAction;
-use Modules\Xot\Actions\Cast\SafeIntCastAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Module\GetModulePathByGeneratorAction;
+use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
@@ -50,15 +50,12 @@ class GetNavigationItemByModulename
         Assert::isArray($config, 'Il file di configurazione deve restituire un array');
 
         // Estraiamo i valori di configurazione con valori predefiniti
-        $icon = $config['icon'] ?? 'heroicon-o-question-mark-circle';
-        Assert::string($icon, "L'icona deve essere una stringa");
+        $icon = PanelModuleAdapter::iconForModule($module);
 
         // $role è sempre stringa non vuota (concatenazione di stringhe non vuote), check ridondante rimosso
         $role = $module_low.'::admin';
 
-        $navigation_sort = $config['navigation_sort'] ?? 1;
-        Assert::integerish($navigation_sort, 'navigation_sort deve essere un intero');
-        $navigation_sort = (int) $navigation_sort;
+        $navigation_sort = PanelModuleAdapter::sortForModule($module);
 
         // Check role using pre-loaded roles instead of hasRole() method
         /*
@@ -69,7 +66,7 @@ class GetNavigationItemByModulename
              $nav = NavigationItem::make($module)
                  ->url('/'.$module_low.'/admin')
                  ->icon($icon)
-                 ->group('Modules')
+                 ->group(PanelModuleAdapter::groupForModule($module))
                  ->sort($navigation_sort)
                  ->visible(true); // Already checked above
 
@@ -81,7 +78,7 @@ class GetNavigationItemByModulename
         $nav = NavigationItem::make($module)
             ->url('/'.$module_low.'/admin')
             ->icon($icon)
-            ->group('Modules')
+            ->group(PanelModuleAdapter::groupForModule($module))
             ->sort($navigation_sort)
             ->visible(static function () use ($role): bool {
                 /**
@@ -143,8 +140,8 @@ class GetNavigationItemByModulename
                 } catch (\Exception $e) {
                     continue;
                 }
-                $icon = $config['icon'] ?? 'heroicon-o-cube';
-                $navigation_sort = SafeIntCastAction::cast($config['navigation_sort'] ?? 1);
+                $icon = PanelModuleAdapter::iconForModule($module);
+                $navigation_sort = PanelModuleAdapter::sortForModule($module);
                 $out[] = [
                     'module' => $module,
                     'module_low' => $module_low,

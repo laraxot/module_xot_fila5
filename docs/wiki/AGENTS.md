@@ -30,7 +30,7 @@ Fonte unica per `docs/wiki/` (e `docs/llm-wiki/`, dove esiste) di ogni modulo e 
   nella pagina (sezione «Contraddizioni») e chiedi.
 - Ogni pagina ha almeno un link uscente che apre un file esistente.
 - Nomi dei file e frontmatter:
-  [convenzione dei file markdown](../../../../../docs/rules/convenzione-file-md-rule.md)
+  [convenzione dei file markdown](../../../../../docs/agenti-e-operazioni/rules/convenzione-file-md-rule.md)
   (`title`, `created`, `updated` obbligatori, verificati in CI).
 - Un ingest, un commit: `docs: {azione} {descrizione}`, con la issue GitHub nell'oggetto.
 

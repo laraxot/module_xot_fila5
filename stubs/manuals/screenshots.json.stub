@@ -1,0 +1,15 @@
+{
+  "module": "{{Modulo}}",
+  "note": "Prototipo (story 6273). Ogni shot e' una schermata reale: 'captured' lo scrive lo strumento di cattura (node bin/capture-manuals.cjs {{Modulo}}), non si compila a mano. Finche' non c'e' la cattura: status 'da-catturare' e niente 'captured'.",
+  "shots": [
+    {
+      "name": "{{modulo}}-admin-login",
+      "path": "/{{modulo}}/admin/login",
+      "auth": false,
+      "viewport": "1440x900",
+      "fullPage": true,
+      "settleMs": 800,
+      "status": "da-catturare"
+    }
+  ]
+}

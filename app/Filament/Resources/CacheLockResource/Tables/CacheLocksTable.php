@@ -6,9 +6,11 @@ namespace Modules\Xot\Filament\Resources\CacheLockResource\Tables;
 
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Illuminate\Support\Carbon;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Models\CacheLock;
+use Override;
 
 class CacheLocksTable extends XotBaseResourceTable
 {
@@ -32,5 +34,14 @@ class CacheLocksTable extends XotBaseResourceTable
                 ->color(static fn (int $state): string => Carbon::createFromTimestamp($state)->isPast() ? 'danger' : 'success')
                 ->sortable(),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('xot::cache_locks.table.empty_heading'))
+            ->emptyStateDescription(__('xot::cache_locks.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

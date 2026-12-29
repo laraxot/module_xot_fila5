@@ -20,6 +20,7 @@ class ArtisanHeaderAction extends XotBaseAction
     {
         parent::setUp();
         $this->translateLabel()
+            ->color('gray')
 
             // ->tooltip(__('xot::actions.export_xls'))
 
@@ -31,10 +32,12 @@ class ArtisanHeaderAction extends XotBaseAction
                 Artisan::call($cmd);
                 $output = Artisan::output();
                 Notification::make()
-                    ->title('Executed successfully')
+                    ->title(__('xot::hardcoded_ui.executed_successfully'))
                     ->success()
                     ->body($output)
-                    ->persistent();
+                    ->persistent()
+                    // Senza send() l'esito del comando non compariva mai.
+                    ->send();
             });
     }
 

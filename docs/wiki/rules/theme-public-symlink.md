@@ -11,7 +11,7 @@ issues:
   - https://github.com/provtv/base_ptv_fila5/issues/264
 related:
   - ../../../../../../docs/wiki/concepts/public-path-public-html.md
-  - ../../stories/0243-release-readiness-asset-temi-document-root.story.md
+  - ../argomenti/storie-aperte-0042-0275.md
 ---
 # Asset di temi e moduli: symlink relativi, mai copie
 

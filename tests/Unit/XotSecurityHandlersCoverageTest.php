@@ -74,13 +74,17 @@ describe('Xot security handlers deep', function (): void {
         Process::fake();
 
         $repo = new HandlersRepository;
-        $repo->addReporter(static function (\InvalidArgumentException $e): void {});
-        $repo->addReporter(static function (\Throwable $e): void {});
-        $repo->addReporter(static function (): void {}); // no params → false
+        $repo->addReporter(static function (\InvalidArgumentException $e): void {
+        });
+        $repo->addReporter(static function (\Throwable $e): void {
+        });
+        $repo->addReporter(static function (): void {
+        }); // no params → false
         $repo->addRenderer(static function (\RuntimeException $e): string {
             return 'r';
         });
-        $repo->addConsoleRenderer(static function (string $e): void {}); // builtin type → true
+        $repo->addConsoleRenderer(static function (string $e): void {
+        }); // builtin type → true
 
         $a = new \InvalidArgumentException('a');
         $b = new \RuntimeException('b');

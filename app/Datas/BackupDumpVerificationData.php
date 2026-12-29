@@ -24,5 +24,6 @@ final class BackupDumpVerificationData extends Data
         public readonly bool $verified,
         public readonly int $decompressedBytes,
         public readonly string $note,
-    ) {}
+    ) {
+    }
 }

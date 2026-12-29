@@ -5,16 +5,16 @@ declare(strict_types=1);
 return [
     'fields' => [
         'email' => [
-            'label' => 'email',
+            'label' => 'Email',
         ],
         'password' => [
-            'label' => 'password',
+            'label' => 'Password',
         ],
         'remember' => [
-            'label' => 'remember',
+            'label' => 'Ricordami',
         ],
         'code' => [
-            'label' => 'code',
+            'label' => 'Codice',
         ],
         'recoveryCode' => [
             'label' => 'recoveryCode',
@@ -22,13 +22,13 @@ return [
     ],
     'actions' => [
         'showPassword' => [
-            'label' => 'showPassword',
+            'label' => 'Mostra password',
         ],
         'hidePassword' => [
-            'label' => 'hidePassword',
+            'label' => 'Nascondi password',
         ],
         'authenticate' => [
-            'label' => 'authenticate',
+            'label' => 'Accedi',
         ],
         'useRecoveryCode' => [
             'label' => 'useRecoveryCode',

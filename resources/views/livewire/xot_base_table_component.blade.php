@@ -38,7 +38,7 @@ declare(strict_types=1);
                                     <th
                                         class="align-middle text-nowrap border-top-0 {{ $this->thClass($column->attribute) }}">
                                         @if ($column->sortable)
-                                            <span style="cursor: pointer;"
+                                            <button type="button" style="cursor: pointer;"
                                                 wire:click="sort('{{ $column->attribute }}')">
                                                 {{ $column->heading }}
 
@@ -47,7 +47,7 @@ declare(strict_types=1);
                                                 @else
                                                     <i class="fa fa-sort-amount-up-alt" style="opacity: .35;"></i>
                                                 @endif
-                                            </span>
+                                            </button>
                                         @else
                                             {{ $column->heading }}
                                         @endif

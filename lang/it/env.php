@@ -7,11 +7,11 @@ return [
         'name' => 'Env',
         'plural' => 'Env',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Configurazione',
         ],
         'label' => 'Ambiente',
         'icon' => 'heroicon-o-home',
-        'sort' => 94,
+        'sort' => 10,
     ],
     'pages' => [
         'health_check_results' => [
@@ -38,13 +38,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -56,19 +56,19 @@ return [
             'description' => '',
         ],
         'debugbar_enabled' => [
-            'label' => 'Debugbar attiva',
+            'label' => 'Barra di debug attiva',
             'placeholder' => '',
             'helper_text' => 'Attiva/disattiva la modalità debug per aiutare a diagnosticare errori.',
             'description' => '',
         ],
         'google_maps_api_key' => [
-            'label' => 'Google Maps API key',
+            'label' => 'Chiave API di Google Maps',
             'placeholder' => 'AIzaSyAuB_...',
             'helper_text' => 'Chiave API di Google Maps (GOOGLE_MAPS_API_KEY).',
             'description' => '',
         ],
         'telegram_bot_token' => [
-            'label' => 'Telegram bot token',
+            'label' => 'Token del bot Telegram',
             'placeholder' => 'AIzaSyAuB_...',
             'helper_text' => 'Token del bot Telegram (TELEGRAM_BOT_TOKEN).',
             'description' => '',
@@ -80,7 +80,7 @@ return [
             'description' => '',
         ],
         'netfun_token' => [
-            'label' => 'Netfun token',
+            'label' => 'Token Netfun',
             'placeholder' => 'Token API Netfun (sms.drivers.netfun.token)',
             'helper_text' => 'Valore corrente di NETFUN_TOKEN nel .env — usato solo quando Driver SMS = Netfun.',
             'description' => '',
@@ -92,13 +92,13 @@ return [
             'description' => '',
         ],
         'mail_host' => [
-            'label' => 'Mail host',
+            'label' => 'Server di posta',
             'placeholder' => 'smtp.esempio.it',
             'helper_text' => 'Valore corrente di MAIL_HOST nel .env — usato solo quando Driver mail = SMTP.',
             'description' => '',
         ],
         'mail_port' => [
-            'label' => 'Mail port',
+            'label' => 'Porta del server di posta',
             'placeholder' => '587',
             'helper_text' => 'Valore corrente di MAIL_PORT nel .env — usato solo quando Driver mail = SMTP.',
             'description' => '',
@@ -110,15 +110,15 @@ return [
             'description' => '',
         ],
         'mail_username' => [
-            'label' => 'Mail username',
+            'label' => 'Utente di posta',
             'placeholder' => 'utente@esempio.it',
             'helper_text' => 'Valore corrente di MAIL_USERNAME nel .env — usato solo quando Driver mail = SMTP.',
             'description' => '',
         ],
         'mail_password' => [
-            'label' => 'Mail password',
+            'label' => 'Password di posta',
             'placeholder' => 'Password SMTP',
-            'helper_text' => 'Valore corrente di MAIL_PASSWORD nel .env — usato solo quando Driver mail = SMTP. Visibile in chiaro, come gli altri campi-segreto di questa pagina.',
+            'helper_text' => 'Valore corrente di MAIL_PASSWORD nel .env — usato solo quando Driver mail = SMTP. Coperta finché non premi l\'icona per mostrarla.',
             'description' => '',
         ],
         'mail_from_address' => [
@@ -136,13 +136,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Env',
+            'label' => 'Crea ENV',
         ],
         'edit' => [
-            'label' => 'Modifica Env',
+            'label' => 'Modifica ENV',
         ],
         'delete' => [
-            'label' => 'Elimina Env',
+            'label' => 'Elimina ENV',
         ],
         'save' => [
             'icon' => 'save',

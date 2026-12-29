@@ -33,7 +33,7 @@ trait CreatesApplication
 
         $appEnv = $_ENV['APP_ENV'] ?? getenv('APP_ENV') ?: 'local';
         if ($appEnv === 'testing' && ! is_readable($testingEnvPath)) {
-            throw new \RuntimeException('laravel/.env.testing mancante: si scrive come nel passo «File di ambiente per i test» di .github/workflows/test.yml (docs/rules/eseguire-i-test-rule.md, punto 4).');
+            throw new \RuntimeException('laravel/.env.testing mancante: si scrive come nel passo «File di ambiente per i test» di .github/workflows/test.yml (docs/agenti-e-operazioni/rules/eseguire-i-test-rule.md, punto 4).');
         }
 
         $app = $this->loadLaravelApplication($basePath.'/bootstrap/app.php');

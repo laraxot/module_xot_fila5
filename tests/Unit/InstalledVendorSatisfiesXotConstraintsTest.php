@@ -88,7 +88,7 @@ it('il vincolo su filament/filament esclude le versioni con form() deprecato sui
  * di RouteCacheCommand::buildRouteCacheFile() e mcamara/laravel-localization 2.4.2 (modulo Lang), che lo ridefinisce
  * col tipo vecchio, manda in errore fatale ogni `php artisan`.
  *
- * Story: Modules/Xot/docs/digests/stories-aperte.md
+ * Story: Modules/Xot/docs/wiki/digests/stories-aperte.md
  *
  * @return array<string, string>
  */

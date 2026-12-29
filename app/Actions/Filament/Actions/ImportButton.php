@@ -18,7 +18,7 @@ class ImportButton
     public function execute(): Action
     {
         return Action::make('import')
-            ->tooltip('import XLS')
+            ->tooltip(__('xot::hardcoded_ui.import_xls'))
             ->icon('heroicon-o-arrow-up-on-square')
             // ->visible(null != $year)
             ->action(static fn (): never => throw new \LogicException('ImportButton action not implemented'));

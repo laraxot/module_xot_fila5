@@ -77,13 +77,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -91,13 +91,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Day Of Week',
+            'label' => 'Crea day of week',
         ],
         'edit' => [
-            'label' => 'Modifica Day Of Week',
+            'label' => 'Modifica day of week',
         ],
         'delete' => [
-            'label' => 'Elimina Day Of Week',
+            'label' => 'Elimina day of week',
         ],
     ],
 ];

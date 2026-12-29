@@ -19,7 +19,7 @@ function numberedStoryDirectories(): array
     $laravel = dirname(__DIR__, 5);
     $repo = dirname($laravel);
     $patterns = [
-        $repo.'/docs/stories',
+        $repo.'/docs/progetto/stories',
         $repo.'/bashscripts/docs/stories',
         $laravel.'/Modules/*/docs/stories',
         $laravel.'/Themes/*/docs/stories',
@@ -53,7 +53,7 @@ it('finds the story folders', function (): void {
 it('keeps docs/bmad/stories empty', function (): void {
     $laravel = dirname(__DIR__, 5);
     $strays = [];
-    foreach ([dirname($laravel).'/docs', $laravel.'/Modules/*/docs', $laravel.'/Themes/*/docs'] as $docs) {
+    foreach ([dirname($laravel).'/docs', dirname($laravel).'/docs/progetto', $laravel.'/Modules/*/docs', $laravel.'/Themes/*/docs'] as $docs) {
         $strays = [...$strays, ...array_filter(glob($docs.'/bmad/stories/*'), is_string(...))];
     }
 

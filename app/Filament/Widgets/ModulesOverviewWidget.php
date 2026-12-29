@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Widgets;
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Log;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 
@@ -20,7 +21,7 @@ class ModulesOverviewWidget extends XotBaseWidget
      * Ottiene i moduli disponibili per l'utente corrente.
      * Dati ricavati in modo dinamico e cached da GetModulesNavigationItems.
      *
-     * @return array<int, array<string, mixed>>
+     * @return list<array{name: string, name_lower: string, url: string, icon: string, description: string}>
      */
     public function getModules(): array
     {
@@ -34,26 +35,8 @@ class ModulesOverviewWidget extends XotBaseWidget
             usort($configs, static fn (array $a, array $b) => ($a['sort'] <=> $b['sort']));
 
             $user = Auth::user();
-            $hasRoleFn = static function (string $role) use ($user): bool {
-                if (! $user) {
-                    return false;
-                }
-                if (! method_exists($user, 'hasRole')) {
-                    return true; // fallback: mostra se non abbiamo sistema ruoli
-                }
-                try {
-                    // Usa reflection per evitare errori di linting
-                    $reflection = new \ReflectionMethod($user, 'hasRole');
-
-                    return (bool) $reflection->invoke($user, $role);
-                } catch (\Throwable $e) {
-                    return false;
-                }
-            };
-
             foreach ($configs as $cfg) {
-                $role = $cfg['module_low'].'::admin';
-                if (! $hasRoleFn($role)) {
+                if (! GetModulesNavigationItems::canViewModule($user, $cfg['module_low'])) {
                     continue;
                 }
 
@@ -70,7 +53,7 @@ class ModulesOverviewWidget extends XotBaseWidget
         } catch (\Throwable $e) {
             Log::error('Errore nel caricamento moduli per widget: '.$e->getMessage());
 
-            return $this->getDefaultModules();
+            return [];
         }
     }
 
@@ -79,32 +62,7 @@ class ModulesOverviewWidget extends XotBaseWidget
      */
     public static function canView(): bool
     {
-        return true;
-    }
-
-    /**
-     * Restituisce una lista di moduli di default in caso di errori.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function getDefaultModules(): array
-    {
-        return [
-            [
-                'name' => 'User',
-                'name_lower' => 'user',
-                'url' => '/user/admin',
-                'icon' => 'heroicon-o-users',
-                'description' => $this->getModuleDescription('User'),
-            ],
-            [
-                'name' => '<main module>',
-                'name_lower' => '<nome progetto>',
-                'url' => '/<nome progetto>/admin',
-                'icon' => 'heroicon-o-clipboard-document-list',
-                'description' => $this->getModuleDescription('<main module>'),
-            ],
-        ];
+        return Auth::check();
     }
 
     /**
@@ -115,19 +73,9 @@ class ModulesOverviewWidget extends XotBaseWidget
      */
     private function getModuleDescription(string $module): string
     {
-        $descriptions = [
-            'User' => 'Gestione utenti e autenticazione',
-            '<main module>' => 'Pianificazione tecnica e progetti',
-            'Geo' => 'Gestione dati geografici e mappe',
-            'Cms' => 'Sistema di gestione contenuti',
-            'Notify' => 'Sistema di notifiche',
-            'Lang' => 'Gestione lingue e traduzioni',
-            'Job' => 'Gestione lavori e processi',
-            'Activity' => 'Monitoraggio attività e log',
-            'Media' => 'Gestione file multimediali',
-            'UI' => 'Componenti interfaccia utente',
-        ];
+        $key = 'xot::widgets.modules_overview.module_descriptions.'.$module;
+        $description = Lang::get($key);
 
-        return $descriptions[$module] ?? 'Modulo '.$module;
+        return is_string($description) && $description !== $key ? $description : '';
     }
 }

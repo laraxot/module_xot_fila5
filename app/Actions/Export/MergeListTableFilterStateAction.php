@@ -25,7 +25,6 @@ use Spatie\QueueableAction\QueueableAction;
  *
  * @see Modules/Xot/docs/adr/0076-export-filter-state-merge-parity.md
  * @see Modules/Xot/docs/adr/0043-design-for-reuse-owner-actions.md
- * @see Modules/Rating/docs/adr/0003-rating-host-export-includes-everything-compila-shows.md
  */
 final class MergeListTableFilterStateAction
 {

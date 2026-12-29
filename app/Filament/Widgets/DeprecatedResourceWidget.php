@@ -14,7 +14,7 @@ use Livewire\Attributes\Locked;
  * Uso: `DeprecatedResourceWidget::make(['replacementResource' => RatingResource::class])` in `getHeaderWidgets()`.
  * La risorsa e' `#[Locked]`: il client non puo' cambiare la destinazione del pulsante.
  *
- * @see Modules/Xot/docs/widgets/deprecated-resource-widget.md
+ * @see Modules/Xot/docs/wiki/argomenti/altri-argomenti-1.md#deprecated-resource-widget-0f17a0eddf
  */
 class DeprecatedResourceWidget extends XotBaseWidget
 {

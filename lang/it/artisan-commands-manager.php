@@ -5,40 +5,40 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'icon' => 'heroicon-o-command-line',
-        'group' => 'Sistema',
+        'group' => ['name' => 'Sistema'],
         'label' => 'Comandi Artisan',
-        'sort' => 10,
+        'sort' => 80,
     ],
     'commands' => [
         'migrate' => [
-            'label' => 'Migrazione Database',
+            'label' => 'Esegui le migrazioni del database',
         ],
         'filament_upgrade' => [
-            'label' => 'Aggiorna Filament',
+            'label' => 'Aggiorna gli asset di Filament',
         ],
         'filament_optimize' => [
             'label' => 'Ottimizza Filament',
         ],
         'view_cache' => [
-            'label' => 'Cache delle View',
+            'label' => 'Metti in cache le viste',
         ],
         'config_cache' => [
-            'label' => 'Cache della Configurazione',
+            'label' => 'Metti in cache la configurazione',
         ],
         'route_cache' => [
-            'label' => 'Cache delle Route',
+            'label' => 'Metti in cache le rotte',
         ],
         'event_cache' => [
-            'label' => 'Cache degli Eventi',
+            'label' => 'Metti in cache gli eventi',
         ],
         'queue_restart' => [
-            'label' => 'Riavvia Code',
+            'label' => 'Riavvia i worker della coda',
         ],
         'composer_dump_autoload' => [
-            'label' => 'Composer Dump Autoload',
+            'label' => 'Rigenera l\'autoload di Composer',
         ],
         'notify_migrate_themes_to_mail_templates' => [
-            'label' => 'Importa Vecchi Template Email/SMS',
+            'label' => 'Importa i vecchi template di email e SMS',
             'modal_description' => 'Copia i contenuti email/SMS dalla vecchia tabella notify_themes verso mail_templates (il nuovo sistema di invio inviti). Operazione idempotente: rilanciarla aggiorna i template già migrati invece di duplicarli, sovrascrivendo eventuali modifiche fatte a mano dopo l\'ultima esecuzione.',
         ],
     ],
@@ -58,6 +58,7 @@ return [
         'running_command' => [
             'message' => 'Comando in esecuzione: :command',
         ],
+        'confirm' => 'Verrà eseguito sul server il comando «:command». Procedere?',
     ],
     'hints' => [
         'running' => 'Il comando è in esecuzione. L\'output apparirà in tempo reale.',
@@ -74,13 +75,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -88,14 +89,15 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Artisan Commands Manager',
+            'label' => 'Crea Artisan commands manager',
         ],
         'edit' => [
-            'label' => 'Modifica Artisan Commands Manager',
+            'label' => 'Modifica Artisan commands manager',
         ],
         'delete' => [
-            'label' => 'Elimina Artisan Commands Manager',
+            'label' => 'Elimina Artisan commands manager',
         ],
     ],
-    'select_command' => 'Seleziona un comando dall\'intestazione per iniziare.',
+    'select_command' => 'Scegli un comando dai menu in alto: il risultato comparirà qui.',
+    'groups' => ['cache' => 'Cache e ottimizzazione', 'maintenance' => 'Manutenzione'],
 ];

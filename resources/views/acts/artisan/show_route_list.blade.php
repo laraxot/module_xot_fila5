@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 ?>
-@extends('pub_theme::layouts.app')
+@extends('pub_theme::components.layouts.main')
 @section('title', __('xot::route_list.sections.title.title'))
 @section('content')
 <div class="text-center">
@@ -44,7 +44,7 @@ declare(strict_types=1);
 </table>
 @endsection
 @section('script-footer')
-<script>
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
     $(document).ready(function() {
         $('#routetable').DataTable({
             "order": [

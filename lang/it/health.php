@@ -7,8 +7,10 @@ return [
         'name' => 'Salute',
         'plural' => 'Salute',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
+        'label' => 'Stato dell\'applicazione',
+        'sort' => 10,
     ],
     'pages' => [
         'health_check_results' => [
@@ -25,14 +27,14 @@ return [
             ],
         ],
     ],
-    'title' => 'Salute applicazione',
-    'heading' => 'Salute applicazione',
+    'title' => 'Stato dell\'applicazione',
+    'heading' => 'Stato dell\'applicazione',
     'sub_heading' => 'Controlli di stato dell\'applicazione, dell\'ambiente e dei servizi.',
     'actions' => [
         'refresh' => [
             'label' => 'Aggiorna',
-            'tooltip' => '',
-            'icon' => 'refresh',
+            'tooltip' => 'Esegue di nuovo tutti i controlli',
+            'icon' => 'heroicon-o-arrow-path',
         ],
         'logout' => [
             'tooltip' => '',
@@ -55,13 +57,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -70,6 +72,6 @@ return [
     'page' => [
         'last_check' => [
             'label' => 'Ultimo controllo',
-        ],
+        ], 'never_run' => ['heading' => 'Nessun controllo ancora eseguito', 'description' => 'Premi «Aggiorna» per eseguire i controlli e vedere qui i risultati.'],
     ],
 ];

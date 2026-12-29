@@ -29,10 +29,14 @@ return [
             'label' => 'Nome',
         ],
         'size' => [
-            'label' => 'size',
+            'label' => 'Dimensione',
         ],
         'level_name' => [
-            'label' => 'level_name',
+            'label' => 'Livello',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun file di log',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
     ],
 ];

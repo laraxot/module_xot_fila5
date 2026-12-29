@@ -55,11 +55,11 @@ prima di poter lavorare, mentre per altri progetti la stessa scelta e' un requis
 - Nel dominio TechPlanner la pagina `/admin/multi-factor-authentication/set-up` non e' il
   primo ingresso obbligatorio: il percorso previsto e' il profilo, dove l'utente sceglie
   di configurare l'app e i codici di recupero.
-- Nel pannello principale (`XotBaseMainPanelProvider`) il profilo non e' quello di Filament (`->profile(null)`): la gestione
-  e' `MyProfilePage` (`/admin/my-profile-page`). La voce «Il mio profilo» del menu utente puntava a `#` (commento «Temporaneamente
-  disabilitato per debug tenancy», presente fin dal primo commit del repo), quindi con `optional` la pagina esisteva ma nessuno ci arrivava. Ora l'URL e' una closure
-  risolta al render (al boot del provider le rotte non esistono): test
-  `TechPlanner/tests/Unit/Filament/AdminPanelProfileLinkTest.php`, gruppo `TECHPLANNER-MFA-PROFILE-LINK-INV-1`.
+- Nel pannello principale (`XotBaseMainPanelProvider`) il profilo e' lo stesso canonico dei pannelli modulo:
+  `->profile(EditProfile::class, isSimple: false)` (`/admin/profile`, `filament.admin.auth.profile`), voce menu
+  aggiunta da Filament. Prima era `->profile(null)` con gestione in `MyProfilePage` (`/admin/my-profile-page`):
+  con `optional` il middleware MFA privilegiati non aveva URL profilo (`getProfileUrl()` null) e rimandava al
+  login, e la vecchia rotta non era tra quelle di enrollment. `MyProfilePage` resta solo redirect dai vecchi link.
 - Con `optional` e `required` la tabella `users` deve avere `app_authentication_secret` e
   `app_authentication_recovery_codes` (migrazione User `2026_12_03_200000_...`, module_user_fila5#125): senza, la
   configurazione dell'app fallisce e con `required` si resta fuori da tutti i pannelli.

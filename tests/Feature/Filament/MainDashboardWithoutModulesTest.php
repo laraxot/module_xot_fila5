@@ -8,7 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
 use Modules\User\Database\Factories\UserFactory;
+use Modules\User\Models\Role;
 use Modules\Xot\Filament\Pages\MainDashboard;
+use Modules\Xot\Filament\Widgets\ModulesOverviewWidget;
 use Modules\Xot\Tests\TestCase;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -17,10 +19,10 @@ use function Pest\Laravel\get;
 
 uses(TestCase::class);
 
-// Chi non ha ruoli riceve 403 dal pannello: senza moduli ci arriva il super-admin.
+// Chi non ha ruoli riceve 403 dal pannello: senza moduli ci arriva chi ha solo `admin`.
 beforeEach(function (): void {
     $user = UserFactory::new()->createOne();
-    $user->assignRole('super-admin');
+    $user->assignRole(Role::findOrCreate('admin', 'web'));
     actingAs($user);
 });
 
@@ -41,4 +43,15 @@ test('senza moduli si va alla home pubblica quando il progetto la espone', funct
     Route::get('/{lang}', static fn (): string => 'home');
 
     get(route('filament.admin.pages.dashboard'))->assertRedirect('/'.app()->getLocale());
+});
+
+test('il super-admin resta sulla dashboard e vede i moduli anche senza ruoli di modulo', function (): void {
+    Route::get('/{lang}', static fn (): string => 'home');
+    $user = UserFactory::new()->createOne();
+    $user->assignRole(Role::findOrCreate('super-admin', 'web'));
+    actingAs($user);
+
+    get(route('filament.admin.pages.dashboard'))->assertOk();
+    expect(app(ModulesOverviewWidget::class)->getModules())->not->toBeEmpty()
+        ->and($user->getModules())->toBeEmpty('i ruoli assegnati non cambiano: li legge `AssignModuleCommand`');
 });

@@ -7,11 +7,11 @@ return [
         'name' => 'Meta Tag',
         'plural' => 'Meta Tags',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Configuration',
             'description' => 'Site meta tag and SEO management',
         ],
-        'label' => 'Metatag',
-        'sort' => '16',
+        'label' => 'Meta tags',
+        'sort' => 20,
         'icon' => 'xot-metatag',
     ],
     'fields' => [

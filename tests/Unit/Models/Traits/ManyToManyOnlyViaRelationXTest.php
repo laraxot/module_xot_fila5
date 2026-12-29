@@ -12,7 +12,7 @@ use function Safe\preg_match_all;
  * Laravel: RelationX sceglie il pivot per convenzione, qualifica la tabella cross-database, aggiunge campi pivot
  * e timestamp, e da' alla relazione il nome del metodo. Test puro: solo sorgenti.
  *
- * @see Modules/Xot/docs/traits/relation-x.md
+ * @see Modules/Xot/docs/dominio/traits/relation-x.md
  */
 
 it('nessun modulo chiama belongsToMany, morphToMany o morphedByMany direttamente', function (): void {

@@ -52,13 +52,31 @@ class GetRelatedResourceClassAction
 
         /** @var class-string<Model> $modelClass */
         $modelClass = $page->getModelClass();
-        $moduleName = Str::between($modelClass, 'Modules\\', '\Models\\');
         $modelName = class_basename($modelClass);
-        $guess = 'Modules\\'.$moduleName.'\Filament\Resources\\'.$modelName.'Resource';
 
-        if (class_exists($guess) && is_subclass_of($guess, XotBaseResource::class)) {
-            /** @var class-string<XotBaseResource> $guess */
-            return $guess;
+        // Il model della relazione puo' essere la sottoclasse di progetto di un
+        // model di modulo: l'utente autenticato e' la classe User del modulo
+        // principale (config auth), ma la sua Resource vive nel modulo User.
+        // Cercare solo nel modulo del model dava null e la pagina degli utenti
+        // del gestore moriva in Assert in getRelatedResourceClass().
+        // Ordine: prima il modulo del model (comportamento storico, invariato
+        // per le pagine che gia' risolvono), poi i moduli delle classi antenate
+        // con lo stesso nome di model. Mai il nome dell'antenato: per User
+        // darebbe la Resource base astratta, che non e' la Resource utente.
+        $candidates = [$modelClass, ...array_values(class_parents($modelClass) ?: [])];
+
+        foreach ($candidates as $candidate) {
+            $moduleName = Str::between($candidate, 'Modules\\', '\Models\\');
+            if ($moduleName === '' || str_contains($moduleName, '\\')) {
+                continue;
+            }
+
+            $guess = 'Modules\\'.$moduleName.'\Filament\Resources\\'.$modelName.'Resource';
+
+            if (class_exists($guess) && is_subclass_of($guess, XotBaseResource::class)) {
+                /** @var class-string<XotBaseResource> $guess */
+                return $guess;
+            }
         }
 
         return null;

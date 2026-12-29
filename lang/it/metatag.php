@@ -10,11 +10,11 @@ return [
         'name' => 'Metatag',
         'plural' => 'metatags',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Configurazione',
         ],
-        'label' => 'Meta Tag',
+        'label' => 'Metatag',
         'icon' => 'heroicon-o-document-text',
-        'sort' => 95,
+        'sort' => 20,
     ],
     'fields' => [
         'name' => [
@@ -178,22 +178,22 @@ return [
             'description' => '',
         ],
         'logo_header' => [
-            'label' => 'Logo Header',
-            'placeholder' => 'Logo Header',
+            'label' => 'Logo dell\'intestazione',
+            'placeholder' => 'Percorso del logo',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'logo_header_dark' => [
-            'label' => 'Logo Header Dark',
-            'placeholder' => 'Logo Header Dark',
+            'label' => 'Logo dell\'intestazione, tema scuro',
+            'placeholder' => 'Percorso del logo',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'logo_height' => [
-            'label' => 'Altezza Logo Header',
-            'placeholder' => 'Altezza Logo Header',
+            'label' => 'Altezza del logo',
+            'placeholder' => 'Altezza del logo',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -303,7 +303,7 @@ return [
             'description' => '',
         ],
         'select_all' => [
-            'name' => 'Seleziona Tutti',
+            'name' => 'Seleziona tutti',
             'message' => '',
             'label' => '',
             'tooltip' => '',

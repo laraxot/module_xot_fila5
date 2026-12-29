@@ -107,6 +107,7 @@ test('cluster AN: read/write a lista verso produzione fallisce nominato', functi
                     ['host' => 'db-staging'],
                     ['host' => 'db-prod.ente.it', 'database' => 'quaeris_data'],
                 ],
+                'write' => ['host' => 'db-staging'],
             ],
         ],
         'staging.database_suffix' => '_staging',

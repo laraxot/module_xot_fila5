@@ -1,7 +1,9 @@
 ---
 title: "Tutti gli ADR e le story BMAD seguono MADR 4.0.0"
 document_type: decision
-updated: 2026-12-16
+type: decision
+created: 2026-12-09
+updated: 2026-12-24
 status: "accepted"
 date: 2026-12-09
 decision-makers: [Xot]
@@ -11,7 +13,7 @@ qmd: "ADR 0049 MADR 4.0.0 adozione ADR story formato intestazioni inglesi Chosen
 related:
   - ./0000-template.md
   - ./0039-bmad-stories-use-madr.md
-  - ./0040-bmad-stories-numbered-filenames.md
+  - ../wiki/argomenti/decisioni-adr.md
   - ../stories/0000-template.story.md
   - ../../tests/Unit/Docs/AdrsAreMadrFormatTest.php
 ---
@@ -44,7 +46,7 @@ Regole:
 
 1. Ogni ADR **nuovo** nasce da [0000-template.md](./0000-template.md) (MADR 4.0.0 completo). Obbligatorie per MADR: titolo, `## Context and Problem Statement`, `## Considered Options`, `## Decision Outcome` con la riga `Chosen option: "…", because …`. Nel progetto sono attese anche `## Decision Drivers`, `### Consequences` (`Good, because` / `Bad, because` / `Neutral, because`) e `### Confirmation` con il test che fa da fitness function. Facoltative: `## Pros and Cons of the Options`, `## More Information`.
 2. Frontmatter MADR: `status` tra virgolette (`"proposed"`, `"accepted"`, `"rejected"`, `"deprecated"`, `"superseded by ADR-NNNN"` — solo l'identificativo, senza link), `date` = ultimo aggiornamento, `decision-makers`, `consulted`, `informed`; più `qmd` (obbligo del progetto).
-3. Nome file `NNNN-titolo-con-trattini.md`, invariato (Xot 0040 e memoria `adr-numbered-madr-template`). La cartella resta `docs/adr/` del pacchetto owner, non `docs/decisions/` di MADR: rinominare 20+ cartelle e 38 link non porta valore.
+3. Nome file `NNNN-titolo-con-trattini.md`, invariato (Xot 0040 e memoria `adr-numbered-madr-template`). La cartella resta `docs/adr/` dell'owner (root per decisioni trasversali, modulo/tema per decisioni del pacchetto: [ADR root 0002](../../../../../docs/architettura/adr/0002-adr-trasversali-nella-root.md)), non `docs/decisions/` di MADR: rinominare 20+ cartelle e 38 link non porta valore.
 4. Titolo senza numero; un ADR = una decisione; elenchi con `*`.
 5. Supersede: il vecchio ADR passa a `status: "superseded by ADR-NNNN"`, il nuovo lo cita in `## More Information`. Superamento parziale: il vecchio resta `accepted` e annota la regola superata.
 6. La regola 2 di 0039 (intestazioni italiane per gli ADR) è **superata da questo ADR**. Gli ADR italiani legacy restano validi e si migrano quando vengono modificati (boy-scout).
@@ -89,4 +91,4 @@ Regole:
 ## More Information
 
 * Fonte: <https://adr.github.io/madr/> (MADR 4.0.0, 2024-09-17). Differenze 3.x → 4.x: `Validation` → `### Confirmation` sotto Decision Outcome, `deciders` → `decision-makers`, status tra virgolette senza link, template minimal/bare.
-* Supera parzialmente ADR-0039 (regola 2). Story: [0187-adopt-madr-4](../digests/stories-log.md).
+* Supera parzialmente ADR-0039 (regola 2). Story: [0187-adopt-madr-4](../wiki/digests/stories-log.md).

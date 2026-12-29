@@ -6,7 +6,7 @@ status: "accepted"
 date: 2026-12-17
 module: Xot
 decision-makers: ["Rat-Man (delega di Marco del 2026-12-17: le decisioni le prende Rat-Man)"]
-consulted: ["REQ-29, REQ-30, REQ-31, REQ-32, REQ-37, REQ-38", "docs/audit/runbook-dr.md", "docs/audit/metodo-calcolo-disponibilita.md"]
+consulted: ["REQ-29, REQ-30, REQ-31, REQ-32, REQ-37, REQ-38", "docs/qualita/audit/runbook-dr.md", "docs/qualita/audit/metodo-calcolo-disponibilita.md"]
 issues: ["laraxot/module_quaeris_fila5#73", "laraxot/module_quaeris_fila5#75", "laraxot/module_quaeris_fila5#167", "laraxot/module_quaeris_fila5#168"]
 qmd: "ADR 0083 continuita decisioni default d10 quaeris issue 5 issue 73 issue 75 issue 167 issue 168"
 ---

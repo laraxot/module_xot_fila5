@@ -14,8 +14,6 @@ use function Safe\preg_match_all;
 /*
  * Vietato inventare get{Domain}TableColumns al posto del contratto getTableColumns.
  * Allowlist: getTableColumns, getGridTableColumns (layout HasXotTable).
- *
- * @see laravel/Modules/Ptv/docs/adr/0005-gettablecolumns-not-domain-prefix.md
  */
 
 /**

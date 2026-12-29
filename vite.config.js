@@ -7,6 +7,7 @@ export default defineConfig({
     laravel({
       input: [
       'resources/css/adorable_rating.css',
+      'resources/css/back-office-utilities.css',
       'resources/css/mobile-touch-targets.css',
       'resources/css/record-anchor-highlight.css',
       'resources/js/adorable_rating.js',

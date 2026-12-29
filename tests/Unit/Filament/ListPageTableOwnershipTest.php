@@ -12,7 +12,7 @@ test('reconciled list pages do not declare table configuration hooks', function 
         'Gdpr/Event/Events',
         'Gdpr/Profile/Profiles',
         'Gdpr/Treatment/Treatments',
-        'Job/JobsWaiting/JobsWaiting',
+        'Job/JobsWaiting/JobsWaitings',
         'Quaeris/QuestionChart/QuestionCharts',
     ];
 

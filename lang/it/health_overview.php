@@ -30,13 +30,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -44,13 +44,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Health Overview',
+            'label' => 'Crea health overview',
         ],
         'edit' => [
-            'label' => 'Modifica Health Overview',
+            'label' => 'Modifica health overview',
         ],
         'delete' => [
-            'label' => 'Elimina Health Overview',
+            'label' => 'Elimina health overview',
         ],
     ],
 ];

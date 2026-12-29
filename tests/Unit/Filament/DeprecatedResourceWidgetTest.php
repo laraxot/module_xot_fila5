@@ -9,7 +9,7 @@ use Modules\Xot\Filament\Widgets\DeprecatedResourceWidget;
  * Avviso "deprecato, utilizzare …": destinazione bloccata (il client non la cambia) e nessun pulsante se la
  * risorsa indicata non e' una Resource. Test puro.
  *
- * @see Modules/Xot/docs/widgets/deprecated-resource-widget.md
+ * @see Modules/Xot/docs/wiki/argomenti/altri-argomenti-1.md#deprecated-resource-widget-0f17a0eddf
  */
 
 it('la risorsa di destinazione e bloccata', function (): void {

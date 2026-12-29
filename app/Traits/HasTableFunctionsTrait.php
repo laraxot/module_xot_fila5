@@ -41,12 +41,12 @@ trait HasTableFunctionsTrait
     {
         return [
             'edit' => Action::make('edit')
-                ->label('Modifica')
+                ->label(__('xot::hardcoded_ui.edit'))
                 ->url(fn (Model $record): string => route('filament.resources.'.$this->getResourceSlug().'.edit', [
                     'record' => $record,
                 ])),
             'delete' => Action::make('delete')
-                ->label('Elimina')
+                ->label(__('xot::hardcoded_ui.delete'))
                 ->action(fn (Model $record) => $record->delete())
                 ->requiresConfirmation(),
         ];
@@ -61,7 +61,7 @@ trait HasTableFunctionsTrait
     {
         return [
             'delete' => BulkAction::make('delete')
-                ->label('Elimina selezionati')
+                ->label(__('xot::hardcoded_ui.delete_selected'))
                 ->action(fn (Collection $records) => $records->each->delete())
                 ->requiresConfirmation(),
         ];

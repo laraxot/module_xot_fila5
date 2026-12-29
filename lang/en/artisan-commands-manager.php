@@ -5,9 +5,9 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'icon' => 'heroicon-o-command-line',
-        'group' => 'Sistema',
-        'label' => 'Comandi Artisan',
-        'sort' => '10',
+        'group' => ['name' => 'System'],
+        'label' => 'Artisan commands',
+        'sort' => 80,
     ],
     'commands' => [
         'migrate' => [
@@ -58,6 +58,7 @@ return [
         'running_command' => [
             'message' => 'Running command: :command',
         ],
+        'confirm' => 'The command “:command” will run on the server. Continue?',
     ],
     'hints' => [
         'running' => 'The command is running. The output will appear in real time.',
@@ -66,5 +67,6 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
-    'select_command' => 'Select a command from the header to begin.',
+    'select_command' => 'Choose a command from the menus above: its output will appear here.',
+    'groups' => ['cache' => 'Cache and optimisation', 'maintenance' => 'Maintenance'],
 ];

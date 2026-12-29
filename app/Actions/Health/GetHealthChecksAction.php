@@ -53,13 +53,10 @@ class GetHealthChecksAction
         $checks = [
             OptimizedAppCheck::new(),
             DebugModeCheck::new(),
-            EnvironmentCheck::new(),
+            EnvironmentCheck::new()->expectEnvironment(\is_string(config('health.expected_environment')) ? config('health.expected_environment') : 'production'),
             UsedDiskSpaceCheck::new(),
             DatabaseCheck::new(),
-            DatabaseSizeCheck::new(),
-            DatabaseTableSizeCheck::new(),
             CacheCheck::new(),
-            DatabaseConnectionCountCheck::new(),
             // Checks\MeiliSearchCheck::new(),
             // Il controllo di continuita' non sta qui ma in `continuityChecks()`, insieme a quello
             // sul backup: Spatie Health rifiuta due check con lo stesso nome, e registrarlo in
@@ -68,8 +65,9 @@ class GetHealthChecksAction
             // Configurazione di produzione che altrimenti non ha sintomo; fuori produzione rispondono `ok`.
             HealthAlertConfigurationCheck::new(),   // avvisi a un indirizzo vero (module_quaeris_fila5#167)
             SessionCookieConfigurationCheck::new(), // cookie di sessione Secure e HttpOnly (module_quaeris_fila5#76)
+            PassportKeysCheck::new(),               // senza chiavi l'API risponde 500 invece di 401 (#1315)
         ];
-        $checks = [...$checks, ...$this->queueAndScheduleChecks(), ...$this->redisChecks(), ...$this->flareChecks(), ...$this->continuityChecks()];
+        $checks = [...$checks, ...$this->databaseChecks(), ...$this->queueAndScheduleChecks(), ...$this->redisChecks(), ...$this->flareChecks(), ...$this->continuityChecks()];
 
         if (class_exists(CpuLoadCheck::class)) {
             $checks[] = CpuLoadCheck::new();
@@ -98,6 +96,29 @@ class GetHealthChecksAction
     }
 
     /**
+     * Dimensioni e conteggio connessioni solo sui driver che Spatie Health sa interrogare:
+     * su SQLite quei controlli sollevano eccezione e tengono `/health` a 503 anche con
+     * database sano (staging quaeris.3viso.net, 2026-12-29). `DatabaseCheck` resta sempre.
+     *
+     * @return array<int, Check>
+     */
+    private function databaseChecks(): array
+    {
+        $connection = config('database.default');
+        $driver = \is_string($connection) ? config("database.connections.{$connection}.driver") : null;
+
+        if (! \in_array($driver, ['mysql', 'mariadb', 'pgsql'], true)) {
+            return [];
+        }
+
+        return [
+            DatabaseSizeCheck::new(),
+            DatabaseTableSizeCheck::new(),
+            DatabaseConnectionCountCheck::new(),
+        ];
+    }
+
+    /**
      * Coda e scheduler solo dove esistono davvero, come Redis qui sotto:
      * con la coda `sync` non c'e' nessun worker che possa dare il battito
      * che `QueueCheck` aspetta, e in local/testing nessuno fa girare
@@ -115,7 +136,7 @@ class GetHealthChecksAction
             $checks[] = QueueCheck::new();
         }
         if (! app()->environment(['local', 'testing'])) {
-            $checks[] = ScheduleCheck::new();
+            $checks[] = ScheduleCheck::new()->heartbeatMaxAgeInMinutes(3);
         }
 
         return $checks;

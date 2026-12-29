@@ -6,6 +6,7 @@ namespace Modules\Xot\Datas\Concerns;
 
 use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
+use Modules\Xot\Actions\Data\DropNullsForRequiredPropertiesAction;
 use Modules\Xot\Filament\Pages\BaseSettingPage;
 
 /**
@@ -21,7 +22,9 @@ trait MakesFromTenantConfig
 {
     public static function make(): static
     {
-        return static::from(app(GetTenantConfigArrayAction::class)->execute(static::tenantConfigName()));
+        $data = app(GetTenantConfigArrayAction::class)->execute(static::tenantConfigName());
+
+        return static::from(app(DropNullsForRequiredPropertiesAction::class)->execute(static::class, $data));
     }
 
     /**

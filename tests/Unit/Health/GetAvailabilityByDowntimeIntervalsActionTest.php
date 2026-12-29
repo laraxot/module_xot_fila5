@@ -11,7 +11,7 @@ use Safe\DateTimeImmutable as SafeDateTimeImmutable;
 /*
  * module_quaeris_fila5#167 (REQ-29): la manutenzione comunicata si esclude dal 99,5%, quella non comunicata o non
  * registrata no, e lo sforamento oltre la finestra dichiarata conta come fermo. Azione pura: nessun monitor, nessuna
- * applicazione. Le date sono inventate e servono solo a provare il calcolo di docs/audit/metodo-calcolo-disponibilita.md.
+ * applicazione. Le date sono inventate e servono solo a provare il calcolo di docs/qualita/audit/metodo-calcolo-disponibilita.md.
  */
 
 function availabilityAt(string $when): DateTimeImmutable

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Actions\User;
 
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Schema\Blueprint;
@@ -36,7 +36,7 @@ function scopeRecordsViewer(bool $superAdmin): UserContract
     $tenant = scopeRecordsModel()->forceFill(['id' => 7]);
     $tenants = Mockery::mock(BelongsToMany::class);
     $tenants->shouldReceive('with')->andReturnSelf();
-    $tenants->shouldReceive('get')->andReturn(new Collection([$tenant]));
+    $tenants->shouldReceive('get')->andReturn(new EloquentCollection([$tenant]));
 
     /** @var MockInterface&UserContract $viewer */
     $viewer = Mockery::mock(UserContract::class);

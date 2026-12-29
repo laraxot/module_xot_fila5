@@ -23,11 +23,11 @@ class ViewCopyAction extends XotBaseAction
         $actionClass = static::class;
 
         return $action
-            ->label('Copy View')
+            ->label(__('xot::hardcoded_ui.copy_view'))
             ->icon('heroicon-o-document-duplicate')
             ->requiresConfirmation()
-            ->modalHeading('Copy View')
-            ->modalDescription('Are you sure you want to copy this view?')
+            ->modalHeading(__('xot::hardcoded_ui.copy_view'))
+            ->modalDescription(__('xot::hardcoded_ui.copy_view_confirm'))
             ->action(static function (array $arguments, array $data) use ($actionClass): void {
                 /** @var self $service */
                 $service = app($actionClass);

@@ -7,11 +7,11 @@ return [
         'name' => 'Sessioni',
         'plural' => 'Sessioni',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Gestione delle sessioni utente e sicurezza',
         ],
-        'label' => 'Sitzung',
-        'sort' => '18',
+        'label' => 'Sitzungen',
+        'sort' => 40,
         'icon' => 'xot-session',
     ],
     'fields' => [
@@ -185,6 +185,6 @@ return [
             ],
         ],
     ],
-    'label' => 'Missing Label',
+    'label' => 'Sitzung',
     'plural_label' => 'Missing Plural label',
 ];

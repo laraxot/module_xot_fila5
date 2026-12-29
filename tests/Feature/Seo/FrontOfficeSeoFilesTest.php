@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Feature\Seo;
 
+use Modules\Xot\Datas\XotData;
 use Modules\Xot\Tests\TestCase;
 
 use function Safe\file_get_contents;
 use function Safe\filesize;
+use function Safe\simplexml_load_string;
 
 uses(TestCase::class);
 
@@ -17,17 +19,42 @@ it('serves robots.txt with reserved areas disallowed', function (): void {
     $response->assertOk();
     $response->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
     $response->assertSee('User-agent: *', false);
-    $response->assertSee('Disallow: /admin/', false);
-    $response->assertSee('Disallow: /*/dashboard/', false);
+    $lines = explode("\n", (string) $response->getContent());
+    // Senza barra finale, altrimenti `/it/dashboard` resta aperta. `auth` si legge: porta noindex.
+    expect($lines)->toContain('Disallow: /admin', 'Disallow: /*/dashboard', 'Disallow: /*/profile')
+        ->not->toContain('Disallow: /*/auth');
     $response->assertSee('Sitemap: '.url('/sitemap.xml'), false);
 });
 
+it('lists the public pages in every language when the public theme is active', function (): void {
+    $xot = XotData::make();
+    $before = $xot->register_pub_theme;
+    $xot->register_pub_theme = true;
+
+    try {
+        $content = (string) $this->get('/sitemap.xml')->assertOk()->getContent();
+    } finally {
+        $xot->register_pub_theme = $before;
+    }
+
+    foreach (['/it', '/en', '/it/cookie-policy', '/en/cookie-policy'] as $path) {
+        expect($content)->toContain('<loc>'.url($path).'</loc>');
+    }
+    // La root rimanda alla vetrina (D1): una sitemap elenca solo indirizzi finali.
+    expect($content)->not->toContain('<loc>'.url('/').'</loc>')
+        ->and(simplexml_load_string($content))->not->toBeFalse();
+});
+
 it('serves a valid sitemap.xml without scaffold or reserved urls', function (): void {
+    XotData::make()->register_pub_theme = false;
+    config(['app.locale' => 'it']);
     $response = $this->get('/sitemap.xml');
 
     $response->assertOk();
     $response->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
-    $response->assertSee('<loc>'.url('/').'</loc>', false);
+    // D1: senza tema pubblico resta la vetrina localizzata, non la root che vi rimanda.
+    $response->assertSee('<loc>'.url('/it').'</loc>', false);
+    $response->assertDontSee('<loc>'.url('/').'</loc>', false);
     $response->assertDontSee('genesis', false);
     $response->assertDontSee('/admin', false);
 });
@@ -76,4 +103,19 @@ it('ships a non empty favicon and strips X-Powered-By at the front controller', 
 
     $index = file_get_contents(base_path('../public_html/index.php'));
     expect($index)->toContain("header_remove('X-Powered-By')");
+});
+
+it('sends a guest from the root to the localized showcase (D1)', function (): void {
+    config(['app.locale' => 'it']);
+
+    $this->get('/')->assertRedirect('/it');
+});
+
+it('never publishes a placeholder security contact (D7)', function (): void {
+    config(['app.security_contact' => 'mailto:DA-COMPILARE@example.invalid']);
+
+    $this->get('/.well-known/security.txt')
+        ->assertOk()
+        ->assertDontSee('Contact:', false)
+        ->assertDontSee('DA-COMPILARE', false);
 });

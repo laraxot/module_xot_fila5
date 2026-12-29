@@ -51,7 +51,7 @@ return [
             'description' => '',
         ],
         'select_all' => [
-            'name' => 'Seleziona Tutti',
+            'name' => 'Seleziona tutti',
             'message' => '',
             'label' => '',
             'tooltip' => '',

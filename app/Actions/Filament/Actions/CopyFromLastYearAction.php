@@ -23,11 +23,11 @@ class CopyFromLastYearAction extends XotBaseAction
         $action = parent::make($name ?? 'copy_from_last_year');
 
         return $action
-            ->label('Copy from Last Year')
+            ->label(__('xot::hardcoded_ui.copy_from_last_year'))
             ->icon('heroicon-o-arrow-path')
             ->requiresConfirmation()
-            ->modalHeading('Copy Data from Last Year')
-            ->modalDescription('Are you sure you want to copy data from the previous year?')
+            ->modalHeading(__('xot::hardcoded_ui.copy_data_from_last_year'))
+            ->modalDescription(__('xot::hardcoded_ui.copy_data_confirm'))
             ->action(function (array $arguments, array $data) use ($action): void {
                 $action->execute(
                     self::normalizeStringKeyArray($arguments),

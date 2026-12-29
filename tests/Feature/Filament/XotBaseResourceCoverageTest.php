@@ -1,10 +1,12 @@
 <?php
 
 declare(strict_types=1);
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\HtmlString;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
 use Modules\Xot\Actions\GetTransKeyAction;
-use Modules\Xot\Actions\ModelClass\CountAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Modules\Xot\Tests\Fixtures\Filament\Resources\ProbeResource;
 use Modules\Xot\Tests\Fixtures\Models\Probe;
@@ -121,25 +123,27 @@ it('covers translation helper exception branch', function (): void {
     Assert::assertTrue($threwException);
 });
 
-it('covers navigation badge success and fallback', function (): void {
-    app()->instance(CountAction::class, new class
-    {
-        public function execute(string $class): int
-        {
-            return 42;
-        }
-    });
-
-    Assert::assertSame('42', ProbeResource::getNavigationBadge());
-    app()->instance(CountAction::class, new class
-    {
-        public function execute(string $class): int
-        {
-            throw new Exception('boom');
-        }
-    });
-
+it('counts the navigation badge with the resource query, once every few minutes', function (): void {
+    // Tabella assente: il menu resta in piedi e l'errore non finisce in cache.
+    Schema::dropIfExists('probes');
     Assert::assertSame('--', ProbeResource::getNavigationBadge());
+
+    Schema::create('probes', static function (Blueprint $table): void {
+        $table->id();
+        $table->timestamps();
+    });
+    try {
+        Probe::query()->create();
+        Assert::assertSame('1', ProbeResource::getNavigationBadge());
+
+        Probe::query()->create();
+        Assert::assertSame('1', ProbeResource::getNavigationBadge(), 'entro cinque minuti vale il numero in cache');
+
+        Cache::flush();
+        Assert::assertSame('2', ProbeResource::getNavigationBadge(), 'scaduta la cache il numero si aggiorna');
+    } finally {
+        Schema::dropIfExists('probes');
+    }
 });
 
 it('covers get attachments schema branches', function (): void {

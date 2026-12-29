@@ -7,11 +7,11 @@ return [
         'name' => 'Modulo',
         'plural' => 'Moduli',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
         'label' => 'Moduli',
         'icon' => 'heroicon-o-cube',
-        'sort' => 65,
+        'sort' => 20,
     ],
     'fields' => [
         'name' => [
@@ -130,21 +130,21 @@ return [
             ],
         ],
     ],
-    'label' => 'Module',
+    'label' => 'Modulo',
     'plural_label' => 'Module (Plurale)',
     'actions' => [
         'create' => [
-            'label' => 'Crea Module',
+            'label' => 'Crea module',
             'icon' => 'create',
             'tooltip' => '',
         ],
         'edit' => [
-            'label' => 'Modifica Module',
+            'label' => 'Modifica module',
             'icon' => 'edit',
             'tooltip' => '',
         ],
         'delete' => [
-            'label' => 'Elimina Module',
+            'label' => 'Elimina module',
             'icon' => 'delete',
             'tooltip' => '',
         ],
@@ -169,13 +169,13 @@ return [
             'label' => 'logout',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
     ],
 ];

@@ -8,8 +8,6 @@ use Modules\Xot\Filament\Links\RecordAnchor;
  * RecordAnchor::returnUrl: "Indietro" da una pagina di lavoro su un record (es. compila1) riporta all'elenco come l'utente l'aveva lasciato (pagina, filtri) con l'ancora della
  * scheda: chi compila a catena ritrova la riga appena fatta. Parte pura, URL relativi: nessuna app, nessun DB.
  * Il rifiuto degli URL esterni e' di RecordAnchor::resolveReturnTo (Xot).
- *
- * @see Modules/Ptv/docs/adr/0010-indietro-torna-alla-riga-dell-elenco.md
  */
 
 $index = '/progressioni/admin/scheda-dips';

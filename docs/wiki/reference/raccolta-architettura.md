@@ -3,7 +3,8 @@ title: "Xot · Architettura"
 type: reference
 qmd: "Xot Architettura indice delle fonti consolidate"
 tags: [wiki, reference, laraxot]
-updated: 2026-12-23
+created: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Xot · Architettura
@@ -35,7 +36,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Xot - laraxot-architecture-rules.md](#laraxot-architecture-rules-a2b05bfb40) · `architecture/laraxot-architecture-rules.md`
 - [Xot - laraxot-architecture.md](#laraxot-architecture-2268ed6673) · `architecture/laraxot-architecture.md`
 - [Queueable Actions come boundary applicativo](#queueable-actions-16a9d37419) · `architecture/queueable-actions.md`
-- [Xot - readme.md](#readme-448404b69d) · `architecture/readme.md`
+- [Architettura Xot](#readme-448404b69d) · `architecture/readme.md` · stato active
 - [Struttura dei percorsi nel progetto  nome progetto](#struttura-percorsi-f59c1e3609) · `architecture/struttura-percorsi.md`
 - [Struttura Traduzioni Espansa - Modulo Xot](#translation-structure-expanded-999d11a904) · `architecture/translation-structure-expanded.md`
 - [Convenzione e delega: due decisioni separate](#xotbasemanagerelatedrecords-convention-over-configuration-br-ff5ce9a427) · `architecture/xotbasemanagerelatedrecords-convention-over-configuration-brainstorm.md`
@@ -104,30 +105,14 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Struttura dei metodi del modello Log](#model-trait-inventory-907349f728) · `wiki/architecture/model-trait-inventory.md`
 - [Readme](#readme-afac43f6c9) · `wiki/architecture/readme.md`
 - [Clean Architecture](#clean-architecture-0de08a3224) · `wiki/best-practices/clean-architecture.md`
-- [Naming delle migrazioni dal modello](#migration-filename-from-model-name-a7d2ce613a) · `wiki/rules/migration-filename-from-model-name.md`
+- [Naming delle migrazioni dal modello](#migration-filename-from-model-name-a7d2ce613a) · `wiki/rules/migration-filename-from-model-name.md` · stato active
 - [model methods to traits](#model-methods-to-traits-b9f1c8441a) · `wiki/rules/model-methods-to-traits.md`
 
 <a id="models-340c7e408b"></a>
 
 ## models
 
-Fonte `-integration/-models.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -models
-canonical: ../../../../Themes/docs/shared-components/-11.md
-title: " models"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " models xot"
-~~~
-
-</details>
+Fonte `-integration/-models.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-11.md
 
@@ -137,19 +122,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-11.md
 ## clean_architecture
 
 Fonte `-integration/clean-architecture.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "clean_architecture"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "clean_architecture xot"
-~~~
-
-</details>
 
 # clean_architecture
 
@@ -163,19 +135,6 @@ https://github.com/sslr/laravel-clean-architecture-example/tree/main/onion/Drive
 ## contracts
 
 Fonte `-integration/contracts.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "contracts"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "contracts xot"
-~~~
-
-</details>
 
 # contracts
 
@@ -201,19 +160,6 @@ public function whereHas($relation, Closure $callback = null, $operator = '>=', 
 
 Fonte `-integration/delete-related-models.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "delete_related_models"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "delete_related_models xot"
-~~~
-
-</details>
-
 # delete_related_models
 
 <!-- Contenuto migrato da _docs/delete_related_models.txt -->
@@ -228,22 +174,7 @@ https://andy-carter.com/blog/using-laravel-s-eloquent-traits
 
 ## Common Anti-Patterns - Xot Module
 
-Fonte `COMMON_ANTI_PATTERNS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Common Anti-Patterns - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Common Anti-Patterns - Xot Module"
-~~~
-
-</details>
+Fonte `COMMON_ANTI_PATTERNS.md` · stato unverified
 
 # Common Anti-Patterns - Xot Module
 
@@ -778,386 +709,32 @@ This document serves as a reference for avoiding common anti-patterns when exten
 
 ## Laraxot Architecture Rules - Xot Module
 
-Fonte `LARAXOT_ARCHITECTURE_RULES.md`
+Fonte `LARAXOT_ARCHITECTURE_RULES.md` · stato unverified
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Xot - laraxot-architecture-rules.md](#laraxot-architecture-rules-a2b05bfb40), [Best Practices per Risorse Filament in Laraxot](raccolta-interfaccia.md#filament-best-practices-390db8a19d). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
-~~~yaml
-title: "Laraxot Architecture Rules - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Laraxot Architecture Rules - Xot Module"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Laraxot Architecture Rules - Xot Module
+**1. ViewRecord Page**
 
-## 🎯 Regole Fondamentali Laraxot
-
-### 1. **MAI estendere direttamente classi Filament**
-```php
-// ❌ SBAGLIATO - Mai estendere direttamente
-class MyPage extends ViewRecord
-class MyPage extends CreateRecord
-class MyPage extends EditRecord
-class MyPage extends ListRecords
-class MyPage extends Page
-
-// ✅ CORRETTO - Sempre estendere XotBase
-class MyPage extends XotBaseViewRecord
-class MyPage extends XotBaseCreateRecord
-class MyPage extends XotBaseEditRecord
-class MyPage extends XotBaseListRecords
-class MyPage extends XotBasePage
-```
-
-### 2. **Namespace Corretti per Estensioni**
-```php
-// ✅ CORRETTO
-use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
-use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
-use Modules\Xot\Filament\Resources\Pages\XotBaseEditRecord;
-use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
-use Modules\Xot\Filament\Resources\Pages\XotBasePage;
-use Modules\Xot\Filament\Widgets\XotBaseWidget;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-
-// ❌ SBAGLIATO
-use Filament\Resources\Pages\ViewRecord;
-use Filament\Resources\Pages\CreateRecord;
-use Filament\Resources\Pages\EditRecord;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Pages\Page;
-use Filament\Widgets\Widget;
-use Filament\Resources\Resource;
-```
-
-### 3. **Regole per XotBaseResource**
-```php
-// ✅ CORRETTO - XotBaseResource NON ha getTableColumns
-class MyResource extends XotBaseResource
-{
-    protected static ?string $model = MyModel::class;
-
-    public static function getFormSchema(): array
-    {
-        return [
-            // Form components
-        ];
-    }
-
-    // ❌ NON includere getTableColumns in XotBaseResource
-    // public static function getTableColumns(): array
-}
-
-// ✅ CORRETTO - Per tabelle usare TableWidget separato
-class MyTableWidget extends XotBaseWidget
-{
-    public function getTableColumns(): array
-    {
-        return [
-            // Table columns
-        ];
-    }
-}
-```
-
-### 4. **Regole per XotBasePage**
-```php
-// ✅ CORRETTO - XotBasePage NON ha proprietà di navigazione
-class MyPage extends XotBasePage
-{
-    // ❌ NON includere queste proprietà
-    // protected static ?string $navigationIcon;
-    // protected static ?string $title;
-    // protected static ?string $navigationLabel;
-
-    public function getFormSchema(): array
-    {
-        return [
-            // Form components
-        ];
-    }
-}
-```
-
-### 5. **Sistema di Traduzioni**
-```php
-// ❌ SBAGLIATO - Non usare label/placeholder/tooltip espliciti
-TextInput::make('name')
-    ->label('Nome')
-    ->placeholder('Inserisci nome')
-    ->tooltip('Nome del record')
-
-// ✅ CORRETTO - Usare file di traduzione
-TextInput::make('name')
-    // LangServiceProvider gestisce automaticamente le traduzioni
-```
-
-### 6. **Deprecated Components**
-```php
-// ❌ SBAGLIATO - BadgeColumn deprecated
-BadgeColumn::make('status')
-
-// ✅ CORRETTO - Usare TextColumn con badge()
-TextColumn::make('status')
-    ->badge()
-    ->color(fn (string $state): string => match ($state) {
-        'active' => 'success',
-        'inactive' => 'danger',
-        default => 'gray',
-    })
-```
-
-### 7. **Actions invece di Services**
-```php
-// ❌ SBAGLIATO - Non usare services
-class MyService
-{
-    public function doSomething()
-    {
-        // Service logic
-    }
-}
-
-// ✅ CORRETTO - Usare Spatie Queueable Actions
-use Spatie\QueueableAction\QueueableAction;
-
-class MyAction
-{
-    use QueueableAction;
-
-    public function execute()
-    {
-        // Action logic
-    }
-}
-```
-
-## 🏗️ Struttura Implementazione Corretta
-
-### 1. **ViewRecord Page**
-```php
-<?php
-
-declare(strict_types=1);
-
+```text
 namespace Modules\Quaeris\Filament\Resources\SurveyPdfResource\Resources\QuestionCharts\Pages;
-
-use Filament\Actions\Action;
-use Filament\Actions\DeleteAction;
-use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
 use Modules\Quaeris\Filament\Resources\SurveyPdfResource\Resources\QuestionCharts\QuestionChartResource;
-
-class ViewQuestionChart extends XotBaseViewRecord
-{
-    protected static string $resource = QuestionChartResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            Action::make('edit')
-                ->icon('heroicon-o-pencil')
-                ->url(fn () => static::getResource()::getUrl('edit', ['record' => $this->record])),
-
-            Action::make('generate')
-                ->icon('heroicon-o-chart-bar')
-                ->action('generateChart'),
-
-            DeleteAction::make()
-                ->requiresConfirmation(),
-        ];
-    }
-
-    protected function getInfolistSchema(): array
-    {
-        return [
-            // Infolist components
-        ];
-    }
-
-    public function generateChart(): void
-    {
-        // Action logic
-    }
-}
 ```
 
-### 2. **Widget Implementation**
-```php
-<?php
+**2. Widget Implementation**
 
-declare(strict_types=1);
-
+```text
 namespace Modules\Quaeris\Filament\Widgets;
-
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Select;
-use Modules\Xot\Filament\Widgets\XotBaseWidget;
-
-class QuestionChartFilterWidget extends XotBaseWidget
-{
-    protected static ?string $heading = 'Filter Options';
-    protected int | string | array $columnSpan = 'full';
-    protected static ?int $sort = 1;
-
-    public ?string $dateFrom = null;
-    public ?string $dateTo = null;
-    public ?string $answerFilter = null;
-
-    public function getFormSchema(): array
-    {
-        return [
-            DatePicker::make('dateFrom')
-                ->live()
-                ->afterStateUpdated(fn () => $this->updateFilters()),
-
-            DatePicker::make('dateTo')
-                ->live()
-                ->afterStateUpdated(fn () => $this->updateFilters()),
-
-            Select::make('answerFilter')
-                ->options([
-                    'all' => 'All Answers',
-                    'answered' => 'Answered Only',
-                    'not_answered' => 'Not Answered',
-                ])
-                ->default('all')
-                ->live()
-                ->afterStateUpdated(fn () => $this->updateFilters()),
-        ];
-    }
-
-    public function updateFilters(): void
-    {
-        $this->dispatch('filters-updated', [
-            'dateFrom' => $this->dateFrom,
-            'dateTo' => $this->dateTo,
-            'answerFilter' => $this->answerFilter,
-        ]);
-    }
-}
 ```
 
-### 3. **Resource Implementation**
-```php
-<?php
+**3. Resource Implementation**
 
-declare(strict_types=1);
-
+```text
 namespace Modules\Quaeris\Filament\Resources;
-
-use Modules\Xot\Filament\Resources\XotBaseResource;
 use Modules\Quaeris\Models\QuestionChart;
-
-class QuestionChartResource extends XotBaseResource
-{
-    protected static ?string $model = QuestionChart::class;
-
-    public static function getFormSchema(): array
-    {
-        return [
-            // Form components
-        ];
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => Pages\ListQuestionCharts::route('/'),
-            'create' => Pages\CreateQuestionChart::route('/create'),
-            'edit' => Pages\EditQuestionChart::route('/{record}/edit'),
-            'view' => Pages\ViewQuestionChart::route('/{record}'),
-        ];
-    }
-}
 ```
-
-## 📋 Checklist Implementazione
-
-### ✅ Prima di Implementare
-- [ ] Verificare che estenda classe XotBase corretta
-- [ ] Controllare namespace corretto
-- [ ] Rimuovere proprietà di navigazione se XotBasePage
-- [ ] Non includere getTableColumns in XotBaseResource
-- [ ] Usare file di traduzione invece di label espliciti
-- [ ] Usare TextColumn con badge() invece di BadgeColumn
-- [ ] Usare Actions invece di Services
-
-### ✅ Durante Implementazione
-- [ ] Seguire convenzioni naming
-- [ ] Implementare metodi obbligatori
-- [ ] Usare type hints corretti
-- [ ] Documentare PHPDoc
-- [ ] Testare funzionalità
-
-### ✅ Dopo Implementazione
-- [ ] Verificare PHPStan livello 10
-- [ ] Controllare conformità PSR-12
-- [ ] Aggiornare documentazione
-- [ ] Testare integrazione
-
-## 🚫 Anti-Patterns da Evitare
-
-### 1. **Estensioni Dirette Filament**
-```php
-// ❌ MAI FARE
-class MyPage extends ViewRecord
-class MyWidget extends Widget
-class MyResource extends Resource
-```
-
-### 2. **Proprietà di Navigazione in XotBasePage**
-```php
-// ❌ MAI FARE
-class MyPage extends XotBasePage
-{
-    protected static ?string $navigationIcon;
-    protected static ?string $title;
-    protected static ?string $navigationLabel;
-}
-```
-
-### 3. **getTableColumns in XotBaseResource**
-```php
-// ❌ MAI FARE
-class MyResource extends XotBaseResource
-{
-    public static function getTableColumns(): array
-    {
-        // Non appartiene a XotBaseResource
-    }
-}
-```
-
-### 4. **Label Espliciti**
-```php
-// ❌ MAI FARE
-TextInput::make('name')
-    ->label('Nome')
-    ->placeholder('Inserisci nome')
-```
-
-### 5. **BadgeColumn Deprecated**
-```php
-// ❌ MAI FARE
-BadgeColumn::make('status')
-```
-
-## 📚 Riferimenti
-
-- [XotBasePage Implementation](./xotbasepage_implementation.md)
-- [XotBaseWidget Implementation](./xotbasewidget_implementation.md)
-- [XotBaseResource Implementation](./xotbaseresource_implementation.md)
-- [Translation System](raccolta-funzionalita.md#translation-system-de89b7afd7)
-- [Spatie Queueable Actions](https://github.com/spatie/laravel-queueable-action)
-
-Queste regole garantiscono coerenza con l'architettura Laraxot e compatibilità con Filament 4.
 
 
 <a id="models-01d494ee18"></a>
@@ -1166,45 +743,12 @@ Queste regole garantiscono coerenza con l'architettura Laraxot e compatibilità 
 
 Fonte `_integration/-models.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " models"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " models"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="clean-architecture-6910040c3d"></a>
 
 ## clean architecture
 
 Fonte `_integration/clean-architecture.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "clean architecture"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "clean architecture xot"
-~~~
-
-</details>
-
-
 
 
 <a id="delete-related-models-ce66fd0f38"></a>
@@ -1213,40 +757,12 @@ qmd: "clean architecture xot"
 
 Fonte `_integration/delete-related-models.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "delete related models"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "delete related models xot"
-~~~
-
-</details>
-
-
-
 
 <a id="action-usage-patterns-d45c7b930e"></a>
 
 ## Action Usage Patterns - Regole Fondamentali
 
 Fonte `actions/action-usage-patterns.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Action Usage Patterns - Regole Fondamentali"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, actions]
-qmd: "action usage patterns - regole fondamentali xot"
-~~~
-
-</details>
 
 # Action Usage Patterns - Regole Fondamentali
 
@@ -1358,19 +874,6 @@ Aggiungere regole PHPStan per identificare automaticamente questi pattern.
 ## ContentPdfAction Documentation
 
 Fonte `actions/content-pdf-action.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ContentPdfAction Documentation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, actions]
-qmd: "contentpdfaction documentation xot"
-~~~
-
-</details>
 
 # ContentPdfAction Documentation
 
@@ -1828,40 +1331,12 @@ Questa modifica migliora la documentazione del codice e facilita l'analisi stati
 
 Fonte `actions/panel/applymetatagtopanelaction.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "applymetatagtopanelaction"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, actions]
-qmd: "applymetatagtopanelaction xot"
-~~~
-
-</details>
-
-
-
 
 <a id="pdf-stream-download-action-4f39b6089c"></a>
 
 ## StreamDownloadPdfAction Documentation
 
 Fonte `actions/pdf-stream-download-action.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "StreamDownloadPdfAction Documentation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, actions]
-qmd: "streamdownloadpdfaction documentation xot"
-~~~
-
-</details>
 
 # StreamDownloadPdfAction Documentation
 
@@ -2021,19 +1496,6 @@ Generated PDF data can be attached to emails through the notification system.
 ## SafeFloatCastAction
 
 Fonte `actions/safe-float-cast-action.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "SafeFloatCastAction"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, actions]
-qmd: "safefloatcastaction xot"
-~~~
-
-</details>
 
 # SafeFloatCastAction
 
@@ -2257,42 +1719,12 @@ assert($action->executeWithRange(-10.0, 0.0, 100.0) === 0.0);
 
 Fonte `actions-pattern.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "actions pattern"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "actions pattern xot"
-~~~
-
-</details>
-
-
-
 
 <a id="actions-standardization-e99319d0f5"></a>
 
 ## actions standardization
 
 Fonte `actions-standardization.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "actions standardization"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "actions standardization xot"
-~~~
-
-</details>
-
-
 
 
 <a id="architecture-best-practices-aa59bd10a5"></a>
@@ -2368,1266 +1800,25 @@ class AdminPanelProvider extends Modules\Xot\Providers\Filament\XotBasePanelProv
 
 ## Xot - architecture-complete.md
 
-Fonte `architecture/architecture-complete.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot - architecture-complete.md"
-module: Xot
-bmad: true
-status: active
-~~~
-
-</details>
-
-# Xot Module - Complete Architecture Guide (2025)
-
-> **Last Updated:** 2025-11-19
-> **PHPStan Level:** 10
-> **Status:** Core Foundation Module
-
-## Table of Contents
-
-1. [Module Overview](#module-overview)
-2. [Core Components](#core-components)
-3. [Architecture Patterns](#architecture-patterns)
-4. [Code Quality Status](#code-quality-status)
-5. [Integration Guide](#integration-guide)
-6. [Best Practices](#best-practices)
-
----
-## Module Overview
-
-### Primary Purpose
-
-The **Xot module** is the foundational core that provides base functionality, shared utilities, and Filament v4 integrations for all other modules in the application. It implements a centralized, modular architecture using Laravel's modular structure with the `nwidart/laravel-modules` package.
-
-### Key Characteristics
-
-- **Priority:** 2 (loaded early after framework bootstrap)
-- **Status:** Active and required by virtually all other modules
-- **Scale:** 476 PHP files across 330+ classes
-- **Testing:** 34 test files using Pest framework
-- **Dependencies:** Filament v4, Spatie packages, Laravel Modules
-
-### Module Statistics
-
-| Component Type | Count | Purpose |
-|----------------|-------|---------|
-| Actions | 150+ | Single-responsibility operations |
-| DTOs (Data Objects) | 30+ | Type-safe data containers |
-| Models | 20+ | Core data models |
-| Traits | 13+ | Composition-based features |
-| Contracts (Interfaces) | 18 | Interface definitions |
-| Console Commands | 20+ | CLI utilities |
-| Filament Resources | 10+ | Admin CRUD interfaces |
-| Filament Widgets | 10+ | Dashboard components |
-| Policies | 12+ | Authorization rules |
-| Services | 8+ | Business logic services |
-| Helper Functions | 200+ | Global utilities |
-
----
-
-## Core Components
-
-### 1. Model Hierarchy
-
-#### Base Models
-
-**XotBaseModel** (`Modules/Xot/app/Models/XotBaseModel.php`)
-- Abstract base extending Eloquent
-- Provides core traits: `HasXotFactory`, `RelationX`, `Updater`
-- Standardized timestamps, snake_case attributes, pagination defaults
-- Foundation for all application models
-
-**BaseModel** (`Modules/Xot/app/Models/BaseModel.php`)
-- Extends XotBaseModel
-- Used by business domain models across all modules
-- Provides consistent model behavior
-
-**Pivot Models**
-- `XotBaseMorphPivot` - Polymorphic pivot relationships
-- `XotBasePivot` - Standard pivot relationships
-
-#### Special Purpose Models
-
-- **Extra**: Schemaless attributes storage (polymorphic morph relation)
-- **Log**: System logging and audit trails
-- **Cache/CacheLock**: System cache management
-- **Module**: Module metadata and configuration
-- **Session**: Session management
-- **Feed**: Feed/activity stream management
-- **Pulse Models**: Laravel Pulse metrics (Entry, Aggregate, Value)
-
-### 2. Service Provider Architecture
-
-#### XotBaseServiceProvider (Abstract)
-
-**File:** `Modules/Xot/app/Providers/XotBaseServiceProvider.php`
-
-Template for all module service providers:
-- Registers translations, configs, views, migrations
-- Loads Livewire and Blade components
-- Handles Blade icons registration
-- Enforces modular service provider pattern
-
-**Usage Pattern:**
-```php
-class YourModuleServiceProvider extends XotBaseServiceProvider
-{
-    protected string $module_name = 'YourModule';
-    protected string $module_dir = __DIR__;
-
-    public function boot(): void
-    {
-        parent::boot();
-        // Your custom boot logic
-    }
-}
-```
-
-#### XotServiceProvider (Concrete)
-
-**File:** `Modules/Xot/app/Providers/XotServiceProvider.php`
-
-Xot-specific implementation:
-- SSL redirection management
-- Timezone and locale configuration
-- Filament global macros setup
-- Event listener registration
-- View composer injection
-
-#### Other Providers
-
-- **XotBaseRouteServiceProvider**: Route loading infrastructure
-- **XotBaseThemeServiceProvider**: Theme management (abstract)
-- **FilamentOptimizationServiceProvider**: Performance optimization
-- **EventServiceProvider**: System-wide events
-- **RouteServiceProvider**: Route registration
-
-### 3. Filament v4 Integration
-
-#### XotBaseResource (Abstract)
-
-**File:** `Modules/Xot/app/Filament/Resources/XotBaseResource.php`
-
-All Filament resources extend this base class:
-
-**Features:**
-- Auto-detects model class from resource class name
-- Enforces form/infolist schema methods
-- Auto-discovers RelationManagers
-- Provides navigation badge with model counts
-- Supports wizard schema generation
-- Attachment schema integration with Media module
-
-**Required Methods:**
-```php
-abstract public function getFormSchema(): array;
-abstract public function getFormSchema(): array;
----
-abstract public function getFormSchema(): array;
----
-abstract public function getFormSchema(): array;
-abstract public static function getTableColumns(): array;
-// Optional: getInfolistSchema(), getRelations(), getPages()
-```
-
-#### Base Page Classes
-
-- **XotBasePage**: Base for custom admin pages
-- **XotBaseDashboard**: Reusable dashboard base
-- **XotBaseEditRecord**: Enhanced edit page with translation-aware labels
-- **XotBaseCreateRecord**: Create page counterpart
-- **XotBaseCluster**: Cluster grouping for related pages
-
-#### Filament Actions Library (60+ Classes)
-
-**Categories:**
-- **Header Actions**: Export XLS, Tree export, Fake seeder, Artisan commands
-- **Table Actions**: PDF export, XLS export
-- **Form Actions**: Field refresh
-- **Custom Actions**: CopyFromLastYear, Filter generation
-
-#### Filament Widgets (10+)
-
-- `ModulesOverviewWidget` - Module status dashboard
-- `ModelTrendChartWidget` - Model trend analytics
-- `HealthOverviewWidget` - System health monitoring
-- `StateOverviewWidget` - State machine status
-- `StatesChartWidget` - State transition visualization
-- Additional: `EnvWidget`, `Clock`, `FilterFormWidget`, `TestWidget`
-
-### 4. Actions Library (150+ Actions)
-
-**File Location:** `Modules/Xot/app/Actions/`
-
-#### Architecture Pattern
-
-Each action encapsulates a single, focused operation using the QueueableAction pattern from Spatie.
-
-#### Categories
-
-**1. Model Operations (60+ actions)**
-- Store/Update/Destroy operations with relationship handling
-- Relationship-specific: BelongsTo, BelongsToMany, HasMany, MorphMany, MorphToMany
-- Model field/column/index management
-- Model discovery and metadata extraction
-
-**2. File Operations (20+ actions)**
-- Path manipulation and fixes
-- Asset path resolution
-- View path discovery
-- Component file analysis
-- Directory operations (create, copy, zip)
-
-**3. Cast Operations (8 actions)**
-- Safe type casting: int, float, bool, string, array, object, attribute, eloquent
-- Prevents casting errors with intelligent fallbacks
-
-**4. Export Operations (10+ actions)**
-- XLS export by collection, query, lazy collection, view
-- PDF generation (HTML-based, model-based, view-based)
-- PDF engine support: Spipu, Spatie
-- Stream-based lazy export for large datasets
-
-**5. Query & Database (5 actions)**
-- Table index creation/deletion
-- Field name extraction by table
-- Query logging
-- Schema manager access
-
-**6. Array Operations (5 actions)**
-- Recursive diff
-- Array intersection
-- Save as JSON/PHP
-
-**7. Module Operations (5 actions)**
-- Module discovery
-- Config access
-- Module name extraction from class names
-
-**8. Filament-Specific (10+ actions)**
-- Form/table column auto-generation
-- Navigation item building
-- Block option discovery
-- Year filter creation
-- Auto-labeling from translations
-
-### 5. DTOs & Data Classes (30+)
-
-**Technology:** Spatie LaravelData
-
-**Key DTOs:**
-- `XotData` - Central configuration singleton (main_module, themes, SSL, etc.)
-- `MetatagData` - SEO metadata
-- `PdfData` - PDF configuration
-- `MailData` - Email settings
-- `NotificationData` - Notification preferences
-- `ColumnData` - Table column definitions
-- `RelationData` - Relationship metadata
-- `RouteData` - Route information
-- `ComponentFileData` - Component file metadata
-- `HasManyRelationData` - Relationship update metadata
-
-### 6. Traits (13+ Core Traits)
-
-#### Model Traits
-
-**HasXotFactory**
-- Factory pattern support
-- Integration with model factories for testing/seeding
-
-**RelationX**
-- Enhanced relations with database prefix handling
-- Supports cross-database queries
-- Methods: `belongsToManyX()`, `morphToManyX()`, `guessPivot()`, `guessMorphPivot()`
-
-**HasExtraTrait**
-- Schemaless attribute storage access
-- Provides `morphOne Extra` relationship
-- Methods: `setExtra()`, `getExtra()`
-
-**HasCommonScopes**
-- Query scope helpers
-- Common filtering patterns
-
-**TypedHasRecursiveRelationships**
-- Tree/hierarchical structure support
-- Nested set model operations
-
-**Updater**
-- Audit trail: created_by, updated_by, deleted_by tracking
-- Automatic population using authId() helper
-- Relationships to Profile model: `creator()`, `updater()`, `deleter()`
-
-#### Filament Traits
-
-**TransTrait**
-- Translation key resolution
-- Automatic label translation
-
-**NavigationLabelTrait**
-- Navigation label translation
-- Multi-language support
-
-### 7. Contracts (18 Interfaces)
-
-**File Location:** `Modules/Xot/app/Contracts/`
-
-Defines contracts for modular extensibility:
-
-- `ModelContract` - Base model interface
-- `UserContract` - User model requirements
-- `ProfileContract` - Profile model requirements
-- `TeamContract` - Team/organization model
-- `TenantContract` - Multi-tenancy support
-- `StateContract` - State machine support
-- `ExtraContract` - Schemaless attributes
-- `WithStateStatusContract` - State+status combined
-- `ModelWithStatusContract` - Status tracking
-- `ModelWithAuthorContract` - Author relationship
-- `ModelWithUserContract` - User association
-- `PivotContract` - Pivot relationship
-- `UpdaterContract` - Audit trail
-- `ErrorFormatterContract` - Error formatting
-
-### 8. Console Commands (20+)
-
-**File Location:** `Modules/Xot/app/Console/Commands/`
-
-**Code Generation:**
-- `GenerateFilamentResources` - Auto-generate resource classes
-- `GenerateModelByTableAction` - Generate models from DB tables
-- `GenerateFormCommand` - Generate form schemas
-- `GenerateTableColumnsCommand` - Generate table definitions
-
-**Code Quality:**
-- `AddStrictTypesDeclarationCommand` - PHP strict types enforcement
-- `OptimizeFilamentMemoryCommand` - Memory optimization
-
-**Database:**
-- `DatabaseBackUpCommand` - Database backups
-- `ExecuteSqlFileCommand` - Run SQL files
-- `ViewDatabaseConfigCommand` - Database configuration viewer
-- `SearchTextInDbCommand` - Full-text DB search
-- `ImportMdbToMySQL` - Legacy database migration
-
-**Development:**
-- `LivewireComponentsListCommand` - Livewire component discovery
-- `ListFilamentPanels` - Panel management
-- `AnalyzeComponentsCommand` - Component analysis
-- `ParsePrintPageStringCommand` - Print layout parsing
-
-### 9. Helper Functions (200+)
-
-**File:** `Modules/Xot/helpers/Helper.php`
-
-**Categories:**
-
-**String Operations:**
-- `snake_case()`, `str_slug()`, `str_singular()`
-
-**Authentication:**
-- `authId()`, `authUser()`, `isAuthorized()`
-
-**Model Utilities:**
-- `modelType()`, `modelClass()`, `modelInstance()`
-
-**Asset/Path Helpers:**
-- `asset()`, `assetPath()`, `viewPath()`
-
-**Locale/Translation:**
-- `trans()`, `transChoice()`, `setLocale()`
-
-**Array Utilities:**
-- `arr_safe()`, `dot_array()`
-
-**Debug:**
-- `dddx()`, `ddx()`, `dumpx()`
-
-### 10. Database & Migrations
-
-- **XotBaseMigration**: Base class for standardized migrations
-- Auto-discovery of migrations from all modules
-- Supports multiple database connections
-- Handles cross-database relations gracefully
-
-### 11. Authorization & Policies
-
-**File Location:** `Modules/Xot/app/Policies/`
-
-Model policies for resources:
-- `CachePolicy`, `CacheLockPolicy` - Cache management
-- `LogPolicy`, `ExtraPolicy` - Content management
-- `SessionPolicy` - Session management
-- `ModulePolicy` - Module configuration
-- `FeedPolicy` - Feed management
-- `PulseEntryPolicy`, `PulseAggregatePolicy`, `PulseValuePolicy` - Metrics
-
----
-
-## Architecture Patterns
-
-### 1. Design Patterns Used
-
-1. **Action/Operation Pattern** - Single-responsibility actions with execute() method
-2. **Queueable Action Pattern** - Spatie's pattern for queued operations
-3. **DTO Pattern** - Spatie LaravelData for strongly-typed data
-4. **Singleton Pattern** - `XotData::make()` for centralized config
-5. **Service Provider Pattern** - Base class enforces module bootstrap
-6. **Trait-based Composition** - Multiple trait application for cross-cutting concerns
-7. **Contract/Interface Pattern** - Defines modular contracts
-8. **Factory Pattern** - Model factories for testing/seeding
-9. **Decorator Pattern** - Exception handler decoration
-10. **Template Method Pattern** - Base provider/resource class methods
-11. **Repository Pattern** - Handler/command registries
-12. **Pivot Model Pattern** - Custom pivot models for junction tables
-
-### 2. Filament v4 Integration Strategy
-
-**Core Approach:**
-- Every Filament resource extends `XotBaseResource`
-- Base classes enforce method override requirements:
-  - `getFormSchema()` - required
-  - `getTableColumns()` - required
-  - `getInfolistSchema()` - optional
-- Auto-model detection from class names
-- Automatic RelationManager discovery
-- Integrated navigation label translation
-- Centralized form/table extension points
-
-**Advantages:**
-- Consistency across all resources
-- Reduced boilerplate
-- Enforces architectural decisions
-- Enables global customizations
-- Translation-aware by default
-
-### 3. Modularity & Dependency Management
-
-**How Xot Provides Foundation:**
-
-1. **Trait Injection** - Modules add `HasExtraTrait`, `Updater`, etc. to their models
-2. **Base Class Inheritance** - Models extend `BaseModel`/`XotBaseModel`
-3. **Contract Implementation** - Models implement required interfaces
-4. **DTO Access** - `XotData::make()` provides centralized config
-5. **Action Library** - 150 reusable operations available to all modules
-6. **Service Provider Base** - All modules use `XotBaseServiceProvider` pattern
-7. **Helper Functions** - 200+ global utilities from Xot
-
-**Dependency Flow:**
-```
-New Module → Xot (traits, base classes, actions, helpers)
-                ↓
-         Filament v4
-         Laravel Modules
-         Services (ModuleService, RouteService, etc.)
-```
-
-### 4. Relationship Handling (RelationX Trait)
-
-**File:** `Modules/Xot/app/Traits/RelationX.php`
-
-**Features:**
-- `belongsToManyX()` - Smart pivot table handling
-- `morphToManyX()` - Polymorphic relations with database prefix support
-- `guessPivot()` / `guessMorphPivot()` - Automatic pivot model discovery
-- Cross-database support (handles different databases gracefully)
-- SQLite compatibility (avoids database.table syntax)
-- Automatic pivot field `withPivot()` inclusion
-- Timestamps support
-
-### 5. Audit Trail Pattern (Updater Trait)
-
-**File:** `Modules/Xot/app/Traits/Updater.php`
-
-**Implementation:**
-```php
-// Relationships
-creator() - BelongsTo relationship to Profile
-updater() - BelongsTo relationship to Profile
-deleter() - BelongsTo relationship to Profile
-
-// Boot hooks: creating, updating, deleting
-// Automatic created_by/updated_by/deleted_by population
-// Uses authId() helper for current user
-```
-
----
-
-## Code Quality Status
-
-### PHPStan Level 10 Configuration
-
-**Configuration File:** `/phpstan.neon`
-- Level: 10 (Maximum strictness)
-- Paths: All modules in `Modules/`
-- Excludes: vendor, build, docs, tests, blade files
-- Extensions: Larastan, Carbon, Safe Rule
-
-### Well-Structured Areas
-
-1. **Service Provider Architecture**
-   - Clean inheritance hierarchy
-   - Modular registration pattern
-   - Consistent bootstrapping
-
-2. **Model Inheritance**
-   - Clear hierarchy with trait composition
-   - Standard cast definitions
-   - Proper connection configuration
-
-3. **Actions Library**
-   - Single responsibility principle
-   - Consistent `execute()` method signature
-   - Type hints throughout
-   - Input validation with Webmozart\Assert
-
-4. **Filament Resources**
-   - Excellent abstraction with `XotBaseResource`
-   - Auto-discovery of pages and relations
-   - Translation integration
-
-5. **Testing Setup**
-   - Pest testing framework
-   - 34 test files for core functionality
-   - DatabaseTransactions pattern (not RefreshDatabase)
-
-### Areas for Improvement
-
-1. **Documentation Debt**
-   - Action classes lack individual documentation
-   - Contract purposes not explained
-   - DTO usage patterns undocumented
-
-2. **File Organization**
-   - Old/disabled files (`.fila2`, `.kalnoy`, `.tnt` extensions)
-   - Commented-out code blocks
-   - Test files duplicated in some cases
-
-3. **Code Quality Issues**
-   - Inconsistent PHPDoc usage
-   - Mixed Italian/English comments
-   - WIP markers in code
-   - Debug functions (`dddx()`) in production code
-
-4. **Testing Coverage**
-   - Only 34 test files for 476-file module
-   - Some critical paths untested
-   - Need 80%+ coverage target
-
-5. **Configuration**
-   - Config files somewhat sparse
-   - Environment variable documentation missing
-
-### PHPMD Configuration
-
-**Configuration File:** `/phpmd.xml`
-
-**Rules Applied:**
-- Clean Code Rules (excluding StaticAccess, ElseExpression)
-- Code Size Rules (ExcessiveParameterList: 8+, ExcessiveClassComplexity: 60+)
-- Controversial Rules (excluding Superglobals)
-- Design Rules (CouplingBetweenObjects: 20+)
-- Naming Rules (ShortVariable: 2+ chars)
-- Unused Code Rules (all enabled)
-
----
-
-## Integration Guide
-
-### Standard Pattern for New Modules
-
-```php
-// 1. Service Provider
-class MyModuleServiceProvider extends XotBaseServiceProvider
-{
-    protected string $module_name = 'MyModule';
-    protected string $module_dir = __DIR__;
-}
-
-// 2. Model
-class MyModel extends BaseModel
-{
-    use Updater;
-    use HasExtraTrait;
-
-    protected $fillable = ['field1', 'field2'];
-    protected $casts = [
-        'field1' => 'string',
-        'field2' => 'integer',
-    ];
-}
-
-// 3. Filament Resource
-class MyResource extends XotBaseResource
-{
-    protected static ?string $model = MyModel::class;
-
-    public function getFormSchema(): array
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            TextInput::make('field1')->required(),
-            TextInput::make('field2')->numeric(),
-        ];
-    }
-
-    public static function getTableColumns(): array
-    {
-        return [
-            TextColumn::make('field1'),
-            TextColumn::make('field2'),
-        ];
-    }
-}
-
-// 4. Action (Optional)
-class MyAction
-{
-    use QueueableAction;
-
-    public function execute(MyModel $model, array $data): MyModel
-    {
-        // Business logic here
-        return $model;
-    }
-}
-```
-
-### Integration Checklist
-
-- ✅ Extend `XotBaseServiceProvider`
-- ✅ Create models extending `BaseModel`
-- ✅ Implement required Contracts
-- ✅ Add traits as needed (`Updater`, `HasExtraTrait`, etc.)
-- ✅ Create Filament resources extending `XotBaseResource`
-- ✅ Use Actions for business logic
-- ✅ Register routes in `RouteServiceProvider`
-- ✅ Add translations in `lang/[locale]/`
-- ✅ Write tests using Pest with `DatabaseTransactions`
-
----
-
-## Best Practices
-
-### 1. Model Development
-
-```php
-// Good: Extend BaseModel, use traits
-class Article extends BaseModel
-{
-    use Updater;
-    use HasExtraTrait;
-
-    protected $fillable = ['title', 'content'];
-
-    protected $casts = [
-        'published_at' => 'datetime',
-    ];
-
-    // Use RelationX for cross-database relations
-    public function categories()
-    {
-        return $this->belongsToManyX(Category::class);
-    }
-}
-```
-
-### 2. Filament Resource Development
-
-```php
-// Good: Clear schema methods, use base class
-class ArticleResource extends XotBaseResource
-{
-    protected static ?string $model = Article::class;
-
-    public function getFormSchema(): array
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            TextInput::make('title')
-                ->required()
-                ->maxLength(255),
-            RichEditor::make('content')
-                ->required(),
-            DateTimePicker::make('published_at'),
-        ];
-    }
-
-    public static function getTableColumns(): array
-    {
-        return [
-            TextColumn::make('title')->searchable(),
-            TextColumn::make('published_at')->dateTime(),
-            TextColumn::make('creator.name')->label('Author'),
-        ];
-    }
-}
-```
-
-### 3. Action Development
-
-```php
-// Good: Single responsibility, type hints, validation
-use Spatie\QueueableAction\QueueableAction;
-use Webmozart\Assert\Assert;
-
-class PublishArticleAction
-{
-    use QueueableAction;
-
-    public function execute(Article $article): Article
-    {
-        Assert::null($article->published_at, 'Article already published');
-
-        $article->published_at = now();
-        $article->save();
-
-        return $article;
-    }
-}
-```
-
-### 4. Testing
-
-```php
-// Good: Use DatabaseTransactions, Pest framework
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-
-it('can publish an article', function () {
-    $article = Article::factory()->create(['published_at' => null]);
-
-    $action = new PublishArticleAction();
-    $result = $action->execute($article);
-
-    expect($result->published_at)->not->toBeNull();
-});
-```
-
-### 5. Using XotData Singleton
-
-```php
-// Good: Central configuration access
-$xotData = XotData::make();
-$mainModule = $xotData->main_module;
-$themes = $xotData->themes;
-```
-
-### 6. Schemaless Attributes
-
-```php
-// Good: Using Extra for flexible attributes
-$model->setExtra('custom_field', 'value');
-$value = $model->getExtra('custom_field');
-```
-
----
-
-## Performance Considerations
-
-### Optimizations Present
-
-- `FilamentOptimizationServiceProvider` for memory management
-- Lazy collection exports for large datasets
-- Query logging to identify slow queries
-- Optional query index creation
-- Lazy-loading relationships
-
-### Potential Issues
-
-- 150+ actions in single module (disk space)
-- Global function autoloading (200+ functions)
-- Single XotData singleton (memory if overused)
-- Trait-heavy composition (method resolution complexity)
-
----
-
-## Dependencies
-
-### Core Dependencies
-
-- **Filament v4**: Admin interface framework
-- **nwidart/laravel-modules**: Modular architecture
-- **Spatie packages**:
-  - LaravelData (DTOs)
-  - QueueableAction (action pattern)
-  - LaravelPermission (authorization)
-  - Tags, Status, States (model features)
-- **Doctrine DBAL**: Schema introspection
-- **Livewire v3**: Dynamic components
-- **Maatwebsite Excel**: Export functionality
-
-### External Packages
-
-- Guzzle (HTTP client)
-- Predis (Redis)
-- Html2PDF (PDF generation)
-- DomCrawler (HTML parsing)
-- Laravel Pulse (monitoring)
-
----
-
-## Recommendations
-
-### Immediate Actions
-
-1. **Documentation Priority**
-   - Document all 150+ actions with usage examples
-   - Create API documentation for contracts
-   - Add DTO usage patterns guide
-
-2. **Code Cleanup**
-   - Remove old file extensions (`.fila2`, `.tnt`, `.old1`)
-   - Clean up commented code blocks
-   - Standardize comments to English
-
-3. **Testing**
-   - Increase test coverage to 80%+
-   - Add integration tests for critical paths
-   - Document testing patterns
-
-4. **Refactoring**
-   - Split `XotData` into focused classes
-   - Break up `Helper.php` (1000+ lines) into specialized helpers
-   - Remove debug functions from production code
-
-### Long-term Improvements
-
-1. **Examples**
-   - Add example modules showing proper extension patterns
-   - Create video tutorials for common patterns
-
-2. **CHANGELOG**
-   - Keep detailed changelog of breaking changes
-   - Version compatibility matrix
-
-3. **Performance**
-   - Profile action library load time
-   - Optimize helper function autoloading
-   - Consider lazy loading for rarely-used components
-
----
-
-## File Paths Reference
-
-### Key Files
-
-- Model Base: `Modules/Xot/app/Models/XotBaseModel.php`
-- Filament Resource Base: `Modules/Xot/app/Filament/Resources/XotBaseResource.php`
-- Provider Base: `Modules/Xot/app/Providers/XotBaseServiceProvider.php`
-- Central Config: `Modules/Xot/app/Datas/XotData.php`
-- Global Helpers: `Modules/Xot/helpers/Helper.php`
-- Actions: `Modules/Xot/app/Actions/` (150+ classes)
-- Test Base: `Modules/Xot/tests/TestCase.php`
-
-### Configuration Files
-
-- PHPStan: `/phpstan.neon`
-- PHPMD: `/phpmd.xml`
-- Module Config: `Modules/Xot/module.json`
-- Composer: `Modules/Xot/composer.json`
-
----
-
-## Conclusion
-
-The Xot module is a comprehensive foundation providing:
-- 🏗️ **Architecture**: Solid base classes and patterns
-- 🔧 **Utilities**: 150+ actions, 200+ helpers
-- 🎨 **UI**: Complete Filament v4 integration
-- 📊 **Data**: Type-safe DTOs and relationships
-- 🧪 **Testing**: Pest framework setup
-- 📝 **Standards**: PHPStan level 10 compliance
-
-**For Other Modules:** Follow the integration patterns documented here to maintain consistency and leverage all Xot capabilities.
-
-**For Contributors:** Review the recommendations section and help improve documentation, testing, and code organization.
-
----
-
-**Document Version:** 1.0
-**Generated:** 2025-11-19
-**Author:** Claude Code Analysis
+Fonte `architecture/architecture-complete.md` · stato active
+
+<a id="architecture-complete-709d999da0-module-overview"></a>
+<a id="architecture-complete-709d999da0-core-components"></a>
+<a id="architecture-complete-709d999da0-architecture-patterns"></a>
+<a id="architecture-complete-709d999da0-code-quality-status"></a>
+<a id="architecture-complete-709d999da0-integration-guide"></a>
+<a id="architecture-complete-709d999da0-best-practices"></a>
+
+Testo uguale o quasi a [Architecture Complete](#architecture-complete-eb1d47c167). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="architecture-violations-and-fixes-021c1ceff0"></a>
 
 ## Xot - architecture-violations-and-fixes.md
 
-Fonte `architecture/architecture-violations-and-fixes.md`
+Fonte `architecture/architecture-violations-and-fixes.md` · stato active
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot - architecture-violations-and-fixes.md"
-module: Xot
-bmad: true
-status: active
-~~~
-
-</details>
-
-# Violazioni Architetturali e Correzioni - Pattern XotData
-
-## 🚨 **Violazioni Architetturali Critiche**
-
-### **Problema Identificato: Import Diretti tra Moduli**
-
-Durante lo sviluppo è stata identificata una **violazione architetturale critica** nel `LoginTest.php` del modulo Cms:
-
-```php
-// ❌ VIOLAZIONE CRITICA
-use Modules\<nome progetto>\Models\User;
-
-/** @var User $user */
-$user = User::factory()->create([...]);
-```
-
-### **Perché è un Errore Grave**
-
-1. **Accoppiamento Stretto**: Cms conosce <nome progetto> → viola principio di disaccoppiamento
-2. **Configurabilità Persa**: La classe User è **dinamica** e configurabile
-3. **Multi-tenancy Rotta**: XotData supporta tenant con User diverse
-4. **Pattern Ignorato**: XotData è il **core** dell'architettura Laraxot
-
-## ✅ **Pattern Corretto: XotData Architecture**
-
-### **Principio Fondamentale**
-> **"Non fare mai riferimento diretto alla classe specifica di implementazione dell'utente"**
-
-### **Implementazione Corretta**
-```php
-// ✅ ARCHITETTURA CORRETTA
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
-
-// Risoluzione dinamica
-$userClass = XotData::make()->getUserClass();
-
-// Creazione tramite factory dinamica
-/** @var UserContract */
-$user = $userClass::factory()->create($attributes);
-```
-
-## 🏗️ **Architettura XotData Spiegata**
-
-### **1. Configurabilità del Sistema**
-```php
-// config/auth.php
-'providers' => [
-    'users' => [
-        'driver' => 'eloquent',
-        'model' => \Modules\<nome progetto>\Models\User::class, // CONFIGURABILE!
-    ],
-],
-```
-
-### **2. Risoluzione Dinamica XotData**
-```php
-public function getUserClass(): string
-{
-    $class = config('auth.providers.users.model');
-
-    // Validazioni automatiche
-    Assert::stringNotEmpty($class, 'check config auth');
-    Assert::classExists($class, '['.$class.'] check config auth');
-    Assert::implementsInterface($class, UserContract::class, '...');
-    Assert::isAOf($class, Model::class, '...');
-
-    return $class;
-}
-```
-
-### **3. Multi-Tenancy e Tipi Utente**
-```php
-// Supporta diversi tipi di utente per progetto
-$patientClass = XotData::make()->getUserClassByType('patient');
-$doctorClass = XotData::make()->getUserClassByType('doctor');
-$adminClass = XotData::make()->getUserClassByType('admin');
-```
-
-### **4. Contracts per Type Safety**
-```php
-// UserContract garantisce interfaccia comune
-interface UserContract
-{
-    public function getKey();
-    public function getAuthIdentifierName();
-    public function getAuthIdentifier();
-    // ... altri metodi essenziali
-}
-```
-
-## 📋 **Regole di Implementazione**
-
-### **Regola 1: Risoluzione Dinamica**
-```php
-// ✅ SEMPRE così
-$userClass = XotData::make()->getUserClass();
-
-// ❌ MAI così
-use Modules\SpecificModule\Models\User;
-```
-
-### **Regola 2: Type Hints con Contracts**
-```php
-// ✅ SEMPRE UserContract
-public function processUser(UserContract $user): void
-
-// ❌ MAI implementazione specifica
-public function processUser(\Modules\<nome progetto>\Models\User $user): void
-```
-
-### **Regola 3: Factory tramite XotData**
-```php
-// ✅ Factory dinamica
-$userClass = XotData::make()->getUserClass();
-$user = $userClass::factory()->create($attributes);
-
-// ❌ Factory hardcoded
-$user = User::factory()->create($attributes);
-```
-
-### **Regola 4: Safe Casting per Eloquent**
-```php
-// ✅ Cast sicuro per metodi Model
-if ($user instanceof \Illuminate\Database\Eloquent\Model) {
-    $user->refresh();
-    $user->save();
-}
-
-// ❌ Chiamata diretta su Contract
-$user->refresh(); // Error: UserContract non ha refresh()
-```
-
-## 🔧 **Helper Functions Raccomandati**
-
-### **Test Helper Pattern**
-```php
-// Helper per ottenere classe User dinamicamente
-function getUserClass(): string
-{
-    return XotData::make()->getUserClass();
-}
-
-// Helper per creare utenti nei test
-function createTestUser(array $attributes = []): UserContract
-{
-    $userClass = getUserClass();
-
-    $defaultAttributes = [
-        'email' => fake()->unique()->safeEmail(),
-        'password' => Hash::make('password123'),
-        'first_name' => fake()->firstName(),
-        'last_name' => fake()->lastName(),
-    ];
-
-    $attributes = array_merge($defaultAttributes, $attributes);
-
-    /** @var UserContract */
-    $user = $userClass::factory()->create($attributes);
-
-    return $user;
-}
-```
-
-### **Action Pattern**
-```php
-class CreateUserAction
-{
-    public function execute(UserData $data): UserContract
-    {
-        $userClass = XotData::make()->getUserClass();
-
-        /** @var UserContract */
-        $user = $userClass::create([
-            'name' => $data->name,
-            'email' => $data->email,
-        ]);
-
-        return $user;
-    }
-}
-```
-
-## 🎯 **Esempi di Utilizzo Corretto**
-
-### **1. Migrazioni con XotData**
-```php
-// XotBaseMigration usa XotData automaticamente
-public function timestamps(Blueprint $table, bool $hasSoftDeletes = false): void
-{
-    $xot = XotData::make();
-    $userClass = $xot->getUserClass();
-
-    $table->timestamps();
-    $table->foreignIdFor($userClass, 'user_id')->nullable();
-    $table->foreignIdFor($userClass, 'updated_by')->nullable();
-    $table->foreignIdFor($userClass, 'created_by')->nullable();
-}
-```
-
-### **2. Relazioni con XotData**
-```php
-trait IsTenant
-{
-    public function users(): BelongsToMany
-    {
-        $xot = XotData::make();
-        $userClass = $xot->getUserClass();
-
-        return $this->belongsToManyX($userClass, null, 'tenant_id', 'user_id');
-    }
-}
-```
-
-### **3. Commands con XotData**
-```php
-class ChangeTypeCommand extends Command
-{
-    public function handle(): void
-    {
-        $email = text('User email?');
-
-        /** @var UserContract */
-        $user = XotData::make()->getUserByEmail($email);
-
-        if (!$user) {
-            $this->error("User with email '{$email}' not found.");
-            return;
-        }
-
-        // Continua elaborazione...
-    }
-}
-```
-
-## ⚠️ **Errori da Evitare Assolutamente**
-
-### **1. Import Diretti**
-```php
-// ❌ VIETATO
-use Modules\<nome progetto>\Models\User;
-use Modules\<nome progetto>\Models\Patient;
-use Modules\<nome progetto>\Models\Doctor;
-
-// ✅ CONSENTITO
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
-```
-
-### **2. Hardcoding Classi**
-```php
-// ❌ VIETATO
-$user = \Modules\<nome progetto>\Models\User::find($id);
-
-// ✅ CONSENTITO
-$userClass = XotData::make()->getUserClass();
-$user = $userClass::find($id);
-```
-
-### **3. Type Hints Specifici**
-```php
-// ❌ VIETATO
-function updateUser(\Modules\<nome progetto>\Models\User $user): void
-
-// ✅ CONSENTITO
-function updateUser(UserContract $user): void
-```
-
-### **4. Factory Hardcoded**
-```php
-// ❌ VIETATO
-User::factory()->create();
-
-// ✅ CONSENTITO
-$userClass = XotData::make()->getUserClass();
-$userClass::factory()->create();
-```
-
-## 📊 **Benefits dell'Architettura XotData**
-
-### **1. Flessibilità**
-- Configurazione User dinamica per progetto
-- Supporto multi-tenancy nativo
-- Cambio implementazione senza impatto
-
-### **2. Manutenibilità**
-- Disaccoppiamento tra moduli
-- Refactoring sicuro
-- Test isolati per modulo
-
-### **3. Scalabilità**
-- Aggiunta nuovi tipi utente semplice
-- Configurazioni specifiche per tenant
-- Architettura modulare estendibile
-
-### **4. Type Safety**
-- Contratti garantiscono interfaccia
-- Validazioni automatiche XotData
-- PHPStan compliance migliorato
-
-## 🔄 **Migration Plan per Codice Esistente**
-
-### **Fase 1: Identificazione Violazioni**
-```bash
-
-# Cerca import diretti tra moduli
-grep -r "use Modules\.*Models\User" --include="*.php" ./
-
-# Cerca type hints specifici
-grep -r "function.*\\\Modules\\\.*\\\Models\\\User" --include="*.php" ./
-```
-
-### **Fase 2: Sostituzione Pattern**
-1. Sostituire import diretti con XotData
-2. Cambiare type hints con UserContract
-3. Aggiornare factory calls
-4. Implementare helper functions
-
-### **Fase 3: Testing e Validazione**
-1. Test che XotData risolve correttamente
-2. Verify dei contratti implementati
-3. PHPStan level 9+ compliance
-4. Test di regressione
-
-## 📚 **Link e Riferimenti**
-
-### **Documentazione Core**
-- [XotData API Reference](xotdata-api.md)
-- [UserContract Specification](contracts/user-contract.md)
-- [Best Practices](best-practices.md)
-- [Module Architecture](module-architecture.md)
-
-### **Esempi Implementazione**
-- [CreateUserAction](../app/Actions/Socialite/CreateUserAction.php)
-- [XotBaseMigration](../../../app/Database/Migrations/XotBaseMigration.php)
-- [IsTenant Trait](../../../../User/app/Models/Traits/IsTenant.php)
-
-### **Documentazione Moduli**
-- [Cms Architecture](../../Cms/project_docs/architecture-xotdata-pattern.md)
-- [User Module Traits](../../User/project_docs/traits_complete_guide.md)
-- [Testing Strategy](../../<nome progetto>/project_docs/testing/real-data-testing-strategy.md)
-
----
-**Ultimo Aggiornamento**: Gennaio 2025
-**Stato**: ✅ Pattern Documentato e Implementato
----
-
-**Ultimo Aggiornamento**: Gennaio 2025
-**Stato**: ✅ Pattern Documentato e Implementato
-**Responsabile**: Team Architettura Laraxot
+Testo uguale o quasi a [Violazioni Architetturali e Correzioni - Pattern XotData](#architecture-violations-and-fixes-e4e01d4eb6). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="architecture-8d4241c915"></a>
@@ -4911,162 +3102,14 @@ Queste regole garantiscono coerenza con l'architettura Laraxot e compatibilità 
 
 ## Xot - laraxot-architecture.md
 
-Fonte `architecture/laraxot-architecture.md`
+Fonte `architecture/laraxot-architecture.md` · stato active
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Laraxot Architecture](#laraxot-architecture-8101967a13). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
-~~~yaml
-title: "Xot - laraxot-architecture.md"
-module: Xot
-bmad: true
-status: active
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Laraxot Architecture: Philosophy, Religion, Politics, and Zen
-
-## Core Philosophy (Filosofia)
-
-Laraxot is built on the **DRY (Don't Repeat Yourself)** and **KISS (Keep It Simple, Stupid)** principles. The architecture emphasizes:
-
-1. **Modularity**: Everything is organized into modules using the `nwidart/laravel-modules` package
-2. **Inheritance Chain**: Clear inheritance pattern that maintains consistency across the application
-3. **Convention over Configuration**: Predefined patterns and structures that reduce decision-making
-4. **Single Responsibility**: Each component has a single, well-defined purpose
-
-## Religion (Religione)
-
-The architectural religion of Laraxot follows these sacred principles:
-
-### 1. BaseModel Pattern (Sacred Inheritance Chain)
-```
-Model → Module BaseModel → XotBaseModel → Laravel Model
-```
-- Every module must have its own `BaseModel` that extends `XotBaseModel`
-- Never extend `XotBaseModel` directly from a module model
-- This pattern ensures consistent behavior while allowing module-specific customizations
-
-### 2. Action Pattern (Sacred Business Logic Container)
-- All business logic is encapsulated in single-purpose action classes
-- Actions are located in `Modules/{ModuleName}/app/Actions/`
-- Actions use the queueable pattern when needed
-- Example: `GetModelTypeByModelAction`, `GeneratePdfAction`
-
-### 3. Filament Integration (Sacred Admin Framework)
-- All admin panels use Filament PHP
-- Resources extend `XotBaseResource`
-- Pages extend appropriate Xot base classes
-- Widgets extend `XotBaseWidget`
-
-## Politics (Politica)
-
-### Module System Governance
-- Each module is independent with its own namespace, routes, and services
-- Modules can be enabled/disabled via `modules_statuses.json`
-- Module ServiceProviders must extend `XotBaseServiceProvider`
-- Module structure follows strict conventions
-
-### Security and Access Control
-- Authentication handled by the User module
-- Authorization via Spatie permissions
-- Multi-tenancy support built into the architecture
-- Passport API tokens for API access
-
-## Zen (Zen)
-
-### The "Vestito" Philosophy (Theme as Clothing)
-- Themes are like clothes ("vestito" in Italian) - they cover the application but don't change its core functionality
-- Themes provide only visual presentation
-- Business logic remains in modules
-- Themes can be changed without affecting core functionality
-
-### The Action-Oriented Mindset
-- Every operation is an action
-- Actions are pure and testable
-- Actions can be queued for performance
-- Actions maintain separation of concerns
-
-## Architecture Patterns
-
-### 1. BaseModel Inheritance Chain
-```php
-// Xot module provides the foundation
-abstract class XotBaseModel extends Model { ... }
-
-// Each module extends with its own base
-abstract class BaseModel extends XotBaseModel {
-    // Module-specific functionality
-}
-
-// Actual models extend the module's base
-class SurveyPdf extends BaseModel { ... }
-```
-
-### 2. Service Provider Architecture
-```php
-// Base service provider handles common registration
-abstract class XotBaseServiceProvider extends ServiceProvider { ... }
-
-// Module service providers extend the base
-class ModuleServiceProvider extends XotBaseServiceProvider { ... }
-```
-
-### 3. Filament Resource Pattern
-```php
-// Base resource with common functionality
-abstract class XotBaseResource extends FilamentResource { ... }
-
-// Module resources extend the base
-class SurveyPdfResource extends XotBaseResource { ... }
-```
-
-## Core Components
-
-### Xot Module - The Engine
-- **50+ base classes** providing foundational functionality
-- **20+ service providers** managing system components
-- **15+ traits** offering reusable behavior patterns
-
-### Actions System
-- Located in `Modules/Xot/app/Actions/`
-- Organized by functionality (Model, File, Export, etc.)
-- Queueable for performance optimization
-- Single responsibility principle implementation
-
-### Service Provider Chain
-1. `XotBaseServiceProvider` - Core registration logic
-2. Module-specific provider - Extends base with module needs
-3. Auto-registration of views, translations, components
-
-### Model Contract System
-- Interface-based contracts ensure consistency
-- `ModelContract` defines common model behavior
-- Type safety through contracts and interfaces
-
-## Critical Rules and Restrictions
-
-1. **Never use `property_exists()` on Eloquent models** - Use `hasAttribute()`, `isFillable()`, or `Schema::hasColumn()`
-2. **Always extend module-specific BaseModel** - Never extend XotBaseModel directly
-3. **Use Actions for business logic** - No business logic in controllers or models
-4. **Theme as "Vestito"** - Themes only for presentation, not business logic
-5. **Filament-first approach** - Admin functionality through Filament, not custom controllers
-
-## Migration Philosophy
-- One migration per table per module
-- Use `tableUpdate()` for subsequent changes
-- Check for column existence before adding (`hasColumn()`, `hasIndex()`)
-- Multiple migrations for same table in same module is violation
-
-## The Laraxot Way of Thinking
-
-Laraxot is not just a framework but a **way of thinking** about application development:
-
-- **Consistency over Flexibility**: Strict conventions ensure consistency
-- **Modularity over Monolith**: Everything is a module
-- **Actions over Controllers**: Business logic in actions, not controllers
-- **Inheritance over Composition**: Clear inheritance chains for maintainability
-- **Type Safety over Speed**: Strong typing for long-term maintainability
+**The Laraxot Way of Thinking**
 
 This architecture creates a harmonious system where all components work together in a predictable, maintainable way.
 
@@ -5133,9 +3176,9 @@ owner e non ricrea Jobs/Services nella propria app.
 
 <a id="readme-448404b69d"></a>
 
-## Xot - readme.md
+## Architettura Xot
 
-Fonte `architecture/readme.md`
+Fonte `architecture/readme.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -5198,7 +3241,7 @@ return new class() extends XotBaseMigration {
 ## Collegamenti
 
 - [Xot Principale](../../README.md)
-- [Filament](../../filament)
+- [Filament](../../dominio/filament)
 
 
 <a id="struttura-percorsi-f59c1e3609"></a>
@@ -5206,19 +3249,6 @@ return new class() extends XotBaseMigration {
 ## Struttura dei percorsi nel progetto  nome progetto
 
 Fonte `architecture/struttura-percorsi.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura dei percorsi nel progetto <nome progetto>"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, architecture]
-qmd: "struttura dei percorsi nel progetto <nome progetto> xot"
-~~~
-
-</details>
 
 # Struttura dei percorsi nel progetto <nome progetto>
 
@@ -5341,239 +3371,14 @@ find laravel -type f -name "*.php" -exec sed -i 's|Themes|Themes|g' {} \;
 
 Fonte `architecture/translation-structure-expanded.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura Traduzioni Espansa - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, architecture]
-qmd: "struttura traduzioni espansa - modulo xot xot"
-~~~
-
-</details>
-
-# Struttura Traduzioni Espansa - Modulo Xot
-
-## Scopo
-Implementazione della struttura espansa per le traduzioni del modulo Xot, seguendo i principi DRY/KISS e le regole del progetto <nome progetto>.
-
-## Problema Identificato
-Il file di traduzione spagnolo `/lang/es/labels.php` contiene alcune strutture che potrebbero beneficiare della struttura espansa, specialmente per campi geografici come "province".
-
-### File Analizzato
-- `/lang/es/labels.php` - File di etichette generali in spagnolo
-
-## Struttura Espansa per Campi Geografici
-
-### Campo "province" - Implementazione Multilingua
-
-#### Italiano (Riferimento)
-```php
-'province' => [
-    'label' => 'Provincia',
-    'tooltip' => 'Seleziona la provincia',
-    'helper_text' => 'Divisione amministrativa in cui si trova la città',
-    'description' => 'Provincia, stato o regione amministrativa',
-    'icon' => 'heroicon-o-map',
-    'color' => 'secondary',
-    'placeholder' => 'es. Milano, Roma, Napoli',
-    'validation' => [
-        'required' => 'La provincia è obbligatoria',
-        'invalid' => 'Nome provincia non valido',
-    ],
-],
-```
-
-#### Inglese
-```php
-'province' => [
-    'label' => 'Province',
-    'tooltip' => 'Select the province or state',
-    'helper_text' => 'Administrative division where the city is located',
-    'description' => 'Province, state, or administrative region',
-    'icon' => 'heroicon-o-map',
-    'color' => 'secondary',
-    'placeholder' => 'e.g. California, Ontario, Bavaria',
-    'validation' => [
-        'required' => 'Province is required',
-        'invalid' => 'Invalid province name',
-    ],
-],
-```
-
-#### Tedesco
-```php
-'province' => [
-    'label' => 'Bundesland',
-    'tooltip' => 'Wählen Sie das Bundesland oder den Staat aus',
-    'helper_text' => 'Verwaltungseinheit, in der sich die Stadt befindet',
-    'description' => 'Bundesland, Staat oder Verwaltungsregion',
-    'icon' => 'heroicon-o-map',
-    'color' => 'secondary',
-    'placeholder' => 'z.B. Bayern, Nordrhein-Westfalen, Berlin',
-    'validation' => [
-        'required' => 'Bundesland ist erforderlich',
-        'invalid' => 'Ungültiger Bundeslandname',
-    ],
-],
-```
-
-#### Spagnolo (Corretto)
-```php
-'province' => [
-    'label' => 'Provincia',
-    'tooltip' => 'Selecciona la provincia o comunidad autónoma',
-    'helper_text' => 'División administrativa donde se encuentra la ciudad',
-    'description' => 'Provincia, comunidad autónoma o región administrativa',
-    'icon' => 'heroicon-o-map',
-    'color' => 'secondary',
-    'placeholder' => 'ej. Madrid, Cataluña, Andalucía',
-    'validation' => [
-        'required' => 'La provincia es obligatoria',
-        'invalid' => 'Nombre de provincia no válido',
-    ],
-],
-```
-
-## Terminologia Geografica Spagnola
-
-### Divisioni Amministrative
-| Termine | Spagnolo | Contesto |
-|---------|----------|----------|
-| Provincia | Provincia | Divisione amministrativa standard |
-| Comunidad Autónoma | Comunidad Autónoma | Regione autonoma spagnola |
-| Estado | Estado | Stato (per paesi federali) |
-| Región | Región | Regione geografica |
-| Territorio | Territorio | Territorio (es. Canada) |
-
-### Esempi Specifici
-- **Spagna**: Madrid, Cataluña, Andalucía, País Vasco
-- **Messico**: Jalisco, Nuevo León, Yucatán
-- **Argentina**: Buenos Aires, Córdoba, Santa Fe
-- **Colombia**: Antioquia, Cundinamarca, Valle del Cauca
-
-## Implementazione nel Modulo Xot
-
-### File Corrente: `lang/es/labels.php`
-Il file attuale contiene principalmente etichette generali per l'interfaccia amministrativa. La struttura espansa può essere implementata per:
-
-1. **Campi geografici** nelle sezioni di configurazione
-2. **Etichette di form** per registrazione utenti
-3. **Terminologia amministrativa** per gestione territori
-
-### Sezioni da Espandere
-```php
-'geography' => [
-    'province' => [
-        'label' => 'Provincia',
-        'tooltip' => 'Selecciona la provincia o comunidad autónoma',
-        'helper_text' => 'División administrativa donde se encuentra la ciudad',
-        'description' => 'Provincia, comunidad autónoma o región administrativa',
-        'icon' => 'heroicon-o-map',
-        'color' => 'secondary',
-        'placeholder' => 'ej. Madrid, Cataluña, Andalucía',
-    ],
-    'territories' => [
-        'canada' => [
-            'label' => 'Provincias y Territorios de Canadá',
-            'tooltip' => 'Lista completa de divisiones administrativas canadienses',
-            'helper_text' => 'Incluye provincias y territorios del sistema federal canadiense',
-            'description' => 'Listado completo de las provincias y territorios de Canadá',
-            'icon' => 'heroicon-o-globe-americas',
-            'color' => 'info',
-        ],
-    ],
-],
-```
-
-## Principi DRY/KISS Applicati
-
-### DRY (Don't Repeat Yourself)
-- **Template standardizzato** per tutti i campi geografici
-- **Terminologia coerente** tra moduli correlati
-- **Struttura riutilizzabile** per nuove lingue
-
-### KISS (Keep It Simple, Stupid)
-- **Naming intuitivo** per sviluppatori spagnoli
-- **Esempi pratici** per ogni campo
-- **Documentazione chiara** per ogni elemento
-
-## Benefici per il Modulo Xot
-
-### Amministrazione Sistema
-- **Interfaccia multilingua** completa
-- **Terminologia precisa** per configurazioni
-- **Accessibilità migliorata** con tooltip e descrizioni
-
-### Sviluppatori
-- **Template riutilizzabili** per nuove funzionalità
-- **Documentazione completa** per ogni campo
-- **Manutenzione semplificata** con struttura standard
-
-## Collegamenti Bidirezionali
-
-### Documentazione Root
-- [Struttura Traduzioni Espansa](/project_docs/translation-structure-expanded.md)
-- [Principi DRY/KISS](/project_docs/dry-kiss-principles.md)
-
-### Documentazione Moduli Correlati
-- [Geo Module Translations](/Modules/Geo/project_docs/translation-structure-expanded.md)
-- [User Module Translations](/Modules/User/project_docs/translation-guidelines.md)
-
-### File di Implementazione
-- `lang/es/labels.php` - Etichette generali spagnole
-- `lang/it/labels.php` - Template italiano (riferimento)
-- `lang/en/labels.php` - Template inglese
-
-## Roadmap Implementazione
-
-### Fase 1: Analisi Completata ✅
-- [x] Documentazione struttura espansa
-- [x] Analisi file spagnolo esistente
-- [x] Identificazione aree di miglioramento
-
-### Fase 2: Implementazione Struttura Espansa
-- [ ] Aggiunta sezione geografia con struttura espansa
-- [ ] Implementazione tooltip, helper_text, description
-- [ ] Standardizzazione icone e colori
-
-### Fase 3: Validazione e Test
-- [ ] Test funzionalità con nuova struttura
-- [ ] Controllo coerenza terminologica
-- [ ] Validazione accessibilità
-
----
-
-**Stato**: Documentazione completata, implementazione in corso
-**Priorità**: Media (file già corretto linguisticamente)
-**Responsabile**: Sistema automatico DRY/KISS
-**Data**: 2025-08-08
+Testo uguale o quasi a [Struttura Traduzioni Espansa - Modulo Xot](raccolta-funzionalita.md#translation-structure-expanded-b6bd2381c9). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="xotbasemanagerelatedrecords-convention-over-configuration-br-ff5ce9a427"></a>
 
 ## Convenzione e delega: due decisioni separate
 
-Fonte `architecture/xotbasemanagerelatedrecords-convention-over-configuration-brainstorm.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "xotbasemanagerelatedrecords convention over configuration brainstorm"
-issues: []
-discussions: []
-title: "Convenzione e delega: due decisioni separate"
-type: architecture
-status: discussion
-implementation_status: needs-followup
-created: 2026-09-11
-updated: 2026-09-11
-tags: [bmad, second-brain, filament, dry, kiss]
-~~~
-
-</details>
+Fonte `architecture/xotbasemanagerelatedrecords-convention-over-configuration-brainstorm.md` · stato discussion
 
 # Convenzione e delega: due decisioni separate
 
@@ -5617,69 +3422,7 @@ sezione "ERRORE CRITICO TROVATO". Story riaperta come 'needs-followup'.
 
 Fonte `architecture-best-practices.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "architecture best practices"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "architecture best practices xot"
-~~~
-
-</details>
-
-## Convenzioni di naming per le azioni (Actions)
-
-Per tutte le azioni che operano su chiavi di aggregazione specifiche (es. stabi, valutatore_id, ecc.), si raccomanda l'uso esplicito del suffisso `By<Chiave>` nel nome della classe. Esempio:
-- `UpdateRestiPondByValutatoreIdAction` (corretto)
-- `UpdateRestiPondValutatoreIdAction` (da evitare)
-
-Questa convenzione migliora la leggibilità e la chiarezza del codice, rendendo immediatamente evidente la logica di aggregazione utilizzata.
-
-**Collegamento bidirezionale:**
-- [Motivazione e applicazione nel modulo Performance](../../Performance/project_docs/azioni_organizzativa.md)
-
-## Memo e regole operative permanenti (per tutti i moduli che seguono Xot)
-
-### 🚨 REGOLA CRITICA FONDAMENTALE: Estensione Classi XotBase
-
-**MAI ESTENDERE CLASSI FILAMENT DIRETTAMENTE - SEMPRE USARE XOTBASE***
-
-❌ **VIETATO**:
-```php
-class Dashboard extends Filament\Pages\Dashboard
-class MyResource extends Filament\Resources\Resource
-class MyWidget extends Filament\Widgets\Widget
-class MyPage extends Filament\Pages\Page
-```
-
-✅ **OBBLIGATORIO**:
-```php
-class Dashboard extends Modules\Xot\Filament\Pages\XotBaseDashboard
-class MyResource extends Modules\Xot\Filament\Resources\XotBaseResource
-class MyWidget extends Modules\Xot\Filament\Widgets\XotBaseWidget
-class MyPage extends Modules\Xot\Filament\Pages\XotBasePage
-class AdminPanelProvider extends Modules\Xot\Providers\Filament\XotBasePanelProvider
-```
-
-**MOTIVAZIONE**: Le classi XotBase replicano la struttura Filament originale ma forniscono funzionalità aggiuntive specifiche del progetto, garantiscono consistenza tra moduli e permettono modifiche centralizzate.
-
-**QUESTA REGOLA HA PRIORITÀ ASSOLUTA SU QUALSIASI ALTRA CONSIDERAZIONE!**
-
-### Altre Regole Operative
-
-- **Un solo model per ogni concetto aggregato**: per ogni tipo di aggregazione (es. valutatore_id, stabi, ecc.), deve esistere un solo model, con nome e tabella coerenti e documentati. Usare sempre `BaseModel` come classe base.
-- **Un solo file per ogni azione di aggregazione**: mantenere solo la versione con il suffisso `By<Chiave>` (es. `ByValutatoreId`, `ByStabi`) per chiarezza, coerenza e ricerca.
-- **Tutte le azioni e i model devono essere documentati** e collegati alle regole generali del progetto (vedi root docs e docs di ogni modulo).
-- **Le duplicazioni vanno eliminate**: ogni refactoring deve essere documentato con motivazione e percorso nella sezione dedicata.
-- **Tipizzazione rigorosa**: tutto il codice deve essere conforme a phpstan livello 10.
-- **Collegamenti rapidi**:
-  - [Documentazione generale e convenzioni di progetto](../../../../project_docs/coding-standards.md)
-  - [Esempio e memo nel modulo Performance](../../Performance/project_docs/azioni_organizzativa.md#memo-e-regole-operative-permanenti-per-evitare-perdita-di-tempo-e-memoria)
-
-> **Nota**: Consulta sempre questa sezione prima di aggiungere nuovi model o azioni di aggregazione in qualsiasi modulo che si rifà alle regole Xot. In caso di dubbio, aggiorna prima la documentazione e confronta con le regole generali.
+Testo uguale o quasi a [Xot - architecture-best-practices.md](#architecture-best-practices-aa59bd10a5). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="architecture-violations-and-fixes-e4e01d4eb6"></a>
@@ -5687,19 +3430,6 @@ class AdminPanelProvider extends Modules\Xot\Providers\Filament\XotBasePanelProv
 ## Violazioni Architetturali e Correzioni - Pattern XotData
 
 Fonte `architecture-violations-and-fixes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Violazioni Architetturali e Correzioni - Pattern XotData"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "violazioni architetturali e correzioni - pattern xotdata xot"
-~~~
-
-</details>
 
 # Violazioni Architetturali e Correzioni - Pattern XotData
 
@@ -6967,365 +4697,52 @@ grep -r "function.*\\\Modules\\\.*\\\Models\\\User" --include="*.php" ./
 
 Fonte `architecture_violations_and_fixes.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Violazioni Architetturali e Correzioni - Pattern XotData](#architecture-violations-and-fixes-e4e01d4eb6). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
-~~~yaml
-title: "Violazioni Architetturali e Correzioni - Pattern XotData"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "violazioni architetturali e correzioni - pattern xotdata xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Violazioni Architetturali e Correzioni - Pattern XotData
+**Problema Identificato: Import Diretti tra Moduli**
 
-## 🚨 **Violazioni Architetturali Critiche**
-
-### **Problema Identificato: Import Diretti tra Moduli**
-
-Durante lo sviluppo è stata identificata una **violazione architetturale critica** nel `LoginTest.php` del modulo Cms:
-
-```php
-// ❌ VIOLAZIONE CRITICA
+```text
 use Modules\SaluteOra\Models\User;
-
-/** @var User $user */
-$user = User::factory()->create([...]);
 ```
 
-### **Perché è un Errore Grave**
+**Perché è un Errore Grave**
 
 1. **Accoppiamento Stretto**: Cms conosce SaluteOra → viola principio di disaccoppiamento
-2. **Configurabilità Persa**: La classe User è **dinamica** e configurabile
-3. **Multi-tenancy Rotta**: XotData supporta tenant con User diverse
-4. **Pattern Ignorato**: XotData è il **core** dell'architettura Laraxot
 
-## ✅ **Pattern Corretto: XotData Architecture**
+**1. Configurabilità del Sistema**
 
-### **Principio Fondamentale**
-> **"Non fare mai riferimento diretto alla classe specifica di implementazione dell'utente"**
-
-### **Implementazione Corretta**
-```php
-// ✅ ARCHITETTURA CORRETTA
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
-
-// Risoluzione dinamica
-$userClass = XotData::make()->getUserClass();
-
-// Creazione tramite factory dinamica
-/** @var UserContract */
-$user = $userClass::factory()->create($attributes);
-```
-
-## 🏗️ **Architettura XotData Spiegata**
-
-### **1. Configurabilità del Sistema**
-```php
-// config/auth.php
-'providers' => [
-    'users' => [
-        'driver' => 'eloquent',
+```text
         'model' => \Modules\SaluteOra\Models\User::class, // CONFIGURABILE!
-    ],
-],
 ```
 
-### **2. Risoluzione Dinamica XotData**
-```php
-public function getUserClass(): string
-{
-    $class = config('auth.providers.users.model');
+**Regola 2: Type Hints con Contracts**
 
-    // Validazioni automatiche
-    Assert::stringNotEmpty($class, 'check config auth');
-    Assert::classExists($class, '['.$class.'] check config auth');
-    Assert::implementsInterface($class, UserContract::class, '...');
-    Assert::isAOf($class, Model::class, '...');
-
-    return $class;
-}
-```
-
-### **3. Multi-Tenancy e Tipi Utente**
-```php
-// Supporta diversi tipi di utente per progetto
-$patientClass = XotData::make()->getUserClassByType('patient');
-$doctorClass = XotData::make()->getUserClassByType('doctor');
-$adminClass = XotData::make()->getUserClassByType('admin');
-```
-
-### **4. Contracts per Type Safety**
-```php
-// UserContract garantisce interfaccia comune
-interface UserContract
-{
-    public function getKey();
-    public function getAuthIdentifierName();
-    public function getAuthIdentifier();
-    // ... altri metodi essenziali
-}
-```
-
-## 📋 **Regole di Implementazione**
-
-### **Regola 1: Risoluzione Dinamica**
-```php
-// ✅ SEMPRE così
-$userClass = XotData::make()->getUserClass();
-
-// ❌ MAI così
-use Modules\SpecificModule\Models\User;
-```
-
-### **Regola 2: Type Hints con Contracts**
-```php
-// ✅ SEMPRE UserContract
-public function processUser(UserContract $user): void
-
-// ❌ MAI implementazione specifica
+```text
 public function processUser(\Modules\SaluteOra\Models\User $user): void
 ```
 
-### **Regola 3: Factory tramite XotData**
-```php
-// ✅ Factory dinamica
-$userClass = XotData::make()->getUserClass();
-$user = $userClass::factory()->create($attributes);
+**1. Import Diretti**
 
-// ❌ Factory hardcoded
-$user = User::factory()->create($attributes);
-```
-
-### **Regola 4: Safe Casting per Eloquent**
-```php
-// ✅ Cast sicuro per metodi Model
-if ($user instanceof \Illuminate\Database\Eloquent\Model) {
-    $user->refresh();
-    $user->save();
-}
-
-// ❌ Chiamata diretta su Contract
-$user->refresh(); // Error: UserContract non ha refresh()
-```
-
-## 🔧 **Helper Functions Raccomandati**
-
-### **Test Helper Pattern**
-```php
-// Helper per ottenere classe User dinamicamente
-function getUserClass(): string
-{
-    return XotData::make()->getUserClass();
-}
-
-// Helper per creare utenti nei test
-function createTestUser(array $attributes = []): UserContract
-{
-    $userClass = getUserClass();
-
-    $defaultAttributes = [
-        'email' => fake()->unique()->safeEmail(),
-        'password' => Hash::make('password123'),
-        'first_name' => fake()->firstName(),
-        'last_name' => fake()->lastName(),
-    ];
-
-    $attributes = array_merge($defaultAttributes, $attributes);
-
-    /** @var UserContract */
-    $user = $userClass::factory()->create($attributes);
-
-    return $user;
-}
-```
-
-### **Action Pattern**
-```php
-class CreateUserAction
-{
-    public function execute(UserData $data): UserContract
-    {
-        $userClass = XotData::make()->getUserClass();
-
-        /** @var UserContract */
-        $user = $userClass::create([
-            'name' => $data->name,
-            'email' => $data->email,
-        ]);
-
-        return $user;
-    }
-}
-```
-
-## 🎯 **Esempi di Utilizzo Corretto**
-
-### **1. Migrazioni con XotData**
-```php
-// XotBaseMigration usa XotData automaticamente
-public function timestamps(Blueprint $table, bool $hasSoftDeletes = false): void
-{
-    $xot = XotData::make();
-    $userClass = $xot->getUserClass();
-
-    $table->timestamps();
-    $table->foreignIdFor($userClass, 'user_id')->nullable();
-    $table->foreignIdFor($userClass, 'updated_by')->nullable();
-    $table->foreignIdFor($userClass, 'created_by')->nullable();
-}
-```
-
-### **2. Relazioni con XotData**
-```php
-trait IsTenant
-{
-    public function users(): BelongsToMany
-    {
-        $xot = XotData::make();
-        $userClass = $xot->getUserClass();
-
-        return $this->belongsToManyX($userClass, null, 'tenant_id', 'user_id');
-    }
-}
-```
-
-### **3. Commands con XotData**
-```php
-class ChangeTypeCommand extends Command
-{
-    public function handle(): void
-    {
-        $email = text('User email?');
-
-        /** @var UserContract */
-        $user = XotData::make()->getUserByEmail($email);
-
-        if (!$user) {
-            $this->error("User with email '{$email}' not found.");
-            return;
-        }
-
-        // Continua elaborazione...
-    }
-}
-```
-
-## ⚠️ **Errori da Evitare Assolutamente**
-
-### **1. Import Diretti**
-```php
-// ❌ VIETATO
+```text
 use Modules\SaluteOra\Models\User;
 use Modules\SaluteOra\Models\Patient;
 use Modules\SaluteOra\Models\Doctor;
-
-// ✅ CONSENTITO
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
 ```
 
-### **2. Hardcoding Classi**
-```php
-// ❌ VIETATO
+**2. Hardcoding Classi**
+
+```text
 $user = \Modules\SaluteOra\Models\User::find($id);
-
-// ✅ CONSENTITO
-$userClass = XotData::make()->getUserClass();
-$user = $userClass::find($id);
 ```
 
-### **3. Type Hints Specifici**
-```php
-// ❌ VIETATO
+**3. Type Hints Specifici**
+
+```text
 function updateUser(\Modules\SaluteOra\Models\User $user): void
-
-// ✅ CONSENTITO
-function updateUser(UserContract $user): void
 ```
-
-### **4. Factory Hardcoded**
-```php
-// ❌ VIETATO
-User::factory()->create();
-
-// ✅ CONSENTITO
-$userClass = XotData::make()->getUserClass();
-$userClass::factory()->create();
-```
-
-## 📊 **Benefits dell'Architettura XotData**
-
-### **1. Flessibilità**
-- Configurazione User dinamica per progetto
-- Supporto multi-tenancy nativo
-- Cambio implementazione senza impatto
-
-### **2. Manutenibilità**
-- Disaccoppiamento tra moduli
-- Refactoring sicuro
-- Test isolati per modulo
-
-### **3. Scalabilità**
-- Aggiunta nuovi tipi utente semplice
-- Configurazioni specifiche per tenant
-- Architettura modulare estendibile
-
-### **4. Type Safety**
-- Contratti garantiscono interfaccia
-- Validazioni automatiche XotData
-- PHPStan compliance migliorato
-
-## 🔄 **Migration Plan per Codice Esistente**
-
-### **Fase 1: Identificazione Violazioni**
-```bash
-# Cerca import diretti tra moduli
-grep -r "use Modules\.*Models\User" --include="*.php" ./
-
-# Cerca type hints specifici
-grep -r "function.*\\\Modules\\\.*\\\Models\\\User" --include="*.php" ./
-```
-
-### **Fase 2: Sostituzione Pattern**
-1. Sostituire import diretti con XotData
-2. Cambiare type hints con UserContract
-3. Aggiornare factory calls
-4. Implementare helper functions
-
-### **Fase 3: Testing e Validazione**
-1. Test che XotData risolve correttamente
-2. Verify dei contratti implementati
-3. PHPStan level 9+ compliance
-4. Test di regressione
-
-## 📚 **Link e Riferimenti**
-
-### **Documentazione Core**
-- [XotData API Reference](xotdata-api.md)
-- [UserContract Specification](contracts/user-contract.md)
-- [Best Practices](raccolta-strumenti.md#best-practices-85c42c903f)
-- [Module Architecture](module-architecture.md)
-
-### **Esempi Implementazione**
-- [CreateUserAction](../app/Actions/Socialite/CreateUserAction.php)
-- [XotBaseMigration](../../../app/Database/Migrations/XotBaseMigration.php)
-- [IsTenant Trait](../../../../User/app/Models/Traits/IsTenant.php)
-
-### **Documentazione Moduli**
-- [Cms Architecture](../../Cms/project_docs/architecture-xotdata-pattern.md)
-- [User Module Traits](../../User/project_docs/traits_complete_guide.md)
-- [Testing Strategy](../../SaluteOra/project_docs/testing/real-data-testing-strategy.md)
-
----
-
-**Ultimo Aggiornamento**: Gennaio 2025
-**Stato**: ✅ Pattern Documentato e Implementato
-**Responsabile**: Team Architettura Laraxot
 
 
 <a id="cast-actions-52caf0fb58"></a>
@@ -7333,19 +4750,6 @@ grep -r "function.*\\\Modules\\\.*\\\Models\\\User" --include="*.php" ./
 ## Azioni di Cast Sicure - Sostituzione di property_exists
 
 Fonte `cast-actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Azioni di Cast Sicure - Sostituzione di property_exists"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "azioni di cast sicure - sostituzione di property_exists xot"
-~~~
-
-</details>
 
 # Azioni di Cast Sicure - Sostituzione di property_exists
 
@@ -7578,22 +4982,7 @@ Le azioni di cast sono completamente testate e supportano PHPStan livello 9+:
 
 ## Risoluzione Conflitto in ModelWithPosContract
 
-Fonte `conflicts/model-with-pos-contract-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitto in ModelWithPosContract"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conflicts]
-qmd: "Risoluzione Conflitto in ModelWithPosContract"
-~~~
-
-</details>
+Fonte `conflicts/model-with-pos-contract-resolution.md` · stato unverified
 
 # Risoluzione Conflitto in ModelWithPosContract
 
@@ -7721,22 +5110,7 @@ Per una panoramica di tutti i conflitti risolti, vedere il documento principale 
 
 ## Risoluzione del Conflitto in ModelWithPosContract.php
 
-Fonte `conflicts/modelwithposcontract-conflict-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione del Conflitto in ModelWithPosContract.php"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conflicts]
-qmd: "Risoluzione del Conflitto in ModelWithPosContract.php"
-~~~
-
-</details>
+Fonte `conflicts/modelwithposcontract-conflict-resolution.md` · stato unverified
 
 # Risoluzione del Conflitto in ModelWithPosContract.php
 
@@ -7790,19 +5164,6 @@ La correzione è stata verificata assicurandosi che:
 ## DatabaseSchemaExporter Command Documentation
 
 Fonte `console/commands/database-schema-exporter.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "DatabaseSchemaExporter Command Documentation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, console]
-qmd: "databaseschemaexporter command documentation xot"
-~~~
-
-</details>
 
 # DatabaseSchemaExporter Command Documentation
 
@@ -7866,415 +5227,9 @@ Tabelle trovate: users, migrations, password_resets
 
 ## Xot - architecture.md
 
-Fonte `consolidated/architecture/architecture.md`
+Fonte `consolidated/architecture/architecture.md` · stato active
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot - architecture.md"
-module: Xot
-bmad: true
-status: active
-~~~
-
-</details>
-
-# 🏗️ **Architettura Modulo Xot**
-
-## 📋 **Panoramica Architetturale**
-
-Il modulo Xot implementa un'architettura modulare robusta basata sui principi **DRY**, **KISS**, **SOLID**, **Robust** e **Laraxot**. Questa architettura garantisce scalabilità, manutenibilità e coerenza in tutto l'ecosistema.
-
-## 🎯 **Principi Architetturali**
-
-### **1. Modularità**
-- **Isolamento**: Ogni modulo è indipendente e testabile
-- **Interfacce chiare**: Contratti ben definiti tra moduli
-- **Dipendenze gestite**: Sistema di dipendenze esplicite e controllate
-
-### **2. Ereditarietà**
-- **Classi base**: Forniscono funzionalità comuni a tutti i moduli
-- **Estensibilità**: Facile estendere senza modificare il codice esistente
-- **Consistenza**: Comportamento uniforme in tutto il sistema
-
-### **3. Inversione di Controllo**
-- **Service Container**: Gestione centralizzata delle dipendenze
-- **Service Provider**: Bootstrap automatico dei moduli
-- **Auto-discovery**: Rilevamento automatico di componenti
-
-## 🏗️ **Struttura Architetturale**
-
-### **Livello 0: Framework Laravel**
-```
-Laravel Core
-├── Eloquent ORM
-├── Service Container
-├── Event System
-└── Cache System
-```
-
-### **Livello 1: Modulo Xot (Base)**
-```
-Modules/Xot/
-├── Models/
-│   ├── XotBaseModel
-│   └── BaseModel
-├── Filament/
-│   └── Resources/
-│       └── XotBaseResource
-├── Providers/
-│   └── XotBaseServiceProvider
-└── Database/
-    └── Migrations/
-        └── XotBaseMigration
-```
-
-### **Livello 2: Moduli Business**
-```
-Modules/BusinessModule/
-├── Models/ (estendono BaseModel)
-├── Filament/ (estendono XotBaseResource)
-├── Providers/ (estendono XotBaseServiceProvider)
-└── Database/ (estendono XotBaseMigration)
-```
-
-### **Livello 3: Applicazione**
-```
-Application Layer
-├── Controllers
-├── Middleware
-├── Routes
-└── Views
-```
-
-## 🔧 **Componenti Architetturali**
-
-### **1. BaseModel**
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    use HasXotTable;
-    use HasExtra;
-
-    protected function casts(): array
-    {
-        return [
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-            'extra' => 'array',
-        ];
-    }
-}
-```
-
-**Responsabilità:**
-- Gestione automatica dei campi `extra`
-- Trait condivisi per funzionalità comuni
-- Convenzioni standard per relazioni
-
-### **2. XotBaseResource**
-```php
-abstract class XotBaseResource extends Resource
-{
-    use HasXotTable;
-
-    public function getFormSchema(): array
-    {
-        return static::getFormSchemaImplementation();
-    }
-
-    abstract protected static function getFormSchemaImplementation(): array;
-}
-```
-
-**Responsabilità:**
-- Gestione automatica delle traduzioni
-- Pattern standardizzati per tabelle e form
-- Integrazione nativa con Filament
-
-### **3. XotBaseServiceProvider**
-```php
-abstract class XotBaseServiceProvider extends ServiceProvider
-{
-    protected string $module_name;
-
-    public function boot(): void
-    {
-        $this->loadModuleResources();
-        $this->registerModuleComponents();
-    }
-
-    protected function loadModuleResources(): void
-    {
-        // Caricamento automatico di views, traduzioni, migrazioni
-    }
-}
-```
-
-**Responsabilità:**
-- Bootstrap automatico dei moduli
-- Registrazione automatica di componenti
-- Gestione centralizzata degli asset
-
-## 🔄 **Flusso di Esecuzione**
-
-### **1. Bootstrap Applicazione**
-```
-1. Laravel Boot
-   ├── Service Container
-   ├── Configuration Loading
-   └── Service Providers Registration
-```
-
-### **2. Moduli Discovery**
-```
-2. Xot Discovery
-   ├── Scan Modules Directory
-   ├── Load Service Providers
-   └── Register Components
-```
-
-### **3. Resource Loading**
-```
-3. Resource Loading
-   ├── Views
-   ├── Translations
-   ├── Migrations
-   └── Routes
-```
-
-### **4. Component Registration**
-```
-4. Component Registration
-   ├── Filament Resources
-   ├── Livewire Components
-   ├── Blade Components
-   └── Artisan Commands
-```
-
-## 📊 **Pattern Architetturali**
-
-### **1. Repository Pattern**
-```php
-interface RepositoryInterface
-{
-    public function find(int $id): ?Model;
-    public function create(array $data): Model;
-    public function update(int $id, array $data): bool;
-    public function delete(int $id): bool;
-}
-
-abstract class BaseRepository implements RepositoryInterface
-{
-    protected Model $model;
-
-    public function __construct(Model $model)
-    {
-        $this->model = $model;
-    }
-}
-```
-
-### **2. Service Layer Pattern**
-```php
-abstract class BaseService
-{
-    protected RepositoryInterface $repository;
-
-    public function __construct(RepositoryInterface $repository)
-    {
-        $this->repository = $repository;
-    }
-
-    abstract public function execute(array $data): mixed;
-}
-```
-
-### **3. Observer Pattern**
-```php
-abstract class BaseObserver
-{
-    public function created(Model $model): void
-    {
-        // Logica comune per creazione
-    }
-
-    public function updated(Model $model): void
-    {
-        // Logica comune per aggiornamento
-    }
-}
-```
-
-## 🚀 **Estensibilità e Personalizzazione**
-
-### **1. Override di Metodi Base**
-```php
-class CustomModel extends BaseModel
-{
-    protected function casts(): array
-    {
-        return array_merge(parent::casts(), [
-            'custom_field' => 'json',
-        ]);
-    }
-}
-```
-
-### **2. Trait Personalizzati**
-```php
-trait HasCustomBehavior
-{
-    public function customMethod(): string
-    {
-        return 'Custom behavior';
-    }
-}
-
-class CustomModel extends BaseModel
-{
-    use HasCustomBehavior;
-}
-```
-
-### **3. Service Provider Personalizzati**
-```php
-class CustomServiceProvider extends XotBaseServiceProvider
-{
-    protected string $module_name = 'Custom';
-
-    public function boot(): void
-    {
-        parent::boot();
-
-        // Personalizzazioni specifiche
-        $this->registerCustomServices();
-    }
-}
-```
-
-## 🔒 **Sicurezza e Validazione**
-
-### **1. Validazione Automatica**
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::saving(function ($model) {
-            $model->validateModel();
-        });
-    }
-
-    protected function validateModel(): void
-    {
-        // Validazione automatica del modello
-    }
-}
-```
-
-### **2. Autorizzazione**
-```php
-abstract class XotBaseResource extends Resource
-{
-    public static function canViewAny(): bool
-    {
-        return auth()->user()->can('viewAny', static::getModel());
-    }
-
-    public static function canCreate(): bool
-    {
-        return auth()->user()->can('create', static::getModel());
-    }
-}
-```
-
-## 📈 **Performance e Ottimizzazione**
-
-### **1. Lazy Loading**
-```php
-abstract class XotBaseServiceProvider extends ServiceProvider
-{
-    protected function registerModuleComponents(): void
-    {
-        if (app()->environment('production')) {
-            // Registrazione lazy per produzione
-            $this->registerLazyComponents();
-        } else {
-            // Registrazione immediata per sviluppo
-            $this->registerImmediateComponents();
-        }
-    }
-}
-```
-
-### **2. Caching**
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    protected function getCachedAttribute(string $key)
-    {
-        return cache()->remember(
-            "model_{$this->id}_{$key}",
-            now()->addMinutes(30),
-            fn() => $this->getAttribute($key)
-        );
-    }
-}
-```
-
-## 🧪 **Testing Architetturale**
-
-### **1. Test di Integrazione**
-```php
-abstract class XotBaseTestCase extends TestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        // Setup comune per tutti i test
-        $this->withoutExceptionHandling();
-    }
-
-    protected function assertModelExists($model): void
-    {
-        $this->assertDatabaseHas($model->getTable(), ['id' => $model->id]);
-    }
-}
-```
-
-### **2. Test di Architettura**
-```php
-test('all models extend base model', function () {
-    $modelFiles = File::allFiles(app_path('Models'));
-
-    foreach ($modelFiles as $file) {
-        $className = 'App\\Models\\' . pathinfo($file->getFilename(), PATHINFO_FILENAME);
-
-        if (class_exists($className)) {
-            $reflection = new ReflectionClass($className);
-
-            if (!$reflection->isAbstract()) {
-                expect($reflection->getParentClass()->getName())
-                    ->toBe('Modules\\Xot\\Models\\BaseModel');
-            }
-        }
-    }
-});
-```
-
-## 🔗 **Collegamenti e Riferimenti**
-
-- [**README.md**](README.md) - Documentazione principale del modulo
-- [**Best Practices**](../project_docs/best-practices.md) - Best practices globali
-- [**Troubleshooting**](../project_docs/troubleshooting.md) - Risoluzione problemi
-
----
-
-*Ultimo aggiornamento: giugno 2025 - Versione 2.0.0*
+Testo uguale o quasi a [Xot - architecture.md](#architecture-8d4241c915). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="models-8b33b161d4"></a>
@@ -8283,42 +5238,12 @@ test('all models extend base model', function () {
 
 Fonte `contexts/models.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "models"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, contexts]
-qmd: "models xot"
-~~~
-
-</details>
-
-
-
 
 <a id="contracts-and-interfaces-dee24e0c89"></a>
 
 ## Xot Contracts and Interfaces Documentation
 
-Fonte `contracts-and-interfaces.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot Contracts and Interfaces Documentation"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Xot Contracts and Interfaces Documentation"
-~~~
-
-</details>
+Fonte `contracts-and-interfaces.md` · stato unverified
 
 # Xot Contracts and Interfaces Documentation
 
@@ -8856,19 +5781,6 @@ class AppointmentService
 
 Fonte `contracts.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Contratti del Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "contratti del modulo xot xot"
-~~~
-
-</details>
-
 # Contratti del Modulo Xot
 
 ## Descrizione
@@ -9084,19 +5996,6 @@ Questa correzione garantisce che quando il metodo viene ereditato da classi figl
 ## Linee Guida per i Database in Laraxot
 
 Fonte `database-guidelines.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Linee Guida per i Database in Laraxot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "linee guida per i database in laraxot xot"
-~~~
-
-</details>
 
 # Linee Guida per i Database in Laraxot
 
@@ -9591,504 +6490,7 @@ php artisan db:analyze-usage --connection=nome_connessione
 
 Fonte `database_guidelines.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Linee Guida per i Database in Laraxot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "linee guida per i database in laraxot xot"
-~~~
-
-</details>
-
-# Linee Guida per i Database in Laraxot
-
-Questo documento definisce le best practices per la gestione dei database nel framework Laraxot, inclusa la documentazione, la creazione di modelli e le migrazioni.
-
-## Struttura del Database
-
-### 1. Convenzioni di Nomenclatura
-
-#### Tabelle
-- Utilizzare il singolare per le tabelle principali (es. `socio`, `sezione`)
-- Utilizzare il plurale per le tabelle pivot (es. `socio_convenzioni`)
-- Preferire nomi descrittivi completi piuttosto che abbreviazioni
-- Utilizzare underscore per separare le parole (es. `stato_socio`)
-
-#### Colonne
-- Chiavi primarie: `id_nome_tabella` (es. `id_socio`, `id_sezione`)
-- Chiavi esterne: stesso nome della chiave primaria della tabella referenziata (es. `id_socio`, `id_sezione`)
-- Timestamp standard: `created_at`, `updated_at`, `deleted_at`
-- Booleani: prefisso `is_` o `has_` (es. `is_active`, `has_documents`)
-- Date: suffisso `_at` per datetime, `_date` per date (es. `registration_at`, `birth_date`)
-
-### 2. Tipi di Dati
-
-Per garantire coerenza e compatibilità:
-
-| Concetto | MySQL/MariaDB | In Laravel |
-|---------|--------------|------------|
-| ID | BIGINT UNSIGNED | bigIncrements() |
-| Chiavi esterne | BIGINT UNSIGNED | unsignedBigInteger() |
-| Booleani | TINYINT(1) | boolean() |
-| Piccoli numeri interi | SMALLINT | smallInteger() |
-| Numeri interi | INT | integer() |
-| Grandi numeri interi | BIGINT | bigInteger() |
-| Decimali | DECIMAL(8,2) | decimal('amount', 8, 2) |
-| Stringhe brevi | VARCHAR(255) | string() |
-| Stringhe medie | VARCHAR(1000) | string('description', 1000) |
-| Testi lunghi | TEXT | text() |
-| Testi molto lunghi | LONGTEXT | longText() |
-| JSON | JSON | json() |
-| Date | DATE | date() |
-| Datetime | DATETIME | dateTime() |
-| Timestamp | TIMESTAMP | timestamp() |
-| Enumerazioni | ENUM | enum('field', ['option1', 'option2']) |
-
-## Documentazione dello Schema
-
-### 1. Schema JSON
-
-Per ogni database, mantenere un file `schema.json` aggiornato che descrive la struttura completa:
-
-```json
-{
-  "nome_tabella": {
-    "columns": {
-      "id_nome_tabella": {
-        "type": "bigint(20) unsigned",
-        "nullable": false,
-        "primary": true,
-        "auto_increment": true,
-        "description": "Chiave primaria identificativa"
-      },
-      "nome_colonna": {
-        "type": "varchar(255)",
-        "nullable": true,
-        "description": "Descrizione del significato di questa colonna"
-      },
-      ...
-    },
-    "indexes": {
-      "primary": {
-        "columns": ["id_nome_tabella"],
-        "type": "PRIMARY"
-      },
-      "fk_tabella_relazione": {
-        "columns": ["id_relazione"],
-        "type": "INDEX"
-      },
-      ...
-    },
-    "foreign_keys": {
-      "fk_nome_relazione": {
-        "columns": ["id_relazione"],
-        "references": {
-          "table": "tabella_referenziata",
-          "columns": ["id_tabella_referenziata"]
-        },
-        "on_update": "CASCADE",
-        "on_delete": "RESTRICT"
-      },
-      ...
-    },
-    "description": "Questa tabella contiene dati relativi a..."
-  },
-  ...
-}
-```
-
-### 2. Documentazione Markdown
-
-Generare e mantenere aggiornata una documentazione dettagliata in formato Markdown per ogni tabella del database:
-
-```markdown
-## Tabella: nome_tabella
-
-**Descrizione:** Questa tabella contiene dati relativi a...
-
-### Colonne
-
-| Nome | Tipo | Nullable | Default | Descrizione |
-|------|------|----------|---------|-------------|
-| id_nome_tabella | BIGINT UNSIGNED | No | AUTO_INCREMENT | Chiave primaria identificativa |
-| nome_colonna | VARCHAR(255) | Sì | NULL | Descrizione del significato di questa colonna |
-| ... | ... | ... | ... | ... |
-
-### Indici
-
-| Nome | Colonne | Tipo |
-|------|---------|------|
-| PRIMARY | id_nome_tabella | PRIMARY KEY |
-| fk_tabella_relazione | id_relazione | INDEX |
-| ... | ... | ... |
-
-### Chiavi Esterne
-
-| Nome | Colonne | Tabella referenziata | Colonne referenziate | On Update | On Delete |
-|------|---------|----------------------|---------------------|-----------|-----------|
-| fk_nome_relazione | id_relazione | tabella_referenziata | id_tabella_referenziata | CASCADE | RESTRICT |
-| ... | ... | ... | ... | ... | ... |
-```
-
-### 3. Diagrammi ER
-
-Mantenere diagrammi ER aggiornati per visualizzare le relazioni tra le tabelle:
-
-- Utilizzare strumenti come MySQL Workbench, dbdiagram.io o Lucidchart
-- Salvare i diagrammi in formato immagine nella cartella `docs/assets`
-- Includere i diagrammi nella documentazione con riferimenti espliciti
-
-## Creazione e Gestione dei Modelli
-
-### 1. Struttura Base dei Modelli
-
-Ogni modello dovrebbe seguire questa struttura base:
-
-```php
-<?php
-
-namespace Modules\NomeModulo\Models;
-
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-
-class NomeModello extends Model
-{
-    /**
-     * Nome della tabella associata al modello.
-     *
-     * @var string
-     */
-    protected $table = 'nome_tabella';
-
-    /**
-     * Nome della chiave primaria associata alla tabella.
-     *
-     * @var string
-     */
-    protected $primaryKey = 'id_nome_tabella';
-
-    /**
-     * Indica se il modello debba essere timestampato.
-     *
-     * @var bool
-     */
-    public $timestamps = true; // o false se la tabella non ha i campi created_at e updated_at
-
-    /**
-     * Connessione del database da utilizzare.
-     *
-     * @var string
-     */
-    protected $connection = 'nome_connessione'; // se diversa dalla default
-
-    /**
-     * Gli attributi che sono mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'campo1',
-        'campo2',
-        // ...
-    ];
-
-    /**
-     * Gli attributi che dovrebbero essere nascosti per gli array.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'campo_sensibile',
-        // ...
-    ];
-
-    /**
-     * Gli attributi che dovrebbero essere convertiti.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'is_active' => 'boolean',
-        'dati_json' => 'array',
-        'data_nascita' => 'date',
-        'created_at' => 'datetime',
-        // ...
-    ];
-
-    /**
-     * Gli attributi che dovrebbero essere considerati date.
-     *
-     * @var array<int, string>
-     */
-    protected $dates = [
-        'data_inizio',
-        'data_fine',
-        // ...
-    ];
-
-    // Relazioni e metodi...
-}
-
-## Linee guida sulle Migrazioni
-
-Le migrazioni dei moduli Xot devono seguire le seguenti regole per garantire compatibilità, modularità e compliance con PHPStan livello 10.
-
-## Regola sulle classi anonime
-Tutte le migrazioni devono essere dichiarate come **classi anonime** restituite da:
-
-```php
-return new class extends XotBaseMigration {
-    // ...
-};
-```
-
-**Mai usare classi nominali:**
-```php
-// Sbagliato
-class CreatePerformanceOptionsTable extends XotBaseMigration {}
-```
-
-### Motivazione
-- Evita collisioni di nomi
-- Favorisce modularità, override, fallback
-- Compatibilità con Laravel 8+ e WindSurf
-- Compliance PHPStan livello 10
-
-### Warning
-- Le classi nominali possono causare errori in ambienti multi-tenant/modulari
-
-### Esempio pratico
-```php
-return new class extends XotBaseMigration {
-    public function up(): void { /* ... */ }
-    public function down(): void { /* ... */ }
-};
-```
-
-**Collegamenti:**
-- [Regola Performance](../../Performance/project_docs/database_migrations.md)
-- [Regole globali root](../../../project_docs/database_migrations.md)
-
-    /**
-     * Ottiene la sezione associata al socio.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function sezione(): BelongsTo
-    {
-        return $this->belongsTo(Sezione::class, 'id_sezione', 'id_sezione');
-    }
-
-    /**
-     * Ottiene le convenzioni associate al socio.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function convenzioni(): HasMany
-    {
-        return $this->hasMany(SocioRichiestaConvenzione::class, 'id_socio', 'id_socio');
-    }
-```
-
-### 2. Documentazione delle Relazioni
-
-Le relazioni tra modelli dovrebbero essere chiaramente documentate nel codice:
-
-```php
-/**
- * Ottiene la sezione associata al socio.
- *
- * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
- */
-public function sezione(): BelongsTo
-{
-    return $this->belongsTo(Sezione::class, 'id_sezione', 'id_sezione');
-}
-
-/**
- * Ottiene le convenzioni associate al socio.
- *
- * @return \Illuminate\Database\Eloquent\Relations\HasMany
- */
-public function convenzioni(): HasMany
-{
-    return $this->hasMany(SocioRichiestaConvenzione::class, 'id_socio', 'id_socio');
-}
-```
-
-### 3. Scopes e Metodi Accessori
-
-Documentare chiaramente gli scopes e i metodi accessori:
-
-```php
-/**
- * Scope per filtrare i soci attivi.
- *
- * @param \Illuminate\Database\Eloquent\Builder $query
- * @return \Illuminate\Database\Eloquent\Builder
- */
-public function scopeAttivi($query)
-{
-    return $query->where('is_active', true);
-}
-
-/**
- * Get il nome completo del socio.
- *
- * @return string
- */
-public function getNomeCompletoAttribute(): string
-{
-    return "{$this->nome} {$this->cognome}";
-}
-```
-
-## Migrazioni e Gestione delle Versioni
-
-### 1. Struttura delle Migrazioni
-
-```php
-<?php
-
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    /**
-     * Nome della tabella.
-     *
-     * @var string
-     */
-    protected $table = 'nome_tabella';
-
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
-    {
-        Schema::create($this->table, function (Blueprint $table) {
-            $table->id('id_nome_tabella');
-            $table->string('nome', 255)->nullable()->comment('Nome del record');
-            // Altri campi...
-
-            // Indici
-            $table->index('campo_indicizzato');
-
-            // Chiavi esterne
-            $table->foreignId('id_relazione')
-                ->constrained('tabella_relazione', 'id_tabella_relazione')
-                ->onUpdate('cascade')
-                ->onDelete('restrict');
-
-            $table->timestamps(); // created_at e updated_at
-        });
-
-        // Commento sulla tabella
-        DB::statement("ALTER TABLE `{$this->table}` COMMENT = 'Descrizione della tabella'");
-    }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists($this->table);
-    }
-};
-```
-
-### 2. Versionamento e Deployment
-
-- Nominare le migrazioni con un prefisso timestamp: `2023_01_15_create_nome_tabella_table.php`
-- Non modificare mai una migrazione pubblicata in produzione; creare invece una nuova migrazione
-- Documentare le modifiche significative nei commenti della migrazione
-
-```php
-/**
- * Migrate name_field da VARCHAR(100) a VARCHAR(255) per supportare nomi più lunghi.
- * Aggiunge anche l'indice su questo campo per migliorare le performance delle query.
- *
- * Issue correlata: #123
- */
-public function up(): void
-{
-    Schema::table($this->table, function (Blueprint $table) {
-        $table->string('name_field', 255)->change();
-        $table->index('name_field');
-    });
-}
-```
-
-## Strumenti e Comandi Utili
-
-### 1. Generazione Documentazione
-
-```bash
-# Genera documentazione dello schema da un file JSON
-php artisan xot:generate-db-documentation /path/to/schema.json /path/to/output
-
-# Genera diagramma ER
-php artisan schema:generate-diagram --tables=tabella1,tabella2 --path=/path/to/output
-```
-
-### 2. Analisi del Database
-
-```bash
-# Esporta lo schema del database in JSON
-php artisan db:export-schema --connection=nome_connessione --output=/path/to/output.json
-
-# Compara schemi di database
-php artisan db:compare-schema /path/to/schema1.json /path/to/schema2.json
-
-# Analizza tabelle e colonne non utilizzate
-php artisan db:analyze-usage --connection=nome_connessione
-```
-
-## Ottimizzazione e Best Practices
-
-### 1. Performance
-
-- Indici per colonne frequentemente utilizzate nelle clausole WHERE e JOIN
-- Evitare indici eccessivi che rallentano le INSERT e UPDATE
-- Utilizzare correttamente i tipi di dati (es. BIGINT solo quando necessario)
-- Preferire INT o BIGINT rispetto a VARCHAR per le chiavi esterne
-
-### 2. Integrità dei Dati
-
-- Definire vincoli di integrità referenziale a livello di database
-- Utilizzare vincoli CHECK quando possibile per validazioni a livello di database
-- Definire valori DEFAULT appropriati
-- Utilizzare l'attributo UNSIGNED per i campi numerici che non possono essere negativi
-
-### 3. Migrazioni
-
-- Creare migrazioni atomiche che si concentrano su un singolo aspetto
-- Testare le migrazioni in ambiente di sviluppo prima del deploy
-- Includere sempre il metodo `down()` che ripristina esattamente lo stato precedente
-- Utilizzare transaction per le migrazioni complesse
-
-## Troubleshooting Comune
-
-### 1. Problemi di Relazioni
-
-- Verificare che i tipi di dati delle colonne in relazione corrispondano esattamente
-- Controllare che le chiavi esterne siano definite correttamente
-- Assicurarsi che i nomi delle tabelle e delle colonne siano scritti correttamente nei metodi di relazione
-
-### 2. Problemi di Performance
-
-- Analizzare le query lente con EXPLAIN
-- Verificare che ci siano indici appropriati
-- Controllare che i tipi di dati siano ottimali per l'uso previsto
-- Utilizzare query builder o raw queries per query complesse
+Testo uguale o quasi a [Linee Guida per i Database in Laraxot](#database-guidelines-249ed300b0). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="action-conversion-8f095a17d7"></a>
@@ -10152,22 +6554,7 @@ Documenta la conversione dei servizi framework (`Xot`) da `app/Services/` (assen
 
 ## Spatie Laravel Data Objects
 
-Fonte `development/data-objects.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Spatie Laravel Data Objects"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Spatie Laravel Data Objects"
-~~~
-
-</details>
+Fonte `development/data-objects.md` · stato unverified
 
 # Spatie Laravel Data Objects
 
@@ -10418,22 +6805,7 @@ class ValutazioneData extends Data
 
 ## Spatie QueueableActions
 
-Fonte `development/queueable-actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Spatie QueueableActions"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Spatie QueueableActions"
-~~~
-
-</details>
+Fonte `development/queueable-actions.md` · stato unverified
 
 # Spatie QueueableActions
 
@@ -10713,22 +7085,7 @@ installata è `2.2.3`.
 
 ## Eloquent Models - Regole Critiche per Laraxot PTVX
 
-Fonte `eloquent-models-critical-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Eloquent Models - Regole Critiche per Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Eloquent Models - Regole Critiche per Laraxot PTVX"
-~~~
-
-</details>
+Fonte `eloquent-models-critical-rules.md` · stato unverified
 
 # Eloquent Models - Regole Critiche per Laraxot PTVX
 
@@ -10908,42 +7265,12 @@ $this->assertTrue(property_exists($model, 'field_name')); // Sempre false
 
 Fonte `export-xls-action-business-logic.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "export xls action business logic"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "export xls action business logic xot"
-~~~
-
-</details>
-
-
-
 
 <a id="relationx-sqlite-cross-database-fix-6b6516ef3a"></a>
 
 ## RelationX SQLite Cross-Database Fix
 
-Fonte `fixes/relationx_sqlite_cross_database_fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "RelationX SQLite Cross-Database Fix"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, fixes]
-qmd: "RelationX SQLite Cross-Database Fix"
-~~~
-
-</details>
+Fonte `fixes/relationx_sqlite_cross_database_fix.md` · stato unverified
 
 # RelationX SQLite Cross-Database Fix
 
@@ -11040,22 +7367,7 @@ echo $tenants->count(); // ✅ Output: 1
 
 ## Architettura Folio + Volt + Filament in il progetto
 
-Fonte `folio-volt-architecture.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Architettura Folio + Volt + Filament in il progetto"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Architettura Folio + Volt + Filament in il progetto"
-~~~
-
-</details>
+Fonte `folio-volt-architecture.md` · stato unverified
 
 # Architettura Folio + Volt + Filament in il progetto
 
@@ -11277,7 +7589,7 @@ new class extends Component {
 ## Collegamenti Moduli
 
 ### Modulo UI
-- [Componenti Volt](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-a.md#volt-adfdbeae25)
+- [Componenti Volt](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-f.md#volt-adfdbeae25)
 - [Layout](../UI/docs/layouts.md)
 - [Temi](../UI/docs/themes.md)
 - [Best Practices](../../../../UI/docs/wiki/reference/raccolta-conoscenza.md#best-practices-85c42c903f)
@@ -11285,11 +7597,11 @@ new class extends Component {
 ### Modulo Cms
 - [Frontend](../Cms/docs/frontend.md)
 - [Temi](../Cms/docs/themes.md)
-- [Contenuti](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#content-c59e650e3b)
-- [Convenzioni Filament](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#convenzioni-namespace-filament-24fe25af78)
+- [Contenuti](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#content-c59e650e3b)
+- [Convenzioni Filament](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#convenzioni-namespace-filament-24fe25af78)
 
 ### Modulo Lang
-- [Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-g.md#translations-103e91a802)
+- [Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-c.md#translations-103e91a802)
 - [Localizzazione](../Lang/docs/localization.md)
 - [API Traduzioni](../Lang/docs/api.md)
 
@@ -11348,22 +7660,7 @@ new class extends Component {
 
 ## database
 
-Fonte `install/database.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "database"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, install]
-qmd: "database"
-~~~
-
-</details>
+Fonte `install/database.md` · stato unverified
 
 ~~~ php
 <?php
@@ -11470,40 +7767,12 @@ return $def1;
 
 Fonte `memories/model-fields-validation.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "model fields validation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, memories]
-qmd: "model fields validation xot"
-~~~
-
-</details>
-
-
-
 
 <a id="brand-migration-383ac62827"></a>
 
 ## Migrazione al Nuovo Sistema Brand
 
 Fonte `migration/brand-migration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Migrazione al Nuovo Sistema Brand"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, migration]
-qmd: "migrazione al nuovo sistema brand xot"
-~~~
-
-</details>
 
 # Migrazione al Nuovo Sistema Brand
 
@@ -11705,19 +7974,6 @@ It is used consistently across the interface to maintain brand recognition.
 
 Fonte `migration-base-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "MIGRATION BASE RULES"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "migration base rules xot"
-~~~
-
-</details>
-
 # MIGRATION BASE RULES
 
 ## Regola universale
@@ -11827,19 +8083,6 @@ Ordine delle colonne: prima quelle confrontate con `=`, poi quella usata per int
 
 Fonte `migration-guidelines.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Migration Guidelines for Project Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "migration guidelines for project modules xot"
-~~~
-
-</details>
-
 # Migration Guidelines for Project Modules
 
 ## Overview
@@ -11891,28 +8134,11 @@ return new class extends XotBaseMigration
 Fonte `migration-standards.md`
 
 
-
-
 <a id="migration-update-rules-ed4122dbba"></a>
 
 ## Regole generali per aggiornamento colonne e gestione errori schema
 
-Fonte `migration-update-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole generali per aggiornamento colonne e gestione errori schema"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole generali per aggiornamento colonne e gestione errori schema"
-~~~
-
-</details>
+Fonte `migration-update-rules.md` · stato unverified
 
 # Regole generali per aggiornamento colonne e gestione errori schema
 
@@ -11943,7 +8169,7 @@ qmd: "Regole generali per aggiornamento colonne e gestione errori schema"
 
 ## Migrazioni
 
-Fonte `migrations/migrations.md`
+Fonte `migrations/migrations.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -11961,307 +8187,7 @@ superseded_by: ../migrations.md
 
 </details>
 
-# Migrazioni
-
-## Configurazione Base
-
-### Database
-```php
-// config/database.php
-'mysql' => [
-    'driver' => 'mysql',
-    'url' => env('DATABASE_URL'),
-    'host' => env('DB_HOST', '127.0.0.1'),
-    'port' => env('DB_PORT', '3306'),
-    'database' => env('DB_DATABASE', 'forge'),
-    'username' => env('DB_USERNAME', 'forge'),
-    'password' => env('DB_PASSWORD', ''),
-    'unix_socket' => env('DB_SOCKET', ''),
-    'charset' => 'utf8mb4',
-    'collation' => 'utf8mb4_unicode_ci',
-    'prefix' => '',
-    'prefix_indexes' => true,
-    'strict' => true,
-    'engine' => null,
-    'options' => extension_loaded('pdo_mysql') ? array_filter([
-        PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-    ]) : [],
-],
-```
-
-## Migrazioni Base
-
-### Creazione Tabella
-```php
-// database/migrations/2024_01_01_000000_create_users_table.php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up()
-    {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
-            $table->timestamps();
-        });
-    }
-
-    public function down()
-    {
-        Schema::dropIfExists('users');
-    }
-};
-```
-
-### Modifica Tabella
-```php
-// database/migrations/2024_01_01_000001_add_role_to_users_table.php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up()
-    {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('user')->after('email');
-        });
-    }
-
-    public function down()
-    {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
-        });
-    }
-};
-```
-
-## Best Practices
-
-### 1. Struttura
-- Organizzare per dominio
-- Utilizzare i nomi descrittivi
-- Documentare le migrazioni
-- Gestire le dipendenze
-
-### 2. Performance
-- Ottimizzare le query
-- Utilizzare gli indici
-- Implementare il caching
-- Monitorare le migrazioni
-
-### 3. Sicurezza
-- Validare i dati
-- Proteggere le migrazioni
-- Implementare il logging
-- Gestire i fallimenti
-
-### 4. Manutenzione
-- Monitorare le migrazioni
-- Gestire le versioni
-- Implementare alerting
-- Documentare le migrazioni
-
-## Esempi di Utilizzo
-
-### Migrazione con Relazioni
-```php
-// database/migrations/2024_01_01_000002_create_posts_table.php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up()
-    {
-        Schema::create('posts', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('title');
-            $table->text('content');
-            $table->timestamps();
-        });
-    }
-
-    public function down()
-    {
-        Schema::dropIfExists('posts');
-    }
-};
-```
-
-### Migrazione con Indici
-```php
-// database/migrations/2024_01_01_000003_create_comments_table.php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up()
-    {
-        Schema::create('comments', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('post_id')->constrained()->onDelete('cascade');
-            $table->text('content');
-            $table->timestamps();
-
-            $table->index(['user_id', 'post_id']);
-        });
-    }
-
-    public function down()
-    {
-        Schema::dropIfExists('comments');
-    }
-};
-```
-
-## Strumenti Utili
-
-### Comandi Artisan
-```bash
-# Creare una migrazione
-php artisan make:migration create_users_table
-
-# Eseguire le migrazioni
-php artisan migrate
-
-# Rollback dell'ultima migrazione
-php artisan migrate:rollback
-
-# Rollback di tutte le migrazioni
-php artisan migrate:reset
-
-# Refresh di tutte le migrazioni
-php artisan migrate:refresh
-```
-
-### Schema Builder
-```php
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-Schema::table('users', function (Blueprint $table) {
-    // Aggiungere una colonna
-    $table->string('phone')->nullable();
-
-    // Modificare una colonna
-    $table->string('name', 100)->change();
-
-    // Rinominare una colonna
-    $table->renameColumn('name', 'first_name');
-
-    // Eliminare una colonna
-    $table->dropColumn('phone');
-});
-```
-
-## Gestione degli Errori
-
-### Errori di Migrazione
-```php
-try {
-    Schema::create('users', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-    });
-} catch (\Exception $e) {
-    Log::error('Errore nella migrazione', [
-        'migration' => 'create_users_table',
-        'error' => $e->getMessage(),
-    ]);
-
-    throw $e;
-}
-```
-
-### Logging
-```php
-use Illuminate\Support\Facades\Log;
-
-public function up()
-{
-    Log::info('Inizio migrazione', [
-        'migration' => 'create_users_table',
-    ]);
-
-    Schema::create('users', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-    });
-
-    Log::info('Migrazione completata', [
-        'migration' => 'create_users_table',
-    ]);
-}
-```
-
-## Migrazioni Avanzate
-
-### Migrazione con Soft Delete
-```php
-// database/migrations/2024_01_01_000004_add_soft_deletes_to_posts_table.php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up()
-    {
-        Schema::table('posts', function (Blueprint $table) {
-            $table->softDeletes();
-        });
-    }
-
-    public function down()
-    {
-        Schema::table('posts', function (Blueprint $table) {
-            $table->dropSoftDeletes();
-        });
-    }
-};
-```
-
-### Migrazione con Polimorfismo
-```php
-// database/migrations/2024_01_01_000005_create_comments_table.php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration
-{
-    public function up()
-    {
-        Schema::create('comments', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->morphs('commentable');
-            $table->text('content');
-            $table->timestamps();
-        });
-    }
-
-    public function down()
-    {
-        Schema::dropIfExists('comments');
-    }
-};
-```
+Testo uguale o quasi a [Migrazioni](#migrations-e1c370534d). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="migrations-consolidated-d29e9db5fb"></a>
@@ -12269,19 +8195,6 @@ return new class extends Migration
 ## Migrations - Documentazione Consolidata DRY + KISS
 
 Fonte `migrations-consolidated.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Migrations - Documentazione Consolidata DRY + KISS"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "migrations - documentazione consolidata dry + kiss xot"
-~~~
-
-</details>
 
 # Migrations - Documentazione Consolidata DRY + KISS
 
@@ -12792,22 +8705,7 @@ rm Modules/<nome progetto>/project_docs/database/migrations.md
 
 ## Migrazioni
 
-Fonte `migrations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Migrazioni"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Migrazioni"
-~~~
-
-</details>
+Fonte `migrations.md` · stato unverified
 
 # Migrazioni
 
@@ -13404,22 +9302,7 @@ This is an example Update action
 
 ## Regole di Estensione dei Modelli Laraxot
 
-Fonte `model-base-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole di Estensione dei Modelli Laraxot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole di Estensione dei Modelli Laraxot"
-~~~
-
-</details>
+Fonte `model-base-rules.md` · stato unverified
 
 # Regole di Estensione dei Modelli Laraxot
 
@@ -13522,19 +9405,6 @@ abstract class BaseModel extends XotBaseModel
 ## Regole per Model Casting in Laraxot - CRITICO
 
 Fonte `model-casting-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole per Model Casting in Laraxot - CRITICO"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "regole per model casting in laraxot - critico xot"
-~~~
-
-</details>
 
 # Regole per Model Casting in Laraxot - CRITICO
 
@@ -13790,19 +9660,6 @@ agosto 2025
 
 Fonte `model-classification.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot Module - Model Classification"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xot module - model classification xot"
-~~~
-
-</details>
-
 # Xot Module - Model Classification
 
 ## Business-Relevant Models (Require Factories/Seeders)
@@ -13855,42 +9712,12 @@ qmd: "xot module - model classification xot"
 
 Fonte `model-context-protocol.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "model context protocol"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "model context protocol xot"
-~~~
-
-</details>
-
-
-
 
 <a id="model-inheritance-rules-d0b6f34963"></a>
 
 ## Regole di Ereditarietà dei Modelli - Laraxot PTVX
 
-Fonte `model-inheritance-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole di Ereditarietà dei Modelli - Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole di Ereditarietà dei Modelli - Laraxot PTVX"
-~~~
-
-</details>
+Fonte `model-inheritance-rules.md` · stato unverified
 
 # Regole di Ereditarietà dei Modelli - Laraxot PTVX
 
@@ -14096,19 +9923,6 @@ Ogni nuovo modello deve essere documentato in:
 
 Fonte `model-states-best-practices.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Best Practices per Model States e Transizioni Custom"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "best practices per model states e transizioni custom xot"
-~~~
-
-</details>
-
 # Best Practices per Model States e Transizioni Custom
 
 ## Parametri aggiuntivi nelle transizioni custom
@@ -14129,22 +9943,6 @@ qmd: "best practices per model states e transizioni custom xot"
 ## Model
 
 Fonte `model.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Model
-description: Model Queuable Actions
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "model queuable actions xot"
-~~~
-
-</details>
 
 ### Versione HEAD
 
@@ -14504,22 +10302,7 @@ class Comment extends Model
 
 ## Pattern di Autoload nei Moduli Laravel
 
-Fonte `namespace-autoload-pattern.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Pattern di Autoload nei Moduli Laravel"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Pattern di Autoload nei Moduli Laravel"
-~~~
-
-</details>
+Fonte `namespace-autoload-pattern.md` · stato unverified
 
 # Pattern di Autoload nei Moduli Laravel
 
@@ -14662,12 +10445,11 @@ Fonte `plans/support-to-queueable-actions.md`
 title: "Support to Queueable Actions"
 type: note
 status: in-progress
-updated: 2026-11-20
 
 status: draft
-updated: 2026-10-22
 tags: [docs, xot, plans]
 qmd: "support to queueable actions xot"
+updated: 2026-10-22
 ~~~
 
 </details>
@@ -14790,19 +10572,6 @@ find laravel/Modules/*/app laravel/Themes -type d -name Support     (vuoto)
 ## Safe Casting Actions - DRY & KISS Implementation
 
 Fonte `safe-casting-actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Safe Casting Actions - DRY & KISS Implementation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "safe casting actions - dry & kiss implementation xot"
-~~~
-
-</details>
 
 # Safe Casting Actions - DRY & KISS Implementation
 
@@ -15013,19 +10782,6 @@ $percentage = SafeFloatCastAction::castAsPercentage(($completed / $total) * 100)
 
 Fonte `safe-float-cast-action.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "SafeFloatCastAction"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "safefloatcastaction xot"
-~~~
-
-</details>
-
 # SafeFloatCastAction
 
 ## Descrizione
@@ -15222,22 +10978,6 @@ class SafeFloatCastActionTest extends TestCase
 ## ModelService
 
 Fonte `service/model.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: ModelService
-description: Handle models with ModelService
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, service]
-qmd: "modelservice xot"
-~~~
-
-</details>
 
 # ModelService
 
@@ -15537,22 +11277,7 @@ foreach ((new ReflectionClass($model))->getMethods(ReflectionMethod::IS_PUBLIC) 
 
 ## QueueableAction Migration for Xot Services
 
-Fonte `services/queueable-action-migration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "QueueableAction Migration for Xot Services"
-type: note
-status: unverified
-created: 2026-10-20
-updated: 2026-10-20
-module: Xot
-tags: [xot, services]
-qmd: "QueueableAction Migration for Xot Services"
-~~~
-
-</details>
+Fonte `services/queueable-action-migration.md` · stato unverified
 
 # QueueableAction Migration for Xot Services
 
@@ -15687,7 +11412,7 @@ Last Updated: 2026-10-20
 
 ## Architecture
 
-Fonte `wiki/Architecture.md`
+Fonte `wiki/Architecture.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -15709,76 +11434,18 @@ superseded_by: architecture.md
 
 </details>
 
+Testo uguale o quasi a [Xot Module Architecture](../argomenti/documentazione-e-agenti.md#architecture-5e411d3374). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
+
+Righe presenti solo qui:
+
 > Nota 2026-10-14 (docs-audit): Copia di wiki/architecture.md con le stesse affermazioni non verificate (getFormSchemaImplementation() assente, trait HasXotTable/HasExtra non usati da BaseModel, vincolo * presente in 23 requisiti su 37 di composer.json, nessun test arch()). Contenuto non riscritto, verificare prima di usarlo.
-
-# Xot Module Architecture
-
-The **Xot** module serves as the core foundation for the Laraxot ecosystem. It implements a multi-layered architectural pattern based on DRY, KISS, and SOLID principles.
-
-## 1. Core Layers
-
-The system is organized into four distinct levels of abstraction:
-
-- **Level 0: Laravel Framework**: The base engine (Eloquent, Service Container, Events).
-- **Level 1: Xot Base Layer**: Provides universal base classes (`XotBaseModel`, `XotBaseResource`, `XotBaseServiceProvider`).
-- **Level 2: Business Modules**: Domain-specific modules (e.g., `Incentivi`, `Rating`) that extend Level 1 components.
-- **Level 3: Application Layer**: The final integration (Controllers, Routes, Views).
-
-## 2. Key Base Components
-
-### [[BaseModel]]
-Abstract class that all domain models must extend.
-- **Responsibilities**: Automatic `extra` field management, standard casts, and common traits.
-- **Traits used**: `HasXotTable`, `HasExtra`.
-
-### [[XotBaseResource]]
-Base class for Filament resources.
-- **Responsibilities**: Automatic translation handling, standardized table/form patterns.
-- **Contract**: Requires implementation of `getFormSchemaImplementation()`.
-
-### [[XotBaseServiceProvider]]
-The bootstrap engine for every module.
-- **Responsibilities**: Automatic discovery of Views, Translations, Migrations, and Routes.
-
-## 3. Dependency Management
-
-Xot enforces strict dependency rules via `composer.json`:
-- **Version Constraints**: Use `^` or `~`, never `*`.
-- **Path Repositories**: Supports local module development within the monorepo.
-- **Quality Scripts**: Standardized commands for `analyse`, `test`, and `format`.
-
-## 4. Execution Flow
-
-1. **Laravel Boot**: Basic framework initialization.
-2. **Xot Discovery**: Scanning `Modules/` directory and loading service providers.
-3. **Resource Loading**: Dynamic loading of views and translations.
-4. **Component Registration**: Final registration of Filament and Livewire components.
-
-## 5. Architectural Patterns
-
-The module promotes several design patterns:
-- **Repository Pattern**: Abstracting data access.
-- **Service Layer**: Decoupling business logic from controllers (Note: PTVX prefers [[Actions]] over Services).
-- **Observer Pattern**: Handling model events centrally.
-
-## 6. Verification
-
-Architectural integrity is verified via:
-- **PHPStan Level 10**: Strict static analysis.
-- **Pest Architectural Tests**: Ensuring all models extend `BaseModel`.
-
----
-**Related Pages:**
-- [[Actions Over Services]]
-- [[Filament Integration Guide]]
-- [[BaseModel]]
 
 
 <a id="architecture-best-practices-4c2cf5d522"></a>
 
 ## Architecture Best Practices
 
-Fonte `wiki/architecture/architecture-best-practices.md`
+Fonte `wiki/architecture/architecture-best-practices.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -15797,56 +11464,7 @@ superseded_by: ../../architecture-best-practices.md
 
 </details>
 
-## Convenzioni di naming per le azioni (Actions)
-
-Per tutte le azioni che operano su chiavi di aggregazione specifiche (es. stabi, valutatore_id, ecc.), si raccomanda l'uso esplicito del suffisso `By<Chiave>` nel nome della classe. Esempio:
-- `UpdateRestiPondByValutatoreIdAction` (corretto)
-- `UpdateRestiPondValutatoreIdAction` (da evitare)
-
-Questa convenzione migliora la leggibilità e la chiarezza del codice, rendendo immediatamente evidente la logica di aggregazione utilizzata.
-
-**Collegamento bidirezionale:**
-- [Motivazione e applicazione nel modulo Performance](../../Performance/project_docs/azioni_organizzativa.md)
-
-## Memo e regole operative permanenti (per tutti i moduli che seguono Xot)
-
-### 🚨 REGOLA CRITICA FONDAMENTALE: Estensione Classi XotBase
-
-**MAI ESTENDERE CLASSI FILAMENT DIRETTAMENTE - SEMPRE USARE XOTBASE***
-
-❌ **VIETATO**:
-```php
-class Dashboard extends Filament\Pages\Dashboard
-class MyResource extends Filament\Resources\Resource
-class MyWidget extends Filament\Widgets\Widget
-class MyPage extends Filament\Pages\Page
-```
-
-✅ **OBBLIGATORIO**:
-```php
-class Dashboard extends Modules\Xot\Filament\Pages\XotBaseDashboard
-class MyResource extends Modules\Xot\Filament\Resources\XotBaseResource
-class MyWidget extends Modules\Xot\Filament\Widgets\XotBaseWidget
-class MyPage extends Modules\Xot\Filament\Pages\XotBasePage
-class AdminPanelProvider extends Modules\Xot\Providers\Filament\XotBasePanelProvider
-```
-
-**MOTIVAZIONE**: Le classi XotBase replicano la struttura Filament originale ma forniscono funzionalità aggiuntive specifiche del progetto, garantiscono consistenza tra moduli e permettono modifiche centralizzate.
-
-**QUESTA REGOLA HA PRIORITÀ ASSOLUTA SU QUALSIASI ALTRA CONSIDERAZIONE!**
-
-### Altre Regole Operative
-
-- **Un solo model per ogni concetto aggregato**: per ogni tipo di aggregazione (es. valutatore_id, stabi, ecc.), deve esistere un solo model, con nome e tabella coerenti e documentati. Usare sempre `BaseModel` come classe base.
-- **Un solo file per ogni azione di aggregazione**: mantenere solo la versione con il suffisso `By<Chiave>` (es. `ByValutatoreId`, `ByStabi`) per chiarezza, coerenza e ricerca.
-- **Tutte le azioni e i model devono essere documentati** e collegati alle regole generali del progetto (vedi root docs e docs di ogni modulo).
-- **Le duplicazioni vanno eliminate**: ogni refactoring deve essere documentato con motivazione e percorso nella sezione dedicata.
-- **Tipizzazione rigorosa**: tutto il codice deve essere conforme a phpstan livello 10.
-- **Collegamenti rapidi**:
-  - [Documentazione generale e convenzioni di progetto](../../../../project_docs/coding-standards.md)
-  - [Esempio e memo nel modulo Performance](../../Performance/project_docs/azioni_organizzativa.md#memo-e-regole-operative-permanenti-per-evitare-perdita-di-tempo-e-memoria)
-
-> **Nota**: Consulta sempre questa sezione prima di aggiungere nuovi model o azioni di aggregazione in qualsiasi modulo che si rifà alle regole Xot. In caso di dubbio, aggiorna prima la documentazione e confronta con le regole generali.
+Testo uguale o quasi a [Xot - architecture-best-practices.md](#architecture-best-practices-aa59bd10a5). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="architecture-complete-eb1d47c167"></a>
@@ -15854,22 +11472,6 @@ class AdminPanelProvider extends Modules\Xot\Providers\Filament\XotBasePanelProv
 ## Architecture Complete
 
 Fonte `wiki/architecture/architecture-complete.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "architecture complete"
-issues: []
-discussions: []
-title: "Architecture Complete"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
 
 # Xot Module - Complete Architecture Guide (2025)
 
@@ -15879,16 +11481,16 @@ status: draft
 
 ## Table of Contents
 
-1. [Module Overview](#module-overview)
-2. [Core Components](#core-components)
-3. [Architecture Patterns](#architecture-patterns)
-4. [Code Quality Status](#code-quality-status)
-5. [Integration Guide](#integration-guide)
-6. [Best Practices](#best-practices)
+1. [Module Overview](#architecture-complete-eb1d47c167-module-overview)
+2. [Core Components](#architecture-complete-eb1d47c167-core-components)
+3. [Architecture Patterns](#architecture-complete-eb1d47c167-architecture-patterns)
+4. [Code Quality Status](#architecture-complete-eb1d47c167-code-quality-status)
+5. [Integration Guide](#architecture-complete-eb1d47c167-integration-guide)
+6. [Best Practices](#architecture-complete-eb1d47c167-best-practices)
 
 ---
 
-## Module Overview
+## <a id="architecture-complete-eb1d47c167-module-overview"></a>Module Overview
 
 ### Primary Purpose
 
@@ -15920,7 +11522,7 @@ The **Xot module** is the foundational core that provides base functionality, sh
 
 ---
 
-## Core Components
+## <a id="architecture-complete-eb1d47c167-core-components"></a>Core Components
 
 ### 1. Model Hierarchy
 
@@ -16259,7 +11861,7 @@ Model policies for resources:
 
 ---
 
-## Architecture Patterns
+## <a id="architecture-complete-eb1d47c167-architecture-patterns"></a>Architecture Patterns
 
 ### 1. Design Patterns Used
 
@@ -16348,7 +11950,7 @@ deleter() - BelongsTo relationship to Profile
 
 ---
 
-## Code Quality Status
+## <a id="architecture-complete-eb1d47c167-code-quality-status"></a>Code Quality Status
 
 ### PHPStan Level 10 Configuration
 
@@ -16427,7 +12029,7 @@ deleter() - BelongsTo relationship to Profile
 
 ---
 
-## Integration Guide
+## <a id="architecture-complete-eb1d47c167-integration-guide"></a>Integration Guide
 
 ### Standard Pattern for New Modules
 
@@ -16505,7 +12107,7 @@ class MyAction
 
 ---
 
-## Best Practices
+## <a id="architecture-complete-eb1d47c167-best-practices"></a>Best Practices
 
 ### 1. Model Development
 
@@ -16756,380 +12358,14 @@ The Xot module is a comprehensive foundation providing:
 
 Fonte `wiki/architecture/architecture-violations-and-fixes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "architecture violations and fixes"
-issues: []
-discussions: []
-title: "Architecture Violations And Fixes"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
-
-# Violazioni Architetturali e Correzioni - Pattern XotData
-
-## 🚨 **Violazioni Architetturali Critiche**
-
-### **Problema Identificato: Import Diretti tra Moduli**
-
-Durante lo sviluppo è stata identificata una **violazione architetturale critica** nel `LoginTest.php` del modulo Cms:
-
-```php
-// ❌ VIOLAZIONE CRITICA
-use Modules\<nome progetto>\Models\User;
-
-/** @var User $user */
-$user = User::factory()->create([...]);
-```
-
-### **Perché è un Errore Grave**
-
-1. **Accoppiamento Stretto**: Cms conosce <nome progetto> → viola principio di disaccoppiamento
-2. **Configurabilità Persa**: La classe User è **dinamica** e configurabile
-3. **Multi-tenancy Rotta**: XotData supporta tenant con User diverse
-4. **Pattern Ignorato**: XotData è il **core** dell'architettura Laraxot
-
-## ✅ **Pattern Corretto: XotData Architecture**
-
-### **Principio Fondamentale**
-> **"Non fare mai riferimento diretto alla classe specifica di implementazione dell'utente"**
-
-### **Implementazione Corretta**
-```php
-// ✅ ARCHITETTURA CORRETTA
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
-
-// Risoluzione dinamica
-$userClass = XotData::make()->getUserClass();
-
-// Creazione tramite factory dinamica
-/** @var UserContract */
-$user = $userClass::factory()->create($attributes);
-```
-
-## 🏗️ **Architettura XotData Spiegata**
-
-### **1. Configurabilità del Sistema**
-```php
-// config/auth.php
-'providers' => [
-    'users' => [
-        'driver' => 'eloquent',
-        'model' => \Modules\<nome progetto>\Models\User::class, // CONFIGURABILE!
-    ],
-],
-```
-
-### **2. Risoluzione Dinamica XotData**
-```php
-public function getUserClass(): string
-{
-    $class = config('auth.providers.users.model');
-
-    // Validazioni automatiche
-    Assert::stringNotEmpty($class, 'check config auth');
-    Assert::classExists($class, '['.$class.'] check config auth');
-    Assert::implementsInterface($class, UserContract::class, '...');
-    Assert::isAOf($class, Model::class, '...');
-
-    return $class;
-}
-```
-
-### **3. Multi-Tenancy e Tipi Utente**
-```php
-// Supporta diversi tipi di utente per progetto
-$patientClass = XotData::make()->getUserClassByType('patient');
-$doctorClass = XotData::make()->getUserClassByType('doctor');
-$adminClass = XotData::make()->getUserClassByType('admin');
-```
-
-### **4. Contracts per Type Safety**
-```php
-// UserContract garantisce interfaccia comune
-interface UserContract
-{
-    public function getKey();
-    public function getAuthIdentifierName();
-    public function getAuthIdentifier();
-    // ... altri metodi essenziali
-}
-```
-
-## 📋 **Regole di Implementazione**
-
-### **Regola 1: Risoluzione Dinamica**
-```php
-// ✅ SEMPRE così
-$userClass = XotData::make()->getUserClass();
-
-// ❌ MAI così
-use Modules\SpecificModule\Models\User;
-```
-
-### **Regola 2: Type Hints con Contracts**
-```php
-// ✅ SEMPRE UserContract
-public function processUser(UserContract $user): void
-
-// ❌ MAI implementazione specifica
-public function processUser(\Modules\<nome progetto>\Models\User $user): void
-```
-
-### **Regola 3: Factory tramite XotData**
-```php
-// ✅ Factory dinamica
-$userClass = XotData::make()->getUserClass();
-$user = $userClass::factory()->create($attributes);
-
-// ❌ Factory hardcoded
-$user = User::factory()->create($attributes);
-```
-
-### **Regola 4: Safe Casting per Eloquent**
-```php
-// ✅ Cast sicuro per metodi Model
-if ($user instanceof \Illuminate\Database\Eloquent\Model) {
-    $user->refresh();
-    $user->save();
-}
-
-// ❌ Chiamata diretta su Contract
-$user->refresh(); // Error: UserContract non ha refresh()
-```
-
-## 🔧 **Helper Functions Raccomandati**
-
-### **Test Helper Pattern**
-```php
-// Helper per ottenere classe User dinamicamente
-function getUserClass(): string
-{
-    return XotData::make()->getUserClass();
-}
-
-// Helper per creare utenti nei test
-function createTestUser(array $attributes = []): UserContract
-{
-    $userClass = getUserClass();
-
-    $defaultAttributes = [
-        'email' => fake()->unique()->safeEmail(),
-        'password' => Hash::make('password123'),
-        'first_name' => fake()->firstName(),
-        'last_name' => fake()->lastName(),
-    ];
-
-    $attributes = array_merge($defaultAttributes, $attributes);
-
-    /** @var UserContract */
-    $user = $userClass::factory()->create($attributes);
-
-    return $user;
-}
-```
-
-### **Action Pattern**
-```php
-class CreateUserAction
-{
-    public function execute(UserData $data): UserContract
-    {
-        $userClass = XotData::make()->getUserClass();
-
-        /** @var UserContract */
-        $user = $userClass::create([
-            'name' => $data->name,
-            'email' => $data->email,
-        ]);
-
-        return $user;
-    }
-}
-```
-
-## 🎯 **Esempi di Utilizzo Corretto**
-
-### **1. Migrazioni con XotData**
-```php
-// XotBaseMigration usa XotData automaticamente
-public function timestamps(Blueprint $table, bool $hasSoftDeletes = false): void
-{
-    $xot = XotData::make();
-    $userClass = $xot->getUserClass();
-
-    $table->timestamps();
-    $table->foreignIdFor($userClass, 'user_id')->nullable();
-    $table->foreignIdFor($userClass, 'updated_by')->nullable();
-    $table->foreignIdFor($userClass, 'created_by')->nullable();
-}
-```
-
-### **2. Relazioni con XotData**
-```php
-trait IsTenant
-{
-    public function users(): BelongsToMany
-    {
-        $xot = XotData::make();
-        $userClass = $xot->getUserClass();
-
-        return $this->belongsToManyX($userClass, null, 'tenant_id', 'user_id');
-    }
-}
-```
-
-### **3. Commands con XotData**
-```php
-class ChangeTypeCommand extends Command
-{
-    public function handle(): void
-    {
-        $email = text('User email?');
-
-        /** @var UserContract */
-        $user = XotData::make()->getUserByEmail($email);
-
-        if (!$user) {
-            $this->error("User with email '{$email}' not found.");
-            return;
-        }
-
-        // Continua elaborazione...
-    }
-}
-```
-
-## ⚠️ **Errori da Evitare Assolutamente**
-
-### **1. Import Diretti**
-```php
-// ❌ VIETATO
-use Modules\<nome progetto>\Models\User;
-use Modules\<nome progetto>\Models\Patient;
-use Modules\<nome progetto>\Models\Doctor;
-
-// ✅ CONSENTITO
-use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Datas\XotData;
-```
-
-### **2. Hardcoding Classi**
-```php
-// ❌ VIETATO
-$user = \Modules\<nome progetto>\Models\User::find($id);
-
-// ✅ CONSENTITO
-$userClass = XotData::make()->getUserClass();
-$user = $userClass::find($id);
-```
-
-### **3. Type Hints Specifici**
-```php
-// ❌ VIETATO
-function updateUser(\Modules\<nome progetto>\Models\User $user): void
-
-// ✅ CONSENTITO
-function updateUser(UserContract $user): void
-```
-
-### **4. Factory Hardcoded**
-```php
-// ❌ VIETATO
-User::factory()->create();
-
-// ✅ CONSENTITO
-$userClass = XotData::make()->getUserClass();
-$userClass::factory()->create();
-```
-
-## 📊 **Benefits dell'Architettura XotData**
-
-### **1. Flessibilità**
-- Configurazione User dinamica per progetto
-- Supporto multi-tenancy nativo
-- Cambio implementazione senza impatto
-
-### **2. Manutenibilità**
-- Disaccoppiamento tra moduli
-- Refactoring sicuro
-- Test isolati per modulo
-
-### **3. Scalabilità**
-- Aggiunta nuovi tipi utente semplice
-- Configurazioni specifiche per tenant
-- Architettura modulare estendibile
-
-### **4. Type Safety**
-- Contratti garantiscono interfaccia
-- Validazioni automatiche XotData
-- PHPStan compliance migliorato
-
-## 🔄 **Migration Plan per Codice Esistente**
-
-### **Fase 1: Identificazione Violazioni**
-```bash
-
-# Cerca import diretti tra moduli
-grep -r "use Modules\.*Models\User" --include="*.php" ./
-
-# Cerca type hints specifici
-grep -r "function.*\\\Modules\\\.*\\\Models\\\User" --include="*.php" ./
-```
-
-### **Fase 2: Sostituzione Pattern**
-1. Sostituire import diretti con XotData
-2. Cambiare type hints con UserContract
-3. Aggiornare factory calls
-4. Implementare helper functions
-
-### **Fase 3: Testing e Validazione**
-1. Test che XotData risolve correttamente
-2. Verify dei contratti implementati
-3. PHPStan level 9+ compliance
-4. Test di regressione
-
-## 📚 **Link e Riferimenti**
-
-### **Documentazione Core**
-- [XotData API Reference](xotdata-api.md)
-- [UserContract Specification](contracts/user-contract.md)
-- [Best Practices](best-practices.md)
-- [Module Architecture](module-architecture.md)
-
-### **Esempi Implementazione**
-- [CreateUserAction](../app/Actions/Socialite/CreateUserAction.php)
-- [XotBaseMigration](../../../app/Database/Migrations/XotBaseMigration.php)
-- [IsTenant Trait](../../../../User/app/Models/Traits/IsTenant.php)
-
-### **Documentazione Moduli**
-- [Cms Architecture](../../Cms/project_docs/architecture-xotdata-pattern.md)
-- [User Module Traits](../../User/project_docs/traits_complete_guide.md)
-- [Testing Strategy](../../<nome progetto>/project_docs/testing/real-data-testing-strategy.md)
-
----
-
-**Ultimo Aggiornamento**: Gennaio 2025
-**Stato**: ✅ Pattern Documentato e Implementato
----
-
-**Ultimo Aggiornamento**: Gennaio 2025
-**Stato**: ✅ Pattern Documentato e Implementato
-**Responsabile**: Team Architettura Laraxot
+Testo uguale o quasi a [Violazioni Architetturali e Correzioni - Pattern XotData](#architecture-violations-and-fixes-e4e01d4eb6). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="development-rules-3b72052baf"></a>
 
 ## Development Rules
 
-Fonte `wiki/architecture/development-rules.md`
+Fonte `wiki/architecture/development-rules.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -17148,433 +12384,7 @@ superseded_by: ../../consolidated/archive/development-rules.md
 
 </details>
 
-# Regole Generali di Sviluppo del Progetto
-
-## Collegamenti
-- [Documentazione generale progetto](/project_docs/README.md)
-- [Regole Filament](filament-best-practices.md)
-- [Convenzioni Namespace](namespace-conventions.md)
-- [Standard di Codice](code-standards.md)
-- [Documentazione](documentation-guidelines.md)
-
-## Processo di Correzione Errori
-
-### Metodologia Obbligatoria
-Ogni correzione di errore deve seguire questo processo:
-
-1. **COMPRENDI**: Analizza approfonditamente la causa dell'errore
-2. **DOCUMENTA**: Aggiorna la documentazione nella cartella docs più vicina all'errore (esclusa docs root)
-3. **COLLEGA**: Crea collegamenti bidirezionali ai file della cartella docs principale
-4. **STUDIA**: Studia approfonditamente le cartelle docs coinvolte prima di implementare
-5. **CORREGGI**: Implementa la correzione secondo un ordine di priorità
-6. **ESTENDI**: Correggi tutti i file che contengono lo stesso problema
-
-### Ordine di Priorità per Correzioni
-1. Errori di sicurezza
-2. Errori di funzionalità core
-3. Errori di namespace e struttura
-4. Errori di documentazione
-5. Miglioramenti di qualità
-
-### Filosofia della Correzione
-- Considerare sempre le implicazioni di politica, filosofia, religione e zen
-- Progettare pensando ai controlli di qualità elevati futuri
-- Seguire principi DRY (Don't Repeat Yourself) e KISS (Keep It Simple, Stupid)
-
-## Namespace e Struttura
-
-### Namespace Corretto
-Il namespace corretto per i moduli è:
-- ✅ `Modules\<nome>\Filament`
-- ❌ `Modules\<nome>\App\Filament`
-- ✅ `Modules\<nome>\`
-- ❌ `Modules\<nome>\App\`
-
-### Struttura Directory
-```
-Modules/<nome>/
-├── app/                    # Codice principale
-│   ├── Filament/          # Classi Filament
-│   ├── Models/            # Modelli Eloquent
-│   ├── Actions/           # Business logic
-│   └── ...
-├── docs/                  # Documentazione specifica modulo
-├── lang/                  # File traduzione
-│   ├── it/
-│   └── en/
-└── ...
-```
-
-## Filament e Estensioni
-
-### Regola Fondamentale
-**NON estendere mai classi Filament direttamente**. Utilizzare sempre classi astratte con prefisso `XotBase`.
-
-### 🚨 REGOLA CRITICA: CreateRecord con Modello Translatable
-**IMPORTANTE**: Se il MODELLO utilizza il trait `HasTranslations`, NON estendere `XotBaseCreateRecord`, ma estendere `LangBaseCreateRecord`.
-
-- ❌ Modello con `use HasTranslations` + `extends XotBaseCreateRecord`
-- ✅ Modello con `use HasTranslations` + `extends LangBaseCreateRecord`
-- **SEMPRE verificare**: Se il MODELLO ha `use Spatie\Translatable\HasTranslations`, usare `LangBase*` invece di `XotBase*`
-- **Controllo**: Verificare il MODELLO associato alla risorsa, non il CreateRecord stesso
-- **Applicazione**: Tutti i record (Create, Edit, View, etc.) devono usare `LangBase*`
-
-### Classi Base Obbligatorie
-- `XotBaseResource` invece di `Filament\Resources\Resource`
-- `XotBasePage` invece di `Filament\Resources\Pages\Page`
-- `XotBaseListRecords` invece di `Filament\Resources\Pages\ListRecords`
-- `XotBaseCreateRecord` invece di `Filament\Resources\Pages\CreateRecord` (se NON usa Translatable)
-- `LangBaseCreateRecord` invece di `Filament\Resources\Pages\CreateRecord` (se usa Translatable)
-- `XotBaseEditRecord` invece di `Filament\Resources\Pages\EditRecord` (se NON usa Translatable)
-- `LangBaseEditRecord` invece di `Filament\Resources\Pages\EditRecord` (se usa Translatable)
-
-### Esempi Corretti
-```php
-// ❌ ERRATO
-class PatientResource extends \Filament\Resources\Resource
-
-// ✅ CORRETTO
-class PatientResource extends \Modules\Xot\Filament\Resources\XotBaseResource
-
-// MODELLO con HasTranslations
-class Patient extends Model
-{
-    use Spatie\Translatable\HasTranslations; // ← QUESTO è il trigger!
-}
-
-// ❌ ERRATO - Modello ha HasTranslations ma uso XotBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord
-{
-    // Errore! Il modello Patient ha HasTranslations
-}
-
-// ✅ CORRETTO - Modello ha HasTranslations quindi uso LangBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\LangBaseCreateRecord
-{
-    // Corretto! Il modello Patient ha HasTranslations
-}
-
-// ✅ CORRETTO - Modello SENZA HasTranslations
-class CreateUser extends \Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord
-{
-    // Corretto! Il modello User NON ha HasTranslations
-}
-```
-
-### Struttura Namespace Filament
-Rispettare la struttura del namespace di Filament:
-```php
-// Se una classe estendeva:
-\Filament\Resources\Pages\Page
-
-// Ora estende:
-\Modules\Xot\Filament\Resources\Pages\XotBasePage
-```
-
-## Traduzioni e Localizzazione
-
-### Regole per Traduzioni
-- ❌ **NON usare** `->label()`
-- ✅ **Usare** file di traduzione del modulo: `Modules/<nome>/lang/<lingua>`
-- ✅ Tramite `LangServiceProvider` utilizziamo direttamente i file di traduzione
-
-### Struttura File Traduzione
-```
-Modules/<nome>/lang/
-├── it/
-│   ├── messages.php
-│   ├── validation.php
-│   ├── filament.php
-│   └── navigation.php
-└── en/
-    ├── messages.php
-    ├── validation.php
-    ├── filament.php
-    └── navigation.php
-```
-
-### Esempio Utilizzo
-```php
-// ❌ ERRATO
-TextInput::make('name')->label('Nome')
-
-// ✅ CORRETTO
-TextInput::make('name')
-// La traduzione viene gestita automaticamente dal LangServiceProvider
-```
-
-## Regole per XotBaseResource
-
-### Metodi NON Implementare
-Chi estende `XotBaseResource` NON deve implementare:
-- `getTableColumn`
-- `getTableFilters`
-- `getBulkActions`
-- `table`
-- `getPages` (se restituisce solo index,create,edit o index,create,edit,view)
-
-### Metodi con Array Associativo
-I seguenti metodi devono restituire array associativo con chiavi stringhe:
-- `getFormSchema`
-- `getTableActions`
-- `getTableColumns`
-- `getTableFilters`
-- `getTableBulkActions`
-
-```php
-// ✅ CORRETTO
-public function getFormSchema(): array
-{
-    return [
-        'personal_info' => Group::make([
-            'name' => TextInput::make('name'),
-            'email' => TextInput::make('email'),
-        ]),
-        'settings' => Group::make([
-            'active' => Toggle::make('active'),
-        ]),
-    ];
-}
-
-public function getTableColumns(): array
-{
-    return [
-        'id' => TextColumn::make('id'),
-        'name' => TextColumn::make('name'),
-        'email' => TextColumn::make('email'),
-        'created_at' => TextColumn::make('created_at'),
-    ];
-}
-```
-
-### Ragionamento Array Associativo
-Le chiavi stringhe permettono:
-1. **Organizzazione logica**: Raggruppare elementi correlati
-2. **Override selettivo**: Modificare solo specifici elementi
-3. **Estensibilità**: Aggiungere elementi in posizioni specifiche
-4. **Debugging**: Identificare facilmente gli elementi
-5. **Manutenibilità**: Codice più leggibile e modificabile
-
-## Form e Select
-
-### Enum per Options
-Se una select ha options che sono un array, convertire agli enum:
-
-```php
-// ❌ ERRATO
-Select::make('status')->options([
-    'active' => 'Attivo',
-    'inactive' => 'Inattivo',
-])
-
-// ✅ CORRETTO
-Select::make('status')->enum(StatusEnum::class)
-```
-
-## Codice Deprecato
-
-### Proprietà Deprecate
-- ❌ `protected $casts` (deprecato in Laravel 11+)
-- ❌ `protected $dates` (deprecato)
-
-### Alternative Moderne
-```php
-// ❌ DEPRECATO
-protected $casts = [
-    'created_at' => 'datetime',
-    'settings' => 'array',
-];
-
-// ✅ MODERNO
-protected function casts(): array
-{
-    return [
-        'created_at' => 'datetime',
-        'settings' => 'array',
-    ];
-}
-```
-
-## Documentazione
-
-### Regola Fondamentale
-- **docs/ (root)**: Solo informazioni generali del progetto + collegamenti ai moduli
-- **Modules/{Module}/project_docs/**: Documentazione specifica di ogni modulo
-- **Collegamenti bidirezionali**: Root ↔ Moduli per navigazione fluida
-
-### Naming Convention Docs
-- File e sottocartelle: **NO caratteri maiuscoli**
-- Eccezione: `README.md`
-- Formato: `kebab-case.md`
-
-### Struttura Obbligatoria
-```
-docs/                           # Generale + collegamenti
-├── README.md                   # Panoramica progetto
-├── routing-localization.md     # Link al sistema routing (CMS)
-├── modules.md                  # Link ai moduli
-└── development/                # Guide sviluppo generali
-
-Modules/{Module}/project_docs/          # Specifica modulo
-├── index.md                    # Indice del modulo
-├── feature-name.md            # Documentazione feature specifica
-├── api/                       # Documentazione API
-└── examples/                  # Esempi di utilizzo
-```
-
-## Moduli e Responsabilità
-
-### Scopo Specifico per Modulo
-- **Xot**: Core del sistema, regole generali, classi XotBase
-- **Cms**: Frontend, temi, contenuti, Laravel Folio
-- **Patient**: Gestione pazienti e dati ISEE
-- **Dental**: Gestione visite dentistiche e trattamenti
-- **User**: Gestione utenti, autenticazione, autorizzazione
-- **Tenant**: Supporto multi-tenant
-
-### Regole per Moduli
-- **Regole generali**: Vanno documentate nel modulo **Xot**
-- **Collegamenti bidirezionali**: Dagli altri moduli verso Xot
-- **Elementi frontend**: Vanno nel modulo **Cms**
-- **Ogni modulo**: Ha uno scopo specifico e ben definito
-
-## Qualità del Codice
-
-### Principi Fondamentali
-- **DRY**: Don't Repeat Yourself
-- **KISS**: Keep It Simple, Stupid
-- **SOLID**: Principi di design object-oriented
-- **Clean Code**: Codice leggibile e manutenibile
-
-### Standard di Qualità
-- Type hints obbligatori per tutti i parametri
-- Return types obbligatori per tutti i metodi
-- PHPDoc completo per metodi pubblici
-- Test coverage elevato (>80%)
-- Analisi statica con PHPStan (livello 9)
-
-### Controlli di Qualità
-Progettare sempre pensando che il codice dovrà superare:
-- PHPStan livello 9
-- PHP CS Fixer
-- PHPUnit tests
-- Code review rigoroso
-- Performance testing
-
-## Filosofia e Principi
-
-### Approccio Olistico
-- **Politica**: Considerare l'impatto delle decisioni tecniche
-- **Filosofia**: Applicare principi di design eleganti
-- **Religione**: Rispettare le convenzioni e le tradizioni del codice
-- **Zen**: Mantenere equilibrio tra funzionalità e semplicità
-
-### Zen del Codice
-- **Semplicità è eleganza**: Preferire soluzioni semplici
-- **Consistenza è armonia**: Mantenere pattern uniformi
-- **Documentazione è compassione**: Aiutare i futuri sviluppatori
-- **Test sono saggezza**: Prevenire problemi futuri
-- **Refactoring è crescita**: Migliorare continuamente
-
-## Memoria e Apprendimento
-
-### Aggiornamento Continuo
-- Aggiornare comprensione delle cartelle docs
-- Studiare regole e memorie esistenti
-- Imparare dagli errori precedenti
-- Documentare nuove scoperte
-
-### File da Aggiornare Sempre
-- `.cursor/rules/`
-- `.windsurf/rules/`
-- `Modules/Xot/project_docs/`
-- Memoria personale
-- Collegamenti bidirezionali
-
-### Processo di Apprendimento
-1. **Leggere** attentamente tutto il codice del progetto
-2. **Studiare** tutte le cartelle docs comprese le sottocartelle
-3. **Ragionare** sulla filosofia, logica, politica, religione, zen
-4. **Aggiornare** le cartelle docs coinvolte
-5. **Implementare** la correzione sempre ragionando
-
-## Esempi Pratici
-
-### Correzione Errore Namespace
-```php
-// ❌ PROBLEMA TROVATO
-namespace Modules\Patient\App\Filament\Resources;
-
-// ✅ CORREZIONE
-namespace Modules\Patient\Filament\Resources;
-```
-
-### Correzione Estensione Filament
-```php
-// ❌ PROBLEMA TROVATO
-class PatientResource extends \Filament\Resources\Resource
-
-// ✅ CORREZIONE
-class PatientResource extends \Modules\Xot\Filament\Resources\XotBaseResource
-```
-
-### Correzione Translatable
-```php
-// MODELLO con HasTranslations
-class Patient extends Model
-{
-    use Spatie\Translatable\HasTranslations; // ← QUESTO è il trigger!
-}
-
-// ❌ PROBLEMA TROVATO - Modello ha HasTranslations ma uso XotBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord
-{
-    // Errore! Il modello Patient ha HasTranslations
-}
-
-// ✅ CORREZIONE - Modello ha HasTranslations quindi uso LangBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\LangBaseCreateRecord
-{
-    // Corretto! Il modello Patient ha HasTranslations
-}
-```
-
-### Correzione Traduzione
-```php
-// ❌ PROBLEMA TROVATO
-TextInput::make('name')->label('Nome del Paziente')
-
-// ✅ CORREZIONE
-TextInput::make('name')
-// Traduzione in Modules/Patient/lang/it/filament.php:
-// 'name' => 'Nome del Paziente'
-```
-
-## Checklist per Correzioni
-
-### Prima di Correggere
-- [ ] Ho compreso la causa dell'errore?
-- [ ] Ho studiato la documentazione correlata?
-- [ ] Ho identificato tutti i file con lo stesso problema?
-- [ ] Ho pianificato l'ordine di priorità?
-- [ ] **Il MODELLO ha `use HasTranslations`? Devo usare `LangBase*`!**
-
-### Durante la Correzione
-- [ ] Sto seguendo le convenzioni del progetto?
-- [ ] Sto aggiornando la documentazione?
-- [ ] Sto creando collegamenti bidirezionali?
-- [ ] Sto considerando le implicazioni filosofiche?
-- [ ] **Sto verificando se il MODELLO ha HasTranslations?**
-
-### Dopo la Correzione
-- [ ] Ho testato la correzione?
-- [ ] Ho aggiornato tutti i file correlati?
-- [ ] Ho documentato la soluzione?
-- [ ] Ho aggiornato le regole per evitare errori futuri?
-
----
-
-**Nota**: Queste regole sono fondamentali per mantenere la qualità e la consistenza del progetto. Devono essere sempre seguite e aggiornate quando necessario.
+Testo uguale o quasi a [Xot - development-rules.md](#development-rules-aade7a55f1). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="laraxot-architecture-rules-b692cb1de2"></a>
@@ -17583,393 +12393,7 @@ TextInput::make('name')
 
 Fonte `wiki/architecture/laraxot-architecture-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "laraxot architecture rules"
-issues: []
-discussions: []
-title: "Laraxot Architecture Rules"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
-
-# Laraxot Architecture Rules - Xot Module
-
-## 🎯 Regole Fondamentali Laraxot
-
-### 1. **MAI estendere direttamente classi Filament**
-```php
-// ❌ SBAGLIATO - Mai estendere direttamente
-class MyPage extends ViewRecord
-class MyPage extends CreateRecord
-class MyPage extends EditRecord
-class MyPage extends ListRecords
-class MyPage extends Page
-
-// ✅ CORRETTO - Sempre estendere XotBase
-class MyPage extends XotBaseViewRecord
-class MyPage extends XotBaseCreateRecord
-class MyPage extends XotBaseEditRecord
-class MyPage extends XotBaseListRecords
-class MyPage extends XotBasePage
-```
-
-### 2. **Namespace Corretti per Estensioni**
-```php
-// ✅ CORRETTO
-use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
-use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
-use Modules\Xot\Filament\Resources\Pages\XotBaseEditRecord;
-use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
-use Modules\Xot\Filament\Resources\Pages\XotBasePage;
-use Modules\Xot\Filament\Widgets\XotBaseWidget;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-
-// ❌ SBAGLIATO
-use Filament\Resources\Pages\ViewRecord;
-use Filament\Resources\Pages\CreateRecord;
-use Filament\Resources\Pages\EditRecord;
-use Filament\Resources\Pages\ListRecords;
-use Filament\Pages\Page;
-use Filament\Widgets\Widget;
-use Filament\Resources\Resource;
-```
-
-### 3. **Regole per XotBaseResource**
-```php
-// ✅ CORRETTO - XotBaseResource NON ha getTableColumns
-class MyResource extends XotBaseResource
-{
-    protected static ?string $model = MyModel::class;
-
-    public function getFormSchema(): array
-    public function getFormSchema(): array
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            // Form components
-        ];
-    }
-
-    // ❌ NON includere getTableColumns in XotBaseResource
-    // public static function getTableColumns(): array
-}
-
-// ✅ CORRETTO - Per tabelle usare TableWidget separato
-class MyTableWidget extends XotBaseWidget
-{
-    public function getTableColumns(): array
-    {
-        return [
-            // Table columns
-        ];
-    }
-}
-```
-
-### 4. **Regole per XotBasePage**
-```php
-// ✅ CORRETTO - XotBasePage NON ha proprietà di navigazione
-class MyPage extends XotBasePage
-{
-    // ❌ NON includere queste proprietà
-    // protected static ?string $navigationIcon;
-    // protected static ?string $title;
-    // protected static ?string $navigationLabel;
-
-    public function getFormSchema(): array
-    {
-        return [
-            // Form components
-        ];
-    }
-}
-```
-
-### 5. **Sistema di Traduzioni**
-```php
-// ❌ SBAGLIATO - Non usare label/placeholder/tooltip espliciti
-TextInput::make('name')
-    ->label('Nome')
-    ->placeholder('Inserisci nome')
-    ->tooltip('Nome del record')
-
-// ✅ CORRETTO - Usare file di traduzione
-TextInput::make('name')
-    // LangServiceProvider gestisce automaticamente le traduzioni
-```
-
-### 6. **Deprecated Components**
-```php
-// ❌ SBAGLIATO - BadgeColumn deprecated
-BadgeColumn::make('status')
-
-// ✅ CORRETTO - Usare TextColumn con badge()
-TextColumn::make('status')
-    ->badge()
-    ->color(fn (string $state): string => match ($state) {
-        'active' => 'success',
-        'inactive' => 'danger',
-        default => 'gray',
-    })
-```
-
-### 7. **Actions invece di Services**
-```php
-// ❌ SBAGLIATO - Non usare services
-class MyService
-{
-    public function doSomething()
-    {
-        // Service logic
-    }
-}
-
-// ✅ CORRETTO - Usare Spatie Queueable Actions
-use Spatie\QueueableAction\QueueableAction;
-
-class MyAction
-{
-    use QueueableAction;
-
-    public function execute()
-    {
-        // Action logic
-    }
-}
-```
-
-## 🏗️ Struttura Implementazione Corretta
-
-### 1. **ViewRecord Page**
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Resources\SurveyPdfResource\Resources\QuestionCharts\Pages;
-
-use Filament\Actions\Action;
-use Filament\Actions\DeleteAction;
-use Modules\Xot\Filament\Resources\Pages\XotBaseViewRecord;
-use Modules\<nome progetto>\Filament\Resources\SurveyPdfResource\Resources\QuestionCharts\QuestionChartResource;
-
-class ViewQuestionChart extends XotBaseViewRecord
-{
-    protected static string $resource = QuestionChartResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            Action::make('edit')
-                ->icon('heroicon-o-pencil')
-                ->url(fn () => static::getResource()::getUrl('edit', ['record' => $this->record])),
-
-            Action::make('generate')
-                ->icon('heroicon-o-chart-bar')
-                ->action('generateChart'),
-
-            DeleteAction::make()
-                ->requiresConfirmation(),
-        ];
-    }
-
-    protected function getInfolistSchema(): array
-    {
-        return [
-            // Infolist components
-        ];
-    }
-
-    public function generateChart(): void
-    {
-        // Action logic
-    }
-}
-```
-
-### 2. **Widget Implementation**
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Widgets;
-
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Select;
-use Modules\Xot\Filament\Widgets\XotBaseWidget;
-
-class QuestionChartFilterWidget extends XotBaseWidget
-{
-    protected static ?string $heading = 'Filter Options';
-    protected int | string | array $columnSpan = 'full';
-    protected static ?int $sort = 1;
-
-    public ?string $dateFrom = null;
-    public ?string $dateTo = null;
-    public ?string $answerFilter = null;
-
-    public function getFormSchema(): array
-    {
-        return [
-            DatePicker::make('dateFrom')
-                ->live()
-                ->afterStateUpdated(fn () => $this->updateFilters()),
-
-            DatePicker::make('dateTo')
-                ->live()
-                ->afterStateUpdated(fn () => $this->updateFilters()),
-
-            Select::make('answerFilter')
-                ->options([
-                    'all' => 'All Answers',
-                    'answered' => 'Answered Only',
-                    'not_answered' => 'Not Answered',
-                ])
-                ->default('all')
-                ->live()
-                ->afterStateUpdated(fn () => $this->updateFilters()),
-        ];
-    }
-
-    public function updateFilters(): void
-    {
-        $this->dispatch('filters-updated', [
-            'dateFrom' => $this->dateFrom,
-            'dateTo' => $this->dateTo,
-            'answerFilter' => $this->answerFilter,
-        ]);
-    }
-}
-```
-
-### 3. **Resource Implementation**
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Resources;
-
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Modules\<nome progetto>\Models\QuestionChart;
-
-class QuestionChartResource extends XotBaseResource
-{
-    protected static ?string $model = QuestionChart::class;
-
-    public function getFormSchema(): array
-    public function getFormSchema(): array
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            // Form components
-        ];
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => Pages\ListQuestionCharts::route('/'),
-            'create' => Pages\CreateQuestionChart::route('/create'),
-            'edit' => Pages\EditQuestionChart::route('/{record}/edit'),
-            'view' => Pages\ViewQuestionChart::route('/{record}'),
-        ];
-    }
-}
-```
-
-## 📋 Checklist Implementazione
-
-### ✅ Prima di Implementare
-- [ ] Verificare che estenda classe XotBase corretta
-- [ ] Controllare namespace corretto
-- [ ] Rimuovere proprietà di navigazione se XotBasePage
-- [ ] Non includere getTableColumns in XotBaseResource
-- [ ] Usare file di traduzione invece di label espliciti
-- [ ] Usare TextColumn con badge() invece di BadgeColumn
-- [ ] Usare Actions invece di Services
-
-### ✅ Durante Implementazione
-- [ ] Seguire convenzioni naming
-- [ ] Implementare metodi obbligatori
-- [ ] Usare type hints corretti
-- [ ] Documentare PHPDoc
-- [ ] Testare funzionalità
-
-### ✅ Dopo Implementazione
-- [ ] Verificare PHPStan livello 10
-- [ ] Controllare conformità PSR-12
-- [ ] Aggiornare documentazione
-- [ ] Testare integrazione
-
-## 🚫 Anti-Patterns da Evitare
-
-### 1. **Estensioni Dirette Filament**
-```php
-// ❌ MAI FARE
-class MyPage extends ViewRecord
-class MyWidget extends Widget
-class MyResource extends Resource
-```
-
-### 2. **Proprietà di Navigazione in XotBasePage**
-```php
-// ❌ MAI FARE
-class MyPage extends XotBasePage
-{
-    protected static ?string $navigationIcon;
-    protected static ?string $title;
-    protected static ?string $navigationLabel;
-}
-```
-
-### 3. **getTableColumns in XotBaseResource**
-```php
-// ❌ MAI FARE
-class MyResource extends XotBaseResource
-{
-    public static function getTableColumns(): array
-    {
-        // Non appartiene a XotBaseResource
-    }
-}
-```
-
-### 4. **Label Espliciti**
-```php
-// ❌ MAI FARE
-TextInput::make('name')
-    ->label('Nome')
-    ->placeholder('Inserisci nome')
-```
-
-### 5. **BadgeColumn Deprecated**
-```php
-// ❌ MAI FARE
-BadgeColumn::make('status')
-```
-
-## 📚 Riferimenti
-
-- [XotBasePage Implementation](./xotbasepage_implementation.md)
-- [XotBaseWidget Implementation](./xotbasewidget_implementation.md)
-- [XotBaseResource Implementation](./xotbaseresource_implementation.md)
-- [Translation System](./translation_system.md)
-- [Spatie Queueable Actions](https://github.com/spatie/laravel-queueable-action)
-
-Queste regole garantiscono coerenza con l'architettura Laraxot e compatibilità con Filament 4.
+Testo uguale o quasi a [Xot - laraxot-architecture-rules.md](#laraxot-architecture-rules-a2b05bfb40), [Best Practices per Risorse Filament in Laraxot](raccolta-interfaccia.md#filament-best-practices-390db8a19d). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="laraxot-architecture-8101967a13"></a>
@@ -17977,22 +12401,6 @@ Queste regole garantiscono coerenza con l'architettura Laraxot e compatibilità 
 ## Laraxot Architecture
 
 Fonte `wiki/architecture/laraxot-architecture.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "laraxot architecture"
-issues: []
-discussions: []
-title: "Laraxot Architecture"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
 
 # Laraxot Architecture: Philosophy, Religion, Politics, and Zen
 
@@ -18184,67 +12592,7 @@ modello.
 
 Fonte `wiki/architecture/readme.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Readme"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "architettura xot xot"
-~~~
-
-</details>
-
-# Architettura Xot
-
-## Classi Base
-
-### XotBaseModel
-
-Modello base per tutti i moduli.
-
-```php
-namespace Modules\Xot\Models;
-
-abstract class XotBaseModel extends Model
-{
-    use Updater;
-
-    protected function casts(): array
-    {
-        return [
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-        ];
-    }
-}
-```
-
-### XotBaseMigration
-
-Migrazioni anonime standardizzate.
-
-```php
-return new class() extends XotBaseMigration {
-    protected string $table_name = 'example';
-
-    public function up(): void
-    {
-        $this->tableCreate(function (Blueprint $table): void {
-            $table->id();
-            $table->timestamps();
-        });
-    }
-};
-```
-
-## Collegamenti
-
-- [Xot Principale](../../README.md)
-- [Filament](../../filament)
+Testo uguale o quasi a [Architettura Xot](#readme-448404b69d). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="clean-architecture-0de08a3224"></a>
@@ -18253,22 +12601,6 @@ return new class() extends XotBaseMigration {
 
 Fonte `wiki/best-practices/clean-architecture.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "clean architecture"
-issues: []
-discussions: []
-title: "Clean Architecture"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
-
 https://github.com/sslr/laravel-clean-architecture-example/tree/main/onion/Driver
 
 
@@ -18276,7 +12608,7 @@ https://github.com/sslr/laravel-clean-architecture-example/tree/main/onion/Drive
 
 ## Naming delle migrazioni dal modello
 
-Fonte `wiki/rules/migration-filename-from-model-name.md`
+Fonte `wiki/rules/migration-filename-from-model-name.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -18291,15 +12623,14 @@ tags: [migration, naming, model, database]
 qmd: "migration filename timestamp model plural snake case table XotBaseMigration model_class additive"
 related:
   - ../../migration-standards.md
-  - ../../../../Lang/docs/migrations.md
+  - ../../migrations-consolidated.md
+  - ../../../../Lang/docs/wiki/reference/raccolta-architettura.md
   - ../../bmad/decision-log.md
 ~~~
 
 </details>
 
-# Naming delle migrazioni dal modello
-
-## Regola
+#### Regola
 
 Il timestamp è seguito da un'azione descrittiva e dal nome **plurale** del
 modello in `snake_case`, terminando con `_table.php`:
@@ -18322,7 +12653,7 @@ Il suffisso descrittivo deve restare legato alla tabella owner; non codificare
 nel filename i dettagli delle singole colonne (`user_id_uuid`). Il codice
 migration e la story descrivono lo scopo specifico dell'aggiornamento.
 
-## Forward-only
+#### Forward-only
 
 Il ledger Laravel identifica una migrazione per filename: una rinomina può
 renderla pendente e causare una nuova esecuzione. Prima di rinominare un file già
@@ -18336,7 +12667,7 @@ Ogni modello ha un solo owner per la creazione della propria tabella. Le
 migrazioni additive sono evoluzioni successive dello stesso schema e devono
 usare `tableUpdate()` con guardie, senza una seconda creazione concorrente.
 
-## Verifica
+#### Verifica
 
 1. Ricavare il nome plurale dalla convenzione di tabella del modello (`getTable()`),
    non inventare un plurale a mano.
@@ -18346,7 +12677,7 @@ usare `tableUpdate()` con guardie, senza una seconda creazione concorrente.
 4. Non modificare migrazioni già distribuite senza prima verificare il ledger;
    preferire una migrazione forward-only idempotente.
 
-## Inventario verificato
+#### Inventario verificato
 
 L'audit dei percorsi canonici minuscoli `Modules/*/database/migrations/` ha
 contato 252 file: 245 rispettano il formato `YYYY_MM_DD_HHMMSS_azione_tabella_table.php`.
@@ -18358,16 +12689,32 @@ Le sette eccezioni trovate sono:
 - `User/2026_02_13_172135_add_lang_column.php`
 - `User/2026_10_16_000001_fix_profiles_id_autoincrement.php`
 - `User/2026_10_22_000001_repair_users_type_state_columns.php`
-- `User/2026_11_04_220000_add_query_supporting_indexes.php`
 
-Questi filename sono già presenti nello storico: non rinominarli senza controllo
+~~`User/2026_11_04_220000_add_query_supporting_indexes.php`~~ — **risolto 2026-12-16**:
+indici piegati nelle create_* owner (AuthenticationLog / SocialiteUser / RoleHasPermission);
+file rimosso. Canon: User ADR
+[0009](../../../../User/docs/adr/0009-query-indexes-in-owner-create-migration.md),
+story [0312](../../../../User/docs/wiki/argomenti/storie-concluse-0173-0331.md#0312-fold-query-indexes-into-owner-migrations-05e14d4691).
+Mai replicare `add_*` multi-modello.
+
+Questi filename restanti sono già presenti nello storico: non rinominarli senza controllo
 del ledger di tutti gli ambienti e prova di idempotenza. I file Sigma usano la
 data senza la componente `HHMMSS`. Il file Activity è riconducibile a
-`activities`; i quattro file User a `users`/`profiles`;
-quello sugli indici interessa tre tabelle e non ha un unico modello owner. Anche il percorso
+`activities`; i tre file User a `users`/`profiles`. Anche il percorso
 legacy maiuscolo `Lang/database/Migrations/2024_03_20_000001_create_language_lines_table.php`
 va verificato rispetto al loader prima di spostarlo o rimuoverlo. Queste eccezioni
 sono debito storico censito, non esempi da replicare per nuove migrazioni.
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+- `User/2026_11_04_220000_add_query_supporting_indexes.php`
+Questi filename sono già presenti nello storico: non rinominarli senza controllo
+`activities`; i quattro file User a `users`/`profiles`;
+quello sugli indici interessa tre tabelle e non ha un unico modello owner. Anche il percorso
+~~~~~~
+
+</details>
 
 
 <a id="model-methods-to-traits-b9f1c8441a"></a>
@@ -18375,5 +12722,3 @@ sono debito storico censito, non esempi da replicare per nuove migrazioni.
 ## model methods to traits
 
 Fonte `wiki/rules/model-methods-to-traits.md`
-
-

@@ -32,13 +32,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -46,13 +46,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Http',
+            'label' => 'Crea HTTP',
         ],
         'edit' => [
-            'label' => 'Modifica Http',
+            'label' => 'Modifica HTTP',
         ],
         'delete' => [
-            'label' => 'Elimina Http',
+            'label' => 'Elimina HTTP',
         ],
     ],
 ];

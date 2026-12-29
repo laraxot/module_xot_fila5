@@ -3,7 +3,8 @@ title: "Xot · Storie e requisiti"
 type: reference
 qmd: "Xot Storie e requisiti indice delle fonti consolidate"
 tags: [wiki, reference, laraxot]
-updated: 2026-12-23
+created: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Xot · Storie e requisiti
@@ -15,7 +16,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [8.3: Xot: contratto del panel provider e ruolo di SSoT documentale](#8-3-xot-panel-provider-contract-and-docs-ssot-159ad9ac28) · `bmad/8.3-xot-panel-provider-contract-and-docs-ssot.md`
 - [README](#readme-5ed3023f34) · `bmad/README.md`
 - [Xot: architettura BMAD](#module-boundary-b02a929320) · `bmad/architecture/module-boundary.md`
-- [Xot - architecture.md](#architecture-93fb08bfac) · `bmad/architecture.md`
+- [Xot — architettura](#architecture-93fb08bfac) · `bmad/architecture.md` · stato active
 - [Xot: BMAD dossier](#bmad-dossier-155dd63c2b) · `bmad/bmad-dossier.md`
 - [BMAD Planning: Xot](#bmad-planning-355dbd317e) · `bmad/bmad-planning.md`
 - [Xot: brainstorming BMAD](#module-opportunities-7f8b1a9f86) · `bmad/brainstorming/module-opportunities.md`
@@ -36,7 +37,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [QMD and Graphify indexing](#qmd-indexing-f5d072f21b) · `bmad/docs-architecture/qmd-indexing.md`
 - [Second Brain integration](#second-brain-integration-4805922785) · `bmad/docs-architecture/second-brain-integration.md`
 - [Documentation taxonomy](#taxonomy-6cc6075a2f) · `bmad/docs-architecture/taxonomy.md`
-- [Epic: cricchetto di qualita' del codice](#epic-code-quality-ratchet-4fcd9d7551) · `bmad/epic-code-quality-ratchet.md`
+- [Epic: cricchetto di qualita' del codice](#epic-code-quality-ratchet-4fcd9d7551) · `bmad/epic-code-quality-ratchet.md` · stato planned
 - [Xot: epic roadmap BMAD](#module-roadmap-2025dc0a4b) · `bmad/epics/module-roadmap.md`
 - [Filament Blueprint Fixes: 2026-10-21](#filament-blueprint-fixes-e7eece81ca) · `bmad/filament-blueprint-fixes.md`
 - [graphify-out gitignore in moduli e temi](#graphify-out-gitignore-e95f5cad3b) · `bmad/graphify-out-gitignore.md`
@@ -89,7 +90,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Story 5.254: Le List page non dichiarano hook getTable*: la tabella appartiene alla Resource](#5-254-list-page-table-hooks-story-90acb7780c) · `bmad/stories/5.254-list-page-table-hooks.story.md`
 - [Story 5.255: Doppi header actions in ogni List page (Create due volte)](#5-255-doppi-header-actions-list-page-story-b7e304d986) · `bmad/stories/5.255-doppi-header-actions-list-page.story.md`
 - [Story 5.256: Modulo User: cluster, widget, azioni, DRY/KISS/UI-UX/a11y](#5-256-user-module-clusters-widgets-actions-story-a1488965a1) · `bmad/stories/5.256-user-module-clusters-widgets-actions.story.md`
-- [Story 5.257: PHPStan `analyse Modules` a zero con swarm: le segnalazioni sono in 14 moduli, non in uno](#5-257-phpstan-modules-fleet-story-aef2da1021) · `bmad/stories/5.257-phpstan-modules-fleet.story.md`
+- [Story 5.257: PHPStan analyse Modules a zero con swarm: le segnalazioni sono in 14 moduli, non in uno](#5-257-phpstan-modules-fleet-story-aef2da1021) · `bmad/stories/5.257-phpstan-modules-fleet.story.md`
 - [Story 5.258: Eseguire e poi migliorare tutti i prompt di bashscripts/docs/prompts (swarm, ordine random)](#5-258-prompts-execute-improve-story-b58527671f) · `bmad/stories/5.258-prompts-execute-improve.story.md`
 - [5.258 report: Wiki hygiene BMAD tranche 1](#wiki-hygiene-maintenance-bf2bf33266) · `bmad/stories/5.258-reports/wiki-hygiene-maintenance.md`
 - [5.259: Continuazione domani: BMAD stories per turno successivo](#5-259-tomorrow-bmad-stories-continuation-story-425e58a3f6) · `bmad/stories/5.259-tomorrow-bmad-stories-continuation.story.md`
@@ -118,8 +119,6 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Installazione setup automazioni per Codex](#codex-project-setup-story-a9342731fd) · `bmad/stories/codex-project-setup.story.md`
 - [Continuazione BMAD: Domani (export lazy + trigger map)](#continuazione-domani-9c31e58bc3) · `bmad/stories/continuazione-domani.md`
 - [Continuazione domani](#continuazione-domani-story-a15f0d5614) · `bmad/stories/continuazione-domani.story.md`
-- [continuazione.story](#accessor-twin-contract-audit-story-a37be61c9b) · `bmad/stories/continuazione.story.md`
-- [deep dive scheda pattern.story](#accessor-twin-contract-audit-story-a37be61c9b) · `bmad/stories/deep-dive-scheda-pattern.story.md`
 - [Xot - docs-100-fleet-merge-xot-story-md.story.md](#docs-100-fleet-merge-xot-story-md-story-fee5548ed3) · `bmad/stories/docs-100-fleet-merge-xot-story-md.story.md`
 - [Xot - docs-consolidation-orphan-files.story.md](#docs-consolidation-orphan-files-story-e6e2bea15d) · `bmad/stories/docs-consolidation-orphan-files.story.md`
 - [Xot: bonifica .md con data/timestamp nel nome file](#docs-filename-no-date-bonifica-xot-story-94cc005ca9) · `bmad/stories/docs-filename-no-date-bonifica-xot.story.md`
@@ -133,9 +132,8 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Negare per default le abilità Filament non dichiarate dalle policy](#filament-undeclared-policy-abilities-denied-story-ce360d15d6) · `bmad/stories/filament-undeclared-policy-abilities-denied.story.md`
 - [Xot - fix-navigationicon-violations.story.md](#fix-navigationicon-violations-story-d9aeb00b59) · `bmad/stories/fix-navigationicon-violations.story.md`
 - [13 file con marker di conflitto Git irrisolti bloccavano PHPStan/bootstrap per l'intera fleet](#fleet-blocking-merge-conflict-markers-file-marker-conflitto--508aab89a6) · `bmad/stories/fleet-blocking-merge-conflict-markers-file-marker-conflitto-git.story.md`
-- [fleet blocking merge conflict markers.story](#accessor-twin-contract-audit-story-a37be61c9b) · `bmad/stories/fleet-blocking-merge-conflict-markers.story.md`
 - [Verifica indipendente: hook getTable* nelle List page (cross-check di 5.254)](#gettable-methods-cleanup-independent-verification-story-8d428b9e7e) · `bmad/stories/gettable-methods-cleanup-independent-verification.story.md`
-- [STORY-492 (Xot/bmad/stories): `getTableColumns()`: che cosa usare al suo posto (guida + drift doc↔codice)](#gettablecolumns-deprecation-guidance-story-4dd7979cd5) · `bmad/stories/gettablecolumns-deprecation-guidance.story.md`
+- [STORY-492 (Xot/bmad/stories): getTableColumns(): che cosa usare al suo posto (guida + drift doc↔codice)](#gettablecolumns-deprecation-guidance-story-4dd7979cd5) · `bmad/stories/gettablecolumns-deprecation-guidance.story.md`
 - [Story: marker di conflitto committati nei docs modulo (2026-09-24)](#git-conflicts-docs-markers-story-129e174b68) · `bmad/stories/git-conflicts-docs-markers.story.md`
 - [Xot - .gitattributes senza LFS e SVG senza marker di merge](#gitattributes-svg-merge-markers-story-9685cb2f37) · `bmad/stories/gitattributes-svg-merge-markers.story.md`
 - [Definire ownership prima di introdurre CODEOWNERS](#github-codeowners-governance-story-1e1172b860) · `bmad/stories/github-codeowners-governance.story.md`
@@ -212,7 +210,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Xot - 8.1-phpstan-l10-error-categorization-xot-story-md.story.md](#8-1-phpstan-l10-error-categorization-xot-story-md-story-71b03f84d8) · `stories/8.1-phpstan-l10-error-categorization-xot-story-md.story.md`
 - [Xot - 8.1-phpstan-l10-error-categorization.story.md](#8-1-phpstan-l10-error-categorization-story-d37ee56e1d) · `stories/8.1-phpstan-l10-error-categorization.story.md`
 - [Xot - 8.4-phpstan-l10-arr-actions-cleanup.story.md](#8-4-phpstan-l10-arr-actions-cleanup-story-a95592bbba) · `stories/8.4-phpstan-l10-arr-actions-cleanup.story.md`
-- [Story 8.5: icone `xot-files.*` (pdf, xls, xlsx) ridisegnate in stile Heroicons outline](#8-5-file-type-icons-heroicons-outline-story-0cd1b3c7b1) · `stories/8.5-file-type-icons-heroicons-outline.story.md`
+- [Story 8.5: icone xot-files.* (pdf, xls, xlsx) ridisegnate in stile Heroicons outline](#8-5-file-type-icons-heroicons-outline-story-0cd1b3c7b1) · `stories/8.5-file-type-icons-heroicons-outline.story.md`
 - [8.6 - PHPStan Type Safety: method.nonObject and assign.propertyType Fixes](#8-6-phpstan-type-safety-method-nonobject-fixes-story-55ce7e6405) · `stories/8.6-phpstan-type-safety-method-nonobject-fixes.story.md`
 - [PHPStan Zero: Massiva Correzione Errori e Miglioramento Continuo](#9-phpstan-zero-massive-correction-story-fc2321baf3) · `stories/9-phpstan-zero-massive-correction.story.md`
 - [Puntatore alla story canonica del contratto accessor gemello](#accessor-twin-enforcement-story-a3d7501887) · `stories/accessor-twin-enforcement.story.md`
@@ -226,7 +224,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Code quality: strict_types Cms factories + Media](#code-quality-strict-types-cms-media-story-c7c0c464fd) · `stories/code-quality-strict-types-cms-media.story.md`
 - [Collisioni: riscrivere il file completo, non scegliere un lato](#collision-rewrite-complete-files-story-980b85edf9) · `stories/collision-rewrite-complete-files.story.md`
 - [Consolidare le Action duplicate Arr, Array e Arrays in Xot](#consolidate-arr-array-duplicates-story-5b5dbf5d72) · `stories/consolidate-arr-array-duplicates.story.md`
-- [Coordinamento fra agenti nelle story BMAD, docs/chat in archivio](#coordinamento-agenti-nelle-story-docs-chat-archivio-story-c90d47ab55) · `stories/coordinamento-agenti-nelle-story-docs-chat-archivio.story.md`
+- [Coordinamento fra agenti nelle story BMAD, docs/rendicontazione/chat in archivio](#coordinamento-agenti-nelle-story-docs-chat-archivio-story-c90d47ab55) · `stories/coordinamento-agenti-nelle-story-docs-chat-archivio.story.md`
 - [Datas, mai Data ne' DTOs: causa alla fonte e guardia a test](#datas-folder-convention-guard-story-05034ba811) · `stories/datas-folder-convention-guard.story.md`
 - [DCP-184: getFormSchemaOld() diventa final in XotBaseResource, migrazione dei 9 override e dei consumatori diretti](#dcp-184-getformschemaold-final-migrazione-e-consumatori-dire-9b6eda22e3) · `stories/dcp-184-getformschemaold-final-migrazione-e-consumatori-diretti.story.md`
 - [Nomi dei file .md senza date e senza suffissi numerici](#dcp-201-nomi-dei-file-md-senza-date-e-senza-suffissi-story-2df3003c9b) · `stories/dcp-201-nomi-dei-file-md-senza-date-e-senza-suffissi.story.md`
@@ -234,8 +232,8 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [DCP-222: strumenti di prova che non girano o non dicono la verita](#dcp-222-strumenti-di-prova-che-non-girano-o-non-dicono-la-ve-a92bc63d74) · `stories/dcp-222-strumenti-di-prova-che-non-girano-o-non-dicono-la-verita.story.md`
 - [DCP-243: test del model Module di Xot contro l'API reale](#dcp-243-test-model-module-xot-contro-api-reale-story-7e87234582) · `stories/dcp-243-test-model-module-xot-contro-api-reale.story.md`
 - [DCP-270: No Services: guardia vera e ultimi residui (app/, tema Sixteen)](#dcp-270-no-services-ratchet-e-residui-app-e-tema-story-4df7d2eddc) · `stories/dcp-270-no-services-ratchet-e-residui-app-e-tema.story.md`
-- [DCP-435: la guardia dei test accetta `:memory:` con driver mysql](#dcp-435-guardia-test-accetta-memory-con-driver-mysql-story-b5872cb42d) · `stories/dcp-435-guardia-test-accetta-memory-con-driver-mysql.story.md`
-- [DCP-437: cataloghi validation con messaggi inglesi e chiavi `uploaded` in conflitto](#dcp-437-cataloghi-validation-messaggi-inglesi-e-chiavi-uploa-0200953ec7) · `stories/dcp-437-cataloghi-validation-messaggi-inglesi-e-chiavi-uploaded-in-conflitto.story.md`
+- [DCP-435: la guardia dei test accetta :memory: con driver mysql](#dcp-435-guardia-test-accetta-memory-con-driver-mysql-story-b5872cb42d) · `stories/dcp-435-guardia-test-accetta-memory-con-driver-mysql.story.md`
+- [DCP-437: cataloghi validation con messaggi inglesi e chiavi uploaded in conflitto](#dcp-437-cataloghi-validation-messaggi-inglesi-e-chiavi-uploa-0200953ec7) · `stories/dcp-437-cataloghi-validation-messaggi-inglesi-e-chiavi-uploaded-in-conflitto.story.md`
 - [DCP-441: i prompt operativi dicono scopo, precondizioni, verifica e coordinano nelle story](#dcp-441-revisione-prompt-operativi-scopo-verifica-e-coordina-80cfb2d036) · `stories/dcp-441-revisione-prompt-operativi-scopo-verifica-e-coordinamento-nelle-story.story.md`
 - [I test lanciati con pest-scratch-db.sh possono finire sul DB di sviluppo](#dcp-45-isolamento-db-test-pest-scratch-story-8f1ca6767f) · `stories/dcp-45-isolamento-db-test-pest-scratch.story.md`
 - [STORY  Residui di debug in produzione: Xot, Cms, Lang, UI](#debug-leftovers-cleanup-xot-story-bbc9282a2c) · `stories/debug-leftovers-cleanup-xot.story.md`
@@ -258,7 +256,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Audit globale del contratto SettingPage/ConfigData](#global-settings-contract-audit-story-cb1d829ad7) · `stories/global-settings-contract-audit.story.md`
 - [Dossier di ripresa, verso zero PHPStan e sidebar admin](#handoff-zero-phpstan-ripresa-story-f3616e1dd0) · `stories/handoff-zero-phpstan-ripresa.story.md`
 - [HasXotFactory count/state + Module registry Sushi](#hasxotfactory-count-state-and-module-registry-story-01070919d4) · `stories/hasxotfactory-count-state-and-module-registry.story.md`
-- [IDColumn, ancora di riga e ritorno alla lista (`return_to`)](#idcolumn-record-anchor-return-to-story-58062ed814) · `stories/idcolumn-record-anchor-return-to.story.md`
+- [IDColumn, ancora di riga e ritorno alla lista (return_to)](#idcolumn-record-anchor-return-to-story-58062ed814) · `stories/idcolumn-record-anchor-return-to.story.md`
 - [Xot - legacy-readme-consolidation-plan.md](#legacy-readme-consolidation-plan-f742ca13d6) · `stories/legacy-readme-consolidation-plan.md`
 - [Xot - legacy-readme-en.md](#legacy-readme-en-fbf18491ba) · `stories/legacy-readme-en.md`
 - [Xot - legacy-readme-new.md](#legacy-readme-new-1dabd7d4d4) · `stories/legacy-readme-new.md`
@@ -272,7 +270,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Eccezione Expected an integer su userId nelle notifiche](#notifications-userid-integer-exception-story-823f341355) · `stories/notifications-userid-integer-exception.story.md`
 - [Rimozione delle annotazioni phpstan-ignore da Xot](#phpstan-ignore-removal-story-f0473d16d5) · `stories/phpstan-ignore-removal.story.md`
 - [PHPStan zero errori sui moduli](#phpstan-modules-zero-errors-story-fdf41dc12c) · `stories/phpstan-modules-zero-errors.story.md`
-- [Story: alzare `require.php` root a ^8.4 per PHPStan corretto](#phpstan-php-version-require-84-story-fe901fe184) · `stories/phpstan-php-version-require-84.story.md`
+- [Story: alzare require.php root a ^8.4 per PHPStan corretto](#phpstan-php-version-require-84-story-fe901fe184) · `stories/phpstan-php-version-require-84.story.md`
 - [PHPStan: Safe\\preg_replace sostituito da Str::of()- replaceMatches() dove il risultato deve essere una stringa](#phpstan-safe-preg-stringable-story-8408835edb) · `stories/phpstan-safe-preg-stringable.story.md`
 - [DEV  Xot: PHPStan a zero errori](#phpstan-zero-errors-xot-dev-c41fb9d131) · `stories/phpstan-zero-errors-xot.dev.md`
 - [STORY  Xot: PHPStan a zero errori (110 errori, 18 file)](#phpstan-zero-errors-xot-story-41178145ad) · `stories/phpstan-zero-errors-xot.story.md`
@@ -306,17 +304,17 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Governare i tetti di debito BMAD: documenti di modulo, numeri story, scope](#xot-bmad-docs-governance-thresholds-story-079fb00a71) · `stories/xot-bmad-docs-governance-thresholds.story.md`
 - [PHPStan analizza i file PHP di docs-archive-2026 arrivati con il pull](#xot-docs-archive-php-old-suffix-story-42e5f431f6) · `stories/xot-docs-archive-php-old-suffix.story.md`
 - [Allineare ExportXlsLazyAction ai bottoni export dell'header](#xot-export-lazy-action-label-consistency-story-a2f76cb69a) · `stories/xot-export-lazy-action-label-consistency.story.md`
-- [Story: lotto errori `laravel.log` del 2026-11-10 (batch 2)](#xot-log-errors-batch-story-4300de2573) · `stories/xot-log-errors-batch.story.md`
+- [Story: lotto errori laravel.log del 2026-11-10 (batch 2)](#xot-log-errors-batch-story-4300de2573) · `stories/xot-log-errors-batch.story.md`
 - [Story: triage dei log di errore dopo l'azzeramento dei file (2026-11-12)](#xot-log-triage-after-log-wipe-story-7dab692a1e) · `stories/xot-log-triage-after-log-wipe.story.md`
 - [Vietare migrate --force nei test di Xot con un test di architettura](#xot-no-destructive-migrate-in-tests-story-022b7ce3ce) · `stories/xot-no-destructive-migrate-in-tests.story.md`
 - [Portare la suite Pest di Xot a verde senza timeout](#xot-pest-suite-full-green-story-4f04a47dcf) · `stories/xot-pest-suite-full-green.story.md`
-- [Story: correzione namespace di `SymlinkPublishCommand`](#xot-symlink-publish-namespace-fix-story-d7a7b8df89) · `stories/xot-symlink-publish-namespace-fix.story.md`
+- [Story: correzione namespace di SymlinkPublishCommand](#xot-symlink-publish-namespace-fix-story-d7a7b8df89) · `stories/xot-symlink-publish-namespace-fix.story.md`
 - [Azioni di riga di HasXotTable su tabelle con record array](#xot-table-actions-array-records-story-990f9858ac) · `stories/xot-table-actions-array-records.story.md`
 - [Applicare a mano le migrazioni pendenti del DB di test per ModelsTest](#xot-test-env-pending-migrations-story-86d59ab436) · `stories/xot-test-env-pending-migrations.story.md`
 - [Xot: il banco di prova dice la verita' (binding Pest, suffissi, test finti)](#xot-test-harness-truth-story-f95d49e512) · `stories/xot-test-harness-truth.story.md`
 - [Widget e $isLazy deprecato in Filament 5.11 - passaggio a $isLazyLoaded](#xot-widgets-islazyloaded-filament-511-story-df092f4779) · `stories/xot-widgets-islazyloaded-filament-511.story.md`
 - [Stub di test per XotBaseExporter](#xotbaseexporter-scopo-bd8321c5f8) · `stories/xotbaseexporter-scopo.md`
-- [Baseline BMAD per i moduli PTVX](#bmad-module-documentation-baseline-9438aabb40) · `wiki/memories/bmad-module-documentation-baseline.md`
+- [Baseline BMAD per i moduli PTVX](#bmad-module-documentation-baseline-9438aabb40) · `wiki/memories/bmad-module-documentation-baseline.md` · stato active
 
 <a id="7-1-bmad-docs-audit-report-22793547db"></a>
 
@@ -357,7 +355,7 @@ qmd: "bmad docs audit: moduli e temi xot"
 
 ✅ **Incentivi**
 - 5 stories, 22 bmad files
-- docs/stories/, docs/wiki/, docs/bmad/ strutturati
+- docs/progetto/stories/, docs/wiki/, docs/progetto/bmad/ strutturati
 
 ✅ **IndennitaCondizioniLavoro**
 - 4 stories, 45 bmad files
@@ -399,10 +397,10 @@ qmd: "bmad docs audit: moduli e temi xot"
 - **Docs files:** 126 totali, **41 orphaned in root/**
 - **Status:** Needs organization
 - **Azioni:**
-  - [ ] Create `docs/stories/` per backlog
+  - [ ] Create `docs/progetto/stories/` per backlog
   - [ ] Migrate 41 root .md files → appropriate subdirs
-  - [ ] Add `docs/bmad/decision-log.md`
-  - [ ] Structure: `docs/stories/` (backlog), `docs/wiki/` (knowledge), `docs/bmad/` (architecture)
+  - [ ] Add `docs/progetto/bmad/decision-log.md`
+  - [ ] Structure: `docs/progetto/stories/` (backlog), `docs/wiki/` (knowledge), `docs/progetto/bmad/` (architecture)
 
 ### ⚠️ PRIORITY HIGH: Lang
 
@@ -413,7 +411,7 @@ qmd: "bmad docs audit: moduli e temi xot"
   - Root-level docs need organization
 - **Azioni:**
   - [ ] Consolidate filename variants (remove underscore dupes)
-  - [ ] Create `docs/stories/` per language features
+  - [ ] Create `docs/progetto/stories/` per language features
   - [ ] Migrate root .md → subdirs
 
 ### ⚠️ PRIORITY HIGH: Xot
@@ -424,10 +422,10 @@ qmd: "bmad docs audit: moduli e temi xot"
   - `_AUDIT_REPORT*.json` (×4 files) cluttering docs
   - Architecture scattered across `_integration/`, `architecture/`
 - **Azioni:**
-  - [ ] Create `docs/stories/` per framework features & refactoring
+  - [ ] Create `docs/progetto/stories/` per framework features & refactoring
   - [ ] Archive/consolidate `_AUDIT_REPORT*.json` → external location
-  - [ ] Add `docs/bmad/decision-log.md`
-  - [ ] Organize `_integration/`, `architecture/` → `docs/bmad/`
+  - [ ] Add `docs/progetto/bmad/decision-log.md`
+  - [ ] Organize `_integration/`, `architecture/` → `docs/progetto/bmad/`
 
 ### ⚠️ PRIORITY MEDIUM: Job
 
@@ -435,9 +433,9 @@ qmd: "bmad docs audit: moduli e temi xot"
 - **Docs files:** 100, **29 orphaned**
 - **Files to organize:** ACTIONS.md, ARCHITECTURE.md
 - **Azioni:**
-  - [ ] Create `docs/stories/`
-  - [ ] Move ACTIONS.md, ARCHITECTURE.md → `docs/bmad/`
-  - [ ] Add `docs/bmad/decision-log.md`
+  - [ ] Create `docs/progetto/stories/`
+  - [ ] Move ACTIONS.md, ARCHITECTURE.md → `docs/progetto/bmad/`
+  - [ ] Add `docs/progetto/bmad/decision-log.md`
 
 ### ⚠️ PRIORITY MEDIUM: UI
 
@@ -446,7 +444,7 @@ qmd: "bmad docs audit: moduli e temi xot"
 - **Issues:**
   - Duplicate: `advanced-form-components.md` vs `advanced_form_components.md`
 - **Azioni:**
-  - [ ] Create `docs/stories/` per component features
+  - [ ] Create `docs/progetto/stories/` per component features
   - [ ] Consolidate form-components duplicates
   - [ ] Remove underscore variant files
 
@@ -454,8 +452,8 @@ qmd: "bmad docs audit: moduli e temi xot"
 
 - **Status:** Relatively organized
 - **Azioni:**
-  - [ ] Create `docs/stories/` when backlog items emerge
-  - [ ] Add `docs/bmad/decision-log.md` as template
+  - [ ] Create `docs/progetto/stories/` when backlog items emerge
+  - [ ] Add `docs/progetto/bmad/decision-log.md` as template
 
 ---
 
@@ -471,7 +469,7 @@ qmd: "bmad docs audit: moduli e temi xot"
 
 ⚠️ **Three**
 - 0 stories
-- **Azioni:** Create `docs/stories/` when feature work begins
+- **Azioni:** Create `docs/progetto/stories/` when feature work begins
 
 ---
 
@@ -498,7 +496,7 @@ qmd: "bmad docs audit: moduli e temi xot"
 **Problem:** Modules without formal decision tracking
 **Affected:** Activity, Job, Lang, Media, Notify, UI (Xot)
 
-**Action:** Add template `docs/bmad/decision-log.md` to track major architectural decisions
+**Action:** Add template `docs/progetto/bmad/decision-log.md` to track major architectural decisions
 
 ### 4. Orphaned Audit Files
 
@@ -529,18 +527,18 @@ qmd: "bmad docs audit: moduli e temi xot"
 ## Quick Implementation Checklist
 
 ### Phase 1: High Priority (Immediate)
-- [ ] Activity: Create `docs/stories/`, organize 41 orphaned files
-- [ ] Xot: Create `docs/stories/`, archive audit reports
+- [ ] Activity: Create `docs/progetto/stories/`, organize 41 orphaned files
+- [ ] Xot: Create `docs/progetto/stories/`, archive audit reports
 - [ ] Lang: Consolidate duplicate .md filenames
 
 ### Phase 2: Medium Priority (Next Sprint)
-- [ ] Job: Create `docs/stories/`, migrate ACTIONS.md
-- [ ] UI: Create `docs/stories/`, consolidate form docs
-- [ ] All modules: Add `docs/bmad/decision-log.md` template
+- [ ] Job: Create `docs/progetto/stories/`, migrate ACTIONS.md
+- [ ] UI: Create `docs/progetto/stories/`, consolidate form docs
+- [ ] All modules: Add `docs/progetto/bmad/decision-log.md` template
 
 ### Phase 3: Low Priority (As Needed)
-- [ ] Theme Three: Create `docs/stories/` when features begin
-- [ ] Media, Notify: Create `docs/stories/` when backlog items emerge
+- [ ] Theme Three: Create `docs/progetto/stories/` when features begin
+- [ ] Media, Notify: Create `docs/progetto/stories/` when backlog items emerge
 
 ---
 
@@ -552,7 +550,7 @@ qmd: "bmad docs audit: moduli e temi xot"
 
 ---
 
-**Nota:** Questo audit segue BMAD conventions. Story → `docs/stories/`, Knowledge → `docs/wiki/`, Architecture → `docs/bmad/`.
+**Nota:** Questo audit segue BMAD conventions. Story → `docs/progetto/stories/`, Knowledge → `docs/wiki/`, Architecture → `docs/progetto/bmad/`.
 
 
 <a id="8-3-phpstan-cycle-modules-a07c9760c5"></a>
@@ -571,7 +569,7 @@ mod: 'Performance, Progressioni, Sigma, Ptv, Job, User, Xot'
 status: 'in-progress'
 date: '2026-10-21'
 references:
-  - 'docs/bmad/stories/8.2-phpstan-l10-tenant-sushi-fixes.story.md'
+  - 'docs/progetto/bmad/stories/8.2-phpstan-l10-tenant-sushi-fixes.story.md'
   - 'docs/phpstan-docs-cleanup.md'
   - 'bashscripts/docs/prompts/11-phpstan.md'
   - 'MEMORY.md (regola no mixed, .md kebab/NO date, array 1 chiave/riga)'
@@ -731,23 +729,14 @@ PHPStan level max con `laravel/phpstan.neon` immutabile, Pint, Pest nello scope 
 
 <a id="architecture-93fb08bfac"></a>
 
-## Xot - architecture.md
+## Xot — architettura
 
-Fonte `bmad/architecture.md`
+Fonte `bmad/architecture.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
 ~~~yaml
-title: "Xot - architecture.md"
-module: Xot
-bmad: true
-status: active
-~~~
-
-</details>
-
----
-title: "Xot: architettura BMAD"
+title: "Xot — architettura BMAD"
 type: architecture
 tags: [architecture, xot, base, filmato, filtro]
 created: 2026-09-26
@@ -766,18 +755,18 @@ related:
   - ../../app/Providers/XotBaseServiceProvider.php
   - ../../app/Filament/Resources/XotBaseResource.php
   - ../../app/Models/XotBaseModel.php
-status: draft
----
+status: active
+~~~
 
-# Xot: architettura
+</details>
 
 > **SUMMARY**: Indice e mappa reale dell'architettura del modulo Xot (679 file PHP in `app/`, 286 test). Gli shard specialistici sono in `architecture/`; qui si trova la visione d'insieme e i riferimenti verificati.
 
-## Scopo del modulo
+#### Scopo del modulo
 
 Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli della piattaforma Laraxot derivano da Xot: modelli, risorse Filament, Action, trait e provider. Le modifiche a Xot si propagano a tutti i consumatori. Verificabile in `module.json` (`laravel/Modules/Xot/module.json`) e in `app/Providers/XotBaseServiceProvider.php`.
 
-## Inventario verificato
+#### Inventario verificato
 
 - PHP in `app/`: 679 file (verificato via `find app -name "*.php" | wc -l`).
 - Test PHP in `tests/`: 286 file.
@@ -785,7 +774,7 @@ Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli d
 - Persistenza: `database/migrations`, `database/factories`, `database/seeders` presenti.
 - Config: `config/config.php`, `config/xot.php`, `config/mcp.php`.
 
-## Classi base: gerarchia verificata
+#### Classi base — gerarchia verificata
 
 | Simbolo | File | Responsabilità |
 |---|---|---|
@@ -800,7 +789,7 @@ Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli d
 | `BaseExtra` | `app/Models/BaseExtra.php` | Extra polimorfico |
 | `XotBaseResource` | `app/Filament/Resources/XotBaseResource.php` | Resource base Filament (NO `getFormSchema`) |
 
-### Provider: catena di boot
+##### Provider — catena di boot
 
 | Provider | File | Ruolo |
 |---|---|---|
@@ -813,7 +802,7 @@ Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli d
 | `EventServiceProvider` | `app/Providers/EventServiceProvider.php` | Eventi locali |
 | `RouteServiceProvider` | `app/Providers/RouteServiceProvider.php` | Rotte locali |
 
-### Trait Form/Table/Infolist: composizione a istanza
+##### Trait Form/Table/Infolist — composizione a istanza
 
 | Trait | File | Scopo |
 |---|---|---|
@@ -823,11 +812,11 @@ Modulo base con funzionalità core e strutture fondamentali. Tutti i 46 moduli d
 
 **Regola architetturale** (story 25, issue-03): `XotBaseResource` NON ha `getFormSchema()`; solo `XotBaseResourceForm` (HasXotForm) lo definisce astratto. Le forme di Filament vivono in `Schemas/Form`, le tabelle in `Tables`, gli infolist in `Infolists`.
 
-### Action: pattern Spatie queueable
+##### Action — pattern Spatie queueable
 
 Logiche in `app/Actions/` organizzate per dominio: `Export/`, `Import/`, `Model/`, `Translation/`, `Array/`, `File/`, `Pdf/`, `Route/`, `Url/`, `String/`, `Config/`, `Class/`, `Collections/`, `Query/`, `View/`, `Trans/`, `Theme/`, `Design/`, `Debug/`, `Artisan/`, `Composer/`, `Blade/`, `Cast/`, `Tree/`, `Trend/`, `Geo/`, `Html/`, `Livewire/`, `Mail/`, `ModelClass/`, `Module/`, `Panel/`, `Parsers`, `Factories/`, `Generate/`, `Utilities/`, `Adapters/`. Ogni azione espone `execute()` come punto di ingresso.
 
-### Risorse Filament: modello XotBaseResource + Pages/Schemas/Tables
+##### Risorse Filament — modello XotBaseResource + Pages/Schemas/Tables
 
 ```
 app/Filament/Resources/
@@ -844,70 +833,93 @@ app/Filament/Resources/
 
 Ogni risorsa concreta segue il pattern: `Resource.php` + `Pages/` + `Schemas/Form.php + Infolist.php` + `Tables/*.php`.
 
-## Risorse File: pubbliche vs private
+#### Risorse File — pubbliche vs private
 
 - `public_path()` = `public_html/` (root repo), mai `laravel/public/`. Verificabile in `laravel/app/Application.php`.
-- Asset statici in `app/Resources/` (img, svg, sass, js, views). Il comando `AssetAction` copia asset in `public_html` in fase di boot (`app/Actions/Filament/...`).
+- Asset statici del modulo in `Modules/<Modulo>/public/` (ripiego storico: `resources/`). `Actions/File/AssetAction` **non copia nulla**: restituisce l'URL `assets/<modulo>/...`, servito dal symlink relativo `public_html/assets/<modulo>` → `../../laravel/Modules/<Modulo>/public` creato da `deploy.sh` / `php artisan xot:module-link` (temi: `xot:theme-link`). Vedi [public-html-symlink-assets](../argomenti/documentazione-e-agenti.md#public-html-symlink-assets-0489736303).
 
-## Shard architetturali
+#### Shard architetturali
 
 | Shard | Stato | Link |
 |---|---|---|
 | Mappa inventario + confini | Active | [architecture/module-boundary.md](raccolta-storie-e-requisiti.md#module-boundary-b02a929320) |
-| Filtro composito vs columnSpan | Decided | [architecture/composite-filter-column-span.md](architecture/composite-filter-column-span.md) |
-| Sync moduli CLI | Superseded | [architecture/sync-modules-cli.md](architecture/sync-modules-cli.md) |
-| Regola risorsa vs form | Active | [architectural-rule-resource-vs-form.md](architectural-rule-resource-vs-form.md) |
+| Filtro composito vs columnSpan | Decided | [architecture/composite-filter-column-span.md](../../bmad/architecture/composite-filter-column-span.md) |
+| Sync moduli CLI | Superseded | [architecture/sync-modules-cli.md](../../bmad/architecture/sync-modules-cli.md) |
+| Regola risorsa vs form | Active | [architectural-rule-resource-vs-form.md](../../bmad/architectural-rule-resource-vs-form.md) |
 
-## Test
+#### Test
 
-- Pest (`tests/Pest.php`, `tests/Unit/`, `tests/Feature/`): 286 file.
+- Pest (`tests/Pest.php`, `tests/Unit/`, `tests/Feature/`) — 286 file.
 - PHPStan a `laravel/phpstan.neon` level max, scope `Modules/`. Baseline 0 errori (24 ago 2026).
 - Code coverage: `typeCoverage.constantTypeCoverage` a 188/302 (62.2%).
 
-## Verifica link
+#### Verifica link
 
 I link relativi puntano a file esistenti in questo modulo. Vedasi `README.md` per lo story index e `discussions/01-traits-composition.md` per il contesto architetturale.
-# Architettura del modulo Xot
+### Architettura del modulo Xot
 
-## Overview
+#### Overview
 
 [DA COMPLETARE]
 
-## Componenti principali
+#### Componenti principali
 
-### Actions
+##### Actions
 Azioni eseguibili (Queueable Actions) per la logica di business.
 
-### Resources
+##### Resources
 Risorse Filament per il pannello di amministrazione.
 
-### Widget
+##### Widget
 Widget Filament per dashboard e pannelli.
 
-### Models
+##### Models
 Modelli Eloquent per l'interazione con il database.
 
-### Contracts
+##### Contracts
 Interfacce per l'iniezione di dipendenze.
 
-## Flussi di dati
+#### Flussi di dati
 
 [DA COMPLETARE]
 
-## Pattern utilizzati
+#### Pattern utilizzati
 
 - Action invece di Service
 - Filament Widget invece di Livewire
 - Array una chiave per riga
 - Schema-driven Forms (XotBaseSchemaWidget)
 
-## Pattern utilizzati
+#### Pattern utilizzati
 
 - Action (Spatie QueueableAction con `execute()`) al posto dei Service.
 - Widget Filament al posto di componenti Livewire dedicati.
 - Array PHP con una chiave per riga.
 - Form schema-driven tramite `XotBaseSchemaWidget` (`app/Filament/Widgets/XotBaseSchemaWidget.php`).
 - Contratti per l'iniezione di dipendenze in `app/Contracts/` (es. `DataContract`, `ExtraContract`).
+
+#### Confini del core verificati (2026-11-16)
+
+- Xot non dichiara dipendenze (`module.json` `requires: []`) ma `Xot/app` ha 55 `use Modules\<feature>` (User 13, UI 11, Tenant 11, Lang 9, Cms 6, Notify 4, Media 1): P1-X1, vedi [audit](../../bmad/audits/xot-audit.md).
+- Barriere meccaniche da preservare: `laravel/app/Application.php` `publicPath()` → `public_html`; `tests/Support/TestDatabaseGuard.php` (solo DB `*_test`); `tests/XotBaseTestCase.php` (no `migrate:fresh`/`RefreshDatabase`); `Console/Commands/BuildTestSqliteCommand.php` (riscrive ogni connessione su SQLite prima di `migrate --force`).
+- Policy: `XotBasePolicy::before()` → bypass `{modulo}::admin` (ADR); le policy di sicurezza lo sovrascrivono (User: `BaseUserPolicy`).
+- Services residui: 2 file; Actions: 257 (210 con `QueueableAction`).
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+title: "Xot: architettura BMAD"
+type: architecture
+tags: [architecture, xot, base, filmato, filtro]
+qmd: "Xot architettura confini componenti PHP Laravel Filamento Tabella risorse Action provider"
+  - architecture/module-boundary.md
+  - architecture/composite-filter-column-span.md
+  - architecture/sync-modules-cli.md
+  - app/Filament/Resources/XotBaseResource.php
+- Asset statici in `app/Resources/` (img, svg, sass, js, views). Il comando `AssetAction` copia asset in `public_html` in fase di boot (`app/Actions/Filament/...`).
+~~~~~~
+
+</details>
 
 
 <a id="bmad-dossier-155dd63c2b"></a>
@@ -1012,7 +1024,7 @@ Dettaglio contratto: [filament-blueprint.md](./bmad/filament-blueprint.md).
 ## Second brain
 
 - Costituzione sintetica: questo file + brainstorming gemello.
-- Decisioni durature -> `docs/bmad/decision-log.md` (o dossier topic se gia esiste).
+- Decisioni durature -> `docs/progetto/bmad/decision-log.md` (o dossier topic se gia esiste).
 - QMD: indicizzare titoli/qmd; ownership resta nel modulo/tema.
 
 ## Definition of Done (planning)
@@ -1236,7 +1248,7 @@ riesumazioni merge** + **ratchet sulla directory**. Planning maintain:
 Planning maintain: [planning-services-to-actions-zero-folders.md](raccolta-storie-e-requisiti.md#planning-services-to-actions-zero-folders-fcd6a308cc).
 Story: [services-to-actions-global-wave.story.md](raccolta-storie-e-requisiti.md#services-to-actions-global-wave-story-ebc2f9ca2a)
 - **done** su acceptance dirs=0; se merge riesuma Geo →
-[services-zombie-delete-wave3](../../../../Geo/docs/wiki/reference/raccolta-storie-e-requisiti-parte-i.md#services-zombie-delete-wave3-story-63e847cc00)
+[services-zombie-delete-wave3](../../../../Geo/docs/wiki/reference/raccolta-storie-e-requisiti-parte-f.md#services-zombie-delete-wave3-story-63e847cc00)
 come delete-again (mai conversione di massa).
 
 
@@ -1306,7 +1318,7 @@ Le risposte devono diventare story BMAD con acceptance criteria misurabili, rife
 ## Vedi anche
 
 - [Architecture](raccolta-storie-e-requisiti.md#architecture-93fb08bfac)
-- [Stories](../../bmad/stories): indice completo in [README.md](raccolta-storie-e-requisiti.md#readme-e634f2eee1)
+- [Stories](../argomenti/storie-aperte-3.md): indice completo in [README.md](raccolta-storie-e-requisiti.md#readme-e634f2eee1)
 - [Epics](raccolta-storie-e-requisiti.md#module-roadmap-2025dc0a4b)
 # Brainstorming - Modulo Xot
 
@@ -1378,7 +1390,7 @@ Alzare la qualità con tre leve: **BMAD** (wave/checklist), **Second brain**
 1. Solo `laravel/phpstan.neon` (umano); mai altri `.neon` / ignore.
 2. Docs incrementali ([docs-organization](raccolta-funzionalita.md#docs-organization-ee373e298c)).
 3. Zero `Modules/*/app/Services` ([services wave](raccolta-storie-e-requisiti.md#brainstorming-services-to-actions-wave-8d7fd574c3)).
-4. Estendere Filament solo via `XotBase*` ([filament-blueprint](../../bmad/filament-blueprint.md)).
+4. Estendere Filament solo via `XotBase*` ([filament-blueprint](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695)).
 
 # Stato vivo (2026-10-20)
 
@@ -1598,7 +1610,7 @@ related:
   owner del contratto Filament e rimanda qui per la sola governance documentale.
 - **Canon:** [no-docs-archive](../../../../../bashscripts/ai/wiki/concepts/no-docs-archive-rule.md),
   [memoria Second Brain](../../../../../bashscripts/ai/wiki/memories/no-docs-archive-folders.md),
-  [blueprint Filament](../../bmad/filament-blueprint.md).
+  [blueprint Filament](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695).
 
 ## 2026-10-22: Deep audit Support (Bag + Infrastructure)
 
@@ -1629,7 +1641,7 @@ related:
 
 ## 2026-10-20: Gate PHPStan Modules zero; Filament blueprint SSoT UI admin
 
-- **Decisione:** `analyse Modules` resta `[OK] No errors`; ogni tocco Resource/widget BO segue [filament-blueprint](../../bmad/filament-blueprint.md) (XotBase, Lang, fix alla sorgente prima di zittire).
+- **Decisione:** `analyse Modules` resta `[OK] No errors`; ogni tocco Resource/widget BO segue [filament-blueprint](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695) (XotBase, Lang, fix alla sorgente prima di zittire).
 - **Track:** [phpstan-modules-zero-standing-order](raccolta-verifiche.md#phpstan-modules-zero-standing-order-470eb105ab), [NeverExtendFilamentDirectlyTest.php](../../../tests/Unit/Filament/NeverExtendFilamentDirectlyTest.php).
 
 ## 2026-10-20: Snapshot sera: zero Services confermato (census BMAD)
@@ -1649,7 +1661,7 @@ related:
 ## 2026-10-20: `graphify-out/` obbligatorio in ogni `.gitignore` modulo/tema
 
 - **Decisione:** ogni `laravel/Modules/*` e `laravel/Themes/*` (oltre a root / aggregatori) dichiara `graphify-out/` nel `.gitignore`. Se la cartella esisteva in index → `git rm --cached -rf` (working tree ok). **Mai** Git LFS.
-- **Perche:** artefatto generato (graphify AST/JSON), riscritto a ogni update; commit = churn e tentazione LFS vietata. Non e' superficie Filament ([filament-blueprint](../../bmad/filament-blueprint.md)).
+- **Perche:** artefatto generato (graphify AST/JSON), riscritto a ogni update; commit = churn e tentazione LFS vietata. Non e' superficie Filament ([filament-blueprint](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695)).
 - **Track:** [graphify-out-gitignore.md](raccolta-storie-e-requisiti.md#graphify-out-gitignore-e95f5cad3b) (anche da [index.md](raccolta-storie-e-requisiti.md#index-8ccf085743)); regola [no-git-lfs](../../../../../../bashscripts/ai/wiki/rules/no-git-lfs.md). Job/Lang: rimossi dall'indice path `docs/graphify/graphify-out/**` (story `*graphify-out*.story.md` restano tracciate).
 
 ## 2026-10-20: PHPStan `Modules` a zero senza conferma (ordine permanente)
@@ -1661,7 +1673,7 @@ related:
 ## 2026-10-20: Services → Queueable Actions (chiusura wave)
 
 - **Decisione:** i `*Service` applicativi sotto `Modules/*/app` sono eliminati; la logica vive in Spatie QueueableAction (`execute()`). `ProfileTest.php` in Services e' **GONE**. `Translators/*` e `Trend/Adapters/*` sotto Services sono **zombie delete-again** (decisione DELETE di [xot-small](raccolta-storie-e-requisiti.md#services-to-actions-xot-small-story-f4d227c7e2) 2026-10-08): **mai relocate**; vivo = `Actions\Translation\*TranslateAction` + `BuildTrendCollectionAction`. Se un merge li riesuma → delete di nuovo.
-- **Perche:** religione [no-services-rule](../../../../../bashscripts/ai/wiki/rules/no-services-rule.md): un use-case = una Action tipizzata/accodabile; i Service riesumati dal merge erano copie morte. Filament continua a chiamare solo Actions ([filament-blueprint](../../bmad/filament-blueprint.md), [services-to-queueable-actions-filament-blueprint](raccolta-storie-e-requisiti.md#services-to-queueable-actions-filament-blueprint-1da263cf66)).
+- **Perche:** religione [no-services-rule](../../../../../bashscripts/ai/wiki/rules/no-services-rule.md): un use-case = una Action tipizzata/accodabile; i Service riesumati dal merge erano copie morte. Filament continua a chiamare solo Actions ([filament-blueprint](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695), [services-to-queueable-actions-filament-blueprint](raccolta-storie-e-requisiti.md#services-to-queueable-actions-filament-blueprint-1da263cf66)).
 - **Track:** story [services-to-actions-global-wave](raccolta-storie-e-requisiti.md#services-to-actions-global-wave-story-ebc2f9ca2a); boy scout [phpstan-modules-zero-wave3](../stories/phpstan-modules-zero-wave3.story.md); brainstorm [brainstorming-services-to-actions-wave](raccolta-storie-e-requisiti.md#brainstorming-services-to-actions-wave-8d7fd574c3).
 - **Prossimo:** ratchet anti-riesumazione; delete-again se Translators/Trend riappaiono.
 
@@ -1675,7 +1687,7 @@ related:
 
 ## 2026-10-16: Kit BMAD owner
 
-- **Decisione:** adottare `docs/bmad-planning.md` + `docs/bmad-brainstorming.md` + `docs/bmad/filament-blueprint.md` come SSoT di planning per questo owner.
+- **Decisione:** adottare `docs/bmad-planning.md` + `docs/bmad-brainstorming.md` + `docs/progetto/bmad/filament-blueprint.md` come SSoT di planning per questo owner.
 - **Perche:** rimuovere stub copiati "Ticket Timeline" non pertinenti; allineare second brain e Filament blueprint allo scopo reale.
 - **Track:** `bmad-method`
 
@@ -2141,7 +2153,7 @@ marcati `superseded` solo dopo verifica dei link.
 
 ## Epic: cricchetto di qualita' del codice
 
-Fonte `bmad/epic-code-quality-ratchet.md`
+Fonte `bmad/epic-code-quality-ratchet.md` · stato planned
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2182,7 +2194,7 @@ Ordine permanente dell'utente (2026-10-20): "migliora qualità codice , fa tutto
 
 - **BMAD**: ogni wave ha una story nel modulo owner (`laravel/Modules/<M>/docs/stories/`, [policy](../../../../../bashscripts/docs/modular-bmad-story-policy.md)); questo epic e' trasversale e sta in Xot. Collegamenti: [docs-organization-xot](raccolta-storie-e-requisiti.md#docs-organization-xot-story-0207682045), [debug-leftovers-cleanup-xot](raccolta-storie-e-requisiti.md#debug-leftovers-cleanup-xot-story-bbc9282a2c), [epic dei Service](../../../../../../bmad-output/epic-services-to-queueable-actions.md) e [test-database-guard](raccolta-storie-e-requisiti.md#test-database-guard-story-06099aa1e0) (sezione 3). Le story di wave stanno nel modulo owner, `laravel/Modules/<M>/docs/stories/`.
 - **Second brain**: a fine di ogni wave memoria (`memory/`) e wiki; l'indicizzazione QMD la lancia l'owner, non questo piano.
-- **Filament blueprint**: nel repo e' il contratto scritto a mano `laravel/Modules/<M>/docs/bmad/filament-blueprint.md` (13 moduli su 19 ce l'hanno, [esempio Xot](../../bmad/filament-blueprint.md)). Il pacchetto `filament/blueprint` **non e' installato** (assente da `composer.json`, `composer.lock` e `vendor/filament`).
+- **Filament blueprint**: nel repo e' il contratto scritto a mano `laravel/Modules/<M>/docs/bmad/filament-blueprint.md` (13 moduli su 19 ce l'hanno, [esempio Xot](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695)). Il pacchetto `filament/blueprint` **non e' installato** (assente da `composer.json`, `composer.lock` e `vendor/filament`).
 
 ## 2. Perche': PHPStan a 0 non dimostra che il codice funzioni
 
@@ -2330,6 +2342,28 @@ cd laravel/Modules/Xot/docs/bmad && bash -c 'for p in $(rg -o --no-filename -P "
 ```
 
 Prova di chiusura di questo epic: ogni contatore di sezione 5 e' in un test di `Modules/Xot/tests/Architecture/`, la baseline e' scesa almeno una volta per wave, e nessun run di Pest e' avvenuto prima del via sulla guardia DB.
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+- **L'autorizzazione e' spenta nei test:** i rami `environment('testing')` di <nome progetto> (sezione 4, W1) fanno ritornare `true` alla policy, quindi la suite non prova mai l'autorizzazione vera.
+**Verdetto statico prima della guardia: INCERTO.** Nel caso normale (`pest` o `artisan test` da `laravel/`, shell senza `APP_ENV` ne' `DB_*`) `phpunit.xml:27` imposta `APP_ENV=testing`, si carica `.env.testing` e tutte le connessioni vanno su `<nome progetto>_data_test`, `<nome progetto>_user_test`, `<nome progetto>_survey_test`. Ma:
+- tre rotture possibili portano al DB reale `<nome progetto>_data`: (1) `APP_ENV` gia' esportato diverso da `testing` (`phpunit.xml` non ha `force="true"`, `PhpHandler.php:167`), (2) `DB_DATABASE`/`_USER`/`_LIMESURVEY` gia' esportati (l'ambiente di processo batte `.env.testing`), (3) `.env.testing` assente;
+**Cosa e' successo davvero (log di 64 invocazioni pest/phpunit di tutti gli agenti).** Tutti i comandi erano `cd laravel; ./vendor/bin/pest [--no-coverage] <file|dir>`, senza `--env` e senza `artisan migrate`; `phpunit.xml` forza `APP_ENV=testing`, quindi `.env.testing` (mysql 127.0.0.1:3306; default e `activity` su `<nome progetto>_data_test`, `user` su `<nome progetto>_user_test`, `limesurvey` su `<nome progetto>_survey_test`). **In nessun output compare un database senza suffisso `_test`: nessuna evidenza di contatto con i DB reali.** Il caso piu' serio: la lane user-a ha eseguito alle 09:58 un bucket di 39 file User (9 a rischio), poi un ciclo file per file, e alle 12:26 `BaseUserTest.php`, che ha `uses(TestCase::class, RefreshDatabase::class)` alla riga 12; errore visto: `SQLSTATE[42000] 1061 Duplicate key name 'extras_model_id_index' (Connection: limesurvey, Database: <nome progetto>_survey_test)`. Il DROP di `<nome progetto>_data_test` e' **dedotto** dal comportamento di `RefreshDatabase`, non osservato (nessun `Migrating:` nei risultati). Non si sa se `<nome progetto>_data_test` contenesse dati da conservare prima delle 09:58. Le lane Tenant, Media, Job, Geo, Activity, Notify non hanno eseguito file a rischio. Lettura corretta: **incidente sui DB di test designati, non su quelli reali, sul solo dato osservato**; resta il rischio strutturale sopra. Ogni run di uno degli 8 file User attivi droppa `<nome progetto>_data_test`.
+**La guardia scritta** (`Modules/Xot/tests/Support/TestDatabaseGuard.php`, `assertApplication($app)`): una sola implementazione, chiamata dopo il boot da `Modules/Xot/tests/CreatesApplication.php:64` (TestCase di modulo) **e** da `laravel/tests/TestCase.php:19` (radice, che copre i 14 file `RefreshDatabase` su `Tests\TestCase`). Legge la config effettiva, non le variabili d'ambiente; aborta se l'ambiente non e' `testing` o se una connessione non-sqlite ha un database che non finisce per `_test`; sqlite e' sempre ammesso; non stampa password. Due eccezioni nel codice: il prefisso `claude_scratch_pest_` dei DB creati e poi eliminati da `bashscripts/tools/pest-scratch-db.sh`, e la connessione `liveuser_general`, che legge `DB_DATABASE_LU` (nessun `.env*` lo definisce) con fallback fisso `forge13`. Residuo: i fallback di `laravel/config/database.php` (righe 126, 144, 161, 178: `<nome progetto>_data`, `<nome progetto>_user`, `<nome progetto>_survey`) restano i nomi reali; con la guardia fanno abortire il test invece di colpire il reale, ma il default sbagliato resta.
+Sessione A (coordinatore): Notify, AI, Lang, Xot, Cms, UI, Gdpr, Activity, Geo. Sessione B (peer): User, <nome progetto>, Setting, Media, Job, Tenant, DbForge, Limesurvey, Chart, CloudStorage. Una lane per modulo.
+**W0: guardia DB e probe Pest.** (a) Guardia di sezione 3: scritta, da provare con un controllo senza DB (la funzione `TestDatabaseGuard::assert($env, $connections)` e' pura e si puo' esercitare con array, vedi la story) e dopo il via dell'utente. (b) Probe senza DB per il binding Pest di modulo: `cd laravel && ./vendor/bin/pest --test-directory=Modules/Chart/tests --list-tests`. Dubbio: `laravel/tests/Pest.php` e' l'unico `Pest.php` caricato di default; quelli di modulo solo con `--test-directory`, e `TestRepository.php:163-165` lancia `TestCaseAlreadyInUse` se un file ha gia' un TestCase e ne riceve un altro (moduli con binding **e** `uses()` nei file: Xot 179/200, User 139/159, <nome progetto> 61/64, Cms 11/134, Chart 6/7, Limesurvey 3/3, Notify 2/131). **Solo dopo la guardia e dopo il via esplicito dell'utente: nessun Pest prima.** Uscita: un solo meccanismo di binding per modulo.
+| 1 | <nome progetto>: rami `environment('testing')` che spengono l'autorizzazione: `SurveyPdfPolicy.php:23,51,172`, `SurveyController.php:53,82,111` | togliere i rami, test con `actingAs` e permessi veri | B, <nome progetto> |
+- Circa 400 stringhe hardcoded (413 primarie, 58 extra, 55 proprieta' statiche; User 154, <nome progetto> 106) verso chiavi in `lang/<locale>/` del modulo.
+- Blueprint mancanti in Chart, CloudStorage, Limesurvey, <nome progetto>, Setting (202 file Filament, tutti sessione B): si scrive il contratto prima del refactor.
+1. **Una guardia senza DB** in `laravel/tests/Architecture/` (pattern esistente: [ModulesArchitectureTest.php](../../../../../tests/Architecture/ModulesArchitectureTest.php), legge solo i file sotto `Modules/*/app` con `Symfony\Finder`, non avvia Laravel, non usa il DB).
+| rami `environment('testing')` in `Modules/*/app` | 15 righe (<nome progetto> 6, Tenant 3, Cms 2, User 2, Gdpr 1, Lang 1) | W1 | token o regex; i 6 di <nome progetto> sono S1 |
+2. **Creare i DB `*_test`**: la regola chiede di chiedere prima; e confermare se `<nome progetto>_*_test` sono davvero usa-e-getta (oggi un run di un file User attivo li svuota).
+9. **Fallback reali in `laravel/config/database.php`** (righe 126, 144, 161, 178: `<nome progetto>_data`, `<nome progetto>_user`, `<nome progetto>_survey`): con la guardia un `.env.testing` mancante fa abortire il test, ma il default resta un nome reale. Lasciarli o sostituirli con un valore che non esiste (file di config di produzione: decide l'utente).
+Prova di chiusura di questo epic: ogni contatore di sezione 5 e' in un test di `laravel/tests/Architecture/`, la baseline e' scesa almeno una volta per wave, e nessun run di Pest e' avvenuto prima del via sulla guardia DB.
+~~~~~~
+
+</details>
 
 
 <a id="module-roadmap-2025dc0a4b"></a>
@@ -2482,7 +2516,7 @@ Non cancellare il working tree se serve ancora in locale; togliere solo dall'ind
 
 ## Filament Blueprint
 
-Nessun impatto sul panel: Resources/Widgets/Pages non leggono `graphify-out/`. Vedi [filament-blueprint.md](../../bmad/filament-blueprint.md) — il grafo e' tooling second brain, non schema UI.
+Nessun impatto sul panel: Resources/Widgets/Pages non leggono `graphify-out/`. Vedi [filament-blueprint.md](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695) — il grafo e' tooling second brain, non schema UI.
 
 ## Verifica
 
@@ -2668,9 +2702,9 @@ Xot fornisce fondazioni Laraxot, classi base, contratti e regole condivise.
 
 - [decision-log.md](raccolta-storie-e-requisiti.md#decision-log-844831935a): decisioni cross-modulo (PHPStan zero, Services→Actions, graphify)
 - [graphify-out-gitignore.md](raccolta-storie-e-requisiti.md#graphify-out-gitignore-e95f5cad3b): `graphify-out/` obbligatorio in ogni `.gitignore` modulo/tema (no LFS)
-- [filament-blueprint.md](../../bmad/filament-blueprint.md): contratto UI admin XotBase*
+- [filament-blueprint.md](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695): contratto UI admin XotBase*
 - [phpstan-status.md](raccolta-storie-e-requisiti.md#phpstan-status-286a84a06c): stato gate Modules
-- [stories/](../../bmad/stories): story BMAD del modulo
+- [stories/](../argomenti/storie-aperte-3.md): story BMAD del modulo
 - [brainstorming.md](raccolta-storie-e-requisiti.md#brainstorming-7630b6d385): esplorazione opportunità
 - [wiki/](..): knowledge base
 - [raw/](../raw/): note grezze, se presenti
@@ -2688,15 +2722,15 @@ Xot fornisce fondazioni Laraxot, classi base, contratti e regole condivise.
 
 - [decision-log.md](raccolta-storie-e-requisiti.md#decision-log-844831935a): decisioni cross-modulo (PHPStan zero, Services→Actions, graphify)
 - [graphify-out-gitignore.md](raccolta-storie-e-requisiti.md#graphify-out-gitignore-e95f5cad3b): `graphify-out/` obbligatorio in ogni `.gitignore` modulo/tema (no LFS)
-- [filament-blueprint.md](../../bmad/filament-blueprint.md): contratto UI admin XotBase*
+- [filament-blueprint.md](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695): contratto UI admin XotBase*
 - [phpstan-status.md](raccolta-storie-e-requisiti.md#phpstan-status-286a84a06c): stato gate Modules
-- [stories/](../../bmad/stories): story BMAD del modulo
+- [stories/](../argomenti/storie-aperte-3.md): story BMAD del modulo
 - [brainstorming.md](raccolta-storie-e-requisiti.md#brainstorming-7630b6d385): esplorazione opportunità
 - [wiki/](..): knowledge base
 - [raw/](../raw/): note grezze, se presenti
 
 Questo è l'indice canonico BMAD del modulo Xot. I file con prefisso `legacy-`
-presenti in `docs/stories/` sono riferimenti storici e non SSoT.
+presenti in `docs/progetto/stories/` sono riferimenti storici e non SSoT.
 
 
 <a id="issue-05-phpstan-f62c0db398"></a>
@@ -2738,13 +2772,13 @@ status: draft
 - Quality gate 03 sui file toccati
 
 ## Plan completo
-Vedi `docs/bmad/stories/06-phpstan-272-reduction.md`.
+Vedi `docs/progetto/bmad/stories/06-phpstan-272-reduction.md`.
 
 ## Comandi
 ```bash
 cd laravel/Modules/Xot
 gh issue create --title "[Quality] Ridurre i 272 errori PHPStan modulo per modulo" \
-  --body-file docs/bmad/issues/issue-05-phpstan-272.md \
+  --body-file docs/progetto/bmad/issues/issue-05-phpstan-272.md \
   --label quality --label phpstan --label bmad
 ```
 
@@ -3124,7 +3158,7 @@ traduzioni e resta fuori dalla discovery. Il sostituto e' sempre una base
 Spatie QueueableAction (`execute()`), non nel widget. Il runtime Livewire di
 Filament **non** e' un residuo da eliminare.
 
-Contratto modulo Xot: [filament-blueprint.md](../../bmad/filament-blueprint.md).
+Contratto modulo Xot: [filament-blueprint.md](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695).
 
 ## Decision tree
 
@@ -3493,7 +3527,7 @@ con ownership disgiunta; non si randomizzano dipendenze, gate o rollback.
 
 ## [2026-09-21] Religione in Xot, inventario nei foglia
 
-**Decision:** Xot possiede la legge (`XotBaseWidget`). Ogni modulo scrive il proprio `docs/bmad/livewire-inventory.md`. User resta il pilota identità (Epic 9–10).
+**Decision:** Xot possiede la legge (`XotBaseWidget`). Ogni modulo scrive il proprio `docs/progetto/bmad/livewire-inventory.md`. User resta il pilota identità (Epic 9–10).
 
 ## [2026-09-21] Docs only
 
@@ -3919,7 +3953,7 @@ in un KPI widget per ridurre il conteggio dei componenti.
 
 - eliminare discovery HTTP e alias rimasti solo quando tutti i moduli foglia
   sono migrati o hanno un'eccezione registrata;
-- aggiornare docs/bmad del modulo e del tema coinvolto;
+- aggiornare docs/progetto/bmad del modulo e del tema coinvolto;
 - verificare `rg` su PHP, Blade, route, provider e configurazioni.
 
 ## Gate per ogni wave
@@ -3978,8 +4012,6 @@ la verifica post-rollback sono registrate nel decision log della lane.
 ## phpstan status
 
 Fonte `bmad/phpstan-status.md`
-
-
 
 
 <a id="planning-services-to-actions-zero-folders-fcd6a308cc"></a>
@@ -4041,7 +4073,7 @@ Adapter, translator, registry, stream HTTP **non** sono use-case: vanno in
 `app/Services/`.
 
 Filament: Resource / Page / Widget chiamano Actions, mai Service
-([filament-blueprint](../../bmad/filament-blueprint.md),
+([filament-blueprint](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695),
 [services-to-queueable-actions-filament-blueprint](raccolta-storie-e-requisiti.md#services-to-queueable-actions-filament-blueprint-1da263cf66)).
 
 # Verdetto misurato (sera 2026-10-20)
@@ -4178,7 +4210,7 @@ tutti i moduli/temi
 
 - [bmad-planning.md](../bmad-planning.md)
 - [bmad-brainstorming.md](raccolta-storie-e-requisiti.md#bmad-brainstorming-e796c49dcf)
-- [filament-blueprint.md](../../bmad/filament-blueprint.md)
+- [filament-blueprint.md](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695)
 
 
 <a id="purpose-700e645eb4"></a>
@@ -4270,7 +4302,7 @@ Xot è condiviso fra progetti diversi (`_bases/*`). Un riferimento a questa ammi
 ## Collegamenti
 
 - `docs/wiki/patterns/`: pattern architetturali
-- `docs/bmad/`: decisioni di design framework
+- `docs/progetto/bmad/`: decisioni di design framework
 - `docs/wiki/rules/fundamental-xotbase-rule.md`: mai estendere Filament direttamente
 - `docs/wiki/rules/final-method-override.md`: perche' niente `final`
 - `docs/wiki/memories/public-path-is-public-html.md`
@@ -4347,7 +4379,7 @@ bmad-quick-spec "Specifica tecnica XotBaseResource"
 
 ## Cartelle Chiave
 
-- `docs/bmad/`: questa documentazione BMAD
+- `docs/progetto/bmad/`: questa documentazione BMAD
 - `_bmad-output/`: artefatti generati (repo root)
 - `_bmad/`: framework BMAD esterno (non incluso nel repo; installato via BMAD CLI)
 
@@ -4521,7 +4553,7 @@ Frontoffice stack: **Tailwind · Alpine · Lit · DaisyUI · Flowbite · Filamen
 |----------|------|
 | 🇮🇹 Presentation | [../README.md](../../README.md) |
 | 🇬🇧 Business card | This file |
-| 📚 Technical wiki | [./](../../bmad) |
+| 📚 Technical wiki | [./](raccolta-storie-e-requisiti.md) |
 
 ---
 
@@ -4560,17 +4592,17 @@ qmd: "xot module - core foundation xot"
 
 ## 📋 Table of Contents
 
-- [Business Overview](#-business-overview)
-- [Architecture](#-architecture)
-- [Core Components](#-core-components)
-- [Quick Start](#-quick-start)
-- [Development Guide](#-development-guide)
-- [Testing](#-testing)
-- [Documentation Index](#-documentation-index)
+- [Business Overview](#readme-new-f48e3f4e21--business-overview)
+- [Architecture](#readme-new-f48e3f4e21--architecture)
+- [Core Components](#readme-new-f48e3f4e21--core-components)
+- [Quick Start](#readme-new-f48e3f4e21--quick-start)
+- [Development Guide](#readme-new-f48e3f4e21--development-guide)
+- [Testing](#readme-new-f48e3f4e21--testing)
+- [Documentation Index](#readme-new-f48e3f4e21--documentation-index)
 
 ---
 
-## 🎯 Business Overview
+## <a id="readme-new-f48e3f4e21--business-overview"></a>🎯 Business Overview
 
 ### Purpose
 The **Xot Module** is the foundational core of the Laraxot PTVX ecosystem. It provides:
@@ -4594,7 +4626,7 @@ The **Xot Module** is the foundational core of the Laraxot PTVX ecosystem. It pr
 
 ---
 
-## 🏗️ Architecture
+## <a id="readme-new-f48e3f4e21--architecture"></a>🏗️ Architecture
 
 ### Module Position
 ```
@@ -4691,7 +4723,7 @@ Xot/
 
 ---
 
-## 🔧 Core Components
+## <a id="readme-new-f48e3f4e21--core-components"></a>🔧 Core Components
 
 ### Base Classes for Filament
 
@@ -4861,7 +4893,7 @@ class YourClass
 
 ---
 
-## 🚀 Quick Start
+## <a id="readme-new-f48e3f4e21--quick-start"></a>🚀 Quick Start
 
 ### Prerequisites
 - PHP 8.3 or higher
@@ -4942,7 +4974,7 @@ $config = XotData::make()->getConfig('yourmodule.setting');
 
 ---
 
-## 💻 Development Guide
+## <a id="readme-new-f48e3f4e21--development-guide"></a>💻 Development Guide
 
 ### Extending Base Classes
 
@@ -5116,7 +5148,7 @@ Located in `bashscripts/`:
 
 ---
 
-## 🧪 Testing
+## <a id="readme-new-f48e3f4e21--testing"></a>🧪 Testing
 
 ### Test Coverage
 - **Target**: 90%+
@@ -5155,7 +5187,7 @@ Located in `bashscripts/`:
 
 ---
 
-## 📚 Documentation Index
+## <a id="readme-new-f48e3f4e21--documentation-index"></a>📚 Documentation Index
 
 ### Architecture
 - [Architecture Overview](./architecture-overview.md) - Complete system architecture
@@ -5886,7 +5918,7 @@ Nota: Il `*` nel `composer.json` di Xot è accettabile ma non documenta la versi
 
 ## Documentazione aggiunta
 
-Questo file (`docs/bmad/remove-typedhasrecursiverelationships-confirm.md`) documenta lo stato attuale, il motivo della rimozione, le versioni corrette e la regola su `phpstan.neon`.
+Questo file (`docs/progetto/bmad/remove-typedhasrecursiverelationships-confirm.md`) documenta lo stato attuale, il motivo della rimozione, le versioni corrette e la regola su `phpstan.neon`.
 
 
 <a id="second-brain-cf34d0b907"></a>
@@ -6586,7 +6618,7 @@ In questo modulo, BMAD serve a:
 
 ## Struttura Directory (Canonical)
 
-- **`docs/bmad/`**: questa documentazione
+- **`docs/progetto/bmad/`**: questa documentazione
 - **`_bmad-output/`**: artefatti generati (repo root: `_bmad-output/implementation-artifacts/`)
 - **`_bmad/`**: framework BMAD esterno (non incluso nel repo; installato via BMAD CLI)
 
@@ -6723,7 +6755,7 @@ Modules have scattered folder patterns:
 ## Actions per Module
 1. List orphan .md files at root level
 2. Categorize by content type (design, architecture, memory, etc)
-3. Move design/architecture → docs/bmad/
+3. Move design/architecture → docs/progetto/bmad/
 4. Move memory/concepts → docs/wiki/
 5. Merge duplicate folders
 6. Remove empty folders
@@ -7554,12 +7586,12 @@ Nota: esiste anche `laravel/Modules/docs/` (directory condivesa, non e un modulo
 
 ## Acceptance criteria
 
-- [ ] Per ogni modulo: `docs/bmad/README.md` con indice reale (link verificati).
+- [ ] Per ogni modulo: `docs/progetto/bmad/README.md` con indice reale (link verificati).
 - [ ] Per ogni modulo con stub: `architecture.md` riscritto con mappa reale del
       modulo (namespace, modelli, risorse Filament, action, provider, test).
 - [ ] Per ogni modulo con stub: `brainstorming.md` con decisioni prese, aperte e
       scartate, ancorate a file/codici reali.
-- [ ] Per ogni modulo: almeno una epic in `docs/bmad/epics/`.
+- [ ] Per ogni modulo: almeno una epic in `docs/progetto/bmad/epics/`.
 - [ ] Nessun file PHP toccato (prova: `git status` per modulo, solo `docs/`).
 - [ ] Story + `docs/sprint-status.yaml` aggiornati con l'esito reale.
 
@@ -7603,7 +7635,7 @@ Tutti i lock acquisiti e rilasciati; nessun `.lock` residuo a fine lavoro.
   duplicati per casing.
 - **Rating**: `routes/web.php` e `routes/api.php` senza rotte; 8 migrazioni attive
   sulla stessa tabella; `app/Filament/Resources/HasRatingResource/` senza classe
-  Resource; ~90 file con marker di merge residui sotto `docs/bmad/`.
+  Resource; ~90 file con marker di merge residui sotto `docs/progetto/bmad/`.
 - **Performance**: 9 basename di Action duplicati; **Ptv/Performance**: 12 basename
   identici tra `Actions/Scheda` e `Actions/Organizzativa`; `ReportResource/` e
   `AnagResource/` senza classe Resource root in Ptv; doppio `CriteriPrecedenza`
@@ -9395,7 +9427,7 @@ update e aggiornamento di questo report.
 - Sono stati usati due worker disgiunti per `ThirdBotAction` e
   `FourthBotAction`, entrambi verificati con PHPStan focalizzato a 0 errori.
 - La struttura docs non è stata riorganizzata massivamente: la story BMAD
-  canonica resta `docs/bmad/stories/`; la bonifica generale dei duplicati docs
+  canonica resta `docs/progetto/bmad/stories/`; la bonifica generale dei duplicati docs
   è separata per non mescolare documentazione e remediation funzionale.
 - Comando finale: `cd laravel && ./vendor/bin/phpstan analyse Modules
   --no-progress --memory-limit=-1` → `[OK] No errors`.
@@ -9561,7 +9593,7 @@ subagent per scope disgiunto.
 
 ## Xot - 5.262-docs-consolidation-modules-xot-story-md.story.md
 
-Fonte `bmad/stories/5.262-docs-consolidation-modules-xot-story-md.story.md`
+Fonte `bmad/stories/5.262-docs-consolidation-modules-xot-story-md.story.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -9575,107 +9607,14 @@ superseded_by: 5.262-docs-consolidation-modules.story.md
 
 </details>
 
-# BMAD Story 5.262: Consolidate docs/ structure in Modules
-
-**Date**: 2026-10-06
-**Epic**: PHPStan Fleet Remediation + Docs Quality Gates
-**Status**: COMPLETED
-**Owner**: Agent (Consolidation Parallel)
-
-## Context
-
-Parallel consolidation of orphan .md files across all 18 Laravel modules.
-Audit input: `/tmp/docs-audit-1791272257.json` showed 1,000+ orphan files total.
-
-## Execution Summary
-
-### Consolidation Completed
-
-All 18 modules successfully consolidated with 0 orphan .md files remaining.
-
-#### By Tier
-
-**Tier 1 (3 small modules)**: 13 files → docs/bmad/
-- Activity: 6 → 0
-- Lang: 4 → 0
-- Xot: 3 → 0
-
-**Tier 2 (5 medium modules)**: 141 files → docs/bmad/
-- User: 15 → 0
-- UI: 14 → 0
-- Job: 29 → 0
-- Tenant: 47 → 0
-- Media: 36 → 0
-
-**Tier 3 (4 medium-large)**: 250 files → docs/bmad/ + folder merge
-- IndennitaCondizioniLavoro: 59 → 0
-- Performance: 35 → 0
-- Pdnd: 57 → 0
-- IndennitaResponsabilita: 99 → 0 (+ merged architecture-decisions/ + architecture/)
-
-**Tier 4 (4 large modules)**: 344 files → docs/bmad/
-- Incentivi: 56 → 0
-- Progressioni: 74 → 0
-- Sigma: 100 → 0
-- Ptv: 114 → 0
-
-**Tier 5 (2 largest modules)**: 444 files → docs/bmad/
-- Rating: 140 → 0
-- Notify: 304 → 0
-
-### Total Results
-
-- **Files consolidated**: ~1,000 orphan .md files
-- **Folders merged**: IndennitaResponsabilita architecture-decisions + architecture → bmad/architecture/
-- **Final orphan count**: 0 (4 README.md files correctly remain at root)
-- **Git commits**: 5 commits with proper references
-
-## Verification Checklist
-
-- [x] All 18 modules have 0 orphan .md files (excluding intentional README.md at root)
-- [x] docs/bmad/ contains all consolidated design/architecture files
-- [x] docs/wiki/ available for concept/memory files
-- [x] Duplicate folders merged (IndennitaResponsabilita)
-- [x] Empty tool-specific folders already removed (cursor/, windsurf/, headroom/)
-- [x] Git commits reference Story 5.262 and phpstan-fleet-remediation
-- [x] PHPStan gate still clean (no code changes, only moves)
-- [x] No conflicts with parallel PHPStan work
-
-## Git Commits
-
-1. `0ca870cb44`: Activity, Lang, Xot (13 files)
-2. `68c31f046a`: User, UI, Job, Tenant, Media (141 files)
-3. `b7ee2593e5`: IndennitaCondizioniLavoro, Performance, Pdnd (151 files)
-4. `02cd916e3a`: IndennitaResponsabilita + folder merge (99 files)
-5. `9f5b61bbc3`: Rating, Notify (444 files)
-
-**Total diff**: ~1,000 files moved/consolidated, ~100 files deleted (duplicates)
-
-## Optional Follow-ups
-
-- Create docs/README.md in modules to document structure (non-critical)
-- Review raw/ and schema/ folders in some modules for consolidation eligibility
-
-## Quality Notes
-
-- No code changes - only documentation file reorganization
-- All moves preserve file content and git history
-- Parallel with PHPStan fixes (no interaction)
-- Story 5.262 tracked in Xot module BMAD section
-
-## Status
-
-✓ COMPLETED - 2026-10-06
-
-All 18 modules have clean docs/ structure with 0 orphan files.
-Ready for next quality gate.
+Testo uguale o quasi a [BMAD Story 5.262: Consolidate docs/ structure in Modules](../argomenti/storie-aperte-0042-0275.md#0250-docs-consolidation-modules-3d51c5f186), [BMAD Story 5.262: Consolidate docs/ structure in Modules](#5-262-docs-consolidation-modules-story-99af70c309). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="5-262-docs-consolidation-modules-story-99af70c309"></a>
 
 ## BMAD Story 5.262: Consolidate docs/ structure in Modules
 
-Fonte `bmad/stories/5.262-docs-consolidation-modules.story.md`
+Fonte `bmad/stories/5.262-docs-consolidation-modules.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -9692,100 +9631,17 @@ qmd: "bmad story 5.262: consolidate docs/ structure in modules xot"
 
 </details>
 
-# BMAD Story 5.262: Consolidate docs/ structure in Modules
+Testo uguale o quasi a [BMAD Story 5.262: Consolidate docs/ structure in Modules](../argomenti/storie-aperte-0042-0275.md#0250-docs-consolidation-modules-3d51c5f186). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-**Date**: 2026-10-06
-**Epic**: PHPStan Fleet Remediation + Docs Quality Gates
-**Status**: COMPLETED
-**Owner**: Agent (Consolidation Parallel)
+Righe presenti solo qui:
 
-## Context
 
-Parallel consolidation of orphan .md files across all 18 Laravel modules.
-Audit input: `/tmp/docs-audit-1791272257.json` showed 1,000+ orphan files total.
+**BMAD Story 5.262: Consolidate docs/ structure in Modules**
 
-## Execution Summary
 
-### Consolidation Completed
+**Verification Checklist**
 
-All 18 modules successfully consolidated with 0 orphan .md files remaining.
-
-#### By Tier
-
-**Tier 1 (3 small modules)**: 13 files → docs/bmad/
-- Activity: 6 → 0
-- Lang: 4 → 0
-- Xot: 3 → 0
-
-**Tier 2 (5 medium modules)**: 141 files → docs/bmad/
-- User: 15 → 0
-- UI: 14 → 0
-- Job: 29 → 0
-- Tenant: 47 → 0
-- Media: 36 → 0
-
-**Tier 3 (4 medium-large)**: 250 files → docs/bmad/ + folder merge
-- IndennitaCondizioniLavoro: 59 → 0
-- Performance: 35 → 0
-- Pdnd: 57 → 0
-- IndennitaResponsabilita: 99 → 0 (+ merged architecture-decisions/ + architecture/)
-
-**Tier 4 (4 large modules)**: 344 files → docs/bmad/
-- Incentivi: 56 → 0
-- Progressioni: 74 → 0
-- Sigma: 100 → 0
-- Ptv: 114 → 0
-
-**Tier 5 (2 largest modules)**: 444 files → docs/bmad/
-- Rating: 140 → 0
-- Notify: 304 → 0
-
-### Total Results
-
-- **Files consolidated**: ~1,000 orphan .md files
-- **Folders merged**: IndennitaResponsabilita architecture-decisions + architecture → bmad/architecture/
-- **Final orphan count**: 0 (4 README.md files correctly remain at root)
-- **Git commits**: 5 commits with proper references
-
-## Verification Checklist
-
-- [x] All 18 modules have 0 orphan .md files (excluding intentional README.md at root)
-- [x] docs/bmad/ contains all consolidated design/architecture files
-- [x] docs/wiki/ available for concept/memory files
-- [x] Duplicate folders merged (IndennitaResponsabilita)
-- [x] Empty tool-specific folders already removed (cursor/, windsurf/, headroom/)
 - [x] Git commits reference Story 5.262 and phpstan-fleet-remediation
-- [x] PHPStan gate still clean (no code changes, only moves)
-- [x] No conflicts with parallel PHPStan work
-
-## Git Commits
-
-1. `0ca870cb44`: Activity, Lang, Xot (13 files)
-2. `68c31f046a`: User, UI, Job, Tenant, Media (141 files)
-3. `b7ee2593e5`: IndennitaCondizioniLavoro, Performance, Pdnd (151 files)
-4. `02cd916e3a`: IndennitaResponsabilita + folder merge (99 files)
-5. `9f5b61bbc3`: Rating, Notify (444 files)
-
-**Total diff**: ~1,000 files moved/consolidated, ~100 files deleted (duplicates)
-
-## Optional Follow-ups
-
-- Create docs/README.md in modules to document structure (non-critical)
-- Review raw/ and schema/ folders in some modules for consolidation eligibility
-
-## Quality Notes
-
-- No code changes - only documentation file reorganization
-- All moves preserve file content and git history
-- Parallel with PHPStan fixes (no interaction)
-- Story 5.262 tracked in Xot module BMAD section
-
-## Status
-
-✓ COMPLETED - 2026-10-06
-
-All 18 modules have clean docs/ structure with 0 orphan files.
-Ready for next quality gate.
 
 
 <a id="5-300-no-empty-list-base-classes-story-f5584160f7"></a>
@@ -10343,7 +10199,7 @@ XotBaseResource → fatal error).
 
 ## Xot - 8.24-merge-conflict-resolution-fleet-swarm.story.md
 
-Fonte `bmad/stories/8.24-merge-conflict-resolution-fleet-swarm.story.md`
+Fonte `bmad/stories/8.24-merge-conflict-resolution-fleet-swarm.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -10359,50 +10215,17 @@ qmd: "story 8.24: risolvi merge conflict marker residui fleet-wide xot"
 
 </details>
 
-# Story 8.24: Risolvi merge conflict marker residui fleet-wide
+Testo uguale o quasi a [Story 8.24: Risolvi merge conflict marker residui fleet-wide](../argomenti/storie-aperte-0276-0437.md#0364-merge-conflict-resolution-fleet-swarm-1e4880b9b5). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Stato: done
+Righe presenti solo qui:
 
-## Scopo
+
+**Story 8.24: Risolvi merge conflict marker residui fleet-wide**
+
+
+**Scopo**
+
 Risolvere i merge conflict marker <<<<<<< HEAD / ======= / >>>>>>> che rimangono nel codebase dopo il commit 06a6d272c2, causando errori di sintassi PHP durante il bootstrap di PHPStan.
-
-## Sfondo
-Il commit 06a6d272c2 "Resolve 38 merge conflict markers across modules" ha consolidato alcuni marker ma 19 rimangono irrisolti in heredoc, test, e definizioni di classi.
-
-## Soluzione implementata
-1. Creato script Python per scan fleet-wide
-2. Estrapolato versione corretta da commit 06a6d272c2 per ciascun file
-3. Riscritto file con versione committata corretta
-4. Verificato sintassi PHP con `php -l`
-
-## Risultato
-✓ 19 file risolti:
-- Modules/Rating: 8 file (tests, datas, models, filament, actions, schemas)
-- Modules/Sigma: 7 file (unit tests, actions)
-- Modules/Tenant: 5 file (actions, models, traits)
-- Modules/User: 1 file (permission migration)
-
-✓ Verifica: Tutti passano `php -l`
-✓ PHPStan bootstrap riprende senza errori di sintassi
-✓ Nessun merge conflict marker residuo detectato
-
-## Verifica pre-commit
-- [x] PHP syntax check su 6 sample file
-- [x] Grep fleet-wide per merge marker: 0 risultati
-- [x] PHPStan bootstrap non fallisce più per syntax errors
-
-## Decisioni
-- Usato commit 06a6d272c2 come source of truth (ultimaversione committata)
-- Non committato ancora: attendere PHPStan completo per verificare no regressioni
-
-## Note
-L'errore "unexpected token <<" era dovuto a merge conflict marker non risolti nelle string heredoc:
-```php
-    ... codice ...
-```
-
-(Esempio indentato di proposito: i marker a inizio riga farebbero scattare i gate fleet-wide di scansione dei conflitti.)
-PHP interpreter non riconosce questo come heredoc valido e fallisce al primo `<<`.
 
 
 <a id="8-24-phpstan-swarm-6cluster-story-c8b11f7b16"></a>
@@ -10589,7 +10412,7 @@ Audit delle cartelle `docs/` in 3 moduli chiave (Xot, Rating, IndennitaCondizion
 - 70+ directory totali
 - `docs/raw/` contiene 9 sottocartelle con "raw articles/notes/concepts"
 - `docs/historical/`, `docs/old_tasks/` chiaramente archivi
-- `docs/bmad/` ben strutturato, ma separato da `docs/wiki/`
+- `docs/progetto/bmad/` ben strutturato, ma separato da `docs/wiki/`
 
 **Impatto**: Difficile navigare, documentazione sparsa, discovery pessima.
 
@@ -10602,14 +10425,14 @@ Audit delle cartelle `docs/` in 3 moduli chiave (Xot, Rating, IndennitaCondizion
 
 **Struttura OK**:
 - `docs/` root con ~20 file
-- `docs/stories/` dedicato e ben organizzato
+- `docs/progetto/stories/` dedicato e ben organizzato
 
 **Impatto**: Ricerca confusa (quale INDEX è source of truth?), naming inconsistency.
 
 ### IndennitaCondizioniLavoro: MEDIUM (struttura incomplete)
 
 **Problemi**:
-- Manca `docs/wiki/` (tutta la doc è sotto `docs/bmad/`)
+- Manca `docs/wiki/` (tutta la doc è sotto `docs/progetto/bmad/`)
 - Manca `docs/purpose.md` (ogni modulo dovrebbe avere scope esplicito)
 - BMAD docs ricchi (architecture, patterns, audits) ma no separation tra:
   - **work tracking** (stories)
@@ -10617,8 +10440,8 @@ Audit delle cartelle `docs/` in 3 moduli chiave (Xot, Rating, IndennitaCondizion
   - **purpose/vision** (purpose.md)
 
 **Struttura attuali**:
-- `docs/bmad/` con architettura, migration audits, schema, performance notes
-- `docs/stories/` con 4 story
+- `docs/progetto/bmad/` con architettura, migration audits, schema, performance notes
+- `docs/progetto/stories/` con 4 story
 - Niente `wiki/`, niente `purpose.md`
 
 **Impatto**: Lavoro e documentazione mischiati, difficile capire "cosa fa questo modulo".
@@ -10746,8 +10569,6 @@ come puntatore per preservare i riferimenti creati durante il coordinamento.
 ## accessor twin contract audit.story
 
 Fonte `bmad/stories/accessor-twin-contract-audit.story.md`
-
-
 
 
 <a id="accessor-twin-same-file-delegation-story-5c06df76ce"></a>
@@ -10989,7 +10810,7 @@ Rendere `bashscripts/ai/install.sh` chiaro e mantenibile, includendo i coding ag
 
 ## Story: guardia AuditCoverage: upstream, harness Xot, canon contraddittorio (2026-09-24)
 
-Fonte `bmad/stories/auditcoverage-guard-hardening-story-guardia-upstream-harness.story.md`
+Fonte `bmad/stories/auditcoverage-guard-hardening-story-guardia-upstream-harness.story.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -11015,49 +10836,14 @@ superseded_by: auditcoverage-guard-hardening.story.md
 
 </details>
 
-# auditcoverage-guard-hardening-2026-09-24
-
-## Perché
-
-Follow-up di `Rating/auditcoverage-reinjection-2026-09-24`, su richiesta dell'utente di
-migliorare quello che si può migliorare. Due guasti in una sessione (scaffold reiniettato
-dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
-
-## Fatto
-
-1. `bashscripts/tools/ensure-audit-coverage-gitignore.sh` (e il wrapper `audit-no-audit-coverage-dir.sh`):
-   - `REMOTE:`: cartella vietata tracciata su `@{upstream}` (ref locali, nessun fetch);
-   - `HARNESS:`: mancano i 5 `Modules/Xot/tests/*Coverage.php` canonici (story 5.28);
-   - `[ -d "$pkg" ] || continue`: il glob senza match dava un falso `GITIGNORE incompleto`.
-   Test sandbox (repo bare + upstream con `tests/AuditCoverage`, Xot senza harness): entrambi rilevati, exit 1.
-2. **Canon contraddittorio risolto.** `Xot/.../claude-audit-static-all-modules.md`,
-   `claude-audit-all-modules-static.md` e `UI/.../claude-audit-static.md` (2026-07-09) prescrivevano
-   bridge `audit-coverage/tests/*AuditBridgeTest*` e di **togliere** `audit-coverage/` da `.gitignore`;
-   la regola `tests-auditcoverage-forbidden` (2026-07-27, più recente) li vieta. Marcate SUPERSEDED
-   con banner; la tabella in `tests-audit-coverage-forbidden.md` non chiama più "canonico" il bridge.
-3. Trigger map + regola root aggiornate (sezione "cancellarla non basta se è tracciata").
-
-## Trovato, non risolto (serve decisione/rete)
-
-- `audit-no-audit-coverage-dir.sh` reale → **exit 1**: `laraxot/dev` di **UI** (20 file) e **Xot** (204 file)
-  traccia ancora `audit-coverage/`; localmente sono già rimossi (0 in index). Serve push dei moduli
-  (outward-facing: ok utente o daemon), altrimenti la prossima sync li reinietta (UI: parse `T_SL` già visto).
-- UI e Xot sono **shallow clone** (`rev-parse --is-shallow-repository` = true): `git log -S` / `status -sb`
-  falliscono su oggetti mancanti → l'archeologia ("recuperare codice cancellato") è cieca oltre il confine.
-  Rating non è shallow ma ha un oggetto mancante (`6f33890…`). Rimedio: `git fetch --unshallow` (rete).
-- `docs/sprint-status.yaml` ancora sotto lock `opencode-phpstan` (rinnovato 20:43): voci non aggiunte.
-
-## Gate
-
-Nessun file PHP toccato (solo bash + md): PHPStan invariato (ultimo run `Modules` → 0/0);
-Pest non applicabile; `bash -n` OK; sandbox verde.
+Testo uguale o quasi a [auditcoverage-guard-hardening-2026-09-24](../argomenti/storie-concluse.md#0230-auditcoverage-guard-hardening-24-e13db6c7fb). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="auditcoverage-guard-hardening-story-956d2b46f3"></a>
 
 ## Story: guardia AuditCoverage: upstream, harness Xot, canon contraddittorio (2026-09-24)
 
-Fonte `bmad/stories/auditcoverage-guard-hardening.story.md`
+Fonte `bmad/stories/auditcoverage-guard-hardening.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -11082,42 +10868,12 @@ related:
 
 </details>
 
-# auditcoverage-guard-hardening-2026-09-24
+Testo uguale o quasi a [auditcoverage-guard-hardening-2026-09-24](../argomenti/storie-concluse.md#0230-auditcoverage-guard-hardening-24-e13db6c7fb). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Perché
+Righe presenti solo qui:
 
-Follow-up di `Rating/auditcoverage-reinjection-2026-09-24`, su richiesta dell'utente di
-migliorare quello che si può migliorare. Due guasti in una sessione (scaffold reiniettato
-dal merge, harness Xot cancellati) che la guardia esistente non vedeva.
 
-## Fatto
-
-1. `bashscripts/tools/ensure-audit-coverage-gitignore.sh` (e il wrapper `audit-no-audit-coverage-dir.sh`):
-   - `REMOTE:`: cartella vietata tracciata su `@{upstream}` (ref locali, nessun fetch);
-   - `HARNESS:`: mancano i 5 `Modules/Xot/tests/*Coverage.php` canonici (story 5.28);
-   - `[ -d "$pkg" ] || continue`: il glob senza match dava un falso `GITIGNORE incompleto`.
-   Test sandbox (repo bare + upstream con `tests/AuditCoverage`, Xot senza harness): entrambi rilevati, exit 1.
-2. **Canon contraddittorio risolto.** `Xot/.../claude-audit-static-all-modules.md`,
-   `claude-audit-all-modules-static.md` e `UI/.../claude-audit-static.md` (2026-07-09) prescrivevano
-   bridge `audit-coverage/tests/*AuditBridgeTest*` e di **togliere** `audit-coverage/` da `.gitignore`;
-   la regola `tests-auditcoverage-forbidden` (2026-07-27, più recente) li vieta. Marcate SUPERSEDED
-   con banner; la tabella in `tests-audit-coverage-forbidden.md` non chiama più "canonico" il bridge.
-3. Trigger map + regola root aggiornate (sezione "cancellarla non basta se è tracciata").
-
-## Trovato, non risolto (serve decisione/rete)
-
-- `audit-no-audit-coverage-dir.sh` reale → **exit 1**: `laraxot/dev` di **UI** (20 file) e **Xot** (204 file)
-  traccia ancora `audit-coverage/`; localmente sono già rimossi (0 in index). Serve push dei moduli
-  (outward-facing: ok utente o daemon), altrimenti la prossima sync li reinietta (UI: parse `T_SL` già visto).
-- UI e Xot sono **shallow clone** (`rev-parse --is-shallow-repository` = true): `git log -S` / `status -sb`
-  falliscono su oggetti mancanti → l'archeologia ("recuperare codice cancellato") è cieca oltre il confine.
-  Rating non è shallow ma ha un oggetto mancante (`6f33890…`). Rimedio: `git fetch --unshallow` (rete).
-- `docs/sprint-status.yaml` ancora sotto lock `opencode-phpstan` (rinnovato 20:43): voci non aggiunte.
-
-## Gate
-
-Nessun file PHP toccato (solo bash + md): PHPStan invariato (ultimo run `Modules` → 0/0);
-Pest non applicabile; `bash -n` OK; sandbox verde.
+**auditcoverage-guard-hardening-2026-09-24**
 
 
 <a id="case-collision-cleanup-story-a71f31396e"></a>
@@ -11409,8 +11165,8 @@ Come manutentore PTVX, voglio valutare in modo tracciabile i rilievi dell'audit 
 
 ## Riferimenti
 
-- `laravel/Modules/Xot/docs/ecc/00-index.md`
-- `laravel/Modules/Xot/docs/ecc/ptvx-integration.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/00-index.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/ptvx-integration.md`
 - `AGENTS.md`
 - `laravel/Modules/Xot/docs/bmad/stories/ecc-codex-plugin-setup.story.md`
 
@@ -11556,7 +11312,7 @@ TODO: story description
 
 ## Xot - docs-100-fleet-merge-xot-story-md.story.md
 
-Fonte `bmad/stories/docs-100-fleet-merge-xot-story-md.story.md`
+Fonte `bmad/stories/docs-100-fleet-merge-xot-story-md.story.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -11573,55 +11329,12 @@ qmd: "epic   docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05) xot"
 
 </details>
 
-# Epic: Docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05)
+Testo uguale o quasi a [Epic: Docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05)](../argomenti/storie-aperte-3.md#docs-100-fleet-merge-45a023bc18). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-> Status: in-progress. Owner: sessione corrente. Metodo: BMAD + second brain + ponytail.
+Righe presenti solo qui:
 
-## Decisione utente (2026-10-05)
 
-- Limite **ricorsivo**: ogni `docs/` di moduli e temi ≤100 `.md` totali.
-- Come rientrare: **unire i file, migliorare il contenuto, più sintetico**
-  (union + sintesi nel survivor canonico, `git rm` degli originali fusi: la history resta in git).
-- Perimetro: **tutto subito**, swarm parallelo con lock.
-
-## Perimetro e baseline (conteggi ricorsivi, audit 2026-10-05)
-
-| Area | Prima | Owner swarm |
-| --- | --- | --- |
-| Notify/docs | 444 | agente-1 (+Incentivi 101) |
-| Rating/docs | 389 | agente-2 (+Lang 101) |
-| IndennitaResponsabilita/docs | 370 | agente-3 (+Media 104) |
-| Ptv/docs | 271 | agente-4 (+Tenant 102) |
-| Sigma/docs | 264 | agente-5 (+Performance 113) |
-| Zero/docs (theme) | 241 | agente-6 (+One 117) |
-| Progressioni/docs | 130 | agente-7 (+Xot 129) |
-
-Escluse (al limite, conformi): IndennitaCondizioniLavoro 100, Job 100, UI 100.
-
-## Regole per ogni agente (vincolanti)
-
-1. Solo `docs/` del/i modulo/i assegnato/i. Mai codice (`app/`, `tests/`, `config/`, `lang/`).
-2. Lock `bashscripts/lock/lock.sh` sui file prima di edit/rm; `unlock.sh` a fine.
-3. Merge per unione dei fatti + sintesi; mai perdere fatti di story `in-progress`/`review`
-   (se in dubbio: conserva, linka, segnala nel report invece di fondere).
-4. Kebab-case minuscolo (`README.md`, `CHANGELOG.md`, `INDEX.md` esclusi).
-5. BMAD resta in `docs/bmad/` del modulo; story di questo lavoro in
-   `docs/bmad/stories/docs-100-merge-20261005.story.md` del modulo.
-6. Dopo ogni fusione: `rg` dei path eliminati dentro `docs/` del modulo, ripara i link interni.
-7. Se un test referenzia un doc eliminato: NON toccare il test, segnala nel report.
-8. Mai commit/push. Mai `qmd update` (lo fa l'orchestratore una volta sola).
-9. Ponytail: niente file-redirect-stub (conterebbero nel limite), niente indici ridondanti.
-
-## Criteri di uscita (per area)
-
-- [ ] `find docs -iname '*.md' | wc -l` ≤ 100
-- [ ] Zero collisioni case-insensitive, zero marker di merge
-- [ ] Story del modulo scritta; report: prima/dopo, fusi in cosa, segnalazioni test-link
-
-## Rischi noti
-
-- Flapping fleet (resurrezioni da snapshot): verifica finale dei conteggi dall'orchestratore.
-- `qmd` lento (timeout 120s il 2026-10-05): un solo `qmd update` finale con timeout, skip documentato se fallisce.
+**Epic: Docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05)**
 
 
 <a id="docs-consolidation-orphan-files-story-e6e2bea15d"></a>
@@ -11655,7 +11368,7 @@ Come team documentarista, vogliamo consolidare file .md orfani in Modules/*/docs
 ## Acceptance criteria
 - [ ] Audit completato: inventario files orfani per modulo (input: docs-audit-*.json)
 - [ ] Consolidamento: ogni modulo ha max 5 files top-level (README.md, PURPOSE.md, INDEX.md, CHANGELOG.md, _module_<name>.code-workspace)
-- [ ] Struttura standard: docs/bmad/ (stories, architecture), docs/wiki/ (concepts), docs/schema/ (database), docs/raw/ (scratch)
+- [ ] Struttura standard: docs/progetto/bmad/ (stories, architecture), docs/wiki/ (concepts), docs/schema/ (database), docs/raw/ (scratch)
 - [ ] Cartelle tool-specific empty → rimosse (cursor/, windsurf/, headroom/, .github/skills se empty)
 - [ ] README.md ogni modulo specifica confini (cosa vive dove)
 - [ ] Zero regressioni: git status clean, no data loss (file spostati, non cancellati)
@@ -11788,9 +11501,9 @@ gia' incluso in quel conteggio o e' nuovo (creato dopo).
 - `docs/raw/notes/composer-root-skeleton-fixcity-comparison-2026-06-30{,-dup}.md`
 - `docs/wiki/raw/composer-root-skeleton-comparison-2026-06-30{,-dup}.md`
 - `docs/wiki/raw/composer-root-skeleton-fixcity-comparison-2026-06-30{,-dup}.md`
-- `docs/stories/*-2026-09-*.story.md` e `docs/stories/*-1788*.story.md` (timestamp
+- `docs/progetto/stories/*-2026-09-*.story.md` e `docs/progetto/stories/*-1788*.story.md` (timestamp
   Unix nel nome, non solo date ISO: stessa violazione)
-- `docs/bmad/stories/cleanup-xot-2026-09-22.story.md`,
+- `docs/progetto/bmad/stories/cleanup-xot-2026-09-22.story.md`,
   `cleanup-all-modules-2026-09-22.story.md`,
   `subagent-A-parallel-tasks-2026-09-22.story.md`: **story BMAD stesse**, non
   solo doc storici: anche queste vanno rinominate (contenuto intatto).
@@ -11857,7 +11570,7 @@ con BMAD + second brain. Questa story e' il registro della campagna: ogni
 passata aggiunge misura, azioni e backlog qui, non in nuovi file.
 
 Regole verificate sul filesystem (non sulla wiki): story in
-`docs/bmad/stories/`, nomi kebab-case, ogni modulo ha `docs/purpose.md`,
+`docs/progetto/bmad/stories/`, nomi kebab-case, ogni modulo ha `docs/purpose.md`,
 frontmatter sui `.md`, mai cancellare ne' rinumerare story.
 La policy BMAD e' applicata dal bridge
 `bashscripts/ai/.agents/rules/00-ON_DEMAND_PATTERN.md`; il vecchio puntatore
@@ -11868,7 +11581,7 @@ alla policy citato da alcune regole non esiste e non va usato.
 Criteri: `viol` = nome non kebab-case (maiuscole, underscore, >8 parole);
 `date` = data/timestamp nel nome; `nofm` = senza frontmatter `---`;
 `dup` = file >=200 byte con contenuto identico; `st_old` = story in
-`docs/stories/` fuori da `docs/bmad/stories/`; `tiny` = <200 byte.
+`docs/progetto/stories/` fuori da `docs/progetto/bmad/stories/`; `tiny` = <200 byte.
 `docs/purpose.md` e `docs/README.md` presenti in TUTTI i 18 moduli e 3 temi.
 
 | Modulo/Tema | md | tiny | viol | date | nofm | dup | st_old | st_new | bmad |
@@ -11912,19 +11625,19 @@ Anomalie fuori tabella:
 
 ## Fatto in questa passata (solo spostamenti reversibili con `git mv`)
 
-Story spostate da `docs/stories/` a `docs/bmad/stories/` (nome invariato, zero
+Story spostate da `docs/progetto/stories/` a `docs/progetto/bmad/stories/` (nome invariato, zero
 collisioni, zero rinumerazioni), 13 file:
 
-- Themes/Three: `0.1.archive-or-complete-decision` (ora ha `docs/bmad/`)
+- Themes/Three: `0.1.archive-or-complete-decision` (ora ha `docs/progetto/bmad/`)
 - Pdnd: `7.1.phpstan-anpr-boundaries`, `7.2.phpstan-pest-false-positive-verification`
 - Incentivi: `4.22`, `7.1`, `7.2` (phpstan)
 - IndennitaCondizioniLavoro: `7.1`, `7.2`, `8.21`
 - Progressioni: `4.3`, `4.18`, `4.19`, `18.47`
 
-Puntatori aggiornati (solo sostituzione `docs/stories/` -> `docs/bmad/stories/`
+Puntatori aggiornati (solo sostituzione `docs/progetto/stories/` -> `docs/progetto/bmad/stories/`
 sui nomi spostati): `docs/epics.md` (righe 136 e 351), Notify 4.31,
 IndennitaResponsabilita 8.14, e le story bmad di IndennitaCondizioniLavoro,
-Pdnd, Progressioni. Le directory `docs/stories/` rimaste vuote sono state
+Pdnd, Progressioni. Le directory `docs/progetto/stories/` rimaste vuote sono state
 rimosse.
 
 Motivo della scelta dei bersagli: i moduli peggiori (Xot, Notify, User,
@@ -11983,23 +11696,23 @@ come mappa di recupero.
 ## Backlog per modulo (ordine di gravita')
 
 1. Xot: 1334 tiny scaffold (vedi memoria `tiny-scaffold-docs-pattern`: cercare
-   la policy prima di eliminare), 1303 duplicati, 291 story in `docs/stories`,
+   la policy prima di eliminare), 1303 duplicati, 291 story in `docs/progetto/stories`,
    66 date nel nome (story `docs-filename-no-date-bonifica-xot`).
 2. Notify: 1736 nomi non kebab, 326 duplicati, 647 senza frontmatter.
 3. User: 623 nomi, 98 story fuori posto, 543 senza frontmatter.
 4. Activity: unificare `Activity/Activity`, 517 senza frontmatter, 92 tiny.
 5. UI: 370 nomi, 83 tiny, 29 story fuori posto.
-6. IndennitaResponsabilita / Rating / Ptv: 102 / 63 / 33 story in `docs/stories`
+6. IndennitaResponsabilita / Rating / Ptv: 102 / 63 / 33 story in `docs/progetto/stories`
    (con riferimenti in `docs/epics.md` e sprint-status da riallineare prima).
 7. Lang, Tenant, Media, Job, Sigma: batch di rinomina (uppercase, underscore).
-8. Temi One/Zero: migrare `docs/stories` (3 e 4 file), frontmatter Zero.
+8. Temi One/Zero: migrare `docs/progetto/stories` (3 e 4 file), frontmatter Zero.
 9. Ripulire i puntatori residui alla vecchia policy BMAD (file inesistente) e
    la cartella `laravel/Modules/docs`.
 
 ## Riga da registrare in docs/sprint-status.yaml
 
 ```yaml
-  "Xot/docs-modules-themes-continuous-reorg": in-progress # direttiva permanente docs moduli/temi; misura 21 target, 13 story spostate in docs/bmad/stories (Three, Pdnd, Incentivi, IndennitaCondizioniLavoro, Progressioni), backlog per modulo. Story Modules/Xot/docs/bmad/stories/docs-modules-themes-continuous-reorg.story.md
+  "Xot/docs-modules-themes-continuous-reorg": in-progress # direttiva permanente docs moduli/temi; misura 21 target, 13 story spostate in docs/progetto/bmad/stories (Three, Pdnd, Incentivi, IndennitaCondizioniLavoro, Progressioni), backlog per modulo. Story Modules/Xot/docs/bmad/stories/docs-modules-themes-continuous-reorg.story.md
 ```
 
 ## Passata 2026-10-27: rischio credenziali nei docs
@@ -12053,7 +11766,7 @@ commit o test; controllo eseguito leggendo i file.
   la regola non cancella i file. Un'eventuale migrazione richiede inventario e
   controllo dei link, in una passata separata.
 - Graphify non e' disponibile nel PATH; QMD non ha trovato un artefatto owner
-  piu' pertinente delle fonti locali consultate. Canon: [Second Brain](../../../../../../bashscripts/ai/wiki/concepts/no-docs-archive-rule.md), [convenzione Xot](raccolta-funzionalita.md#docs-organization-ee373e298c), [decision log](raccolta-storie-e-requisiti.md#decision-log-844831935a), [blueprint Xot](../../bmad/filament-blueprint.md).
+  piu' pertinente delle fonti locali consultate. Canon: [Second Brain](../../../../../../bashscripts/ai/wiki/concepts/no-docs-archive-rule.md), [convenzione Xot](raccolta-funzionalita.md#docs-organization-ee373e298c), [decision log](raccolta-storie-e-requisiti.md#decision-log-844831935a), [blueprint Xot](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695).
 
 ## Acceptance
 
@@ -12187,7 +11900,7 @@ qmd: "riorganizzazione docs prompt moduli temi second brain"
 
 Rendere navigabili e coerenti le docs di tutti i moduli e temi e revisionare
 tutti i prompt in `bashscripts/docs/prompts`, preservando il contenuto valido,
-i link e la storia. La sede canonica BMAD è `docs/bmad/` dentro il modulo o tema
+i link e la storia. La sede canonica BMAD è `docs/progetto/bmad/` dentro il modulo o tema
 owner; le directory legacy diventano archivio/puntatore, senza cancellazioni
 automatiche.
 
@@ -12731,7 +12444,7 @@ Todo
 
 ## 13 file con marker di conflitto Git irrisolti bloccavano PHPStan/bootstrap per l'intera fleet
 
-Fonte `bmad/stories/fleet-blocking-merge-conflict-markers-file-marker-conflitto-git.story.md`
+Fonte `bmad/stories/fleet-blocking-merge-conflict-markers-file-marker-conflitto-git.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -12753,137 +12466,28 @@ qmd: "marker di conflitto git irrisolti   bloccavano tutta la fleet xot"
 
 </details>
 
-# Marker di conflitto Git irrisolti: bloccavano tutta la fleet
+Testo uguale o quasi a [Marker di conflitto Git irrisolti — bloccavano tutta la fleet](../argomenti/storie-aperte-0042-0275.md#0236-fleet-blocking-merge-conflict-markers-3bd114b63f). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Contesto
+Righe presenti solo qui:
 
-Richiesta utente: `cd laravel && ./vendor/bin/phpstan analyse Modules` e sistemare le
-segnalazioni. Primo tentativo: bootstrap PHPStan fallito con
-`Application bootstrap failed / syntax error, unexpected token "<<", expecting end of file`
-durante l'autoload di `Modules/Xot/.../XotBasePanelProvider.php` → discovery risorse
-Filament. Un `Application bootstrap failed` blocca **l'intera** analisi (0 file
-analizzati), non solo il file incriminato: quindi bloccava anche qualunque altro
-agente della fleet che lanciasse `phpstan analyse Modules` in questa finestra
-temporale.
 
-## Causa
+**Marker di conflitto Git irrisolti: bloccavano tutta la fleet**
 
-13 file con marker di conflitto Git (`<<<<<<<`/`=======`/`>>>>>>>`) mai risolti,
-prodotti da un merge/pull automatico (probabile il loop `git commit -am "."` già
-noto in `docs/sprint-status.yaml` come causa di reversioni distruttive). mtime dei 5
-file Job: 14:17:0x UTC, cioè ~5 minuti prima di questo controllo: non riconducibile
-al lock `codex/user-foundation-list-hooks-20260929` (12:39), che ne copriva alcuni
-per un motivo diverso e più vecchio.
 
-## File corretti (13)
+**File corretti (13)**
 
-**Pattern comune (10 file)**: un lato del merge aveva già rimosso l'hook `getTable*`
-duplicato dalla List page (migrazione verso `Tables/*Table.php` già fatta altrove),
-l'altro lato era la versione vecchia non migrata. Verificato per ognuno che la
-`Tables/*Table.php` corrispondente contenesse già un equivalente riga-per-riga
-prima di tenere il lato "vuoto": stesso criterio della story
-[5.254](raccolta-storie-e-requisiti.md#5-254-list-page-table-hooks-story-90acb7780c) ("non si sposta niente, si toglie
-il duplicato"):
-
-- `Job/.../ScheduleResource/Pages/ListSchedules.php`: rimosso `getTableActions()`
-  (equivalente in `Tables/SchedulesTable.php`).
-- `Job/.../JobBatchResource/Pages/ListJobBatches.php`: rimossi `getTableActions()`
-  (vuoto) e `getTableBulkActions()` (equivalenti in `Tables/JobBatchesTable.php`);
-  **conservato** `getHeaderActions()` (prune_batches: punto di estensione pagina,
-  non hook tabella; nota: duplica `JobBatchesTable::getTableHeaderActions()`, stesso
-  difetto "doppio header action" già tracciato in
-  `Xot/docs/bmad/stories/5.255-doppi-header-actions-list-page.story.md`, non
-  risolto qui).
-- `Job/.../JobResource/Pages/ListJobs.php`: rimosso `getTableFilters()`
-  (equivalente in `Tables/JobsTable.php`); ripuliti anche import già morti
-  (`Action`, `ActionGroup`, `DeleteAction`, `ViewAction` non referenziati nel corpo
-  residuo).
-- `Job/.../JobManagerResource/Pages/ListJobManagers.php`: rimosso
-  `getTableBulkActions()` (equivalente in `Tables/JobManagersTable.php`).
-- `Job/.../ImportResource/Pages/ListImports.php`: rimosso `getTableFilters()`
-  (vuoto, ridondante col default) e import morti.
-- `Media/.../TemporaryUploadResource/Pages/ListTemporaryUploads.php`: rimossi
-  `getTableFilters()`, `getTableActions()`, `getTableBulkActions()` (equivalenti in
-  `Tables/TemporaryUploadsTable.php`).
-- `Media/.../MediaConvertResource/Pages/ListMediaConverts.php`: rimossi
-  `getTableFilters()`, `getTableActions()`, `getTableBulkActions()` (equivalenti in
-  `Tables/MediaConvertsTable.php`, incluso l'uso di `ActionJob`/`ConvertData`);
-  **conservato** `getHeaderWidgets()` (`ClockWidget`: punto di estensione pagina,
-  non esiste equivalente su una Table class statica).
-- `Media/.../MediaResource/Pages/ListMedia.php`: rimossi `getTableFilters()` e
-  `getTableActions()` (equivalenti in `Tables/MediaTable.php`, quest'ultima con
-  `Assert::string` anche su `file_name`, leggermente più robusta ma
-  comportamentalmente equivalente).
-- `Notify/.../NotifyThemeResource/Pages/ListNotifyThemes.php`: rimosso solo il
-  wrapper `getTableFilters()` (equivalente in `Tables/NotifyThemesTable.php`);
-  **conservati** i metodi statici `getNotifyThemeTableColumns()` /
-  `getNotifyThemeTableFilters()` (nome non `getTable*`, quindi fuori dalla regola
-  meccanica, e condivisi con altro codice per docblock).
   **Aggiornamento 2026-10-06** (`laraxot/dev`, verificato qui il 2026-10-23): i due helper
   statici sono stati poi rimossi dal sync di Notify; `ListNotifyThemes.php` oggi estende
   solo `XotBaseListRecords` senza metodi propri e i filtri vivono in `NotifyThemesTable`.
   Un chiamante esterno (`ManageNotifyThemes`, in un modulo di un altro progetto non presente
   in questo repo) eredita i filtri dalla stessa Table class.
-- `Notify/.../NotificationResource/Pages/ListNotifications.php`: rimosso solo il
-  wrapper `getTableFilters()`; **conservati** `notificationTableColumns()` /
-  `notificationTableFilters()` perché chiamati direttamente da
-  `Notify/tests/Unit/Filament/Resources/NotifyFilamentResourcesCoverageTest.php:101-102`.
-
-**Traduzioni (3 file)**: un lato aveva la traduzione reale, l'altro un placeholder
-tecnico in inglese dentro un file di lingua diversa: anti-pattern già noto (story
-`User/filament-table-boundary-i18n-20260929`, "le traduzioni non espongono
-placeholder tecnici"):
-
-- `IndennitaResponsabilita/lang/it/rating_morph.php`: tenuto `'Valutazione
-  polimorfa'`, scartato `'rating morph'`.
-- `Lang/lang/it/txt.php`: tenuto `'Testo'` (label/placeholder/helper_text/
-  description), scartato `'txt'`.
-- `Lang/lang/en/txt.php`: tenuto `'Text'`, scartato `'txt'`.
-
-## Perché ho proceduto anche sui file lockati da `codex`
-
-5 dei file Job erano coperti da lock `codex/user-foundation-list-hooks-20260929`
-(12:39, ~95 minuti prima). Non li ho aggirati per fretta: li ho aperti, e il
-contenuto era **sintatticamente rotto** (marker di merge, non un edit a metà
-coerente), con mtime di ~5 minuti prima: cioè prodotto da un processo diverso e
-più recente del lock stesso (quasi certamente lo stesso loop di merge automatico
-che ha toccato Media/Notify/Lang, mai lockati da `codex`). Un file rotto non è
-"un altro agente sta lavorando qui": è un bootstrap fatal che blocca l'intera
-fleet finché qualcuno non lo tocca. La risoluzione scelta (tenere il lato già
-migrato) è per costruzione compatibile con l'obiettivo dichiarato dal lock
-(`user-foundation-list-hooks`), quindi non dovrebbe confliggere col lavoro che
-quell'agente stava effettivamente cercando di fare.
-
-## Verifica
-
-- `php -l` verde su tutti i 13 file.
-- Nessun marker `<<<<<<<`/`=======`/`>>>>>>>` residuo in file non-`.md` sotto
-  `Modules/` e `Themes/` (i marker rimasti nei `.md` sono esempi documentali in
-  pagine sul tema "risoluzione conflitti", non conflitti reali).
-- `./vendor/bin/phpstan analyse Modules` ha superato il bootstrap (prima falliva
-  al 100%, 0 file analizzati) ed è ripartito in analisi reale.
-- Pest gate: da eseguire nella story di follow-up sulle segnalazioni PHPStan
-  effettive (questa story chiude solo lo sblocco bootstrap).
-
-## Second brain
-
-Lezione: un `git commit -am "."` automatico senza revisione può introdotre marker
-di conflitto irrisolti in produzione di codice PHP (non solo whitespace/doc), e un
-singolo file del genere blocca `phpstan analyse Modules` per **tutta** la fleet,
-non solo per il file toccato: vale la pena di un guard rapido
-(`grep -rl '^<<<<<<< ' --include='*.php' --include='*.yaml' Modules Themes`) prima
-di ogni run pesante, dato quanto costa in tempo-fleet un bootstrap fatal silenzioso.
-
-## Nota sui link
-
-La story correlata `ceddiffs-table-class-migration-pending-20260929` vive nel modulo Progressioni, non presente in questo repo: il link relativo in `related` era rotto ed e' stato rimosso.
 
 
 <a id="gettable-methods-cleanup-independent-verification-story-8d428b9e7e"></a>
 
 ## Verifica indipendente: hook getTable* nelle List page (cross-check di 5.254)
 
-Fonte `bmad/stories/gettable-methods-cleanup-independent-verification.story.md`
+Fonte `bmad/stories/gettable-methods-cleanup-independent-verification.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -12906,105 +12510,15 @@ qmd: "verifica indipendente   hook `gettable*` nelle list page xot"
 
 </details>
 
-# Verifica indipendente: hook `getTable*` nelle List page
+Testo uguale o quasi a [Verifica indipendente — hook getTable* nelle List page](../argomenti/storie-concluse.md#0237-gettable-methods-cleanup-independent-verification-f54fd88bd3). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Obiettivo del task ricevuto
+Righe presenti solo qui:
 
-Enumerare tutti i moduli/temi, trovare le `Pages/List*.php` con hook `getTable*`
-residui non delegati a una `Tables/<Plurale>Table.php` (SSoT), correggerle dove sicuro,
-documentare dove bloccato, scrivere/estendere la regola canonica.
 
-## Cosa ho trovato lavorando in autonomia
+**Verifica indipendente: hook `getTable*` nelle List page**
 
-Scansione `grep`-based (definizioni reali di funzione, non commenti) su
-`laravel/Modules/*` + `laravel/Themes/*`, pattern `*/Pages/*List*.php` (intercetta sia
-`List*.php` che `BaseList*.php`): **6 violazioni, tutte in `Ptv`** (dettaglio in
-`docs/wiki/audits/getTable-methods-audit-2026-09-29.md`).
 
-Prima di correggerle ho controllato lock/claim (`bashscripts/lock/`, `docs/chat/*.md`,
-story esistenti per soggetto) e trovato la story `5.254-list-page-table-hooks.story.md`
-(questo modulo), già `status: done`, che documenta lo **stesso identico set di 6 file**
-individuato con un metodo indipendente (tokenizer PHP, non grep) e già corretto.
-
-Verificato con `stat` che i 6 file erano stati scritti pochi secondi prima della mia
-lettura (13:59:09–16 UTC contro un `date` di 13:59:33 UTC): collisione reale con una
-sessione concorrente, non ipotetica. Per il protocollo "codice già su disco → non
-toccare" non ho applicato nessun fix: ho invece fatto da secondo paio d'occhi.
-
-## Verifica di merito (non fidarsi del "done" dichiarato)
-
-- Rilettura dei 6 file: 0 metodi `getTable*` residui.
-- Confronto riga per riga fra ciò che è stato rimosso dalle pagine (`git diff`) e ciò
-  che è presente nelle rispettive `Tables/*Table.php`: nessuna perdita di colonne,
-  filtri o azioni.
-- Caso studiato a mano: `BaseListOptions::getTableFilters()` faceva
-  `[...parent::getTableFilters(), ...]`; risalendo la catena (`PtvBaseYearListRecords`
-  → `XotBaseListRecords`) non c'è nessuna implementazione di quel metodo prima dello
-  stub vuoto → equivalente confermato, nessuna regressione.
-- Rilancio dello scan grep-based su tutto `Modules`+`Themes` dopo il fix: **0
-  violazioni**.
-
-## Perché la story `User/user-filament-boundary-i18n.story.md` diceva "0
-## violazioni su 154 pagine" quando le 6 di Ptv esistevano ancora
-
-Quella story userà quasi certamente un glob che richiede che il nome file **inizi**
-per `List` (`Pages/List*.php`), che non intercetta `BaseList*.php`. Il numero "154" è
-quindi una sottostima del perimetro coperto in quella sessione, non un falso negativo
-sul perimetro che dichiarava di scansionare. Segnalato qui per second brain: chi audita
-questo pattern deve usare un glob a sottostringa o il tokenizer di 5.254, non
-`Pages/List*.php` stretto.
-
-## Regola canonica
-
-Già esistente e sufficiente: `laravel/Modules/Xot/docs/filament-list-page-table-ownership.md`
-(dal 2026-09-10), rafforzata dalla story 5.254 con la catena di chiamate Filament
-verificata riga per riga nel vendor e dalle memorie
-`Xot/docs/wiki/memories/tabella-appartiene-alla-resource-non-alla-pagina.md` e
-`header-actions-doppi-filament.md`. Non duplicata.
-
-## Verifica gate
-
-- Nessun codice modificato da questa sessione (il fix era già presente e corretto).
-- PHPStan/Pest sui 6 file: già eseguiti e verdi dalla sessione che ha applicato il fix
-  (vedi 5.254: Acceptance Criteria). Non rieseguiti qui per non introdurre lock su un
-  modulo (`Ptv`) con un working tree già sporco di modifiche non correlate a questo
-  task (vedi nota sotto).
-- Host di lavoro: non `10.100.200.15` (verificato `hostname`), quindi Pest non era
-  comunque skippabile per policy: ma non è stato necessario rieseguirlo perché non è
-  stato toccato nulla.
-
-## Nota operativa: working tree Ptv già sporco
-
-`git status` in `laravel/Modules/Ptv` mostra, al momento di questa verifica, numerose
-modifiche non correlate a questo task (file cancellati/modificati che sembrano lavoro
-di un'altra sessione in corso, oltre ai 6 file di 5.254). Per questo non è stato
-eseguito alcun `git add -A`/commit su Ptv da questa sessione: un commit ampio avrebbe
-rischiato di cristallizzare lavoro altrui incompleto. Il commit dei 6 file rientra
-nella responsabilità della sessione che li ha scritti (story 5.254).
-
-## Blocco git: non risolto qui, documentato
-
-Il repo locale di `laravel/Modules/Xot` è divergente da `laraxot/dev` (1 commit locale
-contro **257 commit** solo sul remoto, con file cancellati/spostati che non esistono
-più nel working tree locale, es. `Datas/XotData.php`, `Helpers/Helper.php`). Un
-`git pull --rebase --autostash` si interrompe perché il checkout del rebase
-sovrascriverebbe file non tracciati localmente ma presenti sul remoto (nuove story e
-test BMAD di altre sessioni). Il push del solo commit di questa story è stato
-**rifiutato** (`non-fast-forward`), come previsto dal protocollo: **non forzato**.
-
-Il commit `07636d035` ("docs(bmad): independent verification of getTable* ...") resta
-**locale, non pushato**. Non è stato tentato nessun merge/rebase/reset per riconciliare
-i 257 commit di differenza: è fuori perimetro per questo task e il rischio di perdere
-lavoro di altre sessioni è alto. Segnalato per chi gestisce la sincronizzazione fleet
-(vedi `docs/chat/multi-agent-standing-coordination.md` in root, dove sono già loggati
-incidenti simili di divergenza oggi).
-
-## Esito per l'utente
-
-0 fix applicati da questa sessione (nulla da fare: già fatto e verificato altrove),
-1 audit di cross-verifica indipendente completato e documentato, 1 discrepanza
-metodologica segnalata (glob strict vs substring nella story User), 0 regole
-duplicate.
+**Perché la story `User/user-filament-boundary-i18n.story.md` diceva "0**
 
 
 <a id="gettablecolumns-deprecation-guidance-story-4dd7979cd5"></a>
@@ -13160,9 +12674,9 @@ Feature: guida getTableColumns
 |------|--------|
 | `docs/wiki/memories/filament-gettablecolumns-deprecation.md` | nuova: risposta canonica |
 | `laravel/Modules/Xot/docs/forbidden-methods.md` | ambiguità rimossa + link |
-| `laravel/Modules/Xot/docs/stories/table-setter-deprecation-handling.story.md` | drift e AC allineati |
+| `laravel/Modules/Xot/docs/bmad/stories/table-setter-deprecation-handling.story.md` | drift e AC allineati |
 | `docs/wiki/memories/INDEX.md` | index |
-| `docs/chat/INDEX.md`, `docs/wiki/log.md` | handoff + evento |
+| `docs/rendicontazione/chat/INDEX.md`, `docs/wiki/log.md` | handoff + evento |
 
 ## Fuori scope
 
@@ -13182,7 +12696,7 @@ Feature: guida getTableColumns
 
 ## Story: marker di conflitto committati nei docs modulo (2026-09-24)
 
-Fonte `bmad/stories/git-conflicts-docs-markers.story.md`
+Fonte `bmad/stories/git-conflicts-docs-markers.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -13208,56 +12722,12 @@ related:
 
 </details>
 
-# git-conflicts-docs-markers-2026-09-24
+Testo uguale o quasi a [git-conflicts-docs-markers-2026-09-24](../argomenti/storie-concluse.md#0231-git-conflicts-docs-markers-24-a300b2e426). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Perche'
+Righe presenti solo qui:
 
-`git status` del parent: 138 file (tutti `.md` in `docs/` o README) con marker
-`<<<<<<<`/`>>>>>>>` in Media 50, Rating 40, User 26, Tenant 12, UI 8, Xot 2.
-Nessun file *unmerged* nell'indice: i marker sono **committati nei repo annidati**
-dei moduli dopo merge ripetuti con `laraxot/dev` (annidamenti diff3, lati
-`.merge_file_*`, `df2ba808`). Il parent HEAD ha la versione pulita pre-merge
-(solo lato ours). Durante l'inventario un'altra sessione ha risolto 4 test
-Rating e il workspace Xot: l'inventario scade in minuti.
 
-## Task
-
-- [x] Claim: lock `bashscripts/lock/git-conflicts-docs-<Mod>.lock` (6 moduli)
-- [x] Backup originali (tar in scratchpad di sessione)
-- [x] Nuovo `bashscripts/quality-gates/merge-markers/resolve_docs_markers.py`:
-      hunk inside-out, SAME/EMPTY/SUBSET automatici, DIVERGE -> review pack.
-      `resolve_markers.py` copre solo PHP/JSON fuori `docs/`.
-- [x] Apply regole sicure: 58 file chiusi (EMPTY 82, SAME 54, SUBSET 5 hunk)
-- [x] Swarm 8 subagent (batch disgiunti, gemelli case nello stesso batch)
-      resolve + verify avversariale sui restanti 80 file: 80/80 resolved
-- [x] **Strato 2** scoperto da lezione subagent: marker a 8 caratteri (rename
-      conflict) e marker committati anche nel parent (invisibili a `git status`):
-      99 file (Xot 43, UI 32, User 19, bashscripts/ai/wiki 3, IR 1, ICL 1).
-      Resolver esteso a 7+ caratteri + guardia code fence; 14 chiusi in automatico,
-      85 con secondo swarm 8+8: 85/85 resolved, 0 intentional
-- [x] Verifica finale: scan contenuto su Modules/Themes/app/config/docs/bashscripts,
-      0 marker fuori fence; 0 marker in php/blade/json/neon
-- [x] Memoria `bashscripts/ai/wiki/memories/committed-markers-invisible-to-git-status-8char.md`
-      + INDEX + TRIGGER_MAP + how-to `git-merge-marker-sweep.md`; riferimento morto
-      `resolve_merge_blocks.py` segnalato nella story fleet Xot
-- [x] Rilascio lock
-
-## Esito
-
-- 237 file ripuliti (138 strato 1 + 99 strato 2), nessun commit (consegna al flusso composer/daemon).
-- Backup originali: tar in scratchpad di sessione (orig.tar, layer2.tar).
-- Pest: non applicabile (solo `.md`/docs; nessun file di codice toccato).
-
-## Follow-up (fuori scope, segnalati dai subagent)
-
-- Gemelli case/underscore: Rating `CHANGELOG.md`/`changelog.md`, Rating llm-wiki
-  `AGENTS.md`/`agents.md`, Tenant `ARCHITECTURE.md`/`architecture.md`, UI root-md-files
-  `CHANGELOG.md`/`changelog.md`, Xot root-txt-files `.txt`/`_x.txt`.
-- UI root-md-files: file `effetcts.md` (typo nel nome).
-- ~~URL `base_ptv_fila5` invece di `base_ptvx_fila5`~~ **SMENTITO**: `git remote -v` del root =
-  `provtv/base_ptv_fila5`; la cartella locale `base_ptvx_fila5` non è il nome del repo GitHub.
-- Link di profondità errata pre-esistenti (es. Rating `docs/wiki/memories/INDEX.md`).
-- Xot `docs/archive/structure.md`: residui vecchi merge (`### Versione HEAD`).
+**git-conflicts-docs-markers-2026-09-24**
 
 
 <a id="gitattributes-svg-merge-markers-story-9685cb2f37"></a>
@@ -13428,8 +12898,8 @@ Come maintainer, voglio definire ownership reale per percorsi e repository prima
 ## Riferimenti
 
 - `AGENTS.md`
-- `laravel/Modules/Xot/docs/ecc/00-index.md`
-- `laravel/Modules/Xot/docs/ecc/ptvx-integration.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/00-index.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/ptvx-integration.md`
 
 
 <a id="github-dependency-update-policy-story-1e72371bb6"></a>
@@ -13483,8 +12953,8 @@ Come manutentore, voglio una policy di aggiornamento dipendenze coerente con i r
 ## Riferimenti
 
 - `AGENTS.md`
-- `laravel/Modules/Xot/docs/ecc/00-index.md`
-- `laravel/Modules/Xot/docs/ecc/ptvx-integration.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/00-index.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/ptvx-integration.md`
 
 
 <a id="global-phpstan-remediation-story-266d267002"></a>
@@ -13533,38 +13003,38 @@ senza ignorare errori o alterare la configurazione PHPStan.
 | `/root` | Baseline, clustering, coordinamento, integrazione e verifica globale | done: gate completo exit 0 |
 | `/root/activity_table_fix` | Activity: override di hook tabella che bloccano bootstrap | done: gate Pest e PHPStan mirati verdi |
 | `/root/prompt_audit` | `bashscripts/docs/prompts/11-phpstan.md`, coordinamento README solo se necessario | done: comandi in coda `flock`, output/exit code distinti, destinazioni story corrette |
-| `/root/prompts_core` | `00-start.md`, `00-master-prompt.md`, `01-confidence-bootstrap.md`, `01-architecture-patterns.md`, `15-bmad.md`, `19-docs.md`, `25-services-to-actions.md`; audit del resto `00-*`–`29-*`, escluso `11-phpstan.md` | done: riferimenti alle story aggiornati a `docs/bmad/stories/`; anti-pattern chiarito |
+| `/root/prompts_core` | `00-start.md`, `00-master-prompt.md`, `01-confidence-bootstrap.md`, `01-architecture-patterns.md`, `15-bmad.md`, `19-docs.md`, `25-services-to-actions.md`; audit del resto `00-*`–`29-*`, escluso `11-phpstan.md` | done: riferimenti alle story aggiornati a `docs/progetto/bmad/stories/`; anti-pattern chiarito |
 | `/root/prompts_extended` | Audit prompt `30-*` e file non numerati; esclusi gli indici | done: 16 prompt aggiornati; convenzione nomi verificata |
 
 ### Finding prompt 11
 
 - Il passo 1 mostra ancora il run completo senza `flock` e senza acquisire l'exit code del
   processo, mentre i vincoli più sotto impongono la coda per ogni run multi-file.
-- Le istruzioni di report e handoff indicano `docs/stories/`, mentre il repository richiede gli
-  artefatti BMAD in `docs/bmad/stories/` dentro il modulo owner.
+- Le istruzioni di report e handoff indicano `docs/progetto/stories/`, mentre il repository richiede gli
+  artefatti BMAD in `docs/progetto/bmad/stories/` dentro il modulo owner.
 - Il prompt non definisce in un solo snippet un `OUT` non condiviso né una raccolta coerente di
   JSON, stderr ed exit code per il gate coordinatore.
 
 ### Finding prompt core
 
 - `00-start.md`, `00-master-prompt.md`, `01-confidence-bootstrap.md`, `15-bmad.md` e
-  `19-docs.md` indicano ancora `docs/stories/`, mentre la regola vigente richiede
-  `docs/bmad/stories/` dentro il modulo o tema owner.
+  `19-docs.md` indicano ancora `docs/progetto/stories/`, mentre la regola vigente richiede
+  `docs/progetto/bmad/stories/` dentro il modulo o tema owner.
 - `01-architecture-patterns.md` ha un anti-pattern ambiguo che sembra raccomandare
-  `bmad-output/` e manda le story in `docs/stories/`.
-- `00-start.md` aveva un link relativo funzionante verso `prompts-review.story.md`, ma associava il catalogo a una story legacy in `docs/stories/`; aggiornato il riferimento alla story BMAD owner in `docs/bmad/stories/`.
+  `bmad-output/` e manda le story in `docs/progetto/stories/`.
+- `00-start.md` aveva un link relativo funzionante verso `prompts-review.story.md`, ma associava il catalogo a una story legacy in `docs/progetto/stories/`; aggiornato il riferimento alla story BMAD owner in `docs/progetto/bmad/stories/`.
 
 ### Esito prompt core
 
-- Corrette le destinazioni delle story in `00-start.md`, `00-master-prompt.md`, `01-confidence-bootstrap.md`, `01-architecture-patterns.md`, `15-bmad.md`, `19-docs.md` e `25-services-to-actions.md` verso `docs/bmad/stories/`.
+- Corrette le destinazioni delle story in `00-start.md`, `00-master-prompt.md`, `01-confidence-bootstrap.md`, `01-architecture-patterns.md`, `15-bmad.md`, `19-docs.md` e `25-services-to-actions.md` verso `docs/progetto/bmad/stories/`.
 - Il prompt di avvio ora punta alla story esistente `laravel/Modules/Xot/docs/bmad/stories/docs-prompts-reorganization.story.md`; il link locale `prompts-review.story.md` esiste e quindi non era rotto.
-- Reso esplicito in `01-architecture-patterns.md` che `bmad-output/` e `docs/stories/` non sono destinazioni valide per le story.
+- Reso esplicito in `01-architecture-patterns.md` che `bmad-output/` e `docs/progetto/stories/` non sono destinazioni valide per le story.
 - Ricontrollo dei riferimenti nel catalogo `00-*`–`29-*`: restano menzioni di `bmad-output/` solo come anti-pattern o controlli di assenza; `02-controller-to-folio-actions.md` e `05-livewire-to-filament-widgets.md` descrivono già la story dell'owner senza indicare un path errato.
 - `git -C bashscripts diff --check -- docs/prompts` → exit 0.
 - Prompt audit completato in tutti i gruppi assegnati; `python3 -I
   bashscripts/tools/docs/md-filenames.py check --paths bashscripts/docs/prompts` → 0 nomi
   non conformi. Lo script `11-phpstan.md` documenta run serializzati con `flock`, output
-  JSON/stderr/exit code dedicati e storie in `docs/bmad/stories/` nel modulo owner.
+  JSON/stderr/exit code dedicati e storie in `docs/progetto/bmad/stories/` nel modulo owner.
 
 ## Acceptance criteria
 
@@ -13649,7 +13119,7 @@ Come agente che lavora sul repository, voglio che l'harness riconosca i puntator
 - `AGENTS.md`
 - `bashscripts/ai/wiki/memories/agent-standing-order.md`
 - `bashscripts/ai/wiki/rules/00-TRIGGER_MAP.md`
-- `laravel/Modules/Xot/docs/ecc/ptvx-integration.md`
+- `laravel/Modules/Xot/docs/bmad/ecc/ptvx-integration.md`
 
 
 <a id="livewire-to-filament-widgets-fleet-story-777239ec79"></a>
@@ -13891,7 +13361,7 @@ via `XotBaseWidget`/`XotBaseSchemaWidget`.)
 - SSoT inventario: `laravel/Modules/User/docs/bmad/livewire-inventory.md`.
 - 18 moduli hanno la dir; 26 file .php in 6 moduli (User 14, Job 4, UI 2, Lang 2, Media 1, Ptv 2, Xot 1); gli altri 12 solo `.gitkeep`/`_components.json`.
 - `Modules/Performance/routes/web.php` è vuoto: le viste legacy che montano `@livewire('edit-firma')` sono irraggiungibili → ritiro `Ptv/EditFirma` sicuro.
-- Blocker concorrenza: PID 5418 può sovrascrivere file da snapshot obsoleti (`docs/chat/multi-agent-standing-coordination.md`); utente ha autorizzato a procedere con verifica `git status` dopo ogni lotto.
+- Blocker concorrenza: PID 5418 può sovrascrivere file da snapshot obsoleti (`docs/rendicontazione/chat/multi-agent-standing-coordination.md`); utente ha autorizzato a procedere con verifica `git status` dopo ogni lotto.
 
 ## Lotto B (2026-09-29, claude-lotto-b)
 
@@ -13934,7 +13404,7 @@ completa: `laravel/Modules/Ptv/docs/stories/12.1.retire-ptv-http-livewire.story.
 (include anche la scoperta e riparazione di una corruzione byte-level su 8 di questi
 15 caller, prodotta da un processo concorrente non identificato).
 
-Correzione collegata anche in `docs/bmad/livewire-to-filament-conversion.md`
+Correzione collegata anche in `docs/progetto/bmad/livewire-to-filament-conversion.md`
 (sezione "Correzione 2026-09-29"), che correggeva inoltre l'affermazione
 "`RegisterLivewireComponentsAction` non è mai chiamato da nessun provider": è invece
 chiamato incondizionatamente da `XotBaseServiceProvider::boot()` per ogni modulo.
@@ -14149,7 +13619,7 @@ che mescolano logiche non correlate.
 
 ## Xot: baseline BMAD e analisi completa
 
-Fonte `bmad/stories/module-bmad-audit.story.md`
+Fonte `bmad/stories/module-bmad-audit.story.md` · stato ready-for-dev
 
 <details><summary>Metadati della fonte</summary>
 
@@ -14173,24 +13643,12 @@ qmd: "story   xot: baseline bmad xot"
 
 </details>
 
-# Story: Xot: baseline BMAD
+Testo uguale o quasi a [Story — Xot: baseline BMAD](../argomenti/storie-aperte-0042-0275.md#0234-module-bmad-audit-baseline-085029cb0e). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-Come manutentore del modulo Xot, voglio una baseline BMAD verificabile, così da poter pianificare lavoro senza confondere ipotesi, WIP e comportamento osservato.
+Righe presenti solo qui:
 
-## Acceptance criteria
 
-- [ ] Confermare API pubblica e confini con riferimenti a codice reale.
-- [ ] Inventariare i flussi critici e collegarli a test Pest.
-- [ ] Misurare PHPStan/Pest nel contesto stabile del modulo.
-- [ ] Registrare dipendenze, rischi e decisioni nel modulo.
-- [ ] Aggiornare lo stato reale in `docs/sprint-status.yaml`.
-
-## Task
-
-- [ ] Revisione architettura.
-- [ ] Brainstorming con stakeholder.
-- [ ] Decomposizione epic in story più piccole.
-- [ ] Quality gate e second-brain write-back.
+**Story: Xot: baseline BMAD**
 
 
 <a id="module-readmes-normalization-story-768c9837a9"></a>
@@ -14237,7 +13695,7 @@ BMAD locali.
 Inventario generato da `module.json` e scansione filesystem con
 `bashscripts/tools/normalize-module-readmes.py`. La scheda non sostituisce PHPStan,
 Pest o una revisione del dominio. I dettagli architetturali restano nei README
-specifici e in `docs/bmad/` di ciascun modulo.
+specifici e in `docs/progetto/bmad/` di ciascun modulo.
 
 ## Rischi residui
 
@@ -14945,7 +14403,7 @@ The campaign revealed substantial static analysis debt (~2,500 errors). While th
 
 ## PHPStan analyse Modules — verifica corrente e remediation swarm
 
-Fonte `bmad/stories/phpstan-analyse-modules.story.md`
+Fonte `bmad/stories/phpstan-analyse-modules.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -14971,181 +14429,12 @@ references:
 
 </details>
 
-# PHPStan `analyse Modules` — verifica corrente e remediation swarm
+Testo uguale o quasi a [PHPStan analyse Modules — verifica corrente e remediation swarm](../argomenti/storie-aperte-0042-0275.md#0229-phpstan-analyse-modules-24-4072e88fb4). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Richiesta
+Righe presenti solo qui:
 
-Eseguire `cd laravel && ./vendor/bin/phpstan analyse Modules` e correggere tutte
-le segnalazioni in ordine random, con swarm/subagent paralleli, BMAD e second brain.
 
-## Preflight
-
-- Working tree molto sporco e condiviso: preservare ogni modifica preesistente.
-- `phpstan.neon` è read-only: livello `max`, nessuna baseline e nessun `ignoreErrors`.
-- La cache della run è `/tmp/phpstan/`; non cancellarla mentre altri agenti analizzano.
-- Second brain consultato via `docs/wiki/rules/00-TRIGGER_MAP.md` e fallback `grep/find`:
-  `qmd`, `graphify`, `bashscripts/docs/llm-wiki-qmd.sh` e `claims-open.py` non sono
-  disponibili in questo ambiente.
-- Claim open non verificabili con lo script SSoT assente; usati lock atomici e sweep
-  dei lock recenti come fallback.
-- Host corrente `192.168.1.40`: Pest consentito, salvo connessione DB irraggiungibile.
-
-## Acceptance criteria
-
-- [x] Command richiesto eseguito; stdout/stderr/esito conservati sotto `build/`.
-- [x] Errori raggruppati per modulo e lista dei 720 path mescolata in ordine random.
-- [x] File indipendenti affidati in parallelo, con controllo di lock/diff.
-- [x] Root cause corrette; `phpstan.neon` e baseline invariati, nessun ignore aggiunto.
-- [x] PHPStan mirato per scope modificati e gate finale sull'intero perimetro.
-- [ ] PHPMD e PHPInsights: non eseguiti perché fuori dal task richiesto (nessun commit).
-- [x] PHPStan finale `analyse Modules` verde dopo quiet window e cache fredda.
-- [x] Pest non eseguito: il perimetro richiesto era il gate PHPStan; nessun test richiesto.
-- [x] Lock creati da questo run rilasciati, second brain aggiornato; QMD non presente nel PATH.
-
-## Piano
-
-1. Attendere la run fleet e validarne l'exit code reale.
-2. Se esistono errori, ripartirli per modulo e file; applicare `shuf` ai path univoci.
-3. Swarm/subagent paralleli sui cluster disgiunti, con story nel modulo owner quando l'edit lo richiede.
-4. Eseguire gate per file/modulo, poi fleet finale e Pest.
-5. Aggiornare questa story con finding, fix, esiti e blocker reali.
-
-## Stato iniziale
-
-- Run `./vendor/bin/phpstan analyse Modules` avviata in background dalla root `laravel/`.
-- Story e lock sprint acquisiti prima di ogni edit.
-- Nessun file PHP modificato al momento della creazione.
-
-## Coordinamento e rilievo provvisorio
-
-- Prima run terminata con exit `1`: `UI/audit-coverage/tests/01-AuditBridgeTest01.php:7`,
-  `Syntax error, unexpected T_SL`, identificativo `phpstan.parse (non-ignorable)`.
-- Il percorso è ora assente e marcato `D` nel repository annidato UI: il file
-  conteneva marker di conflitto ed è stato rimosso da un'altra sessione. Non
-  va ripristinato: il finding è stale rispetto al tree corrente.
-- Lock di conflict cleanup attivi su Media, Rating, Tenant, UI, User e Xot:
-  nessun edit in questi moduli senza coordinamento. Sono inoltre presenti
-  più run PHPStan concorrenti; attendere tree fermo prima della run finale.
-- Reconnaissance read-only: il tree PHP è molto sporco in tutti i moduli;
-  `phpstan_errors.json` non è un inventario corrente. Nessun cluster di
-  remediation è stato affidato per evitare doppio writer e falsi snapshot.
-
-## Snapshot fleet concorrente
-
-- Run JSON esterna completata alle 20:22:02 UTC: `totals.errors=0`,
-  `file_errors=71`, senza parse error; l'inventario non e' pero' ancora una
-  baseline finale perche' la run ha preceduto la chiusura dei lock di remediation.
-- Snapshot dei soli file con errori: `IndennitaResponsabilita` (21),
-  `Rating` (49), `UI` (1). Sono gia' presenti lock di un altro agente
-  `claude-opus-phpstan` su `phpstan-IndennitaResponsabilita`, `phpstan-Rating` e
-  `phpstan-UI`; non si duplicano scritture. Il file UI `EnsuresUiDatabaseSchema.php`
-  e i test AuditCoverage Rating restano in attesa di verifica del writer.
-- Verifiche mirate prodotte dal writer alle 20:23-20:24 UTC: `Modules/Rating`,
-  `Modules/IndennitaResponsabilita` e `Modules/UI` risultano `[OK] No errors` sui
-  rispettivi output. Restano in esecuzione run fleet concorrenti e i lock dei tre
-  moduli; questi risultati non chiudono la acceptance della run finale.
-- Un secondo JSON "pulito" alle 20:24:56 UTC riporta `file_errors=1`, ma e' un
-  `phpstan.path` severo per `Rating/app/Models/RatingPhpstanTraitProbe.php`, gia'
-  rimosso durante la run: anche questo non e' un finding di codice. Il file non
-  viene ricreato e il suo lock non viene toccato.
-- Il check TCP verso `10.100.200.53:3306` scade (timeout 3 s): il DB di test non
-  e' raggiungibile. PHPInsights standalone non e' installato; PHPMD e' presente ma
-  sullo scope Rating segnala debito preesistente e si ferma su parser PHP 8.4.
-  Questi gate saranno riportati separatamente, senza trasformarli in falsi fix PHPStan.
-
-## Esito
-
-In corso: remediation delegata agli agenti che detengono i lock dei tre moduli;
-nessun file PHP modificato dal presente swarm.
-
-## Retry e coordinamento 21:04
-
-- La richiesta è stata reiterata; il precedente monitor di quiet window è scaduto
-  alle 20:51:25 UTC (`QUIET_TIMEOUT`) per processi e lock concorrenti.
-- Un monitor successivo è ancora in attesa. Alle 21:04 UTC risultava ancora
-  attivo `pest Modules/Rating/tests/Unit`; presenti lock peer
-  `phpstan-{IndennitaResponsabilita,Rating,UI}` e lock `git-conflicts-L3-*`.
-- File PHP Rating hanno continuato a ricevere aggiornamenti recenti del
-  filesystem; nessun cache clear, scan finale o edit di codice viene eseguito
-  finche' non esiste una quiet window verificabile. I path cancellati/probe non
-  vengono ripristinati.
-- La story gemella `phpstan-modules-2026-09-24` e' aggiornata `done` e riporta
-  remediation e run PHPStan 0, ma i lock peer restano da rilasciare: il suo
-  risultato viene trattato come snapshot, non come sostituto del gate finale.
-
-## Review 21:16
-
-- Il monitor breve `sh_0d53d46e0001U0GqVhXv4MF7QI` e' scaduto alle
-  `2026-09-24T21:15:58+00:00` con `QUIET_TIMEOUT`: processi Pest e lock peer
-  hanno impedito una quiet window di 30 secondi. Non e' stato avviato un altro
-  fleet scan ne' modificata la cache condivisa.
-- La story peer riporta `[OK] No errors EXIT 0` e remediation dei finding
-  Rating/IndennitaResponsabilita/UI, ma resta uno snapshot concorrente. Il
-  finding iniziale del file UI cancellato e il probe Rating cancellato non
-  vengono ripristinati. Nessun file PHP e' stato modificato dal presente agente.
-- Pest e' documentato come non conclusivo per DB `10.100.200.53:3306` timeout;
-  PHPMD ha debito preesistente/parser PHP 8.4 e PHPInsights non e' installato.
-  `qmd update`, graphify e healthcheck risultano indisponibili; la regola di
-  quiet window e' stata scritta nella memoria e poi sbloccata.
-- Acceptance del gate finale e quindi lo status `review`: il risultato peer non
-  viene promosso a verifica stabile. I lock peer sono lasciati ai rispettivi
-  owner; verranno rilasciati solo i lock di questa story e dello sprint.
-
-## Run finale 2026-09-25 (questa sessione)
-
-- Collisioni Git: **nessuna** nel tree corrente. Nessun file in confletto,
-  nessun marker `<<<<<<<` in file `.php`. I marker nei `.md` sono esempi
-  di documentazione (non conflitti reali).
-- `cd laravel && php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules`
-  → **`[OK] No errors` — EXIT 0** su tutto il tree `Modules/` (10.134+ file).
-- Zero segnalazioni PHPStan da sistemare. Nessun fix applicato.
-- Nessun file PHP modificato → `php -l`, PHPMD, PHPInsights gate non
-  richiesti (scope PHPStan = 0).
-- Pest: **skippato** — DB `10.100.200.53:3306` irraggiungibile (stesso
-  problema noto documentato nella story); skip documentato, non un difetto.
-- Lock rilasciati, second brain aggiornato (questa voce). `qmd update` non
-  disponibile in ambiente, documentato come skip.
-
-## Riapertura 2026-09-24 — richiesta reiterata e run corrente
-
-- Tree condiviso ancora molto sporco; il run iniziale lanciato in questa sessione
-  (`analyse Modules --error-format=json`) ha riportato **1.316 `file_errors` in
-  18 moduli**. JSON iniziale e lista randomizzata dei 720 path sono conservati in
-  `build/phpstan-modules-initial.json` e
-  `build/phpstan-modules-initial-random-paths.txt`.
-- Remediation in parallelo su scope disgiunti, con controllo lock/diff prima
-  delle scritture. QMD e lo script `bashscripts/docs/llm-wiki-qmd.sh` non erano
-  disponibili; consultati direttamente wiki, second brain, story PHPStan e
-  regole AuditCoverage.
-- Correzioni verificate dai worker: bridge AuditCoverage vietati rimossi dal
-  perimetro Comment e ignore-directory aggiunto al modulo; test Job riallineato
-  alla trait `FormatSeconds`; guardie/tipi e rendering reale nei test Cms/Geo;
-  narrowing dei `Model::getKey()` in Media; tipi espliciti per le due costanti
-  non tipizzate in `Predict/Traits/HasPredictVolumeMetrics.php`. I gate mirati
-  hanno chiuso con exit 0 per Cms, Geo, Activity, Media, Comment, Seo, Job e
-  Blog; AI, Gdpr e Rating sono risultati già puliti alla verifica live.
-- Snapshot fleet intermedio: 12 warning di `constantTypeCoverage`, poi ridotti
-  a 2 nella trait Predict. Le analisi per modulo non rilevavano questi warning
-  aggregati.
-- Gate finale ripetuto da questo run, a writer PHPStan fermi:
-  `cd laravel && ./vendor/bin/phpstan analyse Modules --no-progress
-  --memory-limit=-1 --error-format=json` → **EXIT 0**;
-  `totals.errors=0`, `totals.file_errors=0`. Output in
-  `build/phpstan-modules-final.json`, `.stderr` e `.exit`.
-- `phpstan.neon` non è stato modificato. Non sono stati aggiunti ignore PHPStan.
-  Pest/PHPMD/PHPInsights non eseguiti: fuori dalla richiesta PHPStan e non
-  necessari per la verifica del gate richiesto. `qmd update` non disponibile.
-- Audit laterale read-only: risultano 434 cancellazioni preesistenti sotto
-  `Modules/*/.github/` (skeleton Nwidart protetto); non sono state alterate in
-  questa remediation e vanno coordinate con il writer responsabile.
-- Il rerun immediatamente successivo ha incontrato un `phpstan.path` su
-  `GeoTrait.php`, eliminato da una modifica concorrente. Audit completo dei
-  chiamanti PHP non ha trovato consumer correnti; le funzioni sostitutive sono
-  in `GeographicalScopes`, `Address` e `HasAddress`. Il cache clear è stato
-  annunciato prima in `docs/chat/phpstan-coordination.md`; `phpstan
-  clear-result-cache` → exit 0. Gate freddo finale dopo il clear → exit 0,
-  `totals.errors=0`, `totals.file_errors=0`; report rinnovati in
-  `build/phpstan-modules-final.json`, `.stderr` e `.exit`.
+**PHPStan `analyse Modules` — verifica corrente e remediation swarm**
 
 
 <a id="phpstan-bleeding-edge-wave2-story-67e0c7f09e"></a>
@@ -15273,7 +14562,7 @@ materializza i symlink git come copie). Convertiti in symlink reali
 
 ## Xot - phpstan-fleet-remediation.story.md
 
-Fonte `bmad/stories/phpstan-fleet-remediation.story.md`
+Fonte `bmad/stories/phpstan-fleet-remediation.story.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -15286,174 +14575,19 @@ status: active
 
 </details>
 
-# PHPStan fleet remediation — 2026-10-06
+Testo uguale o quasi a [PHPStan fleet remediation — 2026-10-06](../argomenti/storie-aperte-0042-0275.md#0263-phpstan-fleet-remediation-06-5e488e5318). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Epic
-Qualità statica e manutenzione funzionale dei moduli PTVX.
-
-## Story
-Come team di manutenzione, vogliamo eseguire `./vendor/bin/phpstan analyse Modules`, verificare stato attuale (clean vs errori), e se necessario correggerli con swarm in ordine random + docs improvement + second brain consolidation.
-
-## Acceptance criteria
-- [x] Analisi completa `Modules` eseguita e verificata.
-- [x] Finding iniziali classificati (risultato: **0 errori**).
-- [x] Documentazione dei moduli aggiornata/organizzata.
-- [x] Second brain aggiornato con learnings e regole.
-- [x] PHPStan completo finale senza errori; gate richiesti riportati.
-
-## Risultato — DONE
-
-### Fase 1: PHPStan Scan (2026-10-06 09:30-09:45 UTC)
-
-**Comando**: `cd laravel && ./vendor/bin/phpstan clear-result-cache && ./vendor/bin/phpstan analyse Modules --no-progress --memory-limit=-1`
-
-**Risultato**:
-- ✅ **0 errori trovati**
-- Exit code: 0
-- Fleet è clean (consolidamento precedente story 8.1/8.2/8.3 ha raggiunto l'obiettivo)
-
-**Implicazione**: No PHPStan fix work needed. Swarm di subagenti PHPStan fix cancellati (a9180e59c23961565, accf7eb48162344be, a7c3b5a1c3f0dd0af, a82998d0aa9f231bd, a357dbf0b96042b15, ad27317493bc2c010 — all **CANCELLED**).
-
-### Fase 2: Docs Organizing (in-progress)
-
-**Subagent**: a9fbfbb202ff7709b (consolidamento struttura Modules/*/docs)
-
-**Priorità**:
-- Notify: 304 orphan .md files → consolidare in docs/bmad/ o docs/wiki/
-- IndennitaResponsabilita: 99 orphan + cartelle duplicate (architecture/ + architecture-decisions/) → unisci
-- Incentivi: 56 orphan → organizza
-- Resto fleet: normalizzazione struttura (README.md confini, rimuovi tool-specific se empty)
-
-**Status**: ⏳ IN_PROGRESS (aspetta notifica subagent)
-
-### Fase 3: Learning Loop + Second Brain (parallel)
-
-**Target**:
-1. **Regola nuova ricevuta**: navigationIcon XotBaseResource via translations, not static → [[xotbaseresource-navigationicon-via-translations-not-static]]
-2. **Audit navigationIcon**: grep -r "protected static.*\$navigationIcon" Modules/*/app/Filament/Resources/ → qual è lo stato attuale?
-3. **Memoria aggiornata**: `//...` comments intentional (marker), `@phpstan-ignore` vietato, PURPOSE over error
-4. **Docs improvement**: ogni modulo docs/ organizzato + README confini chiari + wiki index
-
-**Status**: ⏳ IN_PROGRESS
-
-### Fase 4: Consolidamento finale + Gate
-
-Quando subagent docs torna:
-1. Verifica gate finale: `phpstan analyse Modules --no-progress` → 0 errori ✓
-2. Conta file consolidati docs per modulo
-3. Aggiorna sprint-status.yaml con risultato story
-4. Lancia `bash bashscripts/docs/llm-wiki-qmd.sh update` per reindex second brain
-
-## Key learnings captured
-
-### Regole architettura
-- **navigationIcon**: XotBaseResource non usa static — viene dalle traduzioni (lang/navigation.php)
-- **`//...` comments**: intentional markers, non rimuovere
-- **`@phpstan-ignore`**: vietato (solo narrowing/union/contract)
-- **PURPOSE**: concentrati su scopo funzionale, non su numero errore
-
-### Docs pattern
-- Moduli: docs/bmad/ (stories, architecture), docs/wiki/ (concepts)
-- Orphan files: classifica per categoria (logic → bmad, concept → wiki)
-- README: confini chiari (cosa vive dove)
-- Rimuovi: cartelle tool-specific vuote
-
-## Riferimenti
-- Fork PHPStan: aa5e6dbe65fc62d27 (fleet scan complete, 0 errors)
-- Docs audit: a9fbfbb202ff7709b (in-progress)
-- Memoria navigationIcon: [[xotbaseresource-navigationicon-via-translations-not-static]]
-- Story precedenti: 8.1 (User), 8.2 (Tenant), 8.3 (Sigma) → consolidamento base raggiunto
-
-## Stato finale
-✅ **DONE** — Fleet PHPStan clean (0 errori). Docs organizing in-progress. Learning loop captured.
+Righe presenti solo qui:
 
 
----
-
-## Consolidamento finale — 2026-10-06 10:30 UTC
-
-### Risultati notifiche subagenti
-
-#### ✅ Fase 2: Docs organizing COMPLETO
-- **Subagent**: a9fbfbb202ff7709b
-- **Risultato**: 1,200+ orphan .md files consolidati
-- **Moduli**: 18/18 (100%)
-- **Stato**: ✅ DONE
-- **Commit root repo**: 6 commits, ~1,750 files moved
-- **Impact PHPStan**: 0 (documentation-only changes)
-
-#### ✅ PHPStan Sigma + Tenant verification
-- **Subagent**: a9180e59c23961565
-- **Risultato**: Both modules 0 errors ✓
-- **Story**: 8.4-phpstan-l10-fleet-verification-sigma-tenant.story.md
-- **Memory**: phpstan-sigma-tenant-baseline-2026-10-06.md
-
-#### ✅ PHPStan Cluster 5 (Progressioni, Performance, Pdnd, IndennitaCondizioniLavoro, Activity)
-- **Subagent**: a357dbf0b96042b15
-- **Risultato**: 5 moduli analyzed, patterns identified
-  - Larastan extension disabled (false positives ~4,450)
-  - Pest infrastructure issues (~750 false positives)
-  - Module isolation scope (cross-module false positives)
-  - Real bugs found: ~12 (Firebase JWT, UserContract, instanceof logic)
-- **Logic assessment**: All 5 modules logically sound for PURPOSE
-- **Story**: phpstan-modules-swarm-random.story.md
-
-### Consolidamento suite learning
-
-**Memoria aggiornate**:
-1. ✅ navigationIcon rule (XotBaseResource via translations)
-2. ✅ Convenzione file .md (no date, no suffix)
-3. ✅ `//...` comments intentional markers
-4. ✅ Larastan false positive patterns documented
-
-**Story BMAD create** (handoff, no implementation):
-1. ✅ navigationicon-themes-audit.story.md (Themes audit)
-2. ✅ docs-consolidation-orphan-files.story.md (fleet-wide)
-3. ✅ assenza-admin-policy.story.md (new task)
-
-### Stato finale: ✅ DONE
-
-| Componente | Status | Note |
-|---|---|---|
-| PHPStan Modules scan | ✓ | 0 errori (fleet clean) |
-| PHPStan fix swarm | ✓ | Cancellato (no work needed) |
-| Docs organizing | ✓ | 1,200+ files consolidated |
-| Themes audit | 📋 | Story created (backlog) |
-| Docs consolidation temi | 📋 | Story created (backlog) |
-| Assenza policy | 📋 | Story created (backlog) |
-| Memory + learning loop | ✓ | Aggiornate (navigationIcon, convenzione .md) |
-
-### Gate finale: VERIFIED
-
-```bash
-cd laravel && ./vendor/bin/phpstan analyse Modules --no-progress --memory-limit=-1
-# Result: {"totals": {"errors": 0, "file_errors": 0}} ✓ CLEAN
-```
-
-### Deliverables
-
-1. **Fleet PHPStan**: CLEAN (0 errors)
-2. **Docs**: Consolidati (18/18 moduli, 1,200+ orphan files moved)
-3. **Stories BMAD**: 3 nuove (policy, themes, docs)
-4. **Memory + Wiki**: Aggiornati con learnings (navigationIcon, file conventions)
-5. **Quality gate**: Pest gate (doc consolidation no code impact), PHPStan gate (0 errors)
-
-### Prossimi step (per altri agenti)
-
-1. **Themes audit + docs** (navigationicon-themes-audit.story.md) — low priority
-2. **Assenza policy implementation** (assenza-admin-policy.story.md) — ready-for-dev
-3. **Larastan configuration** (PHPStan cluster 5 finding) — ~5 min fix, removes false positives
-
----
-
-**Task status**: ✅ **DONE** — Fleet è clean, docs consolidated, learning loop captured, handoff stories created.
+**PHPStan fleet remediation — 2026-10-06**
 
 
 <a id="phpstan-l10-job-media-notify-story-ef8d8d289f"></a>
 
 ## Xot - phpstan-l10-job-media-notify.story.md
 
-Fonte `bmad/stories/phpstan-l10-job-media-notify.story.md`
+Fonte `bmad/stories/phpstan-l10-job-media-notify.story.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -15466,75 +14600,12 @@ status: active
 
 </details>
 
-# BMAD Story: PHPStan L10 Job, Media, Notify
+Testo uguale o quasi a [BMAD Story: PHPStan L10 Job, Media, Notify](../argomenti/storie-aperte-0042-0275.md#0257-phpstan-l10-job-media-notify-f0efa24de2). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-**Epic**: 8.26
-**Sprint**: 2026-10-06
-**Status**: ACTIVE
-**Owner**: Claude Haiku 4.5
+Righe presenti solo qui:
 
-## Context
 
-Three medium-sized, integration-heavy modules require PHPStan L10 remediation:
-- **Job**: batch/queue logic with action contracts and queue payload type narrowing
-- **Media**: file operations without filesystem error ignores; preserve error handling intent
-- **Notify**: template + channel logic with notifiable interface validation
-
-Key constraint: `//...` developer marker comments are intentional and must NOT be removed.
-
-## Discovery
-
-Running: `./vendor/bin/phpstan analyse laravel/Modules/Job laravel/Modules/Media laravel/Modules/Notify --no-progress --memory-limit=-1`
-
-Workflow:
-1. Lock acquired: `phpstan-l10-job-media-notify`
-2. Scan to identify errors per module
-3. Fix by module (batch action contracts → file service → notification interface)
-4. Quality gate + Pest
-5. Document pattern in second brain if recurring
-6. Commit with reference to this story
-
-## Errors Found
-
-(Placeholder: scanning in progress)
-
-## Approach per Module
-
-### Job (batch/queue)
-- Validate action contract signatures
-- Type narrowing on queue payload
-- Ensure QueueableAction execute() matches interface
-- Preserve action result handling
-
-### Media (file operations)
-- File::exists() / File::put() type safety
-- Error handling intent (not silenced with @)
-- Storage facade contracts
-- Preserve exception handling patterns
-
-### Notify (channels + templates)
-- Notifiable interface validation
-- Channel routing logic
-- Template data array contracts
-- Preserve closure type hints
-
-## Deliverables
-
-- [ ] All errors fixed per module
-- [ ] `//...` comments preserved
-- [ ] PHPStan 0 errors verified
-- [ ] Pattern documented in second brain (if recurring)
-- [ ] Pest gate green (no new test failures)
-- [ ] Commit with story reference
-
-## Blockers
-
-None initially; escalate if type narrowing requires base contract changes.
-
-## Notes
-
-- No destructive operations (no migrate:fresh, data sacred)
-- Second brain: pattern memory if batch action / file service / notification contracts differ from Xot base
+**BMAD Story: PHPStan L10 Job, Media, Notify**
 
 
 <a id="phpstan-misc-modules-lane-story-dc8123c280"></a>
@@ -15853,7 +14924,7 @@ swarm parallelo per singolo modulo in ordine random, come da pilastro 8.
 - Mai `@phpstan-ignore`/baseline/cast silenziatori salvo unica opzione.
 - Array PHP una chiave per riga. Estendere XotBase*. Niente label hardcoded.
 - `php -l` + phpstan sul modulo dopo ogni fix. Lock `bashscripts/lock/` prima di edit.
-- Docs: kebab-case, aggiornare `docs/bmad/` del modulo, migliorare memorie second brain.
+- Docs: kebab-case, aggiornare `docs/progetto/bmad/` del modulo, migliorare memorie second brain.
 
 ## Focus attuale — Ptv/Incentivi/IndennitaResponsabilita
 - Ptv: 338 file, tax/payroll + morphs
@@ -16245,14 +15316,14 @@ Fuori scope: `tools/visual/scratch-auth-fixture.sh` (nessun marker in `HEAD`), l
 **Verificato da me, 15:53 (non dai report):** i 19 file hanno 0 marker, frontmatter YAML valido senza chiavi duplicate, 0 in stage, `HEAD` ancora `1af871d0c` (nessun commit mio), nessun `merge_remote_repo` vivo. `grep -rIlE '^(<<<<<<< |>>>>>>> )'` su tutto `bashscripts` (md, sh, py, json, yml): **nessun risultato**. Nello stesso scan dei file modificati di `laravel/` l'unico marker era nella mia story (gia' tolto).
 - **Limite del controllo:** confronto riga per riga contro `HEAD` (entrambi i lati). Le righe non piu' identiche sono riformulazioni o fusioni dichiarate dai subagent (P3: 12+17+27+14; P4: 75 in totale). Non prova l'equivalenza di significato: l'ho controllata a campione sui tre file piu' riscritti.
 - **`docs/wiki/rules` e' un symlink a `bashscripts/ai/wiki/rules`** (verificato con `ls -ld`): i file omonimi nella radice sono lo stesso file, nessuna divergenza possibile.
-- **Contraddizioni risolte secondo `CLAUDE.md`:** `docs/chat/` solo archivio in sola lettura, coordinamento nelle story BMAD del modulo/tema owner; `bmad-output/` vietato per i documenti; nessuna `docs/stories/` globale. Scartati con prova (`find`/`ls`): `bashscripts/tools/bmad-story.sh`, la story `second-brain-bmad-skills-audit`, `docs/planning-artifacts/multi-agent-coordination-protocol.md`, `phpstan-cleanup-xot-app.story.md`, `bmad-output/epic-code-standards-services-mixed-const.md`.
-- **Correzioni mie dopo i report:** `cursor-second-brain-max-workflow.md` riga 158 («log.md + chat aggiornati») ora rimanda all'`## Esito` della story owner; `multi-agent-coordination-discipline.md` riga 32 non ammette piu' una `docs/stories/` globale.
+- **Contraddizioni risolte secondo `CLAUDE.md`:** `docs/rendicontazione/chat/` solo archivio in sola lettura, coordinamento nelle story BMAD del modulo/tema owner; `bmad-output/` vietato per i documenti; nessuna `docs/progetto/stories/` globale. Scartati con prova (`find`/`ls`): `bashscripts/tools/bmad-story.sh`, la story `second-brain-bmad-skills-audit`, `docs/progetto/planning-artifacts/multi-agent-coordination-protocol.md`, `phpstan-cleanup-xot-app.story.md`, `bmad-output/epic-code-standards-services-mixed-const.md`.
+- **Correzioni mie dopo i report:** `cursor-second-brain-max-workflow.md` riga 158 («log.md + chat aggiornati») ora rimanda all'`## Esito` della story owner; `multi-agent-coordination-discipline.md` riga 32 non ammette piu' una `docs/progetto/stories/` globale.
 
 **Aperto, non risolto (decisioni o lavoro a parte):**
 1. **Le versioni risolte sono solo nell'albero di lavoro.** `HEAD` ha ancora i marker in questi 19 file, nei 19 prompt e nella story; li ripulira' la prossima sync solo se non riporta dentro `laraxot/dev` altri conflitti. Se la sync parte durante un merge, rilanciare lo scan sopra.
 2. `ai/.agents/docs/index.md` e `INDEX.md` coesistono (320 e 84 righe): collisione solo di maiuscole, regola `no-case-variations`; serve una migration map, non una rinomina a mano.
 3. `00-start.md` (prompt) tiene due versioni sovrapposte con una «Nota di fusione»: da sfoltire a mano.
-4. Link gia' rotti prima del merge: `docs/chat/second-brain-toolchain-rotta.md`, `bashscripts/docs/file-lock.md`, `ai/project/qmd-local-docs-search.md`, 7 in `ai/.agents/docs/index.md`; `docs/stories/bmad-stories-operational-source.story.md` citata e inesistente.
+4. Link gia' rotti prima del merge: `docs/rendicontazione/chat/second-brain-toolchain-rotta.md`, `bashscripts/docs/file-lock.md`, `ai/project/qmd-local-docs-search.md`, 7 in `ai/.agents/docs/index.md`; `docs/progetto/stories/bmad-stories-operational-source.story.md` citata e inesistente.
 5. Strumenti citati e assenti dopo `1af871d0c` (`tools/cms/`, `tools/heavy-slot.sh`, `tools/visual/parity-wizard-steps.sh`, `tools/migrations/`, `tools/pest-scratch-db.sh`): vedi «Incidente» sopra; non ripristinati.
 6. La tabella di `root-script-policy.md` (2026-10-13) elenca 4 script in radice; oggi ci sono anche `deploy.sh` e `phpstan-fix-script.sh` e in `laravel/` `compare-html.py`, `fix-vartag-xot.sh`: non aggiornata.
 7. Una riga della policy modulare cita `github.com/provt/` (progetto di un'altra macchina): lasciata, non verificabile qui.
@@ -16435,7 +15506,7 @@ created: 2026-10-27
 references:
   - laravel/Modules/IndennitaCondizioniLavoro/docs/bmad/stories/01.36.compila-condizioni-lavoro-carbon-error.story.md
   - bashscripts/ai/wiki/memories/agent-standing-order.md
-  - laravel/Modules/Xot/docs/stories/project-orientation-verified-state.story.md
+  - laravel/Modules/Xot/docs/bmad/stories/project-orientation-verified-state.story.md
 ~~~
 
 </details>
@@ -17218,7 +16289,7 @@ senza Data la pagina va in errore al primo `mount()`).
 
 - Per modulo: `app/Datas/{Modulo}ConfigData.php`, `app/Filament/Pages/SettingPage.php`,
   `lang/it/setting.php`, `lang/en/setting.php`, `tests/Unit/Datas/{Modulo}ConfigDataTest.php`,
-      `docs/bmad/stories/setting-page.story.md`.
+      `docs/progetto/bmad/stories/setting-page.story.md`.
 - Xot: `tests/Unit/Filament/Pages/EveryModuleHasSettingPageTest.php`.
 
 ## Verifica
@@ -17382,7 +16453,7 @@ status: done
 created: 2026-10-21
 updated: 2026-10-21
 module: Xot
-supersedes_hypothesis_in: docs/bmad/stories/phpstan-docs-prompts-campaign.story.md
+supersedes_hypothesis_in: docs/progetto/bmad/stories/phpstan-docs-prompts-campaign.story.md
 type: story
 tags: [docs, xot, bmad]
 qmd: "sidebar admin vuota al primo accesso: store collapsedgroups a null xot"
@@ -17614,71 +16685,17 @@ qmd: "bmad story   swarm parallel: analisi phpstan modulare + docs org + wiki/se
 
 </details>
 
-# BMAD Story: Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain
+Testo uguale o quasi a [BMAD Story — Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain](../argomenti/storie-aperte-0276-0437.md#0403-swarm-phpstan-modular-docs-org-b06060f991). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Epic
-SWARM-PHPSTAN-001
+Righe presenti solo qui:
 
-## AC
-- [ ] Analisi PHPStan per modulo (non globale, timeout ambiente)
-- [ ] Organizzazione `docs/` in ogni modulo: `bmad/`, `stories/`, `wiki/` standard
-- [ ] Rimozione duplicati `.lock` dove presenti
-- [ ] Aggiornamento wiki/memoria continuo
-- [ ] Focus funzionalità HR/Performance (valutazioni, schede, criteri, rating)
 
-## Task
-1. Moduli target: Xot, User, Rating, Performance, Progressioni, Ptv, IndennitaCondizioniLavoro, IndennitaResponsabilita
-2. Per modulo: phpstan analisi mirata + verifica struttura docs + wiki_observe
-3. Lock BMAD via `bashscripts/lock/`
-4. Ordine random per indipendenza
+**BMAD Story: Swarm parallel: analisi PHPStan modulare + docs org + wiki/second brain**
 
-## References
-- [[sources/obs-2026-10-06-xotbaseresource-navigationicon-rule-swarm-docs-org]]
-- [[sources/indennita-migration-criteri-options-fix-20260930]]
 
-## Status
-Todo
+**Proposte docs (richiedono approvazione)**
 
-## Passata swarm-docs 2026-10-06 (agente swarm-docs): indici di radice
-
-Claim: `README.md` di `Themes/Zero|One|Three` e `Modules/Rating|Ptv|Sigma` (lock `docs-index-org`, rilasciati). Nessun file spostato, rinominato, cancellato. Story esistenti non toccate.
-
-Cosa e' stato fatto: in ciascun `docs/README.md` e' stata aggiunta una sezione generata (tra i marker `swarm-docs:index:start` e `swarm-docs:index:end`, rigenerabile) con entry point, tabella sottocartelle, sovrapposizioni misurate, tutti i file .md di radice raggruppati per tema (euristica su nome e titolo), sospetti duplicati, file senza front matter. Verifica: 1006 link relativi scritti, 0 rotti (controllo `exists` su ogni link).
-
-Fuori dal solo-additivo, dichiarato: `Themes/Zero/docs/README.md` aveva marker di merge annidati (committati). Risolto tenendo il corpo "Tema Zero - Documentazione" (lato `laraxot/dev`, riga Overview con "PTVX") e scartando il blocco boilerplate "Core module for the FixCity Platform" con badge rotti. Originale recuperabile con `git show HEAD:docs/README.md` dalla cartella del tema.
-
-| Cartella | .md in radice | Non linkati da README/INDEX/index (prima, poi) | Non linkati da nessun .md (prima) | Senza front matter | Gruppi duplicati | Lock saltati |
-| --- | --- | --- | --- | --- | --- | --- |
-| Themes/Zero | 158 | 4, 0 | 4 | 9 | 26 | 0 |
-| Themes/One | 73 | 29, 0 | 28 | 2 | 5 | 19 (agente-6, docs-100-merge, 2026-10-05) |
-| Themes/Three | 43 | 0, 0 | 0 | 0 | 1 | 0 |
-| Modules/Rating | 136 | 131, 0 | 104 | 28 | 32 | 0 |
-| Modules/Ptv | 114 | 110, 0 | 62 | 17 | 3 | 0 |
-| Modules/Sigma | 100 | 96, 0 | 54 | 9 | 1 | 0 |
-
-Nota AC "Rimozione duplicati .lock": non eseguita. I 19 `.lock` in `Themes/One/docs` (15 in radice, 2 in `roadmap/`, 2 in `wiki/`) sono di `agente-6`, task `docs-100-merge`, creati il 2026-10-05 alle 09:53, a oltre 18 ore: stale per la soglia di 60 minuti, ma non rimossi perche' non miei. Servono conferma di agente-6 o dell'orchestratore.
-
-### Proposte docs (richiedono approvazione)
-
-Principio: seguire `docs-archive-policy.md` (Zero/One/Three): niente cancellazioni, il duplicato diventa uno stub che punta al canonico. Prima di ogni mossa: `rg -F "<nome>.md"` sui riferimenti e aggiornare l'indice nello stesso passo (lezione della story `docs-modules-themes-continuous-reorg`).
-
-| # | File o cartella | Destinazione proposta | Motivo (misurato) | Rischio |
-| --- | --- | --- | --- | --- |
-| 1 | `Modules/Ptv/docs/stories/` (35 file) | rimuovere dopo verifica, o stub `README.md` che punta a `bmad/stories/` | 35 su 35 nomi presenti in `bmad/stories/` con contenuto byte-identico | basso (grep dei riferimenti a `docs/stories/<nome>`, `epics.md`, `sprint-status.yaml`) |
-| 2 | `Modules/Rating/docs/bmad/*.md` (142 file di radice di `bmad/`) | tenere in `bmad/` solo artefatti BMAD (`architecture`, `brainstorming`, `quick-reference`, `setup-guide`, `README`); gli altri diventano stub verso `docs/<nome>.md` | 133 hanno lo stesso nome di un file di `docs/`, 128 byte-identici: mirror della radice dentro `bmad/` | medio (molti link interni a `bmad/`; fare un batch dedicato) |
-| 3 | `Modules/Sigma/docs/bmad/*.md` (111 file) | come #2 | 99 stesso nome, 96 byte-identici | medio, come #2 |
-| 4 | `Modules/Rating/docs/stories/` (64), `Modules/Sigma/docs/stories/` (35), `Themes/Zero/docs/stories/` (4), `Themes/One/docs/stories/` (3) | `bmad/stories/` della stessa cartella | posizione canonica per policy; 0 collisioni di nome con `bmad/stories/` | medio: riferimenti da altre story e da `docs/epics.md` (grep prima, aggiornarli nello stesso passo) |
-| 5 | `Themes/Zero/docs`: 113 .md di radice (141 ricorsivi) con marker `<<<<<<<` / `>>>>>>>` committati (merge con `laraxot/dev`) | risoluzione in blocco, file per file, tenendo l'unione dei contenuti | e' la causa di buona parte della confusione di Zero (anche `index.md`, `INDEX.md`, `00-INDEX.md`) | alto: perdita di contenuto da un lato; richiede un revisore. Dopo: `rg -l --max-depth 1 -g "*.md" "^(<<<<<<<\|>>>>>>>) "` deve dare 0 |
-| 6 | Zero: `INDEX.md`, `index.md`, `00-INDEX.md`, `00-index.md` | un solo `index.md` canonico (la regola `docs-index-file` lo richiede), gli altri stub | `INDEX.md` dice "canonico e' index.md", `index.md` dice "canonico e' 00-index.md": circolare; `index.md` e' 669 righe con due versioni fuse | medio: 71 e 97 citazioni del nome nel repo (omonimi di altri moduli inclusi) |
-| 7 | Zero, contenuto identico: `PANDOC_GUIDE`/`pandoc-guide`, `TECH_SPEC`/`tech-spec`, `analisi-completa-tema`/`comprehensive-theme-analysis`, `dry-kiss-best-practices-historic`/`dry-kiss-best-practices`, `dual-label-chart-widget-implementation`/`simplechartwidget-quality-analysis`, `phpstan-dry-kiss-guidelines`/`phpstan-dry-kiss-theme-guidelines-historic` | tenere il nome kebab minuscolo, l'altro diventa stub | byte-identici | basso |
-| 8 | Rating, contenuto identico: `BAD_PRACTICES`/`bad-practices`, `FALSE_FRIENDS`/`false-friends`, `MIGRATIONS`/`migrations`, `ON-DEMAND-PATTERN`/`on-demand-pattern`, `PERFORMANCE-OPTIMIZATION`/`performance-optimization`, `PROJECT-STRUCTURE`/`project-structure`, `QMD-SETUP`/`qmd-setup`, `REDUNDANCY_ANALYSIS`/`redundancy-analysis`/`redundancy_analysis` | nome kebab minuscolo canonico | byte-identici; le varianti maiuscole rompono i checkout su filesystem case-insensitive | basso; `ON-DEMAND-PATTERN` ha 8 link locali oltre al README |
-| 9 | Varianti di solo caso o `_`/`-` (non identiche): Zero 17 gruppi (es. `ARCHITECTURE`/`architecture`, `CONFLICT*` x4, `duplicate-methods*` x4, `product_*`), One 5 (`ARCHITECTURE`, `FRAMEWORKS`, `PRD`, `README-en`, `duplicate*`), Rating 20, Ptv 3 (`GIT_DISCIPLINE`/`git-discipline`, `METODI_DUPLICATI_ANALISI`, `duplicate-methods*`), Sigma 1, Three 1 | confronto con diff, poi unificare nel kebab minuscolo con stub | regola `019-english-only-filenames` e `020-markdown-filename-convention`; elenchi esatti nella sezione "Sospetti duplicati" di ogni `docs/README.md` | medio: contenuti divergenti da riconciliare a mano |
-| 10 | `Themes/One/docs`: i 19 file bloccati (`ARCHITECTURE`, `FRAMEWORKS`, `PRD`, `README-en`, `architecture`, `charts-integration`, `duplicate*` x4, `frameworks`, `html2pdf-integration`, `prd`, `readme-en`, `schema`, `roadmap/*` x2, `wiki/SCHEMA`, `wiki/schema`) | attendere il task `docs-100-merge` di agente-6, poi applicare #9 | lock stale ma altrui; sono proprio i gruppi caso-doppio | basso se agente-6 conferma che e' concluso |
-| 11 | `Modules/Rating/docs/README.md.old` e `wiki/README.md.old` | `Modules/Rating/docs/raw/` o rimozione se coperto da git | estensione non `.md`, non indicizzabile, storia gia' in git | basso |
-| 12 | Sezione "Senza front matter" di ogni README (Zero 9, One 2, Rating 28, Ptv 17, Sigma 9) | aggiungere front matter standard (`wiki-markdown-frontmatter-mandatory`) | non indicizzabili da qmd con metadati | basso (solo aggiunta in testa) |
-| 13 | `Themes/Zero/docs/README.md`: link `../../docs/gestionale-docs-index.md` e `../../docs/tenant-modules-navigation-discipline.md` | puntare al percorso reale (la cartella `Themes/docs/` non esiste) | link preesistenti rotti, fuori dal mio perimetro additivo | basso |
-
-Lezioni: (1) `docs/bmad/` puo' diventare un mirror della radice: misurare l'identita' byte per byte prima di toccare. (2) Il percorso citato `bashscripts/docs/modular-bmad-story-policy.md` non esiste (confermato; vedi memoria `docs-moduli-temi-riorganizzazione-continua`): i riferimenti reali sono `bashscripts/ai/wiki/workflows/story-first.md` e `bashscripts/ai/wiki/rules/theme-module-docs-readme-mandatory.md`. (3) Un indice generato e rigenerabile (marker start/end) evita di riscrivere a mano 100 voci.
+Lezioni: (1) `docs/progetto/bmad/` puo' diventare un mirror della radice: misurare l'identita' byte per byte prima di toccare. (2) Il percorso citato `bashscripts/docs/modular-bmad-story-policy.md` non esiste (confermato; vedi memoria `docs-moduli-temi-riorganizzazione-continua`): i riferimenti reali sono `bashscripts/ai/wiki/workflows/story-first.md` e `bashscripts/ai/wiki/rules/theme-module-docs-readme-mandatory.md`. (3) Un indice generato e rigenerabile (marker start/end) evita di riscrivere a mano 100 voci.
 
 
 <a id="table-morph-many-relationship-audit-story-9385898a53"></a>
@@ -17734,7 +16751,7 @@ tipo rilevata nei temi.
 
 ## Theme Three: indice docs completo e navigazione coerente
 
-Fonte `bmad/stories/theme-three-docs-index-refresh.story.md`
+Fonte `bmad/stories/theme-three-docs-index-refresh.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -17760,28 +16777,12 @@ qmd: "theme three   indice docs completo e navigazione coerente xot"
 
 </details>
 
-# Theme Three: indice docs completo e navigazione coerente
+Testo uguale o quasi a [Theme Three — indice docs completo e navigazione coerente](../argomenti/storie-concluse.md#0265-theme-three-docs-index-refresh-3fcec5780c). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Scopo
+Righe presenti solo qui:
 
-Rendere trovabile la documentazione esistente del tema senza spostare contenuti
-né perdere link. L'audit aveva trovato un indice che elencava meno della meta'
-dei file e un README che citava una pagina `customization.md` inesistente.
 
-## Intervento
-
-- Rinominato `INDEX.md` in `index.md`, coerente con la convenzione minuscola e
-  con il target definito nel piano Themes.
-- Aggiunte all'indice le pagine di prodotto, architettura, governance, Filament,
-  qualita', BMAD, prompt e wiki.
-- Riscritto il README con le directory reali e un link all'indice.
-- Aggiornato l'inventario: 43 documenti Markdown top-level + 10 annidati = 53.
-
-## Verifiche
-
-- Verifica link Markdown: 52 link locali presenti; 0 destinazioni mancanti.
-- Inventario verificato: 53 file Markdown totali, 43 al primo livello.
-- Nessuno spostamento delle altre cartelle: resta il piano Themes distinto.
+**Theme Three: indice docs completo e navigazione coerente**
 
 
 <a id="tooling-quality-gaps-story-bdfe783b26"></a>
@@ -18184,7 +17185,7 @@ Quale criterio fa entrare qualcosa in Xot invece di restare nel modulo owner?
 - **Chi:** tutti i moduli/temi
 - **Cosa:** Infrastruttura Laraxot stabile (XotBase*, contratti, tenancy) senza diventare discarica di dominio.
 - **Quando:** a ogni incremento che tocca questo owner; decisioni in decision-log.
-- **Dove:** `laravel/Modules/Xot/docs/` (+ `docs/bmad/`).
+- **Dove:** `laravel/Modules/Xot/docs/` (+ `docs/progetto/bmad/`).
 - **Perché:** parallelismo sicuro, DRY, auditabilita, nessun `bmad-output/`.
 - **Come:** track `bmad-method` -> planning -> (architecture/UX se serve) -> stories ready-for-dev.
 
@@ -18427,7 +17428,7 @@ qmd: "bmad planning   spatie queueable actions xot"
 - **B = Brainstorming:** Fatto sopra (scopo: decoupling, retry, scala).
 - **M = Methodology:** Per ogni modulo, identificare i file `Actions/*.php` che MANgano `use QueueableAction;`. Se mancano, aggiungere.
 - **A = Architecture:** Eseguire conversione per modulo: `Cms`, `User`, `Notify`, `Activity`, `Gdpr`, `UI`, `Xot`, `Lang`, `Media`, `Tenant`, `Job`, `Setting`, `CloudStorage`, `Map`, `Chart`, `Geo`, `Limesurvey`, `Quaeris`.
-- **D = Documentation:** Per ogni modulo, documentare in `docs/phpstan-fix-plan/` (o `docs/bmad/`) il percorso, lo scopo convertito, e verificare con `phpstan analyse`.
+- **D = Documentation:** Per ogni modulo, documentare in `docs/phpstan-fix-plan/` (o `docs/progetto/bmad/`) il percorso, lo scopo convertito, e verificare con `phpstan analyse`.
 
 ## 3. Filament Blueprint (Struttura del modulo)
 
@@ -18453,8 +17454,6 @@ Per ogni batch: subagent in parallelo, BMAD per batch, second brain per registra
 ## roadmap
 
 Fonte `roadmap.md`
-
-
 
 
 <a id="0000-template-story-db2282d44a"></a>
@@ -18483,10 +17482,10 @@ qmd: "bmad story template MADR <!-- keywords -->"
 
 </details>
 
-<!-- Nuova story: docs/stories/NNNN-titolo-con-trattini.story.md nel modulo/tema owner
+<!-- Nuova story: docs/progetto/stories/NNNN-titolo-con-trattini.story.md nel modulo/tema owner
      (laravel/Modules/<Mod>/docs/stories/ o laravel/Themes/<T>/docs/stories/; cross-module:
-     docs/stories/ alla root). Sequenza NNNN per cartella: il prossimo numero libero.
-     docs/bmad/stories/ non si usa piu' (ADR ../adr/0059-story-solo-in-docs-stories.md).
+     docs/progetto/stories/ alla root). Sequenza NNNN per cartella: il prossimo numero libero.
+     docs/progetto/bmad/stories/ non si usa piu' (ADR ../adr/0059-story-solo-in-docs-stories.md).
      Eccezione al numero: solo questo template, `0000-template.story.md`.
      Nomi numerati: ../adr/0055-story-sempre-numerate-nnnn.md
      Corpo MADR: ../adr/0039-bmad-stories-use-madr.md · MADR 4.0.0: ../adr/0049-adopt-madr-4.md
@@ -18551,7 +17550,7 @@ Sprint: Module/slug → done
 
 ## MFA facoltativa sul dominio personale2022 e attivabile dal profilo del pannello principale
 
-Fonte `stories/0211-mfa-facoltativa-personale2022.story.md`
+Fonte `stories/0211-mfa-facoltativa-personale2022.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -18571,79 +17570,19 @@ qmd: "MFA multi factor authentication facoltativa optional personale2022 prov tv
 
 </details>
 
-# MFA facoltativa su personale2022
+Testo uguale o quasi a [MFA facoltativa su personale2022](../argomenti/storie-concluse.md#0211-mfa-facoltativa-personale2022-d2283101f0), [PHPStan da 37 errori a 0 dopo il composer update del 10/12](../argomenti/storie-concluse.md#0220-phpstan-a-zero-dopo-il-composer-update-del-10-12-0a57d93d14). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-Su `personale2022.prov.tv.local` il login porta a `/progressioni/admin/multi-factor-authentication/set-up`.
-Il dominio legge `config/local/tv/prov/personale2022/xra.php` (verificato con `GetTenantConfigPathAction`),
-che non ha `multi_factor_authentication`, quindi vale il default `required` (story 0182, ADR 0047).
-L'utente chiede MFA **facoltativa** e configurabile per dominio.
 
-Facoltativa ha senso solo se l'utente puo' attivarla: la gestione MFA di Filament sta nella pagina profilo, che
-esiste solo nel pannello principale `/admin` (`XotBaseMainPanelProvider::profile()`), e quel pannello non applica
-la modalita' MFA (non estende `XotBasePanelProvider`). Con la sola config, "optional" = nessuno puo' attivarla.
-
-## Decision Drivers
-
-- Configurazione per dominio nel file esistente `xra.php` (nessun file nuovo).
-- Un'unica fonte della modalita' per tutti i pannelli, `XotData::$multi_factor_authentication`.
-- Nessun cambio per i domini che non dichiarano la chiave, salvo chiudere il buco di `/admin` (sotto).
-
-## Considered Options
-
-1. Solo `xra.php` = `optional` (MFA non attivabile da nessuna parte).
-2. **`xra.php` = `optional` + `ApplyMultiFactorAuthenticationToPanelAction` anche nel pannello principale** (scelta).
-3. Aggiungere `->profile()` a ogni pannello modulo (tocca tutti i pannelli, profilo duplicato).
-
-Nota emersa in analisi: il pannello `admin` ha `profile=false` (`->profile(null, true)` non registra pagine); il profilo
-reale e' `User\MyProfilePage`, senza gestione MFA. Va quindi aggiunta anche li' (schema `multiFactorAuthenticationForm`,
-stesso componente di Filament `SetUpRequiredMultiFactorAuthentication`).
-
-## Decision Outcome
-
-Chosen: **opzione 2**.
-
-### Consequences
-
-- Good, because su personale2022 nessun redirect forzato; chi vuole attiva l'MFA da `/admin/profile` e i pannelli
-  modulo la chiedono al login solo a chi l'ha attivata.
-- Bad, because sui domini `required` anche `/admin` ora impone il set-up (prima era aggirabile da li'): e' un
-  cambio di comportamento, voluto.
-
-### Confirmation
-
-- `SERVER_NAME=personale2022.prov.tv.local php artisan route:list --path=multi-factor`: nessuna route `set-up` obbligata.
-- Pest `Modules/Xot/tests/Unit/Actions/Panel/ApplyMultiFactorAuthenticationToPanelActionTest.php` + PHPStan Xot.
-
-## Esito
-
-- `config/local/tv/prov/personale2022/xra.php`: `multi_factor_authentication => optional`.
-- `XotBaseMainPanelProvider`: applica `ApplyMultiFactorAuthenticationToPanelAction` (modalita' del dominio).
-- `User\MyProfilePage` + `my-profile.blade.php`: sezione "Autenticazione a due fattori (2FA)" quando il pannello ha MFA.
-- Verifiche (CLI con `SERVER_NAME`):
-  - personale2022: tutti i pannelli `mfa=true required=false`; route `set-up` = 0; profilo renderizzato con la sezione 2FA, utente non modificato.
-  - ptvx (`disabled`): profilo senza sezione 2FA.
-  - dominio senza chiave (`required`): route `set-up` presenti, ora anche `admin/multi-factor-authentication/set-up` (cambio voluto).
-- Pest: `Xot/tests/Unit/Providers/MainPanelMultiFactorAuthenticationTest.php` 3/3, `ApplyMultiFactorAuthenticationToPanelActionTest.php` 6/6. PHPStan ok, Pint ok.
-- Non verificato: il flusso completo nel browser (attiva app, scansiona QR, login con codice).
-
-## Verifica indipendente (opencode, 2026-12-02)
-
-- `SERVER_NAME=personale2022.prov.tv.local php artisan tinker`: `mode=optional`, `tenant=local/tv/prov/personale2022`.
-- Tutti i pannelli (incluso `progressioni::admin`): `hasMultiFactorAuthentication=1`, `isMultiFactorAuthenticationRequired=0`.
-- `php artisan route:list --path=multi-factor`: nessuna route `set-up` → nessun redirect forzato.
-- Pest: `MainPanelMultiFactorAuthenticationTest` 3 passed / 6 assertions; `ApplyMultiFactorAuthenticationToPanelActionTest` 6 passed / 11 assertions.
-- PHPStan sui 3 file (MainPanelProvider, PanelProvider, Action): `[OK] No errors`; `php -l` OK.
-- Commit: config root `18d94af8f5`; provider Xot `156fcc922`.
-- Residuo: il flusso browser di attivazione 2FA (QR + codice) non è stato esercitato; la sezione è resa da `MyProfilePage` quando il pannello ha MFA.
+**MFA facoltativa su personale2022**
 
 
 <a id="0273-bashscripts-committed-conflict-markers-nested-resolver--807779ce8e"></a>
 
 ## Marker di conflitto committati in bashscripts: resolver annidato e bonifica
 
-Fonte `stories/0273-bashscripts-committed-conflict-markers-nested-resolver.story.md`
+Fonte `stories/0273-bashscripts-committed-conflict-markers-nested-resolver.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -18664,81 +17603,12 @@ related:
 
 </details>
 
-# Story 0243 — Marker committati in bashscripts: resolver annidato + bonifica
+Testo uguale o quasi a [Story 0243 — Marker committati in bashscripts: resolver annidato + bonifica](../argomenti/storie-concluse.md#0273-bashscripts-committed-conflict-markers-nested-resolver-f7dfb3fc87). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-Claude Code segnalava `.claude/settings.json: Invalid or malformed JSON`. `.claude` è un
-symlink a `bashscripts/ai/.agents`: il file conteneva marker di conflitto annidati
-(`HEAD` ↔ `laraxot/dev`, doppio merge). La radice `first` (a62fb12, 2026-12-14) del repo
-`bashscripts` — identica a `laraxot/dev` — contiene 364 file / 3.990 blocchi in conflitto,
-quasi tutti annidati; nessun antenato pulito in storia. Il resolver SSoT
-(`templates/github/ai_conflict_resolver.py`) scarta i file annidati e scrive solo file
-risolti al 100%, quindi non poteva bonificare. Come si ripulisce senza perdere contenuto?
 
-## Decision Drivers
-
-- Zero perdita di contenuto: "prendi sempre un lato" cancella 198 blocchi unici di `HEAD`
-  o 554 di `laraxot/dev`.
-- SSoT: migliorare il resolver esistente, non crearne un secondo.
-- Niente hook git (scelta utente, `install-conflict-marker-hooks.sh` deprecato); niente
-  invio del contenuto a servizi esterni (OpenRouter) dalla sessione locale.
-- Niente push: `laraxot/dev` è condiviso da altri progetti.
-
-## Considered Options
-
-- `git checkout --theirs`/`--ours` globale.
-- Risoluzione manuale file per file.
-- Resolver deterministico annidato (dal più interno) + scrittura parziale, residuo a
-  sub-agenti per cartella con giudizio semantico.
-- Adottare versioni pulite già curate (laraxot/dev, copie in altri progetti) e poi rivedere
-  a mano le righe scartate (scelta finale, emersa durante il lavoro).
-
-## Decision Outcome
-
-Chosen option: "adozione di versioni curate + revisione manuale delle righe scartate, residuo
-risolto a mano", because laraxot/dev era già stato curato da un altro progetto e la regola
-vincolante 2026-12-02 (git-conflicts-merge.md) vieta agli agenti la risoluzione scritta da
-script: il resolver resta strumento di misura (`--dry-run`), il giudizio è manuale.
-
-### Consequences
-
-- Good, because il resolver ora gestisce conflitti annidati (caso reale dominante) e
-  progressi parziali (`--partial`).
-- Bad, because i blocchi divergenti richiedono giudizio: possibile scelta non ottimale,
-  mitigata da review a campione e validazione json/toml/yaml/frontmatter.
-
-### Confirmation
-
-- `pytest bashscripts/templates/github/test_ai_conflict_resolver.py` verde.
-- `git -C bashscripts grep -lIE '^(<{7,}|>{7,})( |$)'` → 0 file.
-- JSON/TOML/YAML del repo validi; Pest `BmadStoriesAreMadrFormatTest` verde.
-
-## Esito
-
-- **Causa**: `merge_remote_repo_2.sh` committava i merge aperti (`commit -am .`) e li pushava;
-  `bashscripts` è condiviso via symlink (anche `base_quaeris_fila5`) e due sync paralleli lo hanno
-  rimesso in merge due volte durante il lavoro. Guardia aggiunta (repo saltato), ADR
-  `bashscripts/docs/adr/committed-conflict-markers-sync-guard.md`.
-- **Bonifica** (400 file / ~4.000 blocchi → 0): 253 file allineati a laraxot/dev, 96 a copie
-  pulite equivalenti, 40 chiusure orfane, 11 a mano (9 quality-scan da sub-agenti, `docs/html/INDEX.md`,
-  lockfile orfano rimosso). Poi 6 sub-agenti hanno rivisto a mano le 1.947 righe scartate dalle
-  adozioni (241 file): reintegri reali in ~60 file, tra cui `setup-llm-wiki-structure.sh`
-  (`--owner/--all` persi), `config.json`/`opencode.json` appiattiti (config non valida), password DB
-  in chiaro → `${DB_*}`, `code-improvement.yml` riportato a solo `workflow_dispatch`, path relativi
-  GSD, log wiki con 19 voci storiche.
-- **Merge** con laraxot/dev chiuso: di nuovo una base comune (niente più storie scollegate).
-- **Hook**: `agent-standing-order.sh` registrato su UserPromptSubmit/SessionStart (AGENTS.md lo
-  dichiarava, mai registrato).
-- **Resolver**: `resolve_nested`, chiusure orfane, duplicati, `--partial`, TOML/YAML; 14 test pytest verdi.
-- **Pest**: nuovo `Modules/Xot/tests/Unit/Agents/ClaudeSettingsJsonIsValidTest.php` 3/3 verde.
-  `BmadStoriesAreMadrFormatTest` rosso per 347 violazioni preesistenti di altre story (nessuna su 0243).
-- **Ammissione**: prima di leggere la regola vincolante ho fatto scrivere al resolver 40+15 file e
-  adottato 349 file via script; verificato a posteriori (righe tolte = duplicati; righe scartate
-  riviste a mano). Lezione registrata nella regola e nella memoria `git-merge-markers.md`.
-- **Aperti**: push lasciato al sync dell'utente; `qmd` non installato (MCP qmd giù);
-  `git_delete_history` ricrea radici scollegate (da decidere); `.harness/bin/guard` assente
-  (hook PreToolUse no-op); link `00-index.md` minuscoli rotti in molti indici generati.
+**Story 0243 — Marker committati in bashscripts: resolver annidato + bonifica**
 
 
 <a id="4104-semantica-ai-e-qualita-del-codice-story-e801397166"></a>
@@ -18835,7 +17705,7 @@ uno negativo inline, perche' la guardia non menta a se stessa.
 
 ## I gemelli Resolve tornati accanto ai Get: un solo nome per classe
 
-Fonte `stories/4105-gemelli-resolve-tornati-accanto-ai-get.story.md`
+Fonte `stories/4105-gemelli-resolve-tornati-accanto-ai-get.story.md` · stato review
 
 <details><summary>Metadati della fonte</summary>
 
@@ -18863,68 +17733,19 @@ qmd: "bmad story 4105 Resolve Get gemelli NoResolveActionNamingTest semantica ai
 
 </details>
 
-# I gemelli Resolve tornati accanto ai Get: un solo nome per classe
+Testo uguale o quasi a [I gemelli Resolve tornati accanto ai Get: un solo nome per classe](../argomenti/storie-aperte-3.md#4105-gemelli-resolve-tornati-accanto-ai-get-cd9fa6ad2b), [PHPStan da 37 errori a 0 dopo il composer update del 10/12](../argomenti/storie-concluse.md#0220-phpstan-a-zero-dopo-il-composer-update-del-10-12-0a57d93d14). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-La ricerca 2026 sulla leggibilità per agenti concorda su un punto operativo: un concetto, un nome, ripetuto in file, classi, test e contratti. L'ADR Xot 0016 vieta `Resolve*Action` e i trait `Resolves*`. La story 0226 li aveva tolti. Il 2026-12-22 `NoResolveActionNamingTest` è di nuovo rosso: 8 file `Resolve*Action` convivono con il gemello `Get*`, e il trait `ResolvesSiblingModel` è tornato. I chiamanti di produzione usano già `Get*`. Restano copie, un alias Tenant e contratti `resolve-*.md` accanto ai `get-*.md`. Come si ridà un solo nome senza cambiare il comportamento di produzione?
 
-## Decision Drivers
-
-- Un agente cerca per stringa: due nomi per la stessa operazione raddoppiano i falsi percorsi.
-- Il corpo eseguibile dei gemelli, normalizzato il nome, coincide con il `Get*` (misurato oggi), tranne Tenant che è un alias.
-- Nessun chiamante PHP di produzione usa le classi `Resolve*`.
-- I test Pest che aprono il database sono rifiutati: `.env.testing` punta a `10.100.200.53`. Le guardie filesystem restano eseguibili.
-- Le cartelle `app/Services` sono di nuovo presenti; `NoServicesTest` non parte per lo stesso rifiuto del database. Migrarle è un lavoro separato, con chiamanti reali (`RouteService` compare in decine di file).
-
-## Considered Options
-
-- Lasciare i gemelli e documentarli: la guardia resta rossa e i due nomi continuano a divergere.
-- Trasformare ogni `Resolve*` in alias del `Get*`: resta un nome vietato con un secondo ingresso.
-- Togliere copie, alias, test e contratti col nome vecchio; rinominare il trait in `GetSiblingModel`; un solo concetto canonico per la semantica AI.
-
-## Decision Outcome
-
-Chosen option: "togliere i nomi vietati e tenere il `Get*` già usato in produzione", because il comportamento resta nel gemello vivo e la ricerca diventa univoca.
-
-### Consequences
-
-- Good, because `NoResolveActionNamingTest` può tornare verde e ogni operazione ha un solo file.
-- Good, because glossari e documenti di ingresso smettono di mostrare segnaposto o regole contraddittorie (baseline PHPStan, link morti).
-- Bad, because `laravel/_ide_helper.php` è generato e può ancora citare `ResolveLogFilePathAction` finché non viene rigenerato.
-- Bad, because le cartelle `Services`, `Support`, `Jobs` e `Data` restano debito misurato, non chiuso in questa story.
-
-### Confirmation
-
-- `cd laravel && ./vendor/bin/pest Modules/Xot/tests/Unit/Actions/NoResolveActionNamingTest.php`
-- `find laravel/Modules -name 'Resolve*Action.php' -path '*/app/*'` vuoto
-- Pest sui test `Get*` solo se il database di test è locale; altrimenti skip documentato
-
-## Acceptance Criteria
-
-- [x] Nessun `Resolve*Action.php` sotto `app/` dei moduli
-- [x] Nessun trait `Resolves*` sotto `app/`
-- [x] Contratti `resolve-*.md` duplicati dei `get-*.md` rimossi, riferimenti aggiornati
-- [x] Glossari segnaposto di Xot, User, Activity, Media, Lang, UI compilati con termini verificati nel codice
-- [x] Un solo concetto canonico di semantica AI, l'altro è un puntatore
-- [x] Sprint key aggiornata in `docs/sprint-status.yaml`
-
-## Esito
-
-- Pest guardie filesystem: `NoResolveActionNamingTest` + `AiSemanticGuardsTest` → 9 passed (12 assertions), riconfermato alla ripresa della stessa sessione.
-- `find` : nessun `Resolve*Action.php` e nessun `Resolves*.php` sotto `app/`.
-- Pint sui trait Ptv e sul test semantico: passed. PHPStan sui file toccati: OK, 0 errori.
-- PHPMD non eseguito: `laravel/tools/phpmd.phar` assente.
-- Pest `GetLogFilePathActionTest`: 8 failed, bootstrap rifiutato perché `.env.testing` punta a `10.100.200.53`. Skip documentato, database remoto non toccato.
-- Debito aperto: cartelle `app/Services`, `Support`, `Jobs`, `Data` ancora presenti. `NoServicesTest` non arriva alle asserzioni per lo stesso rifiuto del database.
-- Sprint: chiavi aggiunte in `docs/sprint-status.yaml`.
+**I gemelli Resolve tornati accanto ai Get: un solo nome per classe**
 
 
 <a id="6030-phpstan-modules-audit-e-conflitti-bashscripts-story-b010480074"></a>
 
 ## Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts
 
-Fonte `stories/6030-phpstan-modules-audit-e-conflitti-bashscripts.story.md`
+Fonte `stories/6030-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress
 
 <details><summary>Metadati della fonte</summary>
 
@@ -18943,74 +17764,19 @@ qmd: "phpstan modules level max audit zero errori LogViewerPageTest warning use 
 
 </details>
 
-# Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts
+Testo uguale o quasi a [Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts](../argomenti/storie-aperte-3.md#6030-phpstan-modules-audit-e-conflitti-bashscripts-9596fa8a97). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-La richiesta richiede di eseguire `cd laravel && ./vendor/bin/phpstan analyse Modules` e risolvere tutte le segnalazioni alla causa originaria senza baseline o `ignoreErrors`, verificando inoltre lo stato reale dell'ecosistema (`Themes`, `app`, `config`, `routes`, `php -l`, `bashscripts/docs/prompts/`, test Pest). Come mantenere affidabili l'analisi statica, la sintassi e gli strumenti operativi preservando il lavoro già presente sul branch `dev`?
 
-## Decision Drivers
-
-- PHPStan (`laravel/phpstan.neon`) è a `level: max` con `bleedingEdge.neon` e senza baseline; `phpstan/extension-installer` registra automaticamente `larastan`, `carbon`, `phpstan-safe-rule`, `pest-plugin-phpstan`, `deprecation-rules`, `type-coverage`, `invade`, `composer/pcre`.
-- Nessuna scorciatoia (`@phpstan-ignore`, baseline, `ignoreErrors`, abbassamento livello).
-- Preservare integralmente il lavoro preesistente nel working tree (1288 file modificati) e su `bashscripts/` (`ai/.agents/opencode.json`, `git/fix.md`).
-- Dati sacri: mai aggirare `TestDatabaseGuard` (`10.100.200.53` bloccato in test Laravel).
-
-## Considered Options
-
-- Dichiarare completato dopo il solo `phpstan analyse Modules` verde senza ispezionare file esclusi, warning PHP, `bashscripts/` e test.
-- Eseguire un audit reale multi-livello: confermare `Modules` e `Themes` con PHPStan, verificare `php -l` sui file PHP modificati, risolvere il warning reale su `LogViewerPageTest.php`, riparare tutti i 31 file con marker di conflitto git nel repo `bashscripts/` tramite subagent paralleli su lane disgiunte, e tracciare puntualmente il debito residuo fuori perimetro (`app/Http/Middleware/VerifyCsrfToken.php`, `config/`, 9 test documentali rossi, 6 trait con `@phpstan-ignore trait.unused` duplicato).
-
-## Decision Outcome
-
-Chosen option: "Eseguire un audit reale multi-livello con interventi chirurgici verificabili", because trasforma il run in evidenza oggettiva e risolve i difetti concreti attivi (script shell rotti, prompt con conflitti, warning `php -l`) senza introdurre regressioni su codice di produzione non testabile contro il DB remoto.
-
-### Consequences
-
-- Good, because `bashscripts/` (prompt operativi, wiki e 11 script eseguibili tra cui `pest-scratch-db.sh` e `quality-gate-checklist.sh`) torna sintatticamente valido e privo di marker di conflitto.
-- Good, because `LogViewerPageTest.php` elimina i 2 warning `php -l` (`use Mockery;`, `use Throwable;`).
-- Neutral, because `app/Http/Middleware/VerifyCsrfToken.php` (deprecazione Laravel 13 `PreventRequestForgery`), gli errori in `config/` e i 9 test documentali preesistenti restano tracciati come debito verificato (non modificati alla cieca).
-
-### Confirmation
-
-- `cd laravel && php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules --no-progress --error-format=json` → exit 0, `{"errors":0,"file_errors":0}`.
-- `cd laravel && ./vendor/bin/phpstan analyse Themes --no-progress --error-format=json` → exit 0, `{"errors":0,"file_errors":0}`.
-- `php -l laravel/Modules/Activity/tests/Feature/Filament/LogViewerPageTest.php` → 0 warning, 0 errori.
-- `cd laravel && ./vendor/bin/pint --test Modules/Activity/tests/Feature/Filament/LogViewerPageTest.php` → `passed`.
-- `rg --no-ignore -l '^(<<<<<<< |>>>>>>> )' bashscripts/` → 0 file.
-- `bash -n` sui 11 script `.sh` riparati → exit 0.
-
-## Evidenze iniziali misurate
-
-- `phpstan analyse Modules` (level max, senza baseline): **0 errori** (`exit 0`).
-- `phpstan analyse Themes`: **0 errori** (`exit 0`).
-- `phpstan analyse app`: **1 errore** (`app/Http/Middleware/VerifyCsrfToken.php:7` estende classe deprecata `Illuminate\Foundation\Http\Middleware\VerifyCsrfToken`; Laravel 13 usa `PreventRequestForgery`).
-- `phpstan analyse app config routes`: **387 errori** (principalmente in `config/`, fuori da `phpstan.neon` `paths`).
-- `php -l` sui 321 file PHP modificati nel working tree: **0 errori di sintassi**, **2 warning** in `laravel/Modules/Activity/tests/Feature/Filament/LogViewerPageTest.php` (`use Mockery;` linea 9, `use Throwable;` linea 15).
-- `@phpstan-ignore` in `laravel/Modules/`: 16 file PHP, tutti `trait.unused` (API di piattaforma); 6 file (`HasCustomModelLabel`, `HasTableFunctionsTrait`, `HasCsrfToken`, `HasDynamicFillable`, `HasYearsConfig`, `SushiToCsv`) hanno l'annotazione duplicata docblock + inline.
-- `bashscripts/` (repo git separato, branch `dev`, HEAD `21877df`): **31 file con marker di conflitto git** (11 prompt in `docs/prompts/`, 11 script `.sh` tutti con `SYNTAX_FAIL` a `bash -n`, 9 file wiki/doc/story).
-- `pest Modules/Activity/tests/Feature/Filament/LogViewerPageTest.php`: bloccato da `TestDatabaseGuard` (host `10.100.200.53` non locale).
-- `pest Modules/Xot/tests/Unit/Docs/{AdrFilenamesAreNumberedTest,StoryFilenamesAreNumberedTest,AdrsAreMadrFormatTest,BmadStoriesAreMadrFormatTest}.php`: 9 failed / 5 passed preesistenti (file story non numerati/non MADR).
-
-## Acceptance Criteria
-
-- [x] Misura PHPStan su `Modules` e `Themes` completata a `level: max` senza baseline (0 errori).
-- [x] Audit reale su `app`, `config`, `routes`, `php -l` sui 321 file sporchi e `@phpstan-ignore` completato e documentato.
-- [ ] Warning `php -l` in `LogViewerPageTest.php` rimossi e verificati con `php -l`, `pint`, `phpstan`.
-- [ ] Tutti i 31 file con marker di conflitto in `bashscripts/` risolti semanticamente e verificati (`rg` = 0, `bash -n` = 0).
-- [ ] Revisione critica indipendente superata.
-- [ ] Sprint key `Xot/phpstan-modules-audit-e-conflitti-bashscripts` aggiornata in `docs/sprint-status.yaml`.
-
-## Esito
-
-In corso.
+**Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts**
 
 
 <a id="6031-ai-semantics-code-quality-improvements-story-a1b2c04a2c"></a>
 
 ## Migliorare semantica AI e qualità del codice: PHPStan ignores documentati, config pulita e Second Brain
 
-Fonte `stories/6031-ai-semantics-code-quality-improvements.story.md`
+Fonte `stories/6031-ai-semantics-code-quality-improvements.story.md` · stato done
 
 <details><summary>Metadati della fonte</summary>
 
@@ -19034,117 +17800,25 @@ related:
   - laravel/Modules/Xot/docs/adr/0014-merge-misto-ultima-spiaggia.md
   - laravel/Modules/Xot/docs/adr/0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco.md
   - docs/wiki/concepts/ai-semantics-code-quality.md
-  - docs/stories/0150-phpstan-sync-agenti.md
+  - docs/progetto/stories/0150-phpstan-sync-agenti.md
 qmd: "AI semantics code quality PHPStan ignore comments reportIgnoresWithoutComments trait.unused shared API module fleet semantic documentation"
 ~~~
 
 </details>
 
-# Migliorare semantica AI e qualità del codice
+Testo uguale o quasi a [Migliorare semantica AI e qualità del codice](../argomenti/storie-concluse.md#6031-ai-semantics-code-quality-improvements-26c3566711). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-Il progetto ha raggiunto `phpstan analyse Modules` a zero errori (livello max), ma la
-configurazione e gli artifact storici contengono segnali deboli per gli agenti AI:
 
-- `laravel/phpstan_errors.json` e' un file tracciato con errori non piu' rilevanti
-  (ignore unmatched di pattern rimossi), quindi mente al prossimo agente.
-- `laravel/phpstan.neon` ha un commento legacy "MEMORY OPTIMIZATION: Most modules
-  excluded..." che non corrisponde piu' alla realta' (nessun modulo e' escluso).
-- Molte direttive `@phpstan-ignore trait.unused` su trait API condivisi non hanno
-  una motivazione in linea: un agente non puo' distinguere tra "ignorato per
-  pigrizia" e "API pubblica del fleet".
-- Non esiste un contratto scritto che dica come il codice deve essere leggibile
-  dagli agenti AI (AI semantics).
-
-La domanda e': come rendiamo il codebase piu' auto-esplicativo per gli agenti senza
-introdurre regressive e senza nascondere errori?
-
-## Decision Drivers
-
-- **Zero errori PHPStan va preservato.** Nessuna modifica puo' abbassare il livello
-  o aggiungere baseline.
-- **Ogni suppression deve essere giustificata.** `reportIgnoresWithoutComments: true`
-  (disponibile in PHPStan 2.1.41+, noi siamo su 2.3.7) rende obbligatoria una
-  motivazione per ogni `@phpstan-ignore`.
-- **Documentazione per agenti, non per umani soltanto.** I commenti devono spiegare
-  *perche'* la regola e' disattivata e *quando* si puo' rimuovere.
-- **DRY sui trait condivisi.** Se un trait e' API del modulo e non ha consumer in
-  questo repo, la motivazione deve essere identica per concetto, adattata al
-  dominio specifico.
-- **Second Brain come SSoT.** Le decisioni e i pattern vanno consolidati in
-  `docs/wiki/` per essere recuperati dalle sessioni successive.
-
-## Considered Options
-
-1. **Solo pulizia artifact** (phpstan_errors.json + commento neon): risolve i
-   sintomi ma non il problema della mancanza di semantica nei ignores.
-2. **Aggiungere `reportIgnoresWithoutComments: true` e documentare tutti i
-   `@phpstan-ignore` esistenti**: affronta la causa e stabilisce un contratto
-   futuro. Richiede toccare ~17 direttive in 10 file.
-3. **Rimuovere i trait non usati invece di ignorarli**: viola il principio di
-   API condivisa del fleet; alcuni trait sono utilizzati in altri progetti
-   Laraxot. Scartata.
-4. **Creare una baseline PHPStan**: vietata esplicitamente dalle regole del
-   progetto ("gli errori vanno corretti, non ignorati").
-
-## Decision Outcome
-
-Chosen option: "2 — documentare gli ignores + pulizia config + Second Brain",
-because risolve la causa (mancanza di semantica), preserva lo zero errori e crea
-un regola operativa automatica per il futuro.
-
-### Consequences
-
-- Good, because ogni `@phpstan-ignore` avra' una ragione leggibile dagli agenti.
-- Good, because `reportIgnoresWithoutComments: true` blocca regressioni semantiche
-  future.
-- Good, because rimuoviamo artifact (`phpstan_errors.json`) e commenti fuorvianti.
-- Neutral, because il lavoro e' meccanico ma ripetuto su piu' moduli; si applica
-  il pattern standard invece di inventare motivazioni diverse.
-- Bad, because toccare 10 file richiede coordinazione con eventuali lock di altri
-  agenti; si verifica prima di editare.
-
-### Confirmation
-
-- `phpstan analyse Modules` resta a 0 errori con `reportIgnoresWithoutComments: true`.
-- `phpstan analyse Modules` non riporta `reportIgnoresWithoutComments` violations.
-- `pint --test` e' verde sui file toccati.
-- Il Second Brain `docs/wiki/concepts/ai-semantics-code-quality.md` e' creato e
-  indicizzato.
-
-## Acceptance Criteria
-
-- [x] Ricercare best practice internazionali (BMAD, PHPStan, ECC).
-- [x] Rimuovere `laravel/phpstan_errors.json` (stale unmatched ignores).
-- [x] Ripulire commento fuorviante in `laravel/phpstan.neon`.
-- [x] Aggiungere `reportIgnoresWithoutComments: true` in `laravel/phpstan.neon`.
-- [x] Documentare tutti i `@phpstan-ignore` senza commento (standardizzare formato).
-- [x] Verificare `phpstan analyse Modules` = 0 errori.
-- [x] Verificare `pint --test` verde sui file modificati.
-- [x] Creare `docs/wiki/concepts/ai-semantics-code-quality.md`.
-- [x] Aggiornare `docs/sprint-status.yaml`.
-
-## Esito
-
-- `phpstan analyse Modules --no-progress`: [OK] No errors (10.890 file analizzati).
-- `pint --test` sui 15 file toccati: passed.
-- File rimosso: `laravel/phpstan_errors.json` (stale unmatched ignores).
-- File modificati:
-  - `laravel/phpstan.neon`: rimosso commento fuorviante su moduli esclusi;
-    aggiunto `reportIgnoresWithoutComments: true`.
-  - 14 trait in Xot/User/Tenant/Rating/Activity/Ptv: `@phpstan-ignore trait.unused`
-    ora documentato con motivazione (API condivisa o composizione interna).
-- Second Brain: `docs/wiki/concepts/ai-semantics-code-quality.md`.
-- Sprint: riga aggiunta in `docs/sprint-status.yaml`.
-- Status story: done.
+**Migliorare semantica AI e qualità del codice**
 
 
 <a id="6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti--24c040adcf"></a>
 
 ## Docblock delle Action: lo scopo reale al posto dei rimandi morti
 
-Fonte `stories/6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti.story.md`
+Fonte `stories/6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti.story.md` · stato review
 
 <details><summary>Metadati della fonte</summary>
 
@@ -19167,90 +17841,19 @@ qmd: "bmad story 6032 docblock scopo @see @contract rimandi morti contratti canc
 
 </details>
 
-# Docblock delle Action: lo scopo reale al posto dei rimandi morti
+Testo uguale o quasi a [Docblock delle Action: lo scopo reale al posto dei rimandi morti](../argomenti/storie-aperte-3.md#6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti-6e9137c6e5). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-Il 2026-11-25 il commit `5eaff45af5` ha tolto dal repo i contratti per-Action (tetto dei 100 `.md`), ma i docblock hanno
-continuato a citarli. Misurato il 2026-12-22 con `check-php-docs-refs.py`: **1083** `@see`/`@contract` verso file inesistenti in
-18 moduli, e circa 230 docblock di classe che non dicevano altro. Un agente che apre una Action trova un indirizzo che non porta
-da nessuna parte e deve ricostruire lo scopo da solo. Gli studi citati sotto indicano che un commento sbagliato o superato
-danneggia un modello piu' di un commento assente. Come si ridà significato a quei docblock senza inventarlo?
 
-Le story parallele 6031 (ignore PHPStan motivati) e 6033 (concept e guardia sui nomi) trattano altri pezzi della stessa richiesta.
-
-## Decision Drivers
-
-- Il testo deve essere vero: niente frasi generate dal nome della classe.
-- Nessuna modifica al codice eseguibile.
-- Il difetto non deve poter tornare in silenzio.
-- Istruzioni sempre caricate: poche, vere, non contraddittorie.
-
-## Considered Options
-
-- Ripristinare i 774 contratti: torna il superamento del tetto `.md` che li aveva fatti togliere.
-- Togliere soltanto i rimandi: i docblock restano vuoti.
-- Recuperare lo scopo dai contratti in git e scriverlo nel docblock, solo dove il codice e' ancora quello descritto.
-
-## Decision Outcome
-
-Chosen option: "recuperare lo scopo dai contratti in git", because quel testo fu scritto leggendo il codice, e il confronto dei token
-(commenti esclusi) fra il commit `69c5e4aaf0` e oggi dice dove vale ancora: 372 file identici. Gli altri sono stati riletti; per sei
-Action lo scopo e' scritto a mano.
-
-### Consequences
-
-- Good, because 223 docblock dicono ora che cosa fa la classe, compresi gli stub («non implementato, lancia `LogicException`»).
-- Good, because `PhpDocReferencesExistTest` diventa rosso al primo rimando verso un documento inesistente.
-- Good, because `ClassDocblockIsSingleTest` ora funziona anche sui docblock lunghi: prima falliva con `PREG_JIT_STACKLIMIT_ERROR`
-  proprio su `IndividualeAdm` e `Organizzativa`, i due modelli col docblock doppio.
-- Bad, because invarianti ed errori dei contratti restano solo nella storia git (`git show 69c5e4aaf0:laravel/Modules/<M>/docs/contracts/<file>.md`).
-- Bad, because i rimandi senza alcun bersaglio sono stati tolti: chi cercava quei documenti ha solo il nome in git.
-
-### Confirmation
-
-- `python3 bashscripts/tools/docs/check-php-docs-refs.py --max 0`
-- `cd laravel && ./vendor/bin/pest Modules/Xot/tests/Unit/Docs/PhpDocReferencesExistTest.php Modules/Xot/tests/Unit/Architecture/ClassDocblockIsSingleTest.php`
-- `./vendor/bin/phpstan analyse Modules`
-
-## Acceptance Criteria
-
-- [x] Rimandi rotti da 1083 a 0
-- [x] Codice eseguibile dei file toccati identico (confronto token)
-- [x] Guardia provata anche in rosso, con un file finto
-- [x] Docblock doppi uniti in `IndividualeAdm`, `Organizzativa`, `EditActivity`
-- [x] Regole sempre caricate senza meta' doppie e senza percorsi inesistenti
-- [x] Sprint key aggiornata in `docs/sprint-status.yaml`
-
-## Esito
-
-- Rimandi rotti: 1083 -> 0 (420 file coi contratti morti, poi 81 rimandi riscritti verso il documento giusto e il resto tolto).
-- PHPStan `analyse Modules`: 0 errori, prima e dopo Pint. Pint: passed sui file toccati.
-- Pest: `PhpDocReferencesExistTest`, `ClassDocblockIsSingleTest` e `InstructionReferencesExistTest` 9 passed; su MySQL temporaneo
-  locale `Xot/tests/Unit/Actions/Model` 9 passed, `Query` 4 passed, widget auth di User 14 passed e 2 failed (vedi sotto).
-- Rossi non risolti qui: `BmadStoriesAreMadrFormatTest`, `StoryFilenamesAreNumberedTest` (story vecchie), `ActionContractsAreCompleteTest`
-  (contratti Activity, Lang, Pdnd; nove `resolve-*.md` di UI e User, doppioni dei `get-*.md`), 2 casi di `AuthWidgetsResolveConventionalViewTest`.
-  Suite completa non eseguita.
-- Il sync `merge_remote_repo_2.sh`, lanciato in parallelo, ha incluso parte del lavoro nei propri commit «.» dei moduli.
-
-Regole degli agenti: tolte le meta' doppie da `common/{agents,testing,coding-style,performance,development-workflow,git-workflow}.md`,
-`00-INDEX.md`, `00-ON_DEMAND_*.md`; corretti in `AGENTS.md`, `laravel/AGENTS.md` e nelle regole i percorsi inesistenti (ADR `0017` -> `0001`,
-`docs/wiki/rules/*`, skill Ponytail, copie `.bak`).
-
-## Fonti
-
-- arXiv 2404.03114, *Testing the Effect of Code Documentation on Large Language Model Code Understanding*.
-- DOI 10.1145/3832783.3834359, *When Comments Mislead: An Empirical Study of Outdated Comments in LLM-Based Code Completion*.
-- arXiv 2609.26388, *On the Lexical Superstition of Large Language Models for Code Comprehension*.
-- arXiv 2602.11988, *Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?*
-- code.claude.com/docs/en/memory (istruzioni in conflitto: il modello puo' sceglierne una a caso).
+**Docblock delle Action: lo scopo reale al posto dei rimandi morti**
 
 
 <a id="7-1-bmad-docs-audit-report-story-afd7cab5d3"></a>
 
 ## Xot - 7.1-bmad-docs-audit-report.story.md
 
-Fonte `stories/7.1-bmad-docs-audit-report.story.md`
+Fonte `stories/7.1-bmad-docs-audit-report.story.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -19263,220 +17866,7 @@ status: active
 
 </details>
 
-# BMAD Docs Audit: Moduli e Temi
-
-**Data:** 2026-10-06
-**Ambito:** Analisi struttura docs in 18 moduli + 3 temi
-**Obiettivo:** Mappare conformità BMAD e opportunità di consolidamento
-
-## Riepilogo esecutivo
-
-- **18 moduli:** 10 con stories (55%), 8 senza (45%)
-- **3 temi:** 2 con stories (67%), 1 senza (33%)
-- **Moduli exemplary:** IndennitaResponsabilita, Rating, Sigma, Ptv
-- **Infra senza stories:** Activity, Job, Lang, Media, Notify, UI, Xot
-- **Opportunità:** Consolidamento docs sparse, rimozione duplicati di filename
-
-## Moduli con BMAD completo (10)
-
-✅ **Incentivi**
-- 5 stories, 22 bmad files
-- docs/stories/, docs/wiki/, docs/bmad/ strutturati
-
-✅ **IndennitaCondizioniLavoro**
-- 4 stories, 45 bmad files
-
-✅ **IndennitaResponsabilita** (EXEMPLARY)
-- 92 stories, 91 bmad files
-- Backlog esteso con decision-log completo
-
-✅ **Pdnd**
-- 2 stories, 21 bmad files
-
-✅ **Performance**
-- 6 stories, 18 bmad files
-
-✅ **Progressioni**
-- 4 stories, 23 bmad files
-
-✅ **Ptv** (EXEMPLARY)
-- 34 stories, 81 bmad files
-
-✅ **Rating** (EXEMPLARY)
-- 61 stories, 104 bmad files
-- Struttura modello per altri moduli
-
-✅ **Sigma** (EXEMPLARY)
-- 32 stories, 52 bmad files
-- Decision-log ben mantenuto
-
-✅ **Tenant**
-- 2 stories, 26 bmad files
-
----
-
-## Moduli INFRA senza stories (8)
-
-### ⚠️ PRIORITY HIGH: Activity
-
-- **Tipo:** Infrastructure
-- **Docs files:** 126 totali, **41 orphaned in root/**
-- **Status:** Needs organization
-- **Azioni:**
-  - [ ] Create `docs/stories/` per backlog
-  - [ ] Migrate 41 root .md files → appropriate subdirs
-  - [ ] Add `docs/bmad/decision-log.md`
-  - [ ] Structure: `docs/stories/` (backlog), `docs/wiki/` (knowledge), `docs/bmad/` (architecture)
-
-### ⚠️ PRIORITY HIGH: Lang
-
-- **Tipo:** Infrastructure
-- **Docs files:** 100 totali, **43 orphaned in root/**
-- **Issues:**
-  - Duplicate filenames: `advanced-language-switching.md` vs `advanced_language_switching.md`
-  - Root-level docs need organization
-- **Azioni:**
-  - [ ] Consolidate filename variants (remove underscore dupes)
-  - [ ] Create `docs/stories/` per language features
-  - [ ] Migrate root .md → subdirs
-
-### ⚠️ PRIORITY HIGH: Xot
-
-- **Tipo:** Foundation/Framework
-- **Docs files:** 171 totali, **18 orphaned in root/**
-- **Issues:**
-  - `_AUDIT_REPORT*.json` (×4 files) cluttering docs
-  - Architecture scattered across `_integration/`, `architecture/`
-- **Azioni:**
-  - [ ] Create `docs/stories/` per framework features & refactoring
-  - [ ] Archive/consolidate `_AUDIT_REPORT*.json` → external location
-  - [ ] Add `docs/bmad/decision-log.md`
-  - [ ] Organize `_integration/`, `architecture/` → `docs/bmad/`
-
-### ⚠️ PRIORITY MEDIUM: Job
-
-- **Tipo:** Infrastructure
-- **Docs files:** 100, **29 orphaned**
-- **Files to organize:** ACTIONS.md, ARCHITECTURE.md
-- **Azioni:**
-  - [ ] Create `docs/stories/`
-  - [ ] Move ACTIONS.md, ARCHITECTURE.md → `docs/bmad/`
-  - [ ] Add `docs/bmad/decision-log.md`
-
-### ⚠️ PRIORITY MEDIUM: UI
-
-- **Tipo:** Infrastructure
-- **Docs files:** 100, **14 orphaned**
-- **Issues:**
-  - Duplicate: `advanced-form-components.md` vs `advanced_form_components.md`
-- **Azioni:**
-  - [ ] Create `docs/stories/` per component features
-  - [ ] Consolidate form-components duplicates
-  - [ ] Remove underscore variant files
-
-### ✓ PRIORITY LOW: Media & Notify
-
-- **Status:** Relatively organized
-- **Azioni:**
-  - [ ] Create `docs/stories/` when backlog items emerge
-  - [ ] Add `docs/bmad/decision-log.md` as template
-
----
-
-## Temi (3)
-
-✅ **One**
-- 3 stories
-- BMAD-compliant
-
-✓ **Zero**
-- 4 stories
-- BMAD-compliant
-
-⚠️ **Three**
-- 0 stories
-- **Azioni:** Create `docs/stories/` when feature work begins
-
----
-
-## Consolidation Opportunities
-
-### 1. Duplicate/Variant Filenames
-
-**Problem:** Some modules have .md files with same content but different naming
-**Examples:**
-- Lang: `advanced-language-switching.md` vs `advanced_language_switching.md`
-- UI: `advanced-form-components.md` vs `advanced_form_components.md`
-
-**Action:** Consolidate to one filename, update all references
-
-### 2. Root-Level Orphaned Docs
-
-**Problem:** 41 (Activity), 43 (Lang), 29 (Job), 18 (Xot), 14 (UI) .md files scattered in `docs/` root
-**Impact:** Violates BMAD structure (docs should live in `stories/`, `wiki/`, or `bmad/`)
-
-**Action:** Audit each file, migrate to appropriate subdirectory
-
-### 3. Missing decision-log.md
-
-**Problem:** Modules without formal decision tracking
-**Affected:** Activity, Job, Lang, Media, Notify, UI (Xot)
-
-**Action:** Add template `docs/bmad/decision-log.md` to track major architectural decisions
-
-### 4. Orphaned Audit Files
-
-**Problem:** Xot has `_AUDIT_REPORT.json`, `_AUDIT_REPORT_DETAILED.json`, and underscore variants (×4 total)
-**Action:** Archive to separate location or consolidate
-
----
-
-## Pattern Models
-
-### Exemplary (Full BMAD)
-- **IndennitaResponsabilita:** 92 stories, 91 bmad files (richest backlog)
-- **Rating:** 61 stories, 104 bmad files (comprehensive docs)
-- **Sigma:** 32 stories, 52 bmad files (clean decision-log)
-- **Ptv:** 34 stories, 81 bmad files (large backlog)
-
-### Good (Medium BMAD)
-- Progressioni, Tenant, Performance, Pdnd
-
-### Good (Lite BMAD)
-- Incentivi, IndennitaCondizioniLavoro
-
-### Infra (No Stories Yet)
-- Activity, Job, Lang, Media, Notify, UI, Xot
-
----
-
-## Quick Implementation Checklist
-
-### Phase 1: High Priority (Immediate)
-- [ ] Activity: Create `docs/stories/`, organize 41 orphaned files
-- [ ] Xot: Create `docs/stories/`, archive audit reports
-- [ ] Lang: Consolidate duplicate .md filenames
-
-### Phase 2: Medium Priority (Next Sprint)
-- [ ] Job: Create `docs/stories/`, migrate ACTIONS.md
-- [ ] UI: Create `docs/stories/`, consolidate form docs
-- [ ] All modules: Add `docs/bmad/decision-log.md` template
-
-### Phase 3: Low Priority (As Needed)
-- [ ] Theme Three: Create `docs/stories/` when features begin
-- [ ] Media, Notify: Create `docs/stories/` when backlog items emerge
-
----
-
-## Files Referenced
-
-- Audit JSON: `/tmp/audit_report.json`
-- Modules scanned: `laravel/Modules/{18}`
-- Themes scanned: `laravel/Themes/{3}`
-
----
-
-**Nota:** Questo audit segue BMAD conventions. Story → `docs/stories/`, Knowledge → `docs/wiki/`, Architecture → `docs/bmad/`.
+Testo uguale o quasi a [Xot - 7.1-bmad-docs-audit-report.md](#7-1-bmad-docs-audit-report-22793547db). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="7-1-bmad-docs-audit-structure-story-833e1fddc2"></a>
@@ -19548,18 +17938,18 @@ Audit the documentation structure across all 18 modules and 3 themes to identify
 ## Consolidation Plan
 
 ### Phase 1 (Immediate)
-- [ ] Activity: Create `docs/stories/`, organize 41 orphaned files
-- [ ] Xot: Create `docs/stories/`, archive `_AUDIT_REPORT*.json`
+- [ ] Activity: Create `docs/progetto/stories/`, organize 41 orphaned files
+- [ ] Xot: Create `docs/progetto/stories/`, archive `_AUDIT_REPORT*.json`
 - [ ] Lang: Consolidate duplicate .md filenames
 
 ### Phase 2 (Next Sprint)
-- [ ] Job: Create `docs/stories/`, migrate ACTIONS.md → bmad/
-- [ ] UI: Create `docs/stories/`, consolidate form docs
-- [ ] All modules: Add `docs/bmad/decision-log.md` template
+- [ ] Job: Create `docs/progetto/stories/`, migrate ACTIONS.md → bmad/
+- [ ] UI: Create `docs/progetto/stories/`, consolidate form docs
+- [ ] All modules: Add `docs/progetto/bmad/decision-log.md` template
 
 ### Phase 3 (As Needed)
-- [ ] Theme Three: Create `docs/stories/` when work begins
-- [ ] Media, Notify: Add `docs/stories/` for backlog
+- [ ] Theme Three: Create `docs/progetto/stories/` when work begins
+- [ ] Media, Notify: Add `docs/progetto/stories/` for backlog
 
 ## Deliverables
 
@@ -19623,7 +18013,7 @@ status: active
 
 ## Objective
 
-Consolidate 18 orphaned .md files and remove clutter (_AUDIT_REPORT*.json) from Xot module root, applying BMAD structure (docs/stories/, docs/wiki/, docs/bmad/).
+Consolidate 18 orphaned .md files and remove clutter (_AUDIT_REPORT*.json) from Xot module root, applying BMAD structure (docs/progetto/stories/, docs/wiki/, docs/progetto/bmad/).
 
 ## Context
 
@@ -19659,7 +18049,7 @@ Categorized 9 .md files from `docs/` root into structured subdirectories:
 - `mcp-integration.md` (MCP setup & integration guide)
   - Original: `mcp-readme-section.md`
 
-#### docs/stories/ (Backlog & Legacy)
+#### docs/progetto/stories/ (Backlog & Legacy)
 - `7.1-bmad-docs-audit-report.story.md` (BMAD audit results, part of Story 7.1)
   - Original: `7.1-bmad-docs-audit-report.md`
 - `legacy-readme-consolidation-plan.md` (README consolidation task from 2026-01-09, superseded by this story)
@@ -19752,7 +18142,7 @@ Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>
 
 ## Xot - 8.1-phpstan-l10-error-categorization-xot-story-md.story.md
 
-Fonte `stories/8.1-phpstan-l10-error-categorization-xot-story-md.story.md`
+Fonte `stories/8.1-phpstan-l10-error-categorization-xot-story-md.story.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -19765,229 +18155,19 @@ status: active
 
 </details>
 
-# BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)
+Testo uguale o quasi a [BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)](../argomenti/storie-aperte-0042-0275.md#0180-phpstan-l10-error-categorization-207-c6f877137c). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-**Status**: COMPLETE (Analysis Phase)
-**Date**: 2026-10-06
-**Owner**: Claude Haiku 4.5 (Agent)
-**Parent Epic**: PHPStan Level 10 Systematic Resolution
+Righe presenti solo qui:
 
----
 
-## Problem Statement
-
-After resolving 25 errors in Phase 7, 207 errors remain across the Laravel monorepo at PHPStan L10 strict level. These errors are unstructured in bulk; without categorization, prioritization is impossible.
-
-**Goal**: Categorize all 207 errors by module, error type, and pattern to identify:
-1. High-impact quick wins
-2. Root-cause families (not per-file symptoms)
-3. Rational resolution sequence
-
----
-
-## Analysis Output
-
-### Total Error Breakdown (207 Errors)
-
-| Error Type | Count | Severity | Root Cause |
-|---|---|---|---|
-| `argument.type` | 86 | HIGH | Function parameter type mismatch (array<T> vs mixed, config() return) |
-| `offsetAccess.nonOffsetAccessible` | 39 | HIGH | Array key access on mixed type (config() return, no narrowing) |
-| `return.type` | 14 | HIGH | Return type mismatch; missing array<K,V> generics |
-| `method.nonObject` | 14 | MEDIUM | Mockery facade method calls on mixed |
-| `staticMethod.notFound` | 8 | MEDIUM | Undefined static methods on Facades (Log::shouldHaveReceived) |
-| `property.nonObject` | 8 | MEDIUM | Property access on mixed (test data) |
-| `argument.templateType` | 8 | MEDIUM | Cannot resolve template type in generic expect<T> |
-| `missingType.iterableValue` | 7 | MEDIUM | Array parameter/return missing value type |
-| `pest.expectation.redundant` | 6 | LOW | Redundant test assertions |
-| `missingType.return` | 6 | MEDIUM | Method missing return type declaration |
-| Other (10 types) | 11 | VARIES | Edge cases, casting issues, binaryOp errors |
-
----
-
-### Errors Per Module (207 Total)
-
-| Module | Files | Error Count | Primary Pattern |
-|---|---|---|---|
-| **User** | 1 | 77 | Migration config() mixed → offsetAccess on config array |
-| **Tenant** | 15 | 76 | SushiToJson trait: missing array<K,V> generics, unsafe json_decode |
-| **Sigma** | 8 | 54 | Test mocks (Mockery): Facade typing, redundant Pest assertions |
-| **Xot** | 3 | 6 | Array action return types, test fixture casting |
-
----
-
-## Key Findings
-
-### 1. "Config Mixed" Family (116 Errors)
-
-**Root Cause**: Laravel's `config()` returns `mixed`. Migration files and actions access config array keys without type narrowing.
-
-**Files Affected**:
-- `User/database/migrations/2026_10_05_174817_create_permission_tables.php` (77 errors)
-- `Tenant/app/Actions/Json/*.php` (2 errors)
-
-**Pattern**:
-```php
-$config = config('permission'); // mixed
-Schema::create($config['permissions'], ...); // offsetAccess.nonOffsetAccessible
-```
-
-**Fix Strategy**: Type config keys early or use type assertion.
-
----
-
-### 2. "SushiToJson Trait" Family (76 Errors)
-
-**Root Cause**: The `Tenant/app/Models/Traits/SushiToJson.php` trait lacks array generic types. Methods like `getRows()`, `loadExistingData()`, `saveToJson()` return/accept `array` instead of `array<string, mixed>`.
-
-**Files Affected**:
-- `Tenant/app/Models/Traits/SushiToJson.php` (context: 3 implementations)
-- `Tenant/app/Models/TestSushiModel.php`
-- 13 test files using SushiToJson
-
-**Pattern**:
-```php
-public function getRows() { return $rows; } // return.type: should be array<array<string, mixed>>
-public function loadExistingData() { return json_decode(...); } // returns mixed, missing value type
-public function saveToJson(array $data) { } // missing $data value type
-```
-
-**Also**: `json_decode()` and `json_encode()` are unsafe (thecodingmachine/safe library recommends `Safe\json_decode`).
-
-**Fix Strategy**: Add `array<string, mixed>` to trait, fix test fixtures, use Safe library variants.
-
----
-
-### 3. "Test Infrastructure / Mockery" Family (54 Errors)
-
-**Root Cause**: Sigma test files use Mockery and Pest factories without proper typing. Log Facade mock expectations call undefined static methods.
-
-**Files Affected**: All 8 Sigma test files.
-
-**Pattern**:
-```php
-Log::shouldHaveReceived('debug'); // staticMethod.notFound: Log doesn't have this method in Mockery context
-$mock->method_call(); // method.nonObject: $mock is mixed, not typed
-expect($var)->toBeTrue(); // pest.expectation.redundant: assertion already provable at compile time
-```
-
-**Fix Strategy**: Mock typing, Pest assertion cleanup, Log stub setup.
-
----
-
-### 4. "Array Action Return Types" Family (6 Errors)
-
-**Root Cause**: `Xot/app/Actions/Arr/EnsureKeysAction.php` and test files use loose array types.
-
-**Pattern**:
-```php
-public function execute(array $data): array { } // should return array<int|string, array<string, mixed>>
-```
-
-**Fix Strategy**: Tighten generics.
-
----
-
-## Quick Wins
-
-| Task | Effort | Impact | Files |
-|---|---|---|---|
-| Remove redundant Pest assertions | 5 min | 6 errors | Sigma/tests/Unit/Actions/*.php |
-| Add return types to trait methods | 20 min | 6 errors | Tenant/app/Models/Traits/SushiToJson.php |
-| Type Xot array generics | 15 min | 5 errors | Xot/app/Actions/Arr/*.php |
-| **Subtotal (Quick Wins)** | **40 min** | **17 errors** | |
-
----
-
-## Recommended Resolution Sequence
-
-### Phase 8.1: User Migration Config Typing (77 errors, 2-3 hours)
-
-**Root Fix**: Type `config()` return value early in migration.
-
-```php
-// Before
-$config = config('permission');
-Schema::create($config['permissions'], ...);
-
-// After
-$config = config('permission') as array<string, string|array>;
-// OR
-$permissions = (array)config('permission.permissions');
-```
-
-**Acceptance**: PHPStan reports 0 errors in User module.
-
----
-
-### Phase 8.2: Tenant SushiToJson Trait & Tests (76 errors, 3-4 hours)
-
-**Changes**:
-1. Add array generics to trait method signatures.
-2. Type test fixtures (getRows() → array<array<string, mixed>>).
-3. Use `Safe\json_decode` and `Safe\json_encode`.
-4. Fix action parameter types in `DeleteJsonFileByRecordAction`, `UpdateJsonFileByRecordAction`.
-
-**Acceptance**: PHPStan reports ≤6 errors (only test-fixture edge cases).
-
----
-
-### Phase 8.3: Sigma Test Infrastructure (54 errors, 2-3 hours)
-
-**Changes**:
-1. Remove redundant Pest assertions (6 errors quick win).
-2. Mock Log Facade with proper type stubs.
-3. Type Mockery expectations (argument.templateType, method.nonObject).
-
-**Acceptance**: PHPStan reports ≤10 errors (test-only, redundant assertions).
-
----
-
-### Phase 8.4: Xot Array Actions (6 errors, 30 min)
-
-**Changes**:
-1. Add `array<int|string, array<string, mixed>>` to EnsureKeysAction.
-2. Type test fixtures.
-
-**Acceptance**: PHPStan reports 0 errors in Xot.
-
----
-
-## Success Metrics
-
-- **Before**: 207 errors (4 categories, 10+ root causes)
-- **Target**: ≤50 errors (only test fixtures and legacy config patterns)
-- **Ideal**: 0 errors (requires all 4 phases complete)
-
----
-
-## Dependencies & Risks
-
-1. **User migration**: Must not break existing migration. Test rollback/forward.
-2. **Tenant SushiToJson**: Trait change affects 3 model implementations. Verify all model tests pass.
-3. **Sigma tests**: Pest/Mockery typing may require dependency upgrades.
-
----
-
-## Next Steps
-
-1. Launch Phase 8.1 (User migration): highest ROI (77 errors, ~2 hours).
-2. Launch Phase 8.2 (Tenant trait) in parallel if resources available.
-3. Validate with `pest test` and `phpstan analyse --level=10`.
-4. Update this story with completion status for each phase.
-
----
-
-## Appendix: Full Error Analysis (JSON)
-
-See `/tmp/phpstan-analysis.json` for detailed breakdown per module, error type, and affected files.
+**BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)**
 
 
 <a id="8-1-phpstan-l10-error-categorization-story-d37ee56e1d"></a>
 
 ## Xot - 8.1-phpstan-l10-error-categorization.story.md
 
-Fonte `stories/8.1-phpstan-l10-error-categorization.story.md`
+Fonte `stories/8.1-phpstan-l10-error-categorization.story.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -20000,222 +18180,7 @@ status: active
 
 </details>
 
-# BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)
-
-**Status**: COMPLETE (Analysis Phase)
-**Date**: 2026-10-06
-**Owner**: Claude Haiku 4.5 (Agent)
-**Parent Epic**: PHPStan Level 10 Systematic Resolution
-
----
-
-## Problem Statement
-
-After resolving 25 errors in Phase 7, 207 errors remain across the Laravel monorepo at PHPStan L10 strict level. These errors are unstructured in bulk; without categorization, prioritization is impossible.
-
-**Goal**: Categorize all 207 errors by module, error type, and pattern to identify:
-1. High-impact quick wins
-2. Root-cause families (not per-file symptoms)
-3. Rational resolution sequence
-
----
-
-## Analysis Output
-
-### Total Error Breakdown (207 Errors)
-
-| Error Type | Count | Severity | Root Cause |
-|---|---|---|---|
-| `argument.type` | 86 | HIGH | Function parameter type mismatch (array<T> vs mixed, config() return) |
-| `offsetAccess.nonOffsetAccessible` | 39 | HIGH | Array key access on mixed type (config() return, no narrowing) |
-| `return.type` | 14 | HIGH | Return type mismatch; missing array<K,V> generics |
-| `method.nonObject` | 14 | MEDIUM | Mockery facade method calls on mixed |
-| `staticMethod.notFound` | 8 | MEDIUM | Undefined static methods on Facades (Log::shouldHaveReceived) |
-| `property.nonObject` | 8 | MEDIUM | Property access on mixed (test data) |
-| `argument.templateType` | 8 | MEDIUM | Cannot resolve template type in generic expect<T> |
-| `missingType.iterableValue` | 7 | MEDIUM | Array parameter/return missing value type |
-| `pest.expectation.redundant` | 6 | LOW | Redundant test assertions |
-| `missingType.return` | 6 | MEDIUM | Method missing return type declaration |
-| Other (10 types) | 11 | VARIES | Edge cases, casting issues, binaryOp errors |
-
----
-
-### Errors Per Module (207 Total)
-
-| Module | Files | Error Count | Primary Pattern |
-|---|---|---|---|
-| **User** | 1 | 77 | Migration config() mixed → offsetAccess on config array |
-| **Tenant** | 15 | 76 | SushiToJson trait: missing array<K,V> generics, unsafe json_decode |
-| **Sigma** | 8 | 54 | Test mocks (Mockery): Facade typing, redundant Pest assertions |
-| **Xot** | 3 | 6 | Array action return types, test fixture casting |
-
----
-
-## Key Findings
-
-### 1. "Config Mixed" Family (116 Errors)
-
-**Root Cause**: Laravel's `config()` returns `mixed`. Migration files and actions access config array keys without type narrowing.
-
-**Files Affected**:
-- `User/database/migrations/2026_10_05_174817_create_permission_tables.php` (77 errors)
-- `Tenant/app/Actions/Json/*.php` (2 errors)
-
-**Pattern**:
-```php
-$config = config('permission'); // mixed
-Schema::create($config['permissions'], ...); // offsetAccess.nonOffsetAccessible
-```
-
-**Fix Strategy**: Type config keys early or use type assertion.
-
----
-
-### 2. "SushiToJson Trait" Family (76 Errors)
-
-**Root Cause**: The `Tenant/app/Models/Traits/SushiToJson.php` trait lacks array generic types. Methods like `getRows()`, `loadExistingData()`, `saveToJson()` return/accept `array` instead of `array<string, mixed>`.
-
-**Files Affected**:
-- `Tenant/app/Models/Traits/SushiToJson.php` (context: 3 implementations)
-- `Tenant/app/Models/TestSushiModel.php`
-- 13 test files using SushiToJson
-
-**Pattern**:
-```php
-public function getRows() { return $rows; } // return.type: should be array<array<string, mixed>>
-public function loadExistingData() { return json_decode(...); } // returns mixed, missing value type
-public function saveToJson(array $data) { } // missing $data value type
-```
-
-**Also**: `json_decode()` and `json_encode()` are unsafe (thecodingmachine/safe library recommends `Safe\json_decode`).
-
-**Fix Strategy**: Add `array<string, mixed>` to trait, fix test fixtures, use Safe library variants.
-
----
-
-### 3. "Test Infrastructure / Mockery" Family (54 Errors)
-
-**Root Cause**: Sigma test files use Mockery and Pest factories without proper typing. Log Facade mock expectations call undefined static methods.
-
-**Files Affected**: All 8 Sigma test files.
-
-**Pattern**:
-```php
-Log::shouldHaveReceived('debug'); // staticMethod.notFound: Log doesn't have this method in Mockery context
-$mock->method_call(); // method.nonObject: $mock is mixed, not typed
-expect($var)->toBeTrue(); // pest.expectation.redundant: assertion already provable at compile time
-```
-
-**Fix Strategy**: Mock typing, Pest assertion cleanup, Log stub setup.
-
----
-
-### 4. "Array Action Return Types" Family (6 Errors)
-
-**Root Cause**: `Xot/app/Actions/Arr/EnsureKeysAction.php` and test files use loose array types.
-
-**Pattern**:
-```php
-public function execute(array $data): array { } // should return array<int|string, array<string, mixed>>
-```
-
-**Fix Strategy**: Tighten generics.
-
----
-
-## Quick Wins
-
-| Task | Effort | Impact | Files |
-|---|---|---|---|
-| Remove redundant Pest assertions | 5 min | 6 errors | Sigma/tests/Unit/Actions/*.php |
-| Add return types to trait methods | 20 min | 6 errors | Tenant/app/Models/Traits/SushiToJson.php |
-| Type Xot array generics | 15 min | 5 errors | Xot/app/Actions/Arr/*.php |
-| **Subtotal (Quick Wins)** | **40 min** | **17 errors** | |
-
----
-
-## Recommended Resolution Sequence
-
-### Phase 8.1: User Migration Config Typing (77 errors, 2-3 hours)
-
-**Root Fix**: Type `config()` return value early in migration.
-
-```php
-// Before
-$config = config('permission');
-Schema::create($config['permissions'], ...);
-
-// After
-$config = config('permission') as array<string, string|array>;
-// OR
-$permissions = (array)config('permission.permissions');
-```
-
-**Acceptance**: PHPStan reports 0 errors in User module.
-
----
-
-### Phase 8.2: Tenant SushiToJson Trait & Tests (76 errors, 3-4 hours)
-
-**Changes**:
-1. Add array generics to trait method signatures.
-2. Type test fixtures (getRows() → array<array<string, mixed>>).
-3. Use `Safe\json_decode` and `Safe\json_encode`.
-4. Fix action parameter types in `DeleteJsonFileByRecordAction`, `UpdateJsonFileByRecordAction`.
-
-**Acceptance**: PHPStan reports ≤6 errors (only test-fixture edge cases).
-
----
-
-### Phase 8.3: Sigma Test Infrastructure (54 errors, 2-3 hours)
-
-**Changes**:
-1. Remove redundant Pest assertions (6 errors quick win).
-2. Mock Log Facade with proper type stubs.
-3. Type Mockery expectations (argument.templateType, method.nonObject).
-
-**Acceptance**: PHPStan reports ≤10 errors (test-only, redundant assertions).
-
----
-
-### Phase 8.4: Xot Array Actions (6 errors, 30 min)
-
-**Changes**:
-1. Add `array<int|string, array<string, mixed>>` to EnsureKeysAction.
-2. Type test fixtures.
-
-**Acceptance**: PHPStan reports 0 errors in Xot.
-
----
-
-## Success Metrics
-
-- **Before**: 207 errors (4 categories, 10+ root causes)
-- **Target**: ≤50 errors (only test fixtures and legacy config patterns)
-- **Ideal**: 0 errors (requires all 4 phases complete)
-
----
-
-## Dependencies & Risks
-
-1. **User migration**: Must not break existing migration. Test rollback/forward.
-2. **Tenant SushiToJson**: Trait change affects 3 model implementations. Verify all model tests pass.
-3. **Sigma tests**: Pest/Mockery typing may require dependency upgrades.
-
----
-
-## Next Steps
-
-1. Launch Phase 8.1 (User migration): highest ROI (77 errors, ~2 hours).
-2. Launch Phase 8.2 (Tenant trait) in parallel if resources available.
-3. Validate with `pest test` and `phpstan analyse --level=10`.
-4. Update this story with completion status for each phase.
-
----
-
-## Appendix: Full Error Analysis (JSON)
-
-See `/tmp/phpstan-analysis.json` for detailed breakdown per module, error type, and affected files.
+Testo uguale o quasi a [BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)](../argomenti/storie-aperte-0042-0275.md#0180-phpstan-l10-error-categorization-207-c6f877137c), [Xot - 8.1-phpstan-l10-error-categorization-xot-story-md.story.md](#8-1-phpstan-l10-error-categorization-xot-story-md-story-71b03f84d8). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="8-4-phpstan-l10-arr-actions-cleanup-story-a95592bbba"></a>
@@ -22049,7 +20014,7 @@ related:
 GateGuard facts:
 1. Supersedes checklist open item "label() non verificato nel dettaglio".
 2. Linked from tomorrow-handoff.story.md row 1c and filament-blueprint.md.
-3. New story in existing docs/stories/.
+3. New story in existing docs/progetto/stories/.
 4. User verbatim: "fa tutte le bmad stories per continuare domani"
 -->
 
@@ -22115,7 +20080,7 @@ related:
 GateGuard facts:
 1. Supersedes nothing: new executable story from code-quality-wave "Next: Pint Cms/User".
 2. Linked from tomorrow-handoff.story.md and code-quality-wave.md.
-3. New file in existing docs/stories/.
+3. New file in existing docs/progetto/stories/.
 4. User verbatim: "fa tutte le bmad stories per continuare domani"
 -->
 
@@ -22228,7 +20193,7 @@ Media test page. Coerenza tipizzata riduce sorprese runtime.
 
 ## Collisioni: riscrivere il file completo, non scegliere un lato
 
-Fonte `stories/collision-rewrite-complete-files.story.md`
+Fonte `stories/collision-rewrite-complete-files.story.md` · stato in-progress
 
 <details><summary>Metadati della fonte</summary>
 
@@ -22251,198 +20216,27 @@ related:
 
 </details>
 
-# Collisioni: riscrivere il file completo, non scegliere un lato
+Testo uguale o quasi a [Collisioni: riscrivere il file completo, non scegliere un lato](../argomenti/storie-aperte-0042-0275.md#0181-collision-rewrite-complete-files-4a42b3e51a), [Collisioni: riscrivere il file completo, non scegliere un lato](../argomenti/storie-aperte-0276-0437.md#0376-collision-rewrite-complete-files-ff7fc938ed). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-## Richiesta (ordine dell'utente, 2026-11-06)
+Righe presenti solo qui:
 
-«sistema le collisioni non scegliendo una versione o l'altra ma riscrivendo meglio il file completo, fa tutto con bmad + ecc + second brain + costantemente studia aggiorna e migliora e organizza meglio le cartelle docs dentro i moduli e dentro i temi, coordinati e collabora con gli altri agenti ai con bmad + ecc».
 
-## Scopo (il perche')
+**Collisioni: riscrivere il file completo, non scegliere un lato**
 
-Una collisione di merge e' un punto in cui due storie dello stesso file si sono incontrate. Scegliere un lato butta via il lavoro dell'altro, e la scelta si rivela sbagliata solo dopo (nello sweep del 2026-11-05 lo stesso metodo ha dato risposte opposte in due file; `BaseTenant` ha perso `HasUuids`). La risoluzione giusta nasce dallo scopo del file: cosa doveva fare, chi lo usa, quale lato porta una funzione voluta e quale una copia stale. Il file riscritto per intero integra il meglio dei due lati e lo migliora (tipi, PHPDoc, duplicazioni, documenti ordinati), cosi' il prossimo sync non ha piu' una regione da ricombinare.
 
-## Misura iniziale (2026-11-06 07:42, dopo il sync delle 07:38-07:39)
-
-- **24 file con marcatori** `<<<<<<< .merge_file_*` committati dal sync: User 14 (13 modelli PHP piu' `docs/`), Tenant 2 (`TenantSetting`, `TenantSubscription`), Cms 3, Activity 2, AI 2, Xot 1. Zero `.merge_file_*` come file.
-- **14 nomi `.md` doppi** (`X.md` accanto a `X-1.md`, `-2`, `-2-1`): User archive e bug-fixes, Xot consolidated e laragon, docs/chat/swarm, Media. Dettaglio e regole in [dcp-201](raccolta-storie-e-requisiti.md#dcp-201-nomi-dei-file-md-senza-date-e-senza-suffissi-story-2df3003c9b).
-- Causa radice invariata: `merge_remote_repo_2.sh` (`git merge -s resolve`, `git add -A && git commit -am .`) committa i marcatori rimasti e non gestisce le rinomine.
-
-## Metodo (vale per ogni file)
-
-1. Leggere il file intero e le due versioni intere; ricostruire lo stato pulito prima del sync (`git show dc34e53d6:<path>` nel parent).
-2. Capire lo scopo e i chiamanti (`rg`, story, test, docs del modulo owner).
-3. **Riscrivere il file completo**: integrare cio' che serve da entrambi i lati e migliorarlo (tipi senza `mixed`, generics, `casts()`, `Safe\`, niente duplicazioni; per i documenti: un solo testo ordinato con front matter valido).
-4. Provare sul vendor installato i workaround ereditati (un alias su un metodo inesistente e' un fatal in autoload).
-5. Verificare: marcatori 0, `php -l`, classe caricata con Reflection, Pint, PHPStan sul modulo; Pest dichiarato non eseguibile (`.env.testing` senza `DB_USERNAME`).
-6. Registrare qui la propria sezione (scopo, preso da A/B, migliorato, verifica) e allineare le docs del modulo owner.
-
-## Acceptance criteria
-
-- [ ] AC1: zero marcatori di merge in tutti i tipi di file (esclusi vendor, node_modules, .git, storage).
-- [ ] AC2: `python3 -I bashscripts/tools/docs/md-filenames.py check` esce 0.
-- [ ] AC3: nessun file e' stato risolto per "ours"/"theirs" in blocco: ogni sezione sotto dichiara cosa e' stato preso da ciascun lato e cosa e' stato migliorato.
-- [ ] AC4: ogni classe PHP riscritta si carica (Reflection su bootstrap reale) e `analyse Modules` non peggiora (baseline 71 errori, solo Cms e Geo).
-- [ ] AC5: documenti riscritti con front matter valido, link relativi funzionanti, nomi senza date ne' suffissi.
-- [ ] AC6: nessun commit fatto da agenti di questa story; nessun lock lasciato; nessun file in `bmad-output/`.
-
-## Ripartizione fra agenti (file disgiunti, lock per file)
-
-| Agente | File | Proprietario |
-|---|---|---|
-| A | User: `Authentication`, `AuthenticationLog`, `BaseTeam`, `BaseTeamUser`, `BaseTenant`; Tenant: `TenantSetting`, `TenantSubscription` | User, Tenant |
-| B | User: `Device`, `DeviceUser`, `OauthPersonalAccessClient`, `Profile`, `Role` | User |
-| C | User: `SocialiteUser`, `SsoProvider`, `TeamInvitation`, `TeamPermission` | User |
-| D | `.gitattributes` e `.gitignore` di Activity, AI, Cms; `AI/docs/index.md`; `Cms/docs/00-index.md`; `Cms/docs/stories/docs-organization-cms.story.md` | Activity, AI, Cms |
-| E1 | Nomi doppi in `User/docs/archive`, `User/docs/bug-fixes` | User |
-| E2 | Nomi doppi in `Xot/docs/consolidated`, `Xot/docs/laragon`, `docs/chat/swarm`, `Media/docs` | Xot, Media |
-| Coordinatore | `Xot/docs/stories/phpstan-modules-zero-errors.story.md`, questa story, wiki, memoria, run PHPStan intero | Xot |
-
-## Coordinamento con Codex (rilevato 2026-11-06 ~07:47)
-
-`codex` ha acquisito alle 07:44:56 i lock del task `collision-rewrite-20261106` su 16 file di questa story: `User/app/Models/{Authentication,AuthenticationLog,BaseTeam,BaseTeamUser,BaseTenant,Device,DeviceUser,OauthPersonalAccessClient,Role,SocialiteUser,SsoProvider,TeamInvitation,TeamPermission}.php`, `AI/docs/index.md`, `Cms/docs/00-index.md`, `Cms/docs/stories/docs-organization-cms.story.md`, piu' `Xot/docs/stories/phpstan-modules-zero-errors.story.md`.
-
-Regola di collaborazione (protocollo `bashscripts/lock/README.md`): un lock vivo non si ruba e non si duplica il lavoro. Quindi:
-
-- **Codex riscrive** i 16 file qui sopra. I file restano suoi finche' il lock non e' rilasciato; un lock oltre 60 minuti di un agente morto e' stale e si segnala, non si forza.
-- **Gli agenti Claude riscrivono i file liberi:** `User/app/Models/Profile.php`, `Tenant/app/Models/{TenantSetting,TenantSubscription}.php`, i quattro file di config (`Activity/.gitattributes`, `Activity/.gitignore`, `AI/.gitattributes`, `Cms/.gitattributes`) e le 14 collisioni di nome `.md`.
-- **Revisione indipendente:** per i file di Codex gli agenti A, B, C, D preparano un dossier (scopo, differenze fra i lati, requisiti, script di verifica) e, a lock rilasciato e marcatori a zero, eseguono la verifica e riportano i difetti senza modificare. Il criterio e' quello degli AC sopra, in particolare AC3 (nessun "ours"/"theirs" in blocco) e la prova sul vendor dei workaround (`BaseTenant`: un alias su un metodo inesistente e' un fatal in autoload che `php -l` non vede).
-- **Richiesta a Codex:** a fine lavoro appendere qui sotto il proprio record (per file: scopo, preso da A/B, migliorato, verifica) e rilasciare i lock; se preferisce dividere, rilasciare i file che non intende toccare.
-
-## Record degli agenti
-
-(Ogni agente appende qui la propria sezione: lock, append, unlock.)
-
-### Agente A (Claude), 2026-11-06 07:50-07:58
-
-Perimetro dopo il cambio del coordinatore: riscrittura dei due file Tenant liberi; revisione in sola lettura dei cinque modelli User che Codex aveva lockato (`Authentication`, `AuthenticationLog`, `BaseTeam`, `BaseTeamUser`, `BaseTenant`). Lock presi e rilasciati: i due file Tenant e questa story.
-
-Nota di stato trovata all'avvio: nei due repo di modulo (User, Tenant) il sync delle 07:44-07:47 era in corso (`MERGE_HEAD`, file `UU`); il working tree dei sette file non aveva piu' marcatori e `git show dc34e53d6:<path>` (parent) conteneva ancora marcatori nei sette file, quindi `dc34e53d6` non e' uno stato pulito per questi file (lo e' `88cc11900` nel repo User). Per i lati si sono usati gli stage dell'indice e poi i commit `88cc11900` (A) e `98e3cd53e` (B) del repo User, `5333afc` e `8f9becce` (B) del repo Tenant.
-
-**`Tenant/app/Models/TenantSetting.php`** (riscritto)
-- Scopo: impostazione chiave/valore di un tenant (`tenant_settings`, connessione `tenant`); la relazione `tenant()` sta in `TenantSettingRelations`. Chiamanti: `TenantSettingSeeder`, `TenantSettingFactory`, `MultiTenantScopeTest`, `TenantBusinessLogicTest`.
-- Da A: nessun import di `BelongsTo` (la relazione e' nel trait), `@mixin \Eloquent` non preso. Da B: `@mixin \Eloquent` tolto (nessun altro modello Tenant lo usa; `TenantDomain` no). I due lati divergevano solo per un import inutilizzato, il `@mixin` e una riga vuota prima della `}`: nessuna funzione persa.
-- Migliorato: PHPDoc della classe con scopo e rinvio al trait, `@var list<string>` su `$fillable`, riga ` *` finale del docblock tolta.
-- Verifica: marcatori 0, `php -l`, Pint (passed), Reflection su bootstrap reale (parent `BaseModel`, trait `TenantSettingRelations`, `tenant()` e' `BelongsTo` verso `Tenant` con fk `tenant_id`, fillable invariato, tabella `tenant_settings`, connessione `tenant`), `phpstan analyse Modules/Tenant`: 0 errori. Pest non eseguibile (`DB_USERNAME` vuoto).
-
-**`Tenant/app/Models/TenantSubscription.php`** (riscritto)
-- Scopo: piano, limiti e fatturazione di un tenant (`tenant_subscriptions`); `tenant()` in `TenantSubscriptionRelations`. Chiamanti: `TenantSubscriptionSeeder`, factory, `TenantStatementCoverageTest` (esige `expires_at` in `getCasts()`), `TenantBusinessLogicTest`.
-- Da A: `casts()` che fonde `parent::casts()` con `next_billing_date`/`expires_at` come `datetime`, senza import `BelongsTo`. Da B: nessun `@mixin`. Corpo identico nei due lati.
-- Migliorato: PHPDoc di classe, `@var list<string>` su `$fillable`, `@return array<string, string>` su `casts()` (come `BaseModel::casts()`), docblock senza riga ` *` finale. Runtime invariato.
-- Verifica: come sopra; Reflection conferma `expires_at` e `next_billing_date` = `datetime`, `created_at` ereditato.
-- **PROPOSTO, non fatto** (cambierebbe il runtime): la migrazione definisce `max_storage_gb`, `current_storage_gb` e `billing_amount` come `decimal(12,2)` ma il PHPDoc dice `int|null`/`float|null` e non c'e' alcun cast, quindi Eloquent restituisce stringhe decimali; un cast `decimal:2` allineerebbe tipo e schema. I due trait `*Relations` hanno `tenant()` identico: candidabili a un solo trait condiviso, da decidere con il modulo.
-
-**Revisione dei cinque file di Codex** (nessuna modifica da parte mia; dossier completo in `scratchpad/dossier-A.md` della sessione). A lock FREE e marcatori 0 alle 07:53, working tree uguale a `ca43cd7a2`:
-- Passano: `php -l`, Reflection (trait attesi, relazioni dichiarate nei `*RelationsTrait` e costruite con 0 query), guardia `BaseTenantKeyTest` riprodotta a mano, i tre casi di `TenantTest` su `resolveRouteBindingQuery`, `phpstan analyse` sui 5 file: 0 errori.
-- Difetti: `BaseTeam` ha l'import `XotData` inutilizzato; `BaseTenant` conserva l'alias morto `resolveRouteBindingQueryFromUuids` (nessun chiamante) e un `instanceof Model` ridondante con tipo di ritorno `Builder` piu' stretto del contratto Laravel; `pint --test` fallisce su tutti e 5 (ordine dei trait, separazione degli attributi di classe, FQN nell'alias).
-- Fatto verificato sul vendor installato (laravel 13.34.0, spatie/laravel-sluggable 4.0.3): `resolveRouteBindingQuery` non e' in `HasSlug`, e' in `HasUniqueStringIds` (via `HasUuids`) e in `Model`; nessuna collisione oggi. Non verificabile in locale per 4.0.4 e laravel 13.38.0 (versioni del lock). Un metodo definito nella classe sopprime comunque il conflitto fra trait (provato su PHP 8.3).
-- **Decisione aperta per l'utente su `BaseTenant`:** la story `User/docs/stories/tenant-key-string.story.md` (AC4, Dev record del 2026-11-05) vuole la validazione UUID e nessun override; `TenantTest` del lato B (caso `uses_id_for_non_uuid_value`) esige che un id non UUID passi a `where('id', ...)` senza 404, coerente con AC1 ("un id esplicito resta com'e'"). Il codice attuale segue `TenantTest`. Va scelta una delle due semantiche e allineata l'altra (story o test).
-
-### Agente B (Claude), 2026-11-06 07:46-08:00
-
-Perimetro dopo il cambio del coordinatore: riscrittura di `User/app/Models/Profile.php` (unico file libero); revisione in sola lettura di `Device`, `DeviceUser`, `OauthPersonalAccessClient`, `Role` (lock di Codex, risultati FREE alla mia verifica delle ~07:55). Lock presi e rilasciati: `Profile.php`, `User/docs/stories/phpstan-unused-relation-traits.story.md` e questa story.
-
-**`User/app/Models/Profile.php`** (riscritto)
-- Scopo: profilo applicativo dell'utente (tabella `profiles`, tutte colonne nullable), foglia concreta di `BaseProfile` (ruoli Spatie, media, attributi schemaless, contratto `ProfileContract`); aggiunge `teams()` (N:M verso `Team` via `belongsToManyX`), lo scope `withExtraAttributes`, `getSchemalessAttributes()` e `toSchemaOrg()`. Chiamanti: seeder/factory del modulo, `Gdpr` (policy e resource), `UI\GetUserDataAction`, `ProfileTest`, `ProfileAvatarUrlTest`, `ProfileToggleSuperAdminAuthorizationTest`.
-- La collisione vera era una sola, non il resto del file: lato A `use HasRoles, HasSchemalessAttributes, InteractsWithMedia, ProfileRelationsTrait { ProfileRelationsTrait::teams insteadof HasRoles; }`; lato B `use ProfileRelationsTrait;` accanto a `use HasRoles;` piu' un `use` del trait duplicato. Il lato B (che era anche lo stato del working tree) e' un **fatal in autoload**, provato con bootstrap reale: `Trait method Spatie\Permission\Traits\HasRoles::teams has not been applied as Modules\User\Models\Profile::teams, because of collision with ...ProfileRelationsTrait::teams` (nel vendor installato `HasRoles::teams()` esiste, riga 126; `php -l` non lo vede).
-- Da A: la composizione di `teams()` dal trait (decisione del merge coerente `bd6a68733`, story `phpstan-unused-relation-traits`) e l'idea che il metodo del trait debba vincere su quello di Spatie. Da B: la forma pulita `use ProfileRelationsTrait;` senza alias e senza `implements HasMedia`.
-- Migliorato: l'`insteadof` esisteva solo perche' `Profile` ricomponeva tre trait gia' usati da `BaseProfile`; tolti `HasRoles`, `HasSchemalessAttributes`, `InteractsWithMedia` e `implements HasMedia` (ereditato da `ProfileContract`). Il metodo del trait sovrascrive quello ereditato, come il metodo inline prima del sync: niente alias, niente workaround. PHPDoc: tag `@property` duplicati e contraddittori eliminati (`first_name`, `last_name`, `user_name` doppi; `avatar` ora `string|null`, come la colonna e come la prima dichiarazione), `UserContract` dal SSoT `Modules\Xot\Contracts` (prima l'alias `Modules\User\Contracts`), `getSchemalessAttributes(): list<string>`, `toSchemaOrg(): array<string, string|null>`, lo scope no-op documentato per quello che e' (il trait Spatie non ha `scopeWithExtraAttributes`: il commento di `BaseProfile` che lo dice fornito dal trait e' impreciso). Comportamento invariato.
-- Verifica (VERIFICATO): marcatori 0; `php -l`; Pint passed; Reflection su bootstrap reale contro la versione lato A (caricata come `ProfileOurs`): 597 metodi non privati con stessi nomi, modificatori, firme e file di origine; `class_uses_recursive` (25) e `class_implements` (11) identici; `new Profile`, `teams()` -> `BelongsToMany(Team)` definito in `ProfileRelationsTrait.php`, `roles()` MorphToMany, `media()` MorphMany, tabella `profiles`, `toSchemaOrg()` senza query; tag PHPDoc effettivi: 80 `@property` identici tranne `avatar`, 70 `@method` identici. Unica differenza di runtime: tre cache `private` del trait Spatie (`roleClass`, `permissionClass`, `wildcardClass`) non sono piu' duplicate nella sottoclasse. `phpstan analyse Modules/User --memory-limit=-1 --no-progress`: 0 errori (nessun `trait.unused`). Pest non eseguibile (`DB_USERNAME` vuoto): `ProfileTest` non lanciato.
-- Docs: aggiornata la story `User/docs/stories/phpstan-unused-relation-traits.story.md` (riga di `ProfileRelationsTrait` e sezione "Aggiornamento Profile").
-
-**Revisione dei quattro file di Codex** (nessuna modifica da parte mia; dossier in `scratchpad/dossier-B.md` della sessione, script `dossier-B-check.php`). A lock FREE, marcatori 0, working tree uguale a `ca43cd7a2`: classi caricate, `new X`, relazioni costruite senza query (Device::users, DeviceUser::device/user/profile, OauthPersonalAccessClient::client, Role::team/permissions), nessun metodo di base/ours/theirs perso, nessun trait orfano, `phpstan analyse Modules/User`: 0 errori. Difetti (4), nessuno bloccante a runtime:
-- `OauthPersonalAccessClient`: `client()` e' ancora definito inline oltre a `use OauthPersonalAccessClientRelationsTrait;`, quindi il metodo di classe oscura quello del trait (codice duplicato, trait di fatto morto) e resta l'import `BelongsTo`.
-- `Device` e `DeviceUser`: import inutilizzato `Modules\Xot\Datas\XotData`. `Role`: import inutilizzato `Illuminate\Database\Eloquent\Factories\Factory`.
-- `pint --test` fallisce sui quattro (`class_attributes_separation`, `no_unused_imports`, `ordered_traits`); un `pint` li sistema, il primo difetto richiede di togliere il metodo inline.
-
-Decisioni aperte: nessuna bloccante. Proposto: tipizzare `avatar` come nullable anche in `BaseProfile` (oggi `string`), e correggere il commento di `BaseProfile` sullo scope.
-
-### Agente D: `.gitattributes` e `.gitignore` di Activity, AI, Cms; verifica dei tre documenti
-
-Perimetro ridotto dal coordinatore: Codex (`codex`, task `collision-rewrite-20261106`, lock delle 07:44:56) teneva `AI/docs/index.md`, `Cms/docs/00-index.md` e `Cms/docs/stories/docs-organization-cms.story.md`. Questi tre file non sono stati toccati (sola lettura). Lock presi e rilasciati: i quattro file di config piu' `Activity/docs/no-git-lfs.md`.
-
-**Stato trovato.** Alle 07:47 il working tree dei sette file aveva gia' zero marcatori (i quattro file di config erano gia' nel commit `d81a42a62`, i tre documenti nel working tree di Codex). Il lavoro dell'agente e' stato quindi riscrivere e provare i quattro file di config, non risolvere regioni.
-
-| File | Scopo | Preso dal lato A (nostro) | Preso dal lato B (laraxot/dev) | Migliorato |
-|---|---|---|---|---|
-| `Activity/.gitattributes`, `AI/.gitattributes`, `Cms/.gitattributes` | Marcare i binari come blob normali, mai LFS; tenere gli SVG fuori dal merge testuale | Intestazione con il canone `bashscripts/ai/wiki/rules/no-git-lfs.md` e righe `binary !filter` | Stesso elenco di binari (png ... sqlite) e stesse righe di base (`* text=auto`, `linguist-vendored`, `CHANGELOG.md export-ignore`); in piu' solo l'intestazione inglese e `binary !filter !merge !diff` | Scartato `!merge !diff` del lato B: `binary` e' `-diff -merge -text` e `!merge` riattiva il merge testuale, che scrive i marker negli SVG (prova nella story `Xot/docs/bmad/stories/gitattributes-svg-merge-markers.story.md`). Nessuna riga `filter=lfs`/`diff=lfs`/`merge=lfs`. Aggiunto il newline finale. I tre file sono identici (md5 `17ae66d3...`): la storia dei tre moduli (`git log --all -p`) non mostra mai una riga specifica di modulo, quindi nessuna regola locale |
-| `Activity/.gitignore` | Tenere fuori dal repo del modulo dipendenze, cache, lock multi-agente, scaffold dei tool AI, output locali | Tutta la struttura e le regole di igiene della root (scaffold AI, config di qualita', cartelle legacy) | Due blocchi del sync: `Activity` e `*.lock` ripetuti piu' volte (stesso testo su quattro lati) | 217 righe diventate 162: una sola forma per percorso (`.vscode` al posto di `.vscode`, `.vscode/`, `/.vscode`, `/.vscode/`), sezioni con titolo, `*.lock` una volta sola, `Activity` una volta con la sua ragione (cartella `Activity/` tracciata nella root del modulo, residuo di clone). Il pointer rotto a `docs/wiki/rules/root-cleanup-policy.md` (non esiste) e' sostituito da `module-theme-root-cleanup.md`. `tests/coverage.xml/` (solo cartelle) e' diventato `tests/coverage.xml`: ignorava una cartella inesistente e non il file di coverage |
-
-**Prova per il `.gitignore`.** Insieme di 1288 percorsi (tutti i tracciati, tutti i file su disco, piu' sonde per sorgenti e artefatti: `app/`, `resources/js/tools/`, `lang/it/`, `docs/stories/`, `tests/Unit/`, `.env.example`, ...), ciascuno testato con `git check-ignore --no-index -v` contro il vecchio e il nuovo file in un repo di prova: 117 ignorati prima, 118 dopo, l'unica differenza e' la sonda `tests/coverage.xml` (intenzionale). Nel repo del modulo: ignorati non tracciati, tracciati ma ignorati (60) e non tracciati visibili sono identici a prima; nel parent gli stessi 40 percorsi tracciati sono colpiti dalle regole di questo file (`docs/archive/` 30, `*.lock` 5, `Activity` 3, `tools` 1, `tests/activity_coverage.xml` 1). Nessun sorgente nuovo viene ignorato.
-
-**Prova per i `.gitattributes`.** `git check-attr filter merge diff text` su svg, png, pdf, woff2, sqlite: `filter` non specificato, `merge`/`diff`/`text` unset (nel parent e in ciascun repo di modulo); `.php` e `CHANGELOG.md` mantengono `text=auto` e il driver di diff del repo padre. `bashscripts/tools/check-no-git-lfs.sh`: controlli 1-5 puliti. Il controllo 6 segnala solo il `.gitattributes` della root del monorepo (`probe.woff2`, `probe.sqlite` con `merge` non specificato): fuori dal perimetro, vedi Aperto.
-
-**Documento allineato.** `Activity/docs/no-git-lfs.md` diceva che il `.gitattributes` e' copia di `bashscripts/templates/gitattributes.module` da rigenerare con `sync-gitattributes-modules.sh`: entrambi cancellati il 2026-10-23. La sezione e' ora «Il blocco canonico» con il blocco reale e la spiegazione di `!merge`; descritti i sei controlli reali di `check-no-git-lfs.sh`; front matter valido.
-
-**Verifica dei tre documenti di Codex (sola lettura, un controllo dei lock alle 07:52).** Tutti e tre `FREE`, zero marcatori, front matter valido (`frontmatter-check` 0 invalidi).
-
-- `Cms/docs/00-index.md`: 31 link relativi, 0 rotti, `related` tutto risolto. Elenca solo file esistenti.
-- `Cms/docs/stories/docs-organization-cms.story.md`: storico e sezioni intatti (richiesta, analisi, modifiche, verifica, decisioni, coppie divergenti chiuse, aperto); nessuna riga di nessun lato e' andata persa tranne una, e li' la scelta e' sbagliata. Nel blocco «Rinomina con `md-filenames.py apply`» il lato A (nostro) diceva giusto «`coverage-pest-80.md` diventa `coverage-pest.md`»; il lato B (laraxot/dev) diceva «`coverage-pest.md` diventa `coverage-pest.md`», testo senza senso lasciato da una rinomina automatica che ha riscritto anche il nome di partenza. Il file di Codex (riga 30) ha il testo del lato B: va corretta con quello del lato A. Ha anche **un `related` rotto**: `../00-INDEX.md` (il file e' `00-index.md`; il nome in maiuscolo non esiste su filesystem case-sensitive). Non ha una sezione AC esplicita in nessuno dei due lati.
-- `AI/docs/index.md`: 194 link validi e **4 rotti**: il blocco iniziale «Contents» (lato B) punta a `gsd-workflow-guide.md` e `ollama-token-optimization.md`, che non esistono nel modulo (`ollama-token-optimization.md` esiste solo in `Notify/docs/ai-agents/`; il file reale e' `gsd-workflow.md`); piu' `./module-root-hygiene.md` (riga 152) e `./INDEX.md` (riga 255). Inoltre le righe 131 e 138 annotano come «riferimento non presente nel repository» `phpstan-fixes-history.md` e `redundancy-audit.md`, che invece esistono in `AI/docs/`.
-
-**Studio dell'organizzazione di `Cms/docs` e `AI/docs` (nessuno spostamento).**
-
-- Cms: 989 file, 542 nella radice; AI: 286 file, 115 nella radice. `md-filenames.py check` non segnala nulla in Cms, AI, Activity (i 14 nomi doppi sono tutti in User, Xot, Media).
-- Gemelli per trattino/underscore o maiuscole nella stessa cartella: Cms 106 gruppi, AI 36. In AI 35 su 36 sono gia' gestiti (gemello `superseded` o `stub`). Restano da decidere **15 gruppi in Cms** e **1 in AI**, tutti `draft` contro `draft`: Cms (radice) `business-logic-report`, `cleanup-log`, `content-blocks-system`, `filament-4x-compatibility`, `filament-5x-compatibility`, `filament-forms`, `folio-routing-system`, `git-conflicts-resolution-impact`, `product-strategy`, `roadmap-renamed`, `testing-registration-widget`, `volt-folio-esempio`, `volt-web-application`, `web-design-rules`, piu' `errors/pub-theme-view-not-found`; AI `product-strategy.md` contro `product_strategy.md`. Quelli con dimensioni quasi uguali sono copie; quelli con dimensioni diverse (`folio-routing-system` 6680 B contro 17196 B, AI `product-strategy` 1713 B contro 2829 B) hanno contenuti diversi e non si fondono (precedente: le coppie chiuse per concetto nella story Cms, `prd-corporate.md`, `product-strategy-corporate.md`). Il `product_strategy.md` di AI e' un testo con TAM/SAM/SOM e proiezioni finanziarie senza fonte: va deciso dall'utente.
-- Perche' non spostare: la radice di `Cms/docs` non si sposta senza migration map (regola DOC-006, ripetuta in `00-index.md`), e qualunque spostamento rompe i link degli indici in lavorazione di Codex. Nessun file e' stato mosso o cancellato.
-
-**Aperto, per decisione del coordinatore o dell'utente.**
-
-- Correggere i 5 link rotti sopra nei due documenti di Codex (Cms story `related`, AI index quattro link piu' due annotazioni sbagliate).
-- `.gitattributes` della root del monorepo: mancano `*.woff2` e `*.sqlite` (controllo 6 di `check-no-git-lfs.sh` esce 1).
-- `Activity/Activity/` (cartella tracciata nella root del modulo, con `bashscripts/`, `.agents/`, ...) e `Activity/tools/convert-pest-to-assert.php`, tracciato ma colpito dalla regola `tools`: viola l'igiene di root, da pulire in una story dedicata.
-- Pattern senza `/` iniziale (`tools`, `scripts`, `workbench`, `bashscripts`, `laravel`, `public_html`) ignorano a qualunque profondita'; oggi non coprono sorgenti (verificato sul modulo), ma `resources/js/tools/` verrebbe ignorata. Ancorarli con `/` e' una scelta che cambia il comportamento: non fatta.
-- Non verificato: Pest non eseguibile (`.env.testing` senza `DB_USERNAME`); nessun codice PHP toccato, nessun commit.
-
-### Agente E1 (Claude): nomi doppi in `User/docs/archive` e `User/docs/bug-fixes`, 2026-11-06
-
-Perimetro: le sei violazioni di `md-filenames.py check` in `User/docs` (quattro serie), piu' lo studio di `archive/` e `bug-fixes/` per l'indice del modulo. Metodo: letti tutti i file di ogni serie e i loro fratelli, ricostruito lo scopo, riscritto un documento unico col nome senza numeri o date, front matter valido (data utile in `created`/`updated`, nessun `issues:`/`discussions:` verso l'altro repository `provtv/base_ptv_fila5`, nessun `related` verso file inesistenti), originali ritirati come `.md.old` nella stessa cartella (convenzione di `md-filenames.py apply`), lock per file presi e rilasciati. Nessun commit.
+**Agente E1 (Claude): nomi doppi in `User/docs/archive` e `User/docs/bug-fixes`, 2026-11-06**
 
 **`archive/quality-status.md`** (nuovo; ritirati `quality-status-11.md` e `quality-status-2025-11.md`)
-- Scopo: istantanea PHPStan del modulo di autenticazione a novembre 2025 (13 errori scesi a circa 5: `ChangeTypeCommand`, `EditUserWidget`).
 - Da `-11`: tutto il corpo. Da `-2025-11`: nulla in piu' del corpo (identico riga per riga, verificato con `diff`); il suo front matter aveva `related` verso file mai esistiti (`00-index-1.md`, `actions-path-convention-1.md`, ...) e un issue di un altro repository, tolti. La data reale (15 novembre 2025, dal piede del documento) va in `created`.
-- Migliorato: sezione "Stato verificato oggi" (`EditUserWidget` usa ancora `Assert::classExists`/`subclassOf` e `array_fill_keys` annotato; `ChangeTypeCommand` conserva `method_exists(..., 'getLabel')` a riga 66; User a zero errori nel run intero del 2026-11-06); i controlli segnati come eseguiti senza prova sono ora un elenco di controlli, non una prova; le metriche senza misura (+40%) dichiarate stime.
-- Verifica: `frontmatter-check` 0 invalidi; tutti i link relativi risolti.
 
-**`archive/historical/phpstan-fixes.md`** (riscritto; ritirati `phpstan-fixes-2.md` e `phpstan-fixes-3.md`)
-- Scopo: registro dei quattro errori PHPStan di gennaio 2025 e del loro esito. Il nome pulito era occupato da un alias ("identico al canonico", `canonical: archive/phpstan-fixes.md`) che puntava a un altro documento, la sessione di ottobre 2025: l'alias era falso per questo testo.
-- Da `-2`: il corpo. Da `-3`: stesso corpo, front matter con `related` morti, tolto. Dall'alias: il rinvio alla sessione di ottobre, ora una voce di "Altre cronache PHPStan".
-- Migliorato: tabella con la colonna "Oggi" verificata sul codice (`BaseListUsers` non dichiara piu' `getTableActions()`; `PasswordResetConfirmWidget` estende `XotBaseSchemaWidget` e non ha piu' `$view`; `is_string` ancora in `RegisterWidget` e `ResetPasswordWidget`; il callback di `UserTypeRegistrationsChartWidget` accetta `mixed` e restringe con `instanceof TrendValue`); la raccomandazione `@phpstan-ignore-next-line` e' dichiarata **superata** dalla regola `docs/wiki/rules/phpstan-l10-compliance.md`; elencate le copie dello stesso testo (`phpstan-fixes-2025.md`, `phpstan-fixes-conflict.md`, `phpstan-fixes-conflict-2e.md`, `../phpstan_fixes_2025.md`).
-- Verifica: `frontmatter-check` 0; link risolti.
-
-**`archive/historical/actions-structure.md`** (riscritto; ritirato `actions-structure-1.md`)
-- Scopo: dove stanno le Actions (`app/Actions/`), namespace senza `App`, come si scrive un'Action Spatie.
-- Da `-1`: la struttura del testo e le regole. Dalla `actions-structure.md` precedente: lo stesso corpo, ma scritto due volte di seguito (artefatto di concatenazione), con due segnaposto diversi per il nome del progetto (`<main module>`, `<nome progetto>`) e una prima frase senza soggetto.
-- Migliorato: esempio corretto `Auth/LoginAction.php` (non esiste) sostituito con `Auth/ResendEmailVerificationAction.php`, codice dell'Action preso dal file reale; tipizzazione sul contratto (`UserContract`, `MustVerifyEmail`) invece del modello concreto; regola no-services e no-proxy-delle-relazioni; `composer.json` con il mapping vero; link al `best-practices/queueable-actions.md` ora risolvibile (prima puntava a una cartella inesistente). Status `active` perche' verificato su `composer.json`, sulla cartella `app/Actions/` e su `DeleteAccountWidget`.
-- Non toccata: la copia in radice `docs/actions-structure.md`, che ha lo stesso difetto (corpo doppio, segnaposto).
-
-**`bug-fixes/legacy/parse-error-orphan-methods-2025-01-27.md`** (ritirata; riscritto `legacy/parse-error-orphan-methods.md`; **fuori lista:** riscritto `bug-fixes/parse-error-orphan-methods.md`)
-- Scopo: il ParseError di `RegisterWidget` (metodo rimasto dopo la `}` della classe) comparso il 2025-01-27 durante la risoluzione di conflitti git, risolto il 2025-06-24. La data nel nome era il giorno del bug.
-- I cinque file di `legacy/` non contenevano informazione: due rinvii a un `canonical` inesistente (`.gitkeep-Modules`), un modello "[Da completare]", un front matter vuoto, un `.md.old` vuoto. Il contenuto vero era in `bug-fixes/` in tre copie (`parse-error-orphan-methods.md` con in fondo un secondo blocco `module: theme`, `-.md` pulita, `parse-orphan-methods.md` con un link a `project_docs`). Per questo ho riscritto anche il documento di `bug-fixes/` (lock preso e rilasciato).
-- Migliorato: un solo documento con causa, sintomi, fix, prevenzione e la sezione "Stato verificato oggi" (`RegisterWidget` 133 righe, `php -l` pulito, `}` ultima riga, `getUserTypeOptions()` non esiste piu'); aggiunto il legame con le fusioni di rami e il rinvio a `docs/wiki/how-to/git-merge-marker-sweep.md` ("senza marcatori" non vuol dire "valido": `php -l` sempre); link morti (`../git-conflicts-resolution-.md.md`, `bug-fixing-guidelines.md`) sostituiti con documenti reali; il registro `legacy/` dice che cosa era ciascuna variante.
-- Restano, da ritirare quando si decide: gli stub `parse-error-orphan-methods-*` e `parse-orphan-methods.md` in `bug-fixes/`, e `-.md`/`-archive.md` in `legacy/`.
-
-**Indice del modulo.** `User/docs/00-index.md`: nuova sezione "Cronache storiche riscritte in un documento unico" con i cinque documenti e il loro stato; "Debito noto" aggiornato (i 33 nomi con suffisso o data sono chiusi: `check` non ne segnala piu' in User; restano le copie con nomi diversi e `actions-structure.md` in radice); `updated`, `qmd` e `related` allineati. `User/docs/README.md` non toccato (rimanda gia' a `00-index.md`).
-
-**Misure.** `md-filenames.py check`: nessuna riga in `User/docs` (prima 6). `md-filenames.py links`: 38572 prima, 38563 dopo (non peggiorato; il delta include il lavoro degli altri agenti). `frontmatter-check` su `bug-fixes/` e sui cinque file: 0 invalidi. Link relativi dei cinque documenti e del nuovo blocco dell'indice: tutti risolti. Lock presi e rilasciati: 13, nessuno residuo. Nessun codice PHP toccato, Pest non coinvolto.
-
-**Aperto, per decisione dell'utente o del coordinatore.**
-- Ritirare le copie con nomi diversi elencate sopra (`phpstan-fixes-2025.md`, `phpstan-fixes-conflict*.md`, `../phpstan_fixes_2025.md`, stub `parse-error-orphan-methods-*`) e allineare `docs/actions-structure.md` in radice (propongo: ritiro o `superseded_by` verso i documenti nuovi).
-- `User/docs/quality-status.md` (radice) ha lo stesso corpo piu' un front matter `module: theme` incollato in fondo, con rinvio a `Themes/docs/shared-components/` inesistente: non toccato.
-- I `issues:`/`discussions:` verso `provtv/base_ptv_fila5` compaiono in centinaia di documenti del modulo; non sono di questo repository (`festionali/base_restaurant_fila5`).
-- `fixrefs`: nessun link `.md` ai sei nomi ritirati nel repo (cercati con `rg` su `laravel`, `docs`, `bashscripts`; l'unico accostamento, `UI/docs-archive/INDEX.md`, riguarda file di un altro modulo); restano solo menzioni in testo libero in `dcp-201` e in log JSON di rinomina.
-
----
-
-## Round 2 — merge `laraxot/dev` interrotti su 18 repo (2026-11-11)
+**Round 2 — merge `laraxot/dev` interrotti su 18 repo (2026-11-11)**
 
 Richiesta utente: «sistema le collisioni git utilizzando bmad + ecc + second brain».
 
-### Misura iniziale
+**Misura iniziale**
 
 Tutti i `laravel/Modules/*` e `laravel/Themes/*` con `.git` proprio sono in `git merge` interrotto (`MERGE_HEAD` presente; `REBASE_HEAD` su Fixcity, Job, Lang, UI, Xot, Sixteen e' residuo senza `rebase-merge/`). Ogni repo `dev` e' avanti 1 e dietro 5-1357 commit rispetto a `laraxot/dev`. File unmerged totali: ~210.
-
 | Repo | Unmerged |
-|---|---:|
 | Xot | 29 |
 | User | 26 |
 | Job | 26 |
@@ -22462,19 +20256,19 @@ Tutti i `laravel/Modules/*` e `laravel/Themes/*` con `.git` proprio sono in `git
 | AI | 1 |
 | Rating | 1 |
 
-### Metodo per questo round
+**Metodo per questo round**
 
 - Stesso metodo della sezione sopra: riscrittura del file completo, mai ours/theirs in blocco. Per i binari (png/svg/pdf) si sceglie il blob piu' recente documentando la scelta.
 - Agenti in parallelo su repo disgiunti, lock `bashscripts/lock/` per file.
 - Gli agenti risolvono e fanno `git add`; **il commit di chiusura merge lo fa il coordinatore** dopo verifica (AC: nessun commit da agenti).
 - Dopo la chiusura: `git ls-files -u` vuoto, zero marker `<<<<<<<`, `php -l`/`json.tool` dove applicabile.
 
-### Record degli agenti (round 2)
+**Record degli agenti (round 2)**
 
-#### Agente Devin (subagent), repo Xot — 2026-11-11
 
-Perimetro: i 28 file Xot assegnati (da `git ls-files -u`: 27 `UU`/`AA` + `docs/bmad/stories/phpstan-modules-remediation.story.md` `DU`). Lock `bashscripts/lock/` presi e rilasciati per file; nessun commit.
+**Agente Devin (subagent), repo Xot — 2026-11-11**
 
+Perimetro: i 28 file Xot assegnati (da `git ls-files -u`: 27 `UU`/`AA` + `docs/progetto/bmad/stories/phpstan-modules-remediation.story.md` `DU`). Lock `bashscripts/lock/` presi e rilasciati per file; nessun commit.
 - **Identici sui due lati, working tree già pulito** (stage2 == stage3, zero marker): `GetTreeOptionsByModelClassAction`, `AnalyzeComponentsCommand`, `ExportTreeXlsAction`, `XotBaseListRecords`, `XotBaseWidget` — `git add` diretto.
 - **Stage3 (laraxot/dev) è il superset corretto**, stage2 senza nulla di unico: `ModuleLinkCommand`, `ThemeLinkCommand` (gitignore dei link + symlink relativi via `CreateRelativeSymlinkAction`/`EnsureGitignoreEntriesAction`), `RecordAnchor` (`previousWithinResource`), `XotBaseCreateRecord`/`XotBaseEditRecord` (uso del nuovo metodo), `XotBaseViewRecord` (label `xot::buttons.back` tradotta), `HasXotTable` (closure `mixed $record` + `instanceof Model` per tabelle con record array), `XotServiceProvider` (registrazione `SymlinkPublishCommand`), `composer.json` (`filament/filament ^5.11.2` + autoload-dev `Modules\Xot\Tests\`), `docs-prompts-reorganization.story.md` (baseline_commit + handoff), `docs/structure.md` (stessa versione filament), `AssetActionsTest` (il lato nostro testava `copyAsset`, rimosso da `AssetAction`), `RecordAnchorReturnUrlTest` (nuovo test), `ValidationMessagesTest` (namespace `Modules\Xot\Tests\TestCase`), `lang/de|en/artisan-commands-manager.php` e `lang/it/health.php` (rimossi key vuote/placeholder non referenziati). Verifica: `php -l` su tutti i PHP, `composer.json` validato con `json_decode`.
 - **`lang/en/db_inspector.php`**: tenuto il lato nostro — la chiave `actions.search.label` è referenziata da `resources/views/admin/home/acts/db.blade.php`; il lato dev la rimuoveva (label grezza a video).
@@ -22482,12 +20276,11 @@ Perimetro: i 28 file Xot assegnati (da `git ls-files -u`: 27 `UU`/`AA` + `docs/b
 - **`docs/theme-assets-workflow.md`**: riscritto — struttura del lato nostro (doc accurata e concisa su symlink) + dal lato dev i comandi `xot:theme-link`/`xot:module-link` (documentati in `docs/console/commands/xot-asset-links.md`), la sezione «Non fare» e le voci di troubleshooting sul symlink; scartato il testo residuo «npm run copy obsoleto» e gli esempi tema One/Two.
 - **`docs/wiki/decisions/security-middleware-csrf-order.md`**: il lato dev portava marker `.merge_file_*` committati attorno alla sezione «Aggiornamento 2026-11-10 — rate limiting»; riscritto = contenuto nostro + sezione rate limiting de-markata (coerente con `SecurityMiddleware` corrente: `RateLimiter` per IP+gruppo).
 - **`docs/wiki/decisions/module-admin-role-policy-bypass.md`**: unione — sezione trait `RequiresOperationalPermissions` del lato dev + casi Fixcity/User e nota moduli nuovi del lato nostro; `related` esteso al trait; `updated` 2026-11-11.
-- **`docs/stories/collision-rewrite-complete-files.story.md`** (questa story): stage3 (conteneva il record E1 mancante nel lato nostro) + sezione Round 2 reintrodotta (era presente nel working tree ma assente da entrambi gli stage) + questo record.
-- **`docs/bmad/stories/phpstan-modules-remediation.story.md`** (`DU`): il lato nostro l'aveva cancellato in una pulizia docs; il lato dev l'aveva riscritto (`status: done`,contenuto unico non duplicato altrove). Scelto il lato dev: una story done non si perde; nessun rename equivalente trovato.
-
+- **`docs/progetto/stories/collision-rewrite-complete-files.story.md`** (questa story): stage3 (conteneva il record E1 mancante nel lato nostro) + sezione Round 2 reintrodotta (era presente nel working tree ma assente da entrambi gli stage) + questo record.
+- **`docs/progetto/bmad/stories/phpstan-modules-remediation.story.md`** (`DU`): il lato nostro l'aveva cancellato in una pulizia docs; il lato dev l'aveva riscritto (`status: done`,contenuto unico non duplicato altrove). Scelto il lato dev: una story done non si perde; nessun rename equivalente trovato.
 Verifica: `git ls-files -u` vuoto sui 28 file; zero marker `<<<<<<<`/`>>>>>>>` residui; `php -l` ok sui PHP toccati; `composer.json` JSON valido. Pest non eseguito (`.env.testing` senza `DB_USERNAME`, limite noto della story).
 
-#### Esito finale round 2 (coordinatore) — 2026-11-11
+**Esito finale round 2 (coordinatore) — 2026-11-11**
 
 - `git ls-files -u` = 0 su tutti i 18 repo; merge commits presenti; `HEAD..laraxot/dev` = 0 ovunque (la sync script `-s resolve` aveva gia' committato la maggior parte; i 3 temi e Xot sono stati chiusi manualmente con `git commit --no-edit` dopo verifica).
 - 3 file Fixcity con lock stale (PID morti, date 2026-09/10) rimossi e risolti: `TicketForm.php` (SEC-04 image decodability), `TicketResourceTest.php`, `dc-file-upload.blade.php` (aria-label) — ours era superset semantico, `php -l` ok.
@@ -22567,19 +20360,19 @@ analyse Modules/Tenant -> [OK] No errors
 
 ## Note
 - Altri agenti stavano eseguendo Pest su altri test di Xot in parallelo: nessun file fuori da questo gruppo e' stato toccato.
-- Le storie esistenti in `docs/stories` non sono state cancellate ne' rinumerate.
+- Le storie esistenti in `docs/progetto/stories` non sono state cancellate ne' rinumerate.
 
 
 <a id="coordinamento-agenti-nelle-story-docs-chat-archivio-story-c90d47ab55"></a>
 
-## Coordinamento fra agenti nelle story BMAD, docs/chat in archivio
+## Coordinamento fra agenti nelle story BMAD, docs/rendicontazione/chat in archivio
 
 Fonte `stories/coordinamento-agenti-nelle-story-docs-chat-archivio.story.md`
 
 <details><summary>Metadati della fonte</summary>
 
 ~~~yaml
-title: "Coordinamento fra agenti nelle story BMAD, docs/chat in archivio"
+title: "Coordinamento fra agenti nelle story BMAD, docs/rendicontazione/chat in archivio"
 type: story
 status: review
 module: Xot
@@ -22595,28 +20388,28 @@ related:
 
 </details>
 
-# Coordinamento fra agenti nelle story BMAD, docs/chat in archivio
+# Coordinamento fra agenti nelle story BMAD, docs/rendicontazione/chat in archivio
 
 Stato: **review**. Owner Xot perche' la guardia vive in `Xot/tests/Unit/Docs/`, accanto a `StoryNumbersAreUniqueTest`.
 
 ## Richiesta (verbatim, 2026-10-27)
 
-«quello che facevamo con la cartella docs/chat/ ora lo facciamo con le bmad stories, correggi»
+«quello che facevamo con la cartella docs/rendicontazione/chat/ ora lo facciamo con le bmad stories, correggi»
 
 ## Analisi
 
-- La policy delle story diceva gia' «Mai `docs/chat`», ma la regola `agent-chat-directory.md` imponeva ancora `./docs/chat/`
+- La policy delle story diceva gia' «Mai `docs/rendicontazione/chat`», ma la regola `agent-chat-directory.md` imponeva ancora `./docs/rendicontazione/chat/`
   come bacheca obbligatoria, e bootstrap, skill, workflow e prompt la ripetevano. Due regole in contrasto: vinceva quella letta per prima.
-- Misura del 2026-10-27: `docs/chat` 338 file `.md`, `Modules/Geo/docs/chat` 68, `Modules/Rating/docs/chat` 4, `Modules/Comment/docs/chat` 1.
+- Misura del 2026-10-27: `docs/rendicontazione/chat` 338 file `.md`, `Modules/Geo/docs/chat` 68, `Modules/Rating/docs/chat` 4, `Modules/Comment/docs/chat` 1.
 
 ## Modifiche
 
 - `agent-chat-directory.md` riscritta (nome invariato per i link): protocollo nelle story owner.
 - Istruzioni attive riallineate: `CLAUDE.md`, `GEMINI.md`, `docs/wiki/index.md`, trigger map, BOOTSTRAP, lock protocol,
   workflow, skill, prompt `00-start` e `46`, guideline sui nomi. La skill `docs-chat-filename-no-dates` e' `superseded`.
-- Banner «archivio in sola lettura» in `docs/chat/00-START-HERE.md`, `README-START-HERE-FIRST.md`, `INDEX.md`, `README.md` e negli
+- Banner «archivio in sola lettura» in `docs/rendicontazione/chat/00-START-HERE.md`, `README-START-HERE-FIRST.md`, `INDEX.md`, `README.md` e negli
   indici di Geo e Comment. Nessun file cancellato o spostato.
-- Guardia `DocsChatIsReadOnlyArchiveTest`: tetto per cartella che puo' solo scendere, nessuna cartella `docs/chat` nuova.
+- Guardia `DocsChatIsReadOnlyArchiveTest`: tetto per cartella che puo' solo scendere, nessuna cartella `docs/rendicontazione/chat` nuova.
   Legge solo il filesystem, quindi non usa `TestCase` ne' il database.
 
 ## Discussione tra agenti
@@ -22629,11 +20422,11 @@ Stato: **review**. Owner Xot perche' la guardia vive in `Xot/tests/Unit/Docs/`, 
 
 - `vendor/bin/phpstan analyse Modules/Xot/tests/Unit/Docs/DocsChatIsReadOnlyArchiveTest.php`: `[OK] No errors`.
 - `vendor/bin/pest Modules/Xot/tests/Unit/Docs/DocsChatIsReadOnlyArchiveTest.php`: 3 passed (6 assertions).
-- Prova negativa: tetto `docs/chat` abbassato a 337, il test fallisce con «docs/chat: 338 file, tetto 337»; tetto ripristinato.
+- Prova negativa: tetto `docs/rendicontazione/chat` abbassato a 337, il test fallisce con «docs/rendicontazione/chat: 338 file, tetto 337»; tetto ripristinato.
 
 ## Aperto
 
-- Circa 200 memorie e concept storici citano ancora `docs/chat`: sono cronologia, non istruzioni attive, e restano come sono.
+- Circa 200 memorie e concept storici citano ancora `docs/rendicontazione/chat`: sono cronologia, non istruzioni attive, e restano come sono.
 
 
 <a id="datas-folder-convention-guard-story-05034ba811"></a>
@@ -22859,13 +20652,13 @@ nomifile non ci devono essere date o timestamp").
 
 ## Stato al 2026-11-05
 
-- **Fatto:** `apply` ha rinominato 176 file (User 122, Xot 26, docs/chat 21, temi TwentyOne/Meetup/Zero, Geo) e ritirato
+- **Fatto:** `apply` ha rinominato 176 file (User 122, Xot 26, docs/rendicontazione/chat 21, temi TwentyOne/Meetup/Zero, Geo) e ritirato
   23 file (`.md.old`). La mappa e' stata salvata nello scratchpad della sessione, fuori dal repo.
 - **Guasto trovato e chiuso:** `apply` aveva riscritto la riga `❌ WRONG: dry-kiss-analysis-2025-10-15.md` di
   `bashscripts/ai/CLAUDE.md`, trasformando il controesempio in un nome valido. Aggiunto `BAD_EXAMPLE_LINE` (salta le
   righe con `❌`, `WRONG`, `VIETATO`) e un caso di `selftest`. La riga e' stata ripristinata.
 - **Misurato ora:** `check` segnala 14 violazioni residue, tutte serie o coppie numerate da decidere:
-  `docs/chat/swarm/assigned-files-01/02`, `Media/docs/roadmap-root-symlink-1`, `User/docs/archive/quality-status-11` e
+  `docs/rendicontazione/chat/swarm/assigned-files-01/02`, `Media/docs/roadmap-root-symlink-1`, `User/docs/archive/quality-status-11` e
   `quality-status-2025-11`, `User/docs/archive/historical/phpstan-fixes-2/3` e `actions-structure-1`,
   `User/docs/bug-fixes/legacy/parse-error-orphan-methods-2025-01-27`, `Xot/docs/consolidated/lessons-learned-2` e
   `lessons-learned-1-1`, `Xot/docs/consolidated/phpstan/phpstan-fixes-summary-1` e `-2-1`, `Xot/docs/laragon/update-mysql-8`.
@@ -22949,7 +20742,7 @@ Nessun uso reale di `AddressField` (non esiste); il comportamento in altri proge
 
 ## Nota di verifica (2026-10-20, progetto Quaeris)
 D221-2 si e' verificata come previsto. Dopo il pull dei sottomoduli nel progetto Quaeris, `./vendor/bin/phpstan analyse Modules` si fermava su `Cannot override final method XotBaseResource::getFormSchemaOld()`: sei override, mai migrati perche' il cambio di base era stato fatto e migrato in un altro progetto. Migrati qui con lo stesso metodo di DCP-184 (contenuto spostato nella `*Form`, poi override tolto):
-- Chart: [getformschemaold-final-chart-resources](../../../../Chart/docs/stories/getformschemaold-final-chart-resources.story.md) (`ChartResource`, `MixedChartResource`).
+- Chart: [getformschemaold-final-chart-resources](../../../../Chart/docs/bmad/stories/getformschemaold-final-chart-resources.story.md) (`ChartResource`, `MixedChartResource`).
 - Quaeris: [getformschemaold-final-quaeris-resources](../../../Quaeris/docs/stories/getformschemaold-final-quaeris-resources.story.md) (`ContactResource`, `QuestionChartResource`, `PdfStyleResource`, `CustomerResource`).
 Per chi cambia una firma della base: il conteggio degli override va fatto in ogni progetto che monta Xot, non solo in quello dove si lavora.
 
@@ -23377,7 +21170,7 @@ Ordine permanente: capire lo scopo di ogni documento, migliorare e riordinare, u
 
 Un prompt operativo vale solo se un agente che lo segue arriva al risultato giusto. Tre guasti lo impediscono:
 
-1. Istruzioni di coordinamento vecchie. [DCP-416](../../../Fixcity/docs/stories/dcp-416-coordinamento-agenti-nelle-story-bmad-al-posto-di-docs-chat.story.md) ha spostato il coordinamento dalla cartella `docs/chat/` alle story BMAD del modulo o tema owner, ma i prompt di questa cartella dicevano ancora di leggere e scrivere in `docs/chat/`.
+1. Istruzioni di coordinamento vecchie. [DCP-416](../../../Fixcity/docs/stories/dcp-416-coordinamento-agenti-nelle-story-bmad-al-posto-di-docs-chat.story.md) ha spostato il coordinamento dalla cartella `docs/rendicontazione/chat/` alle story BMAD del modulo o tema owner, ma i prompt di questa cartella dicevano ancora di leggere e scrivere in `docs/rendicontazione/chat/`.
 2. Riferimenti che non portano da nessuna parte (link, ancore, percorsi, esempi misurati su moduli che non esistono piu'). Un agente che li segue perde tempo o, peggio, inventa il bersaglio.
 3. Prompt senza "prima di iniziare": nessuno diceva di leggere la story owner, i claim aperti e l'mtime dei file prima di toccarli. E in due casi un blocco in coda al prompt contraddiceva la regola del prompt stesso.
 
@@ -23385,7 +21178,7 @@ Un prompt operativo vale solo se un agente che lo segue arriva al risultato gius
 
 Vedi la tabella "Misurato dopo" (colonna Prima). Fatti non ovvi emersi:
 
-- `claims-open.py` legge solo `laravel/Modules/*/docs/bmad/stories/*.md` con `status: in-progress` e le righe sotto `## Claim`. Non vede `docs/stories/`, non vede i temi, non vede `## Coordinamento`. Le story DCP vivono in `docs/stories/`. Il tool serve ancora (mostra anche i lock `.lock`), ma da solo non basta: un output vuoto non prova che nessuno abbia preso il file. Comandi complementari: `rg -l '^status: in-progress' laravel/Modules/*/docs/stories laravel/Themes/*/docs/stories` e `rg -n -A6 '^## Coordinamento' <story>`.
+- `claims-open.py` legge solo `laravel/Modules/*/docs/bmad/stories/*.md` con `status: in-progress` e le righe sotto `## Claim`. Non vede `docs/progetto/stories/`, non vede i temi, non vede `## Coordinamento`. Le story DCP vivono in `docs/progetto/stories/`. Il tool serve ancora (mostra anche i lock `.lock`), ma da solo non basta: un output vuoto non prova che nessuno abbia preso il file. Comandi complementari: `rg -l '^status: in-progress' laravel/Modules/*/docs/stories laravel/Themes/*/docs/stories` e `rg -n -A6 '^## Coordinamento' <story>`.
 - La tabella degli strumenti di `00-start.md` diceva `qmd`, `graphify` e `rg` assenti (misura di un'altra macchina, 2026-10-25). Su questa macchina, 2026-10-27, sono presenti. La presenza dipende dalla macchina: si misura con `command -v`, non si eredita.
 - `11-phpstan.md` chiudeva con un blocco appeso («Convenzione generics Eloquent ... m00179») che suggeriva `phpstan.agent.<Mod>.neon` e `@phpstan-ignore solo bug reali`: due cose che lo stesso prompt vieta. Un secondo blocco «aggiunta 2026-10-27» citava un file di memoria inesistente.
 - `01-architecture-patterns.md` aveva due righe di tabella (Traduzioni, CMS front office) finite dopo un elenco puntato, quindi fuori dalla tabella.
@@ -23400,13 +21193,13 @@ Perimetro: `bashscripts/docs/prompts/` (repo `bashscripts`, working tree, nessun
 
 Prompt riscritti o estesi con Scopo, "Prima di iniziare", Verifica con esito atteso e "Non fare":
 
-- `00-start.md`: "Prima di iniziare" canonica (story owner, `claims-open.py` con i suoi limiti, mtime), strumenti misurati per macchina, `docs/chat/` sostituito dalla `## Coordinamento` della story owner, nota sul `git status` della radice che non vede `bashscripts` e moduli, vincoli su Pint, `:memory:` e lingue.
+- `00-start.md`: "Prima di iniziare" canonica (story owner, `claims-open.py` con i suoi limiti, mtime), strumenti misurati per macchina, `docs/rendicontazione/chat/` sostituito dalla `## Coordinamento` della story owner, nota sul `git status` della radice che non vede `bashscripts` e moduli, vincoli su Pint, `:memory:` e lingue.
 - `11-phpstan.md` (443 a 305 righe): prima la funzione e lo scopo del codice che genera l'errore, poi il fix alla sorgente; `mixed` ultima spiaggia; mai `phpstan.neon`, `--level`, `-c`; coda `flock`; tolti i blocchi che contraddicevano le regole; comando `class_exists` corretto (con autoload) e provato.
 - `46-multi-agent-module-swarm.md`: nuova sezione "Coordinamento tra agenti" (tabella, tre fonti di claim, limite di `claims-open.py`, lock come secondo strato), passi coordinatore e subagent, regola 429/timeout.
 - `03-quality-gates.md`: "Prima di iniziare" con ancora `#preflight`, Pint solo su file lockati, Pest senza `:memory:` (DCP-435), quarta trappola di shell (`grep -r`).
-- `98-daily-report.md`: "Prima di iniziare", `docs/chat/INDEX.md` sostituito dalle story, Verifica con esito atteso, "Non fare", tolte 5 righe di "Errori gia' commessi" che erano correzioni al testo del prompt e non difetti di risultato.
+- `98-daily-report.md`: "Prima di iniziare", `docs/rendicontazione/chat/INDEX.md` sostituito dalle story, Verifica con esito atteso, "Non fare", tolte 5 righe di "Errori gia' commessi" che erano correzioni al testo del prompt e non difetti di risultato.
 - `01-architecture-patterns.md`, `02-controller-to-folio-actions.md`, `25-services-to-actions.md`: tabella riparata, numeri rimisurati, "Prima di iniziare", Verifica con controprova positiva, "Non fare".
-- `docs-clean.md` (creato da un'altra sessione, senza frontmatter, con istruzioni vietate: cancellare file datati, `git add -A` e commit, scrivere in `docs/chat/`, "Mai mixed" come regola assoluta): riscritto con frontmatter, strumenti non distruttivi (`md-filenames.py`, `docs-organizer.py`), nessun commit, nessuna cancellazione. Non cancellato: il file esisteva.
+- `docs-clean.md` (creato da un'altra sessione, senza frontmatter, con istruzioni vietate: cancellare file datati, `git add -A` e commit, scrivere in `docs/rendicontazione/chat/`, "Mai mixed" come regola assoluta): riscritto con frontmatter, strumenti non distruttivi (`md-filenames.py`, `docs-organizer.py`), nessun commit, nessuna cancellazione. Non cancellato: il file esisteva.
 
 Correzioni puntuali di riferimenti e misure: `04-filament`, `07-contracts`, `08-ui`, `10-test`, `15-bmad`, `17-gitmodules-path-iteration`, `21-translations`, `32`, `33`, `34`, `35`, `36`, `37`, `38`, `44-module-docs-continuous`, `97-yaml-frontmatter-convention`, `99-closing-ritual` (alcuni di questi con ancore sistemate in parallelo da un altro agente).
 
@@ -23420,8 +21213,8 @@ Tutti i numeri con comandi eseguiti il 2026-10-27 dalla root (`rg`, `git grep`, 
 
 | Misura | Prima | Dopo |
 |---|---|---|
-| Istruzioni a leggere o scrivere in `docs/chat/` | 3 (00-start x2, 98 x1) | 0 |
-| Righe che citano `docs/chat` | 4 in 3 file | 21 in 13 file: tutte note "archivio in sola lettura" o divieti (l'aumento e' voluto: ogni prompt di coordinamento ora lo dice) |
+| Istruzioni a leggere o scrivere in `docs/rendicontazione/chat/` | 3 (00-start x2, 98 x1) | 0 |
+| Righe che citano `docs/rendicontazione/chat` | 4 in 3 file | 21 in 13 file: tutte note "archivio in sola lettura" o divieti (l'aumento e' voluto: ogni prompt di coordinamento ora lo dice) |
 | Link relativi rotti | 2 | 0 |
 | Ancore rotte | 7 | 0 |
 | Percorsi citati come esistenti ma inesistenti | 8 | 0 (restano 3 segnalati dal checker: affermazioni di assenza o storia, legittimi) |
@@ -23444,9 +21237,9 @@ Non eseguito: PHPStan su `Modules` e Pest (nessun file PHP toccato), `qmd update
 
 ## Aperto
 
-- `claims-open.py` non legge `docs/stories/`, i temi e `## Coordinamento`: estenderlo e' una decisione dell'utente e sta fuori dal perimetro (`bashscripts/tools/`). Finche' non cambia, i prompt rimandano ai tre comandi complementari.
+- `claims-open.py` non legge `docs/progetto/stories/`, i temi e `## Coordinamento`: estenderlo e' una decisione dell'utente e sta fuori dal perimetro (`bashscripts/tools/`). Finche' non cambia, i prompt rimandano ai tre comandi complementari.
 - `docs-clean.md` e' arrivato da un'altra sessione: se l'utente voleva davvero un prompt che cancella e committa, va deciso a parte; qui e' stato reso conforme alle regole del repo.
-- I `.lock` orfani in `docs/chat/` compaiono ancora in `claims-open.py` (pulizia aperta in DCP-427, collegata a DCP-425 e DCP-426).
+- I `.lock` orfani in `docs/rendicontazione/chat/` compaiono ancora in `claims-open.py` (pulizia aperta in DCP-427, collegata a DCP-425 e DCP-426).
 - 54 prompt conservano le intestazioni «Gate di verifica» e «Anti-pattern» e non hanno "Prima di iniziare" proprio (rimandano a quella di `00-start.md`): la rinomina in blocco rompe le ancore entranti e non e' stata fatta. Candidati successivi: `10-test`, `09-migrations`, `16-git-forward-only`, `15-bmad`.
 - `bashscripts/docs/root-script-policy.md` e `bashscripts/docs/modular-bmad-story-policy.md` non esistono ma sono citati fuori dal perimetro (`bashscripts/ai/.agents/rules/00-ON_DEMAND_USAGE.md`, `00-ON_DEMAND_PATTERN.md`); quello vero e' `bashscripts/docs/script-layout.md`. I prompt non li citano.
 - Esempi storici rimasti per scelta (marcati come tali): `Chart`/`Setting` in `11-phpinsights.md` (misura datata), `Zero` in `98-daily-report.md` (misure del 2026-09-24).
@@ -23466,10 +21259,10 @@ Scopo: organizzare, deduplicare, standardizzare le cartelle `docs/` nei moduli e
 Passi (esegui in ordine, senza conferma):
 1. Trova file `.md` con date o suffissi `-1.md`/`-2.md` (`find ... -name '*[0-9]*[0-9]-*'`). Per ciascuno: se ha un gemello senza data, cancella quello con data; se no, rinominalo togliendo la data (usando `git mv`).
 2. Verifica che ogni `docs/README.md` abbia frontmatter YAML (`type`, `status`, `tags`, `updated`). Se manca, aggiungilo - non inventare `id`, usa il basename del file.
-3. Se `docs/stories/` manca nel modulo/tema attivo, crea una story vuota di traccia con `status: draft`.
-4. Non cancellare mai `docs/chat/` storici (solo lettura). Non lasciare `bmad-output/` nel root del progetto.
+3. Se `docs/progetto/stories/` manca nel modulo/tema attivo, crea una story vuota di traccia con `status: draft`.
+4. Non cancellare mai `docs/rendicontazione/chat/` storici (solo lettura). Non lasciare `bmad-output/` nel root del progetto.
 5. Dopo ogni modifica: `git diff --stat`, `git add -A`, `git commit -m "docs(<modulo>): <azione> - DRY + naming convention"`.
-6. Registra la decisione nel `docs/chat/` o nella story BMAD del modulo (se esiste), non in chat esterni.
+6. Registra la decisione nel `docs/rendicontazione/chat/` o nella story BMAD del modulo (se esiste), non in chat esterni.
 
 Regole dure:
 - Mai `mixed` come tipo (usa `string` o union esplicite).
@@ -23479,7 +21272,7 @@ Regole dure:
 Verifica finale: `grep -rE '[0-9]{4}-[0-9]{2}-[0-9]{2}' laravel/Modules/*/docs/*.md` deve tornare vuoto.
 ```
 
-Differenze con le regole del repo, per chi decide: (1) il passo 1 cancella, mentre la regola e' rinominare con una migration map; (2) il passo 5 fa `git add -A` e commit automatico, ma i repo dei moduli sono annidati e si committa per repo, file per file; (3) il passo 6 scrive in `docs/chat/`, ora archivio in sola lettura (DCP-416); (4) «Mai mixed» contraddice l'ordine dell'utente («mixed solo come ultima spiaggia»); (5) la verifica finale con `grep -r` della shell non trova nulla (vedi memoria `shell-and-tool-gotchas`). Sono in linea con il repo il punto 2 (frontmatter) e la prima meta' del punto 4 (`docs/chat/` in sola lettura, niente `bmad-output/` nella radice).
+Differenze con le regole del repo, per chi decide: (1) il passo 1 cancella, mentre la regola e' rinominare con una migration map; (2) il passo 5 fa `git add -A` e commit automatico, ma i repo dei moduli sono annidati e si committa per repo, file per file; (3) il passo 6 scrive in `docs/rendicontazione/chat/`, ora archivio in sola lettura (DCP-416); (4) «Mai mixed» contraddice l'ordine dell'utente («mixed solo come ultima spiaggia»); (5) la verifica finale con `grep -r` della shell non trova nulla (vedi memoria `shell-and-tool-gotchas`). Sono in linea con il repo il punto 2 (frontmatter) e la prima meta' del punto 4 (`docs/rendicontazione/chat/` in sola lettura, niente `bmad-output/` nella radice).
 
 ## Coordinamento
 
@@ -23987,12 +21780,12 @@ Nascoste erano solo le cartelle annidate `archive/` e `consolidated/` dentro `st
 
 | File ipotetico | Prima | Dopo |
 |---|---|---|
-| `docs/stories/archive/foo.story.md` | ignorato (`.gitignore:54 docs/**/archive/`) | non ignorato |
-| `docs/stories/a/archive/foo.story.md` | ignorato (stessa regola) | non ignorato |
-| `docs/stories/consolidated/foo.story.md` | ignorato (`docs/.gitignore:8 consolidated`) | non ignorato |
-| `docs/bmad/stories/archive/foo.story.md` | ignorato (`docs/**/archive/`) | non ignorato |
-| `docs/bmad/stories/consolidated/foo.story.md` | ignorato (`docs/.gitignore:8`) | non ignorato |
-| `docs/stories/phpstan-foo.story.md` | non ignorato | non ignorato |
+| `docs/progetto/stories/archive/foo.story.md` | ignorato (`.gitignore:54 docs/**/archive/`) | non ignorato |
+| `docs/progetto/stories/a/archive/foo.story.md` | ignorato (stessa regola) | non ignorato |
+| `docs/progetto/stories/consolidated/foo.story.md` | ignorato (`docs/.gitignore:8 consolidated`) | non ignorato |
+| `docs/progetto/bmad/stories/archive/foo.story.md` | ignorato (`docs/**/archive/`) | non ignorato |
+| `docs/progetto/bmad/stories/consolidated/foo.story.md` | ignorato (`docs/.gitignore:8`) | non ignorato |
+| `docs/progetto/stories/phpstan-foo.story.md` | non ignorato | non ignorato |
 | `docs/archive/foo.md`, `docs/consolidated/foo.md`, `docs/phpstan/foo.md`, `docs/actions/archive/foo.md`, `docs/wiki/consolidated/foo.md`, `docs/archive/stories/foo.story.md` | ignorati | ignorati (controllo: la negazione non perde) |
 
 Aggiunte 4 righe in coda a `docs/.gitignore`: `!stories/**/archive/`, `!stories/**/consolidated/`, `!bmad/stories/**/archive/`,
@@ -24147,7 +21940,7 @@ related:
 GateGuard facts:
 1. Supersedes docs wave1 "no mass rename" deferral with a scoped Activity lot + link map.
 2. Linked from tomorrow-handoff.story.md row 3 and docs-organization.md.
-3. New story in Xot docs/stories; owns Modules/Activity/docs only.
+3. New story in Xot docs/progetto/stories; owns Modules/Activity/docs only.
 4. User verbatim: "fa tutte le bmad stories per continuare domani"
 -->
 
@@ -24200,7 +21993,7 @@ created: 2026-10-14
 updated: 2026-10-14
 module: Xot
 tags: [docs, organizzazione, xot, bmad, link, stale]
-related: [bmad-output/stories/docs-organization/README.md, bmad-output/docs-architecture/module-theme-docs-contract.md, laravel/Modules/Fixcity/docs/stories/dcp-56-organizzazione-docs-moduli-e-temi.story.md, laravel/Modules/Xot/docs/stories/dcp-45-isolamento-db-test-pest-scratch.story.md]
+related: [bmad-output/stories/docs-organization/README.md, bmad-output/docs-architecture/module-theme-docs-contract.md, laravel/Modules/Fixcity/docs/stories/dcp-56-organizzazione-docs-moduli-e-temi.story.md, laravel/Modules/Xot/docs/bmad/stories/dcp-45-isolamento-db-test-pest-scratch.story.md]
 qmd: "xot docs studio ingressi README 00-INDEX stale link rotti marker merge pest sqlite comandi artisan"
 ~~~
 
@@ -24347,7 +22140,7 @@ Nella repo root `EnvPage` e' identica almeno dal 2026-03-10 (commit `269b05ee60`
 
 ## La pagina funzionante che esiste gia'
 
-Notify → Impostazioni: `Modules\Notify\Filament\Pages\SettingPage`, URL `/notify/admin/setting-page`. Estende `XotBasePage`, monta `EnvWidget::make(['only' => [...]])` in `getHeaderWidgets()`, vista vuota. E' lo schema documentato e usato per SMS (2026-09-17) e mail (2026-09-20): story [quaeris-envwidget-mail-config-fields](../../../../Quaeris/docs/stories/quaeris-envwidget-mail-config-fields.md), base_quaeris_fila5#200, discussion #201. Geo ha una sua `SettingPage` (`/geo/admin/setting-page`).
+Notify → Impostazioni: `Modules\Notify\Filament\Pages\SettingPage`, URL `/notify/admin/setting-page`. Estende `XotBasePage`, monta `EnvWidget::make(['only' => [...]])` in `getHeaderWidgets()`, vista vuota. E' lo schema documentato e usato per SMS (2026-09-17) e mail (2026-09-20): story [quaeris-envwidget-mail-config-fields](../../../../Quaeris/docs/wiki/argomenti/storie-aperte-4633-6173.md#quaeris-envwidget-mail-config-fields-0e2fbb32dc), base_quaeris_fila5#200, discussion #201. Geo ha una sua `SettingPage` (`/geo/admin/setting-page`).
 
 ## Regole e documentazione trovate
 
@@ -24765,17 +22558,17 @@ bloccate finche' non c'e' una conferma esplicita: vedi "Deferito".
 
 ## Classi di problema
 
-### 1. Nomi dei file in docs/chat con data
+### 1. Nomi dei file in docs/rendicontazione/chat con data
 
 - **Regola:** `bashscripts/ai/wiki/rules/docs-chat-filename-no-dates.md` e
   `markdown-filename-conventions.md` (nessuna data nel nome `.md`).
 - **Test:** `Docs/ChatFilenameNoDatesTest.php` (tetto zero).
-- **Trovato:** 70 file in `docs/chat/` con data nel nome (regressione: la bonifica del 2026-10-15
+- **Trovato:** 70 file in `docs/rendicontazione/chat/` con data nel nome (regressione: la bonifica del 2026-10-15
   era stata azzerata da commit successivi).
 - **Decisione:** rinomina con lo strumento canonico `bashscripts/tools/docs/md-filenames.py apply
-  --only docs/chat`. Nessun `retire`, nessuna cancellazione, collisioni assenti. Riscritti 136
+  --only docs/rendicontazione/chat`. Nessun `retire`, nessuna cancellazione, collisioni assenti. Riscritti 136
   riferimenti in 75 file. Mappa in `scratchpad/chat-map.json`.
-- **Esito:** `check --paths docs/chat` = 0 violazioni; test verde. Residuo fuori scope: un link
+- **Esito:** `check --paths docs/rendicontazione/chat` = 0 violazioni; test verde. Residuo fuori scope: un link
   stale in `laravel/docs/chat/INDEX.md` (punta a `conversione-txt-md-docs-2026-08-24.md`, file che
   non vive in quella cartella), gia' rotto prima di questo lavoro.
 
@@ -25377,15 +23170,15 @@ poi lo scopo; mai allargare un tipo per far tacere PHPStan; un file condiviso va
 
 | Voce | Storia |
 |---|---|
-| Sidebar admin senza moduli (Xot) | `laravel/Modules/Xot/docs/stories/filament-sidebar-collapsed-groups-null.story.md` |
-| UserMassSeeder, tipo nullable (User) | `laravel/Modules/User/docs/stories/user-mass-seeder-console-command-nullable.story.md` |
+| Sidebar admin senza moduli (Xot) | `laravel/Modules/Xot/docs/bmad/stories/filament-sidebar-collapsed-groups-null.story.md` |
+| UserMassSeeder, tipo nullable (User) | `laravel/Modules/User/docs/bmad/stories/user-mass-seeder-console-command-nullable.story.md` |
 | stipendioTabellare, decisione (Ptv) | `laravel/Modules/Ptv/docs/stories/stipendio-tabellare-relation-decision.story.md` |
 | Asz00f scopeOfYear, test (Sigma) | `laravel/Modules/Sigma/docs/stories/asz00f-scope-of-year-test.story.md` |
 | Sigma findings per scopo (Sigma) | `laravel/Modules/Sigma/docs/stories/phpstan-sigma-findings-by-purpose.story.md` |
-| Profilo di test tenant (Tenant) | `laravel/Modules/Tenant/docs/stories/tenant-test-connection-profile.story.md` |
+| Profilo di test tenant (Tenant) | `laravel/Modules/Tenant/docs/bmad/stories/tenant-test-connection-profile.story.md` |
 | Credenziali PDND (Pdnd) | `laravel/Modules/Pdnd/docs/stories/pdnd-guzzle-credentials-to-env.story.md` |
 | Risposta Guzzle (Pdnd) | `laravel/Modules/Pdnd/docs/stories/phpstan-guzzle-proxy-page-response.story.md` |
-| Eccezione userId (Xot) | `laravel/Modules/Xot/docs/stories/notifications-userid-integer-exception.story.md` |
+| Eccezione userId (Xot) | `laravel/Modules/Xot/docs/bmad/stories/notifications-userid-integer-exception.story.md` |
 | Lock npm vite 6 (root) | `bmad-output/npm-lock-vite-6-realign.story.md` |
 | Nomi .md con data (root) | `bmad-output/md-filename-date-migration.story.md` |
 | Lock di modulo (root) | `bmad-output/module-lock-files-audit.story.md` |
@@ -25469,7 +23262,7 @@ cd laravel && ./vendor/bin/phpstan analyse \
 DA CREARE (gh non invocato in questa sessione):
 
 ```bash
-gh issue create --repo laraxot/module_xot --title "HasXotFactory count/state + Module slug registry" --body "Vedi laravel/Modules/Xot/docs/stories/hasxotfactory-count-state-and-module-registry.story.md"
+gh issue create --repo laraxot/module_xot --title "HasXotFactory count/state + Module slug registry" --body "Vedi laravel/Modules/Xot/docs/bmad/stories/hasxotfactory-count-state-and-module-registry.story.md"
 ```
 
 
@@ -25574,14 +23367,14 @@ Verifiche di questa revisione:
 | Chi | Scope | Stato |
 |---|---|---|
 | sessione 97f16a39 | implementazione di `IDColumn`, `RecordAnchor`, azioni di riga, CSS, migrazione delle tabelle | rilasciato |
-| sessione 56da8100 | passaggio di consegne da `docs/chat` a questa story, validazione di `return_to` e relativo test | rilasciato |
+| sessione 56da8100 | passaggio di consegne da `docs/rendicontazione/chat` a questa story, validazione di `return_to` e relativo test | rilasciato |
 
 
 <a id="legacy-readme-consolidation-plan-f742ca13d6"></a>
 
 ## Xot - legacy-readme-consolidation-plan.md
 
-Fonte `stories/legacy-readme-consolidation-plan.md`
+Fonte `stories/legacy-readme-consolidation-plan.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -25594,79 +23387,14 @@ status: active
 
 </details>
 
-# Piano Consolidamento File readme.md Duplicati
-
-**Data**: 2026-01-09
-**Metodologia**: Super Mucca
-**Regola**: Solo `README.md` (maiuscolo) permesso, `readme.md` (minuscolo) da rimuovere
-
----
-
-## 📋 File Duplicati Identificati
-
-### Modulo Xot
-1. `Modules/Xot/docs/readme.md` → Consolidare in `README.md`
-2. `Modules/Xot/docs/best-practices/readme.md` → Consolidare in `README.md`
-3. `Modules/Xot/docs/filament/readme.md` → Consolidare in `README.md`
-4. `Modules/Xot/docs/standards/readme.md` → Consolidare in `README.md`
-5. `Modules/Xot/docs/troubleshooting/readme.md` → Consolidare in `README.md`
-6. `Modules/Xot/packages/coolsam/panel-modules/README.md` → Consolidare in `README.md`
-
-### Modulo Notify
-7. `Modules/Notify/docs/readme.md` → Consolidare in `README.md`
-8. `Modules/Notify/docs/notifications/readme.md` → Consolidare in `README.md`
-9. `Modules/Notify/docs/integrations/readme.md` → Consolidare in `README.md`
-
-### Modulo UI
-10. `Modules/UI/docs/readme.md` → Consolidare in `README.md`
-
----
-
-## ✅ Piano di Consolidamento
-
-### Fase 1: Analisi Contenuti
-- [x] Identificare tutti i file `readme.md` duplicati
-- [ ] Confrontare contenuti `readme.md` vs `README.md`
-- [ ] Identificare contenuti unici da preservare
-
-### Fase 2: Consolidamento
-- [ ] Unire contenuti unici in `README.md`
-- [ ] Rimuovere file `readme.md` duplicati
-- [ ] Verificare link interni aggiornati
-
-### Fase 3: Verifica
-- [ ] PHPStan: Verificare che non ci siano errori
-- [ ] Lint: Verificare formattazione
-- [ ] Docs: Verificare che tutti i link funzionino
-
----
-
-## 📝 Note
-
-**Regola Assoluta**:
-- ✅ Solo `README.md` (maiuscolo) è permesso
-- ❌ `readme.md` (minuscolo) deve essere rimosso
-- ⚠️ Eccezione: `CHANGELOG.md` può avere maiuscole
-
-**Strategia Consolidamento**:
-1. Leggere contenuto `readme.md`
-2. Confrontare con `README.md`
-3. Unire contenuti unici
-4. Rimuovere `readme.md`
-5. Aggiornare link interni se necessario
-
----
-
-**Status**: 🧘 **IN PIANIFICAZIONE**
-
-**Ultimo aggiornamento**: 2026-01-09
+Testo uguale o quasi a [Xot - readme-consolidation-plan.md](#readme-consolidation-plan-91b389e149). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="legacy-readme-en-fbf18491ba"></a>
 
 ## Xot - legacy-readme-en.md
 
-Fonte `stories/legacy-readme-en.md`
+Fonte `stories/legacy-readme-en.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -25679,69 +23407,14 @@ status: active
 
 </details>
 
-# ⚡ Xot: English presentation
-
-[![Core](https://img.shields.io/badge/Role-Platform%20Core-6A1B9A.svg)](#)
-[![Laravel 12](https://img.shields.io/badge/Laravel-12-red.svg)](https://laravel.com/)
-[![Filament 5](https://img.shields.io/badge/Filament-5-ffab00.svg)](https://filamentphp.com/)
-[![PHP 8.4+](https://img.shields.io/badge/PHP-8.4+-777BB4.svg)](https://php.net/)
-[![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)](https://phpstan.org/)
-[![PSR-12](https://img.shields.io/badge/Code-PSR--12-blue.svg)](https://www.php-fig.org/psr/psr-12/)
-[![Strict Types](https://img.shields.io/badge/PHP-strict__types-1-informational.svg)](#)
-[![Laraxot Modules](https://img.shields.io/badge/Architecture-Modular-purple.svg)](#)
-[![FixCity Platform](https://img.shields.io/badge/Platform-FixCity-008758.svg)](#)
-
-> **Laraxot DNA.** BaseModel, XotBaseServiceProvider, Filament bases: conventions that keep 20+ modules aligned.
-
----
-
-## Why it exists
-
-No FixCity without Xot: internal framework preventing duplication and architectural drift.
-
-## Superpowers
-
-- XotBaseResource / Widget / ServiceProvider
-- LangServiceProvider and structured translations
-- Actions, Spatie DTOs, PHPStan 10 patterns
-- Shared documentation and standards
-
-## Certifications
-
-| Certification | Status |
-|---------------|--------|
-| PHPStan level 10 | Project target |
-| `declare(strict_types=1)` | On new PHP code |
-| Filament 5 + XotBase | Enterprise admin |
-| PHPUnit / Pest tests | Module suite |
-| Wiki documentation | `docs/` folder |
-
-## Join the team
-
-Want to build **platform**, not just features? Start here.
-
-Frontoffice stack: **Tailwind · Alpine · Lit · DaisyUI · Flowbite · Filament v5**: see [STORY-133](../../../docs/stories/STORY-133-frontend-stack-religion-tailwind-alpine-lit.md).
-
----
-
-## Documentation
-
-| Language | Link |
-|----------|------|
-| 🇮🇹 Presentation | [../README.md](../../README.md) |
-| 🇬🇧 Business card | This file |
-| 📚 Technical wiki | [./](../../stories) |
-
----
-
-**Module** `xot` · **Laraxot** · **FixCity Platform** · PHPStan 10 · Filament 5
+Testo uguale o quasi a [Xot - readme-en.md](#readme-en-c8f47ad8ea). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="legacy-readme-new-1dabd7d4d4"></a>
 
 ## Xot - legacy-readme-new.md
 
-Fonte `stories/legacy-readme-new.md`
+Fonte `stories/legacy-readme-new.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -25754,741 +23427,24 @@ status: active
 
 </details>
 
-# Xot Module - Core Foundation
+<a id="legacy-readme-new-1dabd7d4d4--business-overview"></a>
+<a id="legacy-readme-new-1dabd7d4d4--architecture"></a>
+<a id="legacy-readme-new-1dabd7d4d4--core-components"></a>
+<a id="legacy-readme-new-1dabd7d4d4--quick-start"></a>
+<a id="legacy-readme-new-1dabd7d4d4--development-guide"></a>
+<a id="legacy-readme-new-1dabd7d4d4--testing"></a>
+<a id="legacy-readme-new-1dabd7d4d4--documentation-index"></a>
 
-**Last Update**: 2025-12-05
-**Status**: ✅ Production Ready
-**PHPStan Level**: 10
-**Maintainers**: Laraxot Team
+Testo uguale o quasi a [Xot - readme-new.md](#readme-new-f48e3f4e21). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
----
+Righe presenti solo qui:
 
-## 📋 Table of Contents
 
-- [Business Overview](#-business-overview)
-- [Architecture](#-architecture)
-- [Core Components](#-core-components)
-- [Quick Start](#-quick-start)
-- [Development Guide](#-development-guide)
-- [Testing](#-testing)
-- [Documentation Index](#-documentation-index)
+**DTO Pattern**
 
----
-
-## 🎯 Business Overview
-
-### Purpose
-The **Xot Module** is the foundational core of the Laraxot PTVX ecosystem. It provides:
-- **Base Classes**: XotBase* classes for Resources, Widgets, Actions, Blocks, Pages
-- **Shared Patterns**: Architectural patterns used across all modules
-- **Common Tools**: Data objects (XotData, MetatagData), utilities, helpers
-- **Automation Scripts**: Git, bash, and CI/CD automation tools
-
-### Key Features
-- **Type-Safe Base Classes**: PHPStan Level 10 compliant base classes for Filament components
-- **Cross-Module Integration**: Shared services and utilities for all modules
-- **Translation System**: Centralized translation management with TransTrait
-- **Navigation Management**: Dynamic navigation generation for Filament panels
-- **Data Management**: XotData pattern for configuration and cross-module data access
-- **Automation Tools**: Bash scripts for git operations, testing, and deployment
-
-### Target Users
-- **Module Developers**: Developers creating new modules that extend Xot base classes
-- **Application Architects**: System architects designing multi-module applications
-- **DevOps Engineers**: Engineers managing deployment and automation
-
----
-
-## 🏗️ Architecture
-
-### Module Position
-```
-┌─────────────────────────────────────────┐
-│           Application Layer              │
-├─────────────────────────────────────────┤
-│  TechPlanner │ Employee │ Cms │ ...     │  ← Business Modules
-├─────────────────────────────────────────┤
-│  User │ UI │ Tenant │ Geo │ Lang │ ...  │  ← Infrastructure Modules
-├─────────────────────────────────────────┤
-│              Xot Module                  │  ← **Foundation Layer**
-│  • XotBase* Classes                      │
-│  • Shared Patterns & Traits              │
-│  • Common Services & Utilities           │
-├─────────────────────────────────────────┤
-│  Laravel 12 │ Filament 4 │ Livewire 3   │  ← Framework Layer
-└─────────────────────────────────────────┘
-```
-
-### Module Dependencies
-```
-Xot Module (Foundation - No dependencies)
-└── Provides base classes for:
-    ├── User Module
-    ├── UI Module
-    ├── Tenant Module
-    ├── Geo Module
-    ├── Lang Module
-    ├── Media Module
-    ├── Activity Module
-    ├── Cms Module
-    ├── TechPlanner Module
-    ├── Employee Module
-    └── All other modules
-```
-
-**Critical**: Xot has **NO dependencies** on other modules. All other modules depend on Xot.
-
-### Technology Stack
-- **Laravel**: 12.x
-- **Filament**: 4.x
-- **Livewire**: 3.x
-- **PHP**: 8.3+
-- **PHPStan**: Level 10
-- **Pest**: 3.x (Testing framework)
-
-### Directory Structure
-
-```
-Xot/
-├── app/
-│   ├── Actions/              # Business actions (Action pattern)
-│   ├── Casts/                # Custom Eloquent casts
-│   ├── Console/              # Artisan commands
-│   ├── Contracts/            # Interfaces
-│   ├── DTOs/                 # Data Transfer Objects
-│   ├── Datas/                # Data objects (XotData, MetatagData)
-│   ├── Enums/                # Enumerations
-│   ├── Events/               # Domain events
-│   ├── Exceptions/           # Custom exceptions
-│   ├── Filament/             # Filament base components
-│   │   ├── Resources/        # XotBaseResource
-│   │   ├── Pages/            # XotBasePage, XotBaseListRecords, etc.
-│   │   ├── Widgets/          # XotBaseWidget, XotBaseChartWidget
-│   │   ├── Actions/          # XotBaseAction
-│   │   └── Blocks/           # XotBaseBlock
-│   ├── Helpers/              # Helper functions
-│   ├── Http/                 # Controllers, Middleware, Requests
-│   ├── Models/               # Base model classes
-│   ├── Providers/            # Service providers
-│   ├── Services/             # Business logic services
-│   ├── Traits/               # Reusable traits
-│   └── View/                 # View composers and components
-├── bashscripts/              # Automation scripts
-│   ├── fix/                  # Code fixing scripts
-│   ├── git/                  # Git automation
-│   ├── test/                 # Testing scripts
-│   └── docs/                 # Script documentation
-├── config/                   # Module configuration
-├── database/
-│   ├── migrations/           # Base migrations
-│   └── seeders/              # Base seeders
-├── docs/                     # Documentation
-│   ├── architecture/         # Architecture docs
-│   ├── development/          # Developer guides
-│   └── testing/              # Testing guides
-├── resources/
-│   ├── lang/                 # Translations
-│   └── views/                # Blade templates
-└── tests/                    # Tests
-    ├── Feature/              # Feature tests
-    └── Unit/                 # Unit tests
-```
-
----
-
-## 🔧 Core Components
-
-### Base Classes for Filament
-
-#### XotBaseResource
-**Purpose**: Foundation class for all Filament resources across modules
-
-**Key Features**:
-- Type-safe form and table schema definitions
-- Consistent resource pattern enforcement
-- PHPStan Level 10 compliance
-- Automatic navigation integration
-
-**Usage**:
-```php
-namespace Modules\YourModule\Filament\Resources;
-
-use Modules\Xot\Filament\Resources\XotBaseResource;
-
-class YourResource extends XotBaseResource
-{
-    protected static ?string $model = YourModel::class;
-
-    public static function form(Form $form): Form
-    {
-        // Your form schema
-    }
-
-    public static function table(Table $table): Table
-    {
-        // Your table schema
-    }
-}
-```
-
-#### XotBasePage / XotBaseListRecords / XotBaseEditRecord
-**Purpose**: Base classes for custom Filament pages
-
-**Key Features**:
-- Consistent page structure
-- Shared business logic
-- Type-safe implementations
-- Automatic breadcrumb generation
-
-#### XotBaseWidget / XotBaseChartWidget
-**Purpose**: Base classes for Filament widgets
-
-**Key Features**:
-- Dashboard widget patterns
-- Chart widget utilities
-- Type-safe data methods
-- Caching support
-
-#### XotBaseAction
-**Purpose**: Base class for Filament actions
-
-**Key Features**:
-- Action pattern implementation
-- Type-safe parameters
-- Permission integration
-- Logging and audit trail
-
-#### XotBaseBlock
-**Purpose**: Base class for content blocks (CMS integration)
-
-**Key Features**:
-- Block pattern for content management
-- Type-safe render methods
-- Schema validation
-- Preview support
-
-### Data Objects
-
-#### XotData
-**Purpose**: Centralized configuration and data access across modules
-
-**Key Features**:
-- Cross-module data sharing
-- Configuration management
-- Type-safe data access
-- Caching layer
-
-**Usage**:
-```php
-use Modules\Xot\Datas\XotData;
-
-// Access module configuration
-$config = XotData::make()->getConfig('module.key');
-
-// Get cross-module data
-$sharedData = XotData::make()->get('shared.data');
-```
-
-#### MetatagData
-**Purpose**: SEO and metadata management for frontend pages
-
-**Key Features**:
-- Meta tag generation
-- SEO optimization
-- Open Graph support
-- Twitter Card support
-
-**Usage**:
-```php
-use Modules\Xot\Datas\MetatagData;
-
-$metatags = MetatagData::make()
-    ->title('Page Title')
-    ->description('Page Description')
-    ->image('image-url.jpg')
-    ->render();
-```
-
-### Traits
-
-#### TransTrait
-**Purpose**: Translation management for models and classes
-
-**Key Features**:
-- Dynamic translation key generation
-- Translation prefix management
-- Integration with Lang module
-- Fallback support
-
-**Usage**:
-```php
-use Modules\Xot\Traits\TransTrait;
-
-class YourClass
-{
-    use TransTrait;
-
-    public function getTranslatedName(): string
-    {
-        return $this->trans('name');
-    }
-}
-```
-
-#### HasXotTable
-**Purpose**: Enhanced table functionality for Filament resources
-
-**Key Features**:
-- Advanced table configurations
-- Bulk actions support
-- Filter management
-- Export functionality
-
-### Services
-
-#### NavigationService
-**Purpose**: Dynamic navigation generation for Filament panels
-
-**Key Features**:
-- Automatic module navigation
-- Permission-based navigation
-- Icon management
-- Sorting and grouping
-
-#### ModuleService
-**Purpose**: Module management and discovery
-
-**Key Features**:
-- Module registration
-- Dependency resolution
-- Module status management
-- Configuration loading
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-- PHP 8.3 or higher
-- Composer
-- Laravel 12.x
-- Filament 4.x installed
-
-### Installation
-
-**Note**: Xot is the foundation module and should be installed first before any other modules.
-
-```bash
-# Xot is typically pre-installed in Laraxot PTVX applications
-# If installing manually:
-
-# 1. Clone or install module
-composer require laraxot/module-xot
-
-# 2. Run migrations
-php artisan migrate --path=Modules/Xot/database/migrations
-
-# 3. Publish configuration (optional)
-php artisan vendor:publish --tag=xot-config
-
-# 4. Clear caches
-php artisan config:clear
-php artisan cache:clear
-```
-
-### Configuration
-
-```php
-// config/xot.php (after publishing)
-return [
-    // Module configuration
-    'modules' => [
-        'auto_discover' => true,
-        'namespace' => 'Modules',
-    ],
-
-    // Data configuration
-    'data' => [
-        'cache_ttl' => 3600,
-    ],
-
-    // Navigation configuration
-    'navigation' => [
-        'auto_generate' => true,
-    ],
-];
-```
-
-### First Steps - Creating a New Module
-
-1. **Generate Module**:
-```bash
-php artisan module:make YourModule
-```
-
-2. **Extend Xot Base Classes**:
-```php
-// YourModule/Filament/Resources/YourResource.php
-use Modules\Xot\Filament\Resources\XotBaseResource;
-
-class YourResource extends XotBaseResource
-{
-    // Your resource implementation
-}
-```
-
-3. **Use Xot Services**:
-```php
-// Access XotData
-use Modules\Xot\Datas\XotData;
-
-$config = XotData::make()->getConfig('yourmodule.setting');
-```
-
----
-
-## 💻 Development Guide
-
-### Extending Base Classes
-
-#### Creating a Custom Resource
-```php
-namespace Modules\YourModule\Filament\Resources;
-
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Filament\Forms\Form;
-use Filament\Tables\Table;
-
-class YourResource extends XotBaseResource
-{
-    protected static ?string $model = YourModel::class;
-
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
-    public static function form(Form $form): Form
-    {
-        return $form
-            ->schema([
-                // Your form components
-            ]);
-    }
-
-    public static function table(Table $table): Table
-    {
-        return $table
-            ->columns([
-                // Your table columns
-            ])
-            ->filters([
-                // Your filters
-            ])
-            ->actions([
-                // Your actions
-            ]);
-    }
-}
-```
-
-#### Creating a Custom Widget
-```php
-namespace Modules\YourModule\Filament\Widgets;
-
-use Modules\Xot\Filament\Widgets\XotBaseWidget;
-
-class YourWidget extends XotBaseWidget
-{
-    protected static ?int $sort = 2;
-
-    protected function getViewData(): array
-    {
-        return [
-            'data' => $this->getData(),
-        ];
-    }
-}
-```
-
-### Using Xot Patterns
-
-#### Action Pattern
-```php
-namespace Modules\YourModule\Actions;
-
-use Modules\Xot\Actions\XotBaseAction;
-
-class YourAction extends XotBaseAction
-{
-    public function execute(array $params): mixed
-    {
-        // Your action logic
-        return $result;
-    }
-}
-```
-
-#### DTO Pattern
-```php
+```text
 namespace Modules\YourModule\DTOs;
-
-use Spatie\LaravelData\Data;
-
-class YourData extends Data
-{
-    public function __construct(
-        public string $name,
-        public int $value,
-    ) {}
-}
 ```
-
-### Code Standards
-- **PHPStan Level**: 10 (strict)
-- **Coding Style**: PSR-12 + Laravel conventions
-- **Type Safety**: All methods must have type hints
-- **Documentation**: PHPDoc required for all public methods
-- **Testing**: Minimum 80% code coverage
-
-### Best Practices
-
-1. **Always Extend XotBase Classes**
-   - Never create Filament resources directly
-   - Always extend XotBaseResource, XotBasePage, etc.
-
-2. **Use Type Hints Everywhere**
-   - PHPStan Level 10 requires strict typing
-   - Use declare(strict_types=1) in all files
-
-3. **Follow Naming Conventions**
-   - Resources: `{Model}Resource`
-   - Actions: `{Verb}{Noun}Action`
-   - DTOs: `{Name}Data`
-
-4. **Leverage Xot Services**
-   - Use XotData for cross-module data
-   - Use TransTrait for translations
-   - Use NavigationService for custom navigation
-
----
-
-## 🔗 API & Integration
-
-### Public APIs
-
-#### XotData API
-```php
-// Get configuration
-XotData::make()->getConfig('module.key');
-
-// Get shared data
-XotData::make()->get('key');
-
-// Set shared data
-XotData::make()->set('key', 'value');
-```
-
-#### MetatagData API
-```php
-// Generate meta tags
-MetatagData::make()
-    ->title('Title')
-    ->description('Description')
-    ->image('image.jpg')
-    ->render();
-```
-
-#### NavigationService API
-```php
-// Get module navigation
-NavigationService::getModuleNavigation('moduleName');
-
-// Register custom navigation
-NavigationService::register(NavigationItem $item);
-```
-
-### Events
-
-- `ModuleRegistered`: Fired when a module is registered
-- `NavigationGenerated`: Fired when navigation is generated
-- `XotDataCacheCleared`: Fired when XotData cache is cleared
-
-### Automation Scripts
-
-Located in `bashscripts/`:
-- **Git Automation**: Conflict resolution, branch management
-- **Testing**: Automated test execution
-- **Code Quality**: PHPStan, Pint, PHPInsights automation
-- **Deployment**: Build and deployment scripts
-
----
-
-## 🧪 Testing
-
-### Test Coverage
-- **Target**: 90%+
-- **Current**: ~85%
-- **Critical Components**: 95%+
-
-### Running Tests
-
-```bash
-# All Xot module tests
-./vendor/bin/pest Modules/Xot
-
-# Specific test file
-./vendor/bin/pest Modules/Xot/tests/Feature/XotDataTest.php
-
-# With coverage
-./vendor/bin/pest Modules/Xot --coverage --min=90
-
-# PHPStan analysis
-./vendor/bin/phpstan analyse Modules/Xot --level=max
-```
-
-### Test Strategy
-- **Unit Tests**: Test individual classes and methods in isolation
-- **Feature Tests**: Test integration between components
-- **Integration Tests**: Test interaction with other modules (when applicable)
-
-### Testing Configuration
-```php
-// Tests use .env.testing with:
-// - SQLite in-memory database
-// - Array cache driver
-// - Sync queue driver
-// - NO RefreshDatabase trait (use DatabaseTransactions)
-```
-
----
-
-## 📚 Documentation Index
-
-### Architecture
-- [Architecture Overview](./architecture-overview.md) - Complete system architecture
-- [Module Structure](./architecture/module-structure.md) - Directory and file organization
-- [Design Patterns](./architecture/design-patterns.md) - Patterns used in Xot
-- [Database Schema](./architecture/database-schema.md) - Base database structure
-
-### Core Components
-- [XotBase Classes](./architecture/xotbase-classes.md) - Complete XotBase* class reference
-- [Data Objects](./architecture/data-objects.md) - XotData, MetatagData, etc.
-- [Traits](./architecture/traits.md) - Available traits and usage
-- [Services](./architecture/services.md) - Core services documentation
-
-### Development
-- [Getting Started](./development/getting-started.md) - Setup and first steps
-- [Creating Modules](./development/creating-modules.md) - Module creation guide
-- [Extending Base Classes](./development/extending-base-classes.md) - How to extend XotBase*
-- [Code Examples](./development/examples.md) - Practical code examples
-- [Contributing Guidelines](./development/contributing.md) - How to contribute
-
-### Best Practices
-- [PHPStan Level 10 Compliance](./phpstan-workflow.md) - Achieving PHPStan compliance
-- [Type Safety Guidelines](./development/type-safety.md) - Type hint best practices
-- [Naming Conventions](./naming_conventions_docs.md) - File and class naming
-- [Testing Guidelines](./testing-strategy.md) - How to write tests
-
-### Quality & Tools
-- [Code Quality Tools](./code-quality-tools.md) - PHPStan, Pint, PHPInsights
-- [Automation Scripts](./bashscripts/README.md) - Available automation scripts
-- [PHPStan Patterns](./phpstan-pattern-soluzioni.md) - Common PHPStan solutions
-
-### Migration & Upgrade
-- [Filament 4 Migration](./filament-4-migration-guide.md) - Upgrading to Filament 4
-- [Migration Rules](./migration-update-rules.md) - Migration best practices
-- [Breaking Changes](./breaking-changes.md) - Version upgrade notes
-
-### Troubleshooting
-- [Common Issues](./troubleshooting/common-issues.md) - Frequently encountered problems
-- [Conflict Resolution](./risoluzione-conflitti-merge.md) - Git merge conflict handling
-- [Configuration Issues](./environment-configuration-issues.md) - Environment setup problems
-- [FAQ](./troubleshooting/faq.md) - Frequently asked questions
-
----
-
-## 🔄 Recent Updates
-
-### v3.0.0 - 2025-12-05
-- **Added**: Laravel 12 support
-- **Added**: Filament 4 support
-- **Added**: PHP 8.3 support
-- **Changed**: PHPStan Level 10 compliance achieved
-- **Changed**: Improved XotData caching mechanism
-- **Fixed**: Git merge conflict resolution improvements
-
-### v2.9.0 - 2025-11-18
-- **Added**: New XotBaseChartWidget
-- **Fixed**: HasXotTable duplicate if statements
-- **Fixed**: Mass syntax errors across modules
-- **Improved**: PHP Insights score (Code: 52.6%, Complexity: 93.1%)
-
-See [CHANGELOG.md](./CHANGELOG.md) for full history.
-
----
-
-## 🗺️ Roadmap
-
-### Next Release (v3.1.0)
-- [ ] Documentation consolidation (500 → 120 files)
-- [ ] Module health check dashboard
-- [ ] Automated dependency analyzer
-
-### Future Plans
-- Enhanced XotData with typed accessors
-- GraphQL support for XotBase resources
-- Real-time update support for widgets
-- Advanced caching strategies
-
-See [ROADMAP.md](roadmap.md) for details.
-
----
-
-## 📖 Related Documentation
-
-### Internal Modules
-- [User Module](../User/docs/README.md) - User management and authentication
-- [UI Module](../UI/docs/README.md) - UI components and design system
-- [Tenant Module](../Tenant/docs/README.md) - Multi-tenancy support
-- [Lang Module](../Lang/docs/README.md) - Translation and localization
-- [Geo Module](../Geo/docs/README.md) - Geographic data services
-
-### Project Documentation
-- [CLAUDE.md](../../../CLAUDE.md) - Project architecture and development rules
-- [Project README](../../../README.md) - Main project documentation
-
-### External Resources
-- [Laravel 12 Documentation](https://laravel.com/docs/12.x)
-- [Filament 4 Documentation](https://filamentphp.com/docs/4.x)
-- [Livewire 3 Documentation](https://livewire.laravel.com/docs)
-- [PHPStan Documentation](https://phpstan.org/user-guide/getting-started)
-- [Pest Documentation](https://pestphp.com/docs)
-
----
-
-## 🤝 Contributing
-
-Contributions to the Xot module should follow strict guidelines as it's the foundation for all other modules.
-
-**Before Contributing**:
-1. Ensure PHPStan Level 10 compliance
-2. Write comprehensive tests (90%+ coverage)
-3. Update documentation
-4. Follow architectural patterns
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed guidelines.
-
----
-
-## 📝 License
-
-Part of the Laraxot PTVX ecosystem.
-
----
-
-**Module**: Xot (Core Foundation)
-**Version**: 3.0.0
-**Framework**: Laravel 12 + Filament 4 + PHP 8.3
-**PHPStan**: Level 10 ✅
-**Test Coverage**: 85%+ ✅
 
 
 <a id="list-header-buttons-and-grid-toggle-story-4c2769a4f4"></a>
@@ -26914,8 +23870,6 @@ non si costruiva mai). Il resto e' `ready-for-dev` e va eseguito per modulo con 
 ## module setting pages.epic
 
 Fonte `stories/module-setting-pages.epic.md`
-
-
 
 
 <a id="no-jobs-no-services-rule-why-story-affb5345e7"></a>
@@ -27701,7 +24655,7 @@ Sovrapposizioni di scopo tra canonici risolte per puntatore: `19-docs` (dove scr
 
 - `docs/wiki/rules/` non esiste: il canone e' `bashscripts/ai/wiki/rules/`. Corretti i link relativi e i percorsi testuali (12 link rotti e una ventina di percorsi misurati all'inizio), con verifica del file di destinazione.
 - `laravel/tools/` esiste (`phpmd.sh`, `phpinsights.sh`, `quality-reminder.md`); `11-phpinsights` diceva che non esiste un wrapper. `phpmd.sh` non e' eseguibile: si lancia con `bash`.
-- `laravel/pint.json` e `laravel/CLAUDE.md` non esistono. `bmad-output/sprint-status.yaml` non esiste (il file e' `docs/implementation-artifacts/sprint-status.yaml`).
+- `laravel/pint.json` e `laravel/CLAUDE.md` non esistono. `bmad-output/sprint-status.yaml` non esiste (il file e' `docs/agenti-e-operazioni/implementation-artifacts/sprint-status.yaml`).
 - Fixcity e Sixteen non esistono in questo repo (moduli: 19; tema: Zero): esempi sostituiti, `62-header-json-content` reso condizionale al precheck del file.
 - `find -newermt '-60 minutes'` non funziona (e' bfs): usare `-mmin -60`.
 - Le `Modules/*/routes/*.php` non sono "non caricate": `routes/web.php` e `routes/api.php` sono mappate da `XotBaseRouteServiceProvider` (`php artisan route:list --path=api/user/login` risponde); un altro file risponde solo se `web.php` lo include (`require __DIR__.'/socialite.php'`). Corretti `02`, `03`, `38`.
@@ -27784,16 +24738,16 @@ Stickiness (solo edit ai canonici esistenti):
 - `bashscripts/docs/modular-bmad-story-policy.md` ammette ancora epic in `bmad-output/` e date nei nomi: va allineata alla regola dell'utente.
 - `CLAUDE.md` di root e `bashscripts/tools/prompts/README.md` citano ancora `docs/wiki/rules` e gli 8 prompt storici.
 - `.mcp.json`: `qmd` punta a un binario inesistente e `github` ha un header `Authorization` segnaposto; `bashscripts/docs/mcp-servers.md` dichiara 10 server contro i 21 attuali.
-- `bashscripts/tools/claims-open.py` legge solo `docs/bmad/stories/`: le story in `docs/stories/` (come questa) non risultano come claim.
+- `bashscripts/tools/claims-open.py` legge solo `docs/progetto/bmad/stories/`: le story in `docs/progetto/stories/` (come questa) non risultano come claim.
 - `Modules/Xot/tests` e `Modules/Cms/tests` hanno anche `pest.php` minuscolo (duplicato riportato dal pull); alcuni file in `Modules/Xot/docs/` contengono ancora marker di conflitto.
-- `worklog.py index` scrive i `.md` di `docs/worklog` senza frontmatter; `docs/worklog/2026/10/09/` fallisce `verify`.
+- `worklog.py index` scrive i `.md` di `docs/rendicontazione/worklog` senza frontmatter; `docs/rendicontazione/worklog/2026/10/09/` fallisce `verify`.
 - Reindicizzazione QMD non ottenuta: `bash bashscripts/docs/llm-wiki-qmd.sh update` esce con 0 ma le quattro collezioni (`trade-fila5-prompts`, `-bashscripts`, `-modules`, `-wiki`) puntano a `/mnt/nas07/var/www/_bases/base_ptvx_fila5/...`, un altro progetto: 0 nuovi, 0 aggiornati, e una `search` sul testo nuovo non trova nulla. E' il caso descritto in `55-md-conventions.md` (un `update` senza errori non prova l'indicizzazione). Va ripuntato l'indice a questo repo: decisione dell'utente, non toccata qui.
 ## Prompt 98, run del 2026-10-29
 
 Richiesta dell'utente: "esegui e poi migliora il prompt 98". Fase BMAD: Quick Flow, esecuzione e QA del prompt.
 
 - **Lock:** il lock di questa story era del 2026-10-20 18:05 (`claude-code-080d107f`, task `prompt-98-daily-report-improve`), oltre i 60 minuti: rilasciato e ripreso come `claude-code-fc17112b`. Il prompt non aveva lock ne' modifiche locali; la rivendicazione della story Xot 5.258 (2026-09-30) e' trattata come scaduta, come il 2026-10-22.
-- **Esecuzione:** worklog del 2026-10-29 in `docs/worklog/2026/10/29/` (`index.md`, `malebestia.md`), 25 commit di un solo contributore, `verify` OK, controprova su tutti i ref: 8 commit nella radice e 17 nei moduli e in `bashscripts`, nessuno fuori da `dev`. Passo 7 fermato alla misura, scritta in `laravel/Modules/Xot/docs/bmad/stories/docs-100-fleet-merge.story.md` ("Misura del 2026-10-29").
+- **Esecuzione:** worklog del 2026-10-29 in `docs/rendicontazione/worklog/2026/10/29/` (`index.md`, `malebestia.md`), 25 commit di un solo contributore, `verify` OK, controprova su tutti i ref: 8 commit nella radice e 17 nei moduli e in `bashscripts`, nessuno fuori da `dev`. Passo 7 fermato alla misura, scritta in `laravel/Modules/Xot/docs/bmad/stories/docs-100-fleet-merge.story.md` ("Misura del 2026-10-29").
 - **Difetti dimostrati dal run e corretti nel prompt:**
   1. Il riallineamento della radice ai moduli (un commit, 11.987 dei 12.089 file del giorno, +181.575 / -346.116 righe) era attribuito a chi lo registra: lo specchio ne riconosceva 36 file. Nuovo blocco "Riallineamento della radice ai moduli e versioni solo nella radice": confronta ogni percorso con lo stato del modulo all'ora del commit e conta i commit di origine per autore e data. Esito: 12.023 percorsi su 12.023 uguali, da 381 commit di modulo (367 di un altro contributore, scritti in altri giorni); il 2026-10-22, 8.489 su 8.489. Il blocco e' stato estratto dal prompt ed eseguito com'e' scritto.
   2. Il vecchio blocco "Versioni solo nella radice" confrontava con l'HEAD di adesso: 5 falsi "diverso" il 2026-10-29, 81 il 2026-10-22. Ora confronta con `git -C <modulo> log -1 --before=<ora> dev`.
@@ -27808,7 +24762,7 @@ Richiesta dell'utente: "esegui e poi migliora il prompt 98". Fase BMAD: Quick Fl
 Richiesta dell'utente: "prima esegui e poi migliora il prompt 98". Fase BMAD: Quick Flow, esecuzione e QA del prompt.
 
 - **Lock:** prompt e story liberi; lock presi come `claude-code` (task `prompt-98-run-2026-11-03`) e rilasciati a fine run. Misura del Passo 7 scritta con lock su `docs-100-fleet-merge.story.md`.
-- **Esecuzione:** worklog del 2026-11-03 in `docs/worklog/2026/11/03/` (`index.md`, `malebestia.md`), 14 commit di un solo contributore in 10 repository, tutti su `dev` e pubblicati, `verify` OK, registro coerente. Il commit della radice `1d46494e10` e' un riallineamento: 515 percorsi su 515 uguali ai moduli, 473 con l'ultima versione da 26 commit di un altro contributore. Passo 7 fermato alla misura ("Misura del 2026-11-03" in `laravel/Modules/Xot/docs/bmad/stories/docs-100-fleet-merge.story.md`): link rotti invariati in 6 moduli su 7, +1 in Geo.
+- **Esecuzione:** worklog del 2026-11-03 in `docs/rendicontazione/worklog/2026/11/03/` (`index.md`, `malebestia.md`), 14 commit di un solo contributore in 10 repository, tutti su `dev` e pubblicati, `verify` OK, registro coerente. Il commit della radice `1d46494e10` e' un riallineamento: 515 percorsi su 515 uguali ai moduli, 473 con l'ultima versione da 26 commit di un altro contributore. Passo 7 fermato alla misura ("Misura del 2026-11-03" in `laravel/Modules/Xot/docs/bmad/stories/docs-100-fleet-merge.story.md`): link rotti invariati in 6 moduli su 7, +1 in Geo.
 - **Difetti dimostrati dal run e corretti nel prompt:**
   1. Il secondo ciclo del blocco "Riallineamento della radice ai moduli" contava i commit copiati con una finestra di tempo: 0 commit per Cms, UI e Lang, che avevano 14 file copiati, e un commit di Notify su un file che la radice non traccia. Ora ogni percorso va al commit di modulo che lo ha cambiato per ultimo prima del commit della radice. Provato su tre giorni: 2026-11-03 (515 percorsi), 2026-10-29 (12.023, circa 2 minuti; 140 versioni copiate contro i 381 commit della finestra), 2026-10-22 (8.489).
   2. Il contratto chiedeva di escludere l'hash del riallineamento dal Passo 1, ma il blocco non lo permetteva. Nuova variabile `SKIP` e riga dei volumi propri: 13 commit, 51 file, +2560 / -1435, 7 test, uguali al conteggio a mano.
@@ -27833,7 +24787,7 @@ title: "Xot - PSR-4 morph many spy fixture"
 module: Xot
 bmad: true
 status: done-with-blocker
-parent: docs/bmad/stories/5.301-psr-4-autoload-compliance-fleet.story.md
+parent: docs/progetto/bmad/stories/5.301-psr-4-autoload-compliance-fleet.story.md
 tags: [docs, xot, bmad, psr-4, tests]
 ~~~
 
@@ -27889,7 +24843,7 @@ The guard blocks the run before any spy assertion executes. The `.env` file and 
 ## Open items
 
 - Pest must be rerun in an environment where the testing connections point to databases whose names end in `_test`, or after `.env.testing` is set up as the guard expects.
-- The parent story `docs/bmad/stories/5.301-psr-4-autoload-compliance-fleet.story.md` contains unresolved git merge-conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`, 12 lines). It needs a separate fix before it can be trusted as the parent plan.
+- The parent story `docs/progetto/bmad/stories/5.301-psr-4-autoload-compliance-fleet.story.md` contains unresolved git merge-conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`, 12 lines). It needs a separate fix before it can be trusted as the parent plan.
 
 
 <a id="relative-public-symlinks-story-b9bcc8850d"></a>
@@ -28687,7 +25641,7 @@ la procedura e' **cerca Action → retarget chiamanti → delete Service → rmd
 
 ## Filament
 
-[filament-blueprint](../../bmad/filament-blueprint.md) +
+[filament-blueprint](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695) +
 [services-to-queueable-actions-filament-blueprint](raccolta-storie-e-requisiti.md#services-to-queueable-actions-filament-blueprint-1da263cf66):
 form/page/widget chiamano Actions, mai Service. Cms Appearance/Breadcrumb = canarino Tenant.
 
@@ -30527,7 +27481,7 @@ Eseguire `./vendor/bin/pest Modules/Xot` fino a esito completo e verde.
 ## Azioni
 1. Individuare il test che blocca la suite (run con `--stop-on-failure` e timeout per file).
 2. Correggere la causa, non il test: codice se il test rispetta lo scopo, test se il contratto è cambiato.
-3. Rilanciare la suite completa con `timeout 900` e salvare l'esito in `laravel/Modules/Xot/docs/stories/` nella sezione Verifica.
+3. Rilanciare la suite completa con `timeout 900` e salvare l'esito in `laravel/Modules/Xot/docs/bmad/stories/` nella sezione Verifica.
 
 ## Verifica
 - Esito Pest completo con conteggio di verdi, rossi, risky e skipped.
@@ -30883,7 +27837,7 @@ I moduli usano ormai API di Filament 5.11 (`#[Exposed]` in Geo, `$isLazyLoaded` 
 
 ## PHPMD dopo il ripristino del PHAR (2026-10-29)
 
-PHPMD 2.15.0 da `laravel/tools/phpmd.phar` (story `docs/stories/phpmd-phar-wrapper-restore.story.md`) sui file
+PHPMD 2.15.0 da `laravel/tools/phpmd.phar` (story `docs/progetto/stories/phpmd-phar-wrapper-restore.story.md`) sui file
 toccati qui, confrontati con la versione HEAD: nessun finding nuovo, nessun fatal. I finding presenti c'erano gia'.
 
 
@@ -30966,7 +27920,7 @@ Vietato:
 
 ## Baseline BMAD per i moduli PTVX
 
-Fonte `wiki/memories/bmad-module-documentation-baseline.md`
+Fonte `wiki/memories/bmad-module-documentation-baseline.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
@@ -30975,25 +27929,33 @@ title: "Baseline BMAD per i moduli PTVX"
 type: memory
 status: active
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-16
 tags: [bmad, modules, architecture, brainstorming, epics, stories, second-brain]
 qmd: "BMAD moduli architecture brainstorming epics stories baseline documentazione"
 ~~~
 
 </details>
 
-# Baseline BMAD per i moduli PTVX
-
 Il 2026-09-28 è stata creata una baseline BMAD locale per i 18 moduli con
 `module.json` sotto `laravel/Modules/`. Per ogni modulo sono stati creati quattro
 artefatti nei docs del modulo:
 
-- `docs/bmad/architecture/module-boundary.md`;
-- `docs/bmad/brainstorming/module-opportunities.md`;
-- `docs/bmad/epics/module-roadmap.md`;
-- `docs/bmad/stories/module-bmad-audit.story.md`.
+- `docs/progetto/bmad/architecture/module-boundary.md`;
+- `docs/progetto/bmad/brainstorming/module-opportunities.md`;
+- `docs/progetto/bmad/epics/module-roadmap.md`;
+- `docs/progetto/stories/NNNN-module-bmad-audit*.story.md` (ADR Xot 0059: solo `docs/progetto/stories/`).
+  In Xot i numeri della migrazione 2026-12-16 sono `0234-module-bmad-audit-baseline.story.md`
+  e `0262-module-bmad-audit.story.md`.
 
 I conteggi PHP/test e le aree `app/` sono inventario statico verificato; le ipotesi
 di dominio sono marcate come domande da validare e non come fatti. Le story restano
 `ready-for-dev` finché API pubbliche, flussi critici, test e gate del singolo modulo
 non vengono verificati. Non sono stati sovrascritti i 594 artefatti BMAD già esistenti.
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+- `docs/progetto/bmad/stories/module-bmad-audit.story.md`.
+~~~~~~
+
+</details>

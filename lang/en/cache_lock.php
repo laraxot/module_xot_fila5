@@ -7,11 +7,11 @@ return [
         'name' => 'Lock Cache',
         'plural' => 'Lock Cache',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'System and resource management',
         ],
-        'label' => 'locks',
-        'sort' => '11',
+        'label' => 'Cache locks',
+        'sort' => 60,
         'icon' => 'xot-lock',
     ],
     'fields' => [
@@ -200,6 +200,6 @@ return [
     'model' => [
         'label' => 'cache lock.model',
     ],
-    'label' => 'Missing Label',
+    'label' => 'Cache lock',
     'plural_label' => 'Missing Plural label',
 ];

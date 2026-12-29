@@ -11,6 +11,7 @@ namespace Modules\Xot\Filament\Actions\Header;
 // use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Actions\String\SanitizeAction;
 use Modules\Xot\Filament\Actions\XotBaseAction;
@@ -29,32 +30,35 @@ class SanitizeFieldsHeaderAction extends XotBaseAction
             ->icon('heroicon-o-shield-exclamation')
             ->action(function (ListRecords $livewire): void {
                 $resource = $livewire->getResource();
-                $modelClass = $resource::getModel();
-                Assert::subclassOf($modelClass, Model::class);
-                /** @var class-string<Model> $modelClass */
-                $rows = $modelClass::query()->get();
-                if (! is_iterable($rows)) {
-                    $rows = [];
-                }
+                Assert::subclassOf($resource, Resource::class);
                 $c = 0;
-                foreach ($rows as $row) {
-                    Assert::isInstanceOf($row, Model::class);
-                    $save = false;
-                    foreach ($this->fields as $field) {
-                        $fieldName = is_string($field) ? $field : (string) $field;
-                        $item = $row->{$fieldName};
-                        Assert::string($item, __FILE__.':'.__LINE__.' - '.class_basename(self::class));
-                        $string = app(SanitizeAction::class)->execute($item);
-                        if ($string !== $item) {
-                            $row->{$fieldName} = $string;
-                            $save = true;
-                            $c++;
+                // Query della risorsa, non del modello nudo: getEloquentQuery() porta
+                // scope tenant/gestore e filtri della pagina, $modelClass::query() li
+                // saltava e sanitizzava (salvando) i record di tutti i gestori.
+                // chunkById: prima ->get() caricava l'intera tabella in memoria e un
+                // campo null faceva fallire tutta l'azione con Assert::string.
+                // (Audit backoffice 2026-12-25; nessun chiamante attuale nel codice.)
+                $resource::getEloquentQuery()->chunkById(500, function ($rows) use (&$c): void {
+                    foreach ($rows as $row) {
+                        Assert::isInstanceOf($row, Model::class);
+                        $save = false;
+                        foreach ($this->fields as $field) {
+                            $item = $row->{$field};
+                            if (! is_string($item)) {
+                                continue;
+                            }
+                            $string = app(SanitizeAction::class)->execute($item);
+                            if ($string !== $item) {
+                                $row->{$field} = $string;
+                                $save = true;
+                                $c++;
+                            }
+                        }
+                        if ($save) {
+                            $row->save();
                         }
                     }
-                    if ($save) {
-                        $row->save();
-                    }
-                }
+                });
                 Notification::make()
                     ->title(''.$c.' record sanitized')
                     ->success()

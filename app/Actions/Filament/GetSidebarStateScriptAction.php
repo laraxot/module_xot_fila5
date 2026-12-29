@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Filament;
 
+use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
@@ -14,6 +15,8 @@ use Spatie\QueueableAction\QueueableAction;
  * tutti i gruppi della sidebar falliscono e il menu dei moduli non si vede.
  * Lo script scrive `[]` solo quando il valore manca o e' `null`, cosi' le
  * preferenze gia' salvate dall'utente restano intatte.
+ *
+ * Il tag porta il nonce CSP della richiesta (ADR 0001): senza, la CSP lo blocca.
  */
 class GetSidebarStateScriptAction
 {
@@ -21,8 +24,10 @@ class GetSidebarStateScriptAction
 
     public function execute(): string
     {
-        return <<<'HTML'
-            <script>
+        $nonce = e(app(GetCspNonceAction::class)->execute());
+
+        return <<<HTML
+            <script nonce="{$nonce}">
                 (function () {
                     try {
                         var stored = window.localStorage.getItem('filament:sidebar:collapsed_groups');

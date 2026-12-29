@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Livewire\Wireable;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Modules\Tenant\Actions\Translations\TranslateTenantKeyAction;
+use Modules\Xot\Actions\Data\DropNullsForRequiredPropertiesAction;
 use Modules\Xot\Actions\File\AssetAction;
 use Modules\Xot\Actions\File\AssetPathAction;
 use Modules\Xot\Actions\PaDesignColorsAction;
@@ -198,7 +199,9 @@ class MetatagData extends Data implements Wireable
             if (trim($translated) !== '' && $translated !== 'metatag.description') {
                 $data['description'] = $translated;
             }
-            self::$instance = self::from($data);
+            // Un campo lasciato vuoto nella pagina Metatag arriva come null: vale il difetto della classe, altrimenti
+            // una sola casella vuota (es. `logo_height`) impediva all'applicazione di partire.
+            self::$instance = self::from(app(DropNullsForRequiredPropertiesAction::class)->execute(self::class, $data));
         }
 
         return self::$instance;
@@ -554,7 +557,7 @@ class MetatagData extends Data implements Wireable
                 $shades = \constant($constant);
                 $palette['primary'] = $shades;
             } elseif (\Safe\preg_match('/^#[0-9a-fA-F]{6}$/', $primary) === 1) {
-                $palette['primary'] = Color::hex($primary);
+                $palette['primary'] = Color::generateV3Palette($primary);
             }
         }
 

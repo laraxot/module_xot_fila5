@@ -7,11 +7,11 @@ return [
         'name' => 'Extra',
         'plural' => 'Extra',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Gestione delle funzionalità aggiuntive del sistema',
         ],
         'label' => 'Extra',
-        'sort' => '13',
+        'sort' => 70,
         'icon' => 'xot-extra',
     ],
     'fields' => [

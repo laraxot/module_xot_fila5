@@ -31,6 +31,12 @@ use function Safe\unlink;
  */
 class XotCreateXlsxFile extends CreateXlsxFile
 {
+    /**
+     * Secondi per tentativo (#1343): il vendor dichiara `$tries = 3` con attese di 30, 60 e 300 secondi, ma non un
+     * timeout. Connessione `database`, `retry_after` 90.
+     */
+    public int $timeout = 60;
+
     #[\Override]
     public function handle(): void
     {

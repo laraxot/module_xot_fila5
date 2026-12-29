@@ -3,7 +3,8 @@ title: "Xot · Verifiche"
 type: reference
 qmd: "Xot Verifiche indice delle fonti consolidate"
 tags: [wiki, reference, laraxot]
-updated: 2026-12-23
+created: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Xot · Verifiche
@@ -24,7 +25,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Brainstorm Testcase Hierarchy Xotbase](#brainstorm-test-case-hierarchy-xot-base-e18b6083d7) · `brainstorm-test-case-hierarchy-xot-base.md`
 - [Bugfix: Carbon Timezone Error in XotServiceProvider](#bugfix-carbon-timezone-error-065cc49862) · `bugfix-carbon-timezone-error.md`
 - [Bugfix: Carbon Timezone Error in XotServiceProvider](#bugfix-carbon-timezone-error-1f8be2a51c) · `bugfix_carbon_timezone_error.md`
-- [code quality](#code-quality-ff51408f0b) · `code-quality.md`
+- [Qualità del codice](#code-quality-ff51408f0b) · `code-quality.md` · stato active
 - [Code Quality Guidelines for Laravel Modules](#code-quality-426c465603) · `code_quality.md`
 - [Risoluzione conflitto composer.json (Xot)](#composer-conflict-resolution-cc750c70c8) · `composer-conflict-resolution.md`
 - [Xot - no-root-test-docs-rule.md](#no-root-test-docs-rule-fc6f3973c0) · `concepts/no-root-test-docs-rule.md`
@@ -105,23 +106,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 ## pest
 
-Fonte `-integration/-pest.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -pest
-canonical: ../../../../Themes/docs/shared-components/-1.md
-title: " pest"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " pest xot"
-~~~
-
-</details>
+Fonte `-integration/-pest.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-1.md
 
@@ -131,19 +116,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-1.md
 ## custom_errors
 
 Fonte `-integration/custom-errors.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "custom_errors"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "custom_errors xot"
-~~~
-
-</details>
 
 # custom_errors
 
@@ -192,19 +164,6 @@ public function render($request, Exception $exception)
 
 Fonte `-integration/phpstan.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "phpstan"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "phpstan xot"
-~~~
-
-</details>
-
 # phpstan
 
 <!-- Contenuto migrato da _docs/phpstan.txt -->
@@ -217,19 +176,6 @@ https://laravel-news.com/running-phpstan-on-max-with-laravel
 ## testing
 
 Fonte `-integration/testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "testing"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "testing xot"
-~~~
-
-</details>
 
 # testing
 
@@ -287,22 +233,7 @@ Vedi il file canonico: [BRAINSTORM-TestCase-Hierarchy-XotBase.md](./brainstorm-t
 
 ## Code Quality Standards - Xot Module
 
-Fonte `CODE_QUALITY_STANDARDS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code Quality Standards - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Code Quality Standards - Xot Module"
-~~~
-
-</details>
+Fonte `CODE_QUALITY_STANDARDS.md` · stato unverified
 
 # Code Quality Standards - Xot Module
 
@@ -800,48 +731,12 @@ This document provides the foundation for maintaining high code quality standard
 
 Fonte `ERRORI_GRAVI_XOTBASEPANELPROVIDER.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ERRORI GRAVI XOTBASEPANELPROVIDER"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "ERRORI GRAVI XOTBASEPANELPROVIDER"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="testing-best-practices-01937452ad"></a>
 
 ## TESTING BEST PRACTICES
 
 Fonte `TESTING_BEST_PRACTICES.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "TESTING BEST PRACTICES"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "TESTING BEST PRACTICES"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="pest-9141761e9a"></a>
@@ -850,24 +745,6 @@ status: draft
 
 Fonte `_integration/-pest.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " pest"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " pest"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="custom-errors-35f37bfccb"></a>
 
@@ -875,37 +752,12 @@ status: draft
 
 Fonte `_integration/custom-errors.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "custom errors"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "custom errors xot"
-~~~
-
-</details>
-
-
-
 
 <a id="quality-gates-c03dccceab"></a>
 
 ## Xot quality gate audit 2026-11-05
 
 Fonte `audits/quality-gates.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot quality gate audit 2026-11-05"
-type: audit
-module: Xot
-~~~
-
-</details>
 
 # Xot quality gate audit
 
@@ -951,19 +803,6 @@ Vedi il file canonico: [BRAINSTORM-TestCase-Hierarchy-XotBase.md](raccolta-verif
 ## Bugfix: Carbon Timezone Error in XotServiceProvider
 
 Fonte `bugfix-carbon-timezone-error.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Bugfix: Carbon Timezone Error in XotServiceProvider"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "bugfix: carbon timezone error in xotserviceprovider xot"
-~~~
-
-</details>
 
 # Bugfix: Carbon Timezone Error in XotServiceProvider
 
@@ -1131,483 +970,163 @@ public function registerTimezone(): void
 
 Fonte `bugfix_carbon_timezone_error.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Bugfix: Carbon Timezone Error in XotServiceProvider](#bugfix-carbon-timezone-error-065cc49862). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Bugfix: Carbon Timezone Error in XotServiceProvider"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "bugfix: carbon timezone error in xotserviceprovider xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Bugfix: Carbon Timezone Error in XotServiceProvider
+**Problema Identificato**
 
-## Problema Identificato
-**Errore**: `Non-static method Carbon\Carbon::setTimezone() cannot be called statically`
 **File**: `/var/www/html/ptvx/laravel/Modules/Xot/app/Providers/XotServiceProvider.php`
-**Linea**: 78
-**Contesto**: Errore emerso dopo risoluzione conflitti Git
-
-## Descrizione dell'Errore
-Il metodo `Carbon::setTimezone()` veniva chiamato staticamente nel metodo `registerTimezone()` del `XotServiceProvider`, ma questo metodo non esiste come metodo statico nella libreria Carbon v2/v3.
-
-### Codice Errato
-```php
-public function registerTimezone(): void
-{
-    Carbon::setLocale(config('app.locale'));
-    Carbon::setTimezone(config('app.timezone')); // ❌ ERRORE: metodo non esistente
-}
-```
-
-## Analisi della Causa
-1. **API Carbon**: Carbon non fornisce un metodo statico `setTimezone()`
-2. **Gestione Timezone**: Laravel gestisce automaticamente il timezone tramite `config('app.timezone')`
-3. **Conflitto Git**: Possibile che durante la risoluzione dei conflitti sia stata mantenuta una versione errata del codice
-
-## Soluzione Implementata
-Sostituita la chiamata errata con `date_default_timezone_set()` che è il metodo PHP standard per impostare il timezone di default.
-
-### Codice Corretto
-```php
-public function registerTimezone(): void
-{
-    Carbon::setLocale(config('app.locale'));
-    // Note: Carbon doesn't have a static setTimezone() method
-    // The timezone is handled by Laravel's app.timezone config automatically
-    date_default_timezone_set(config('app.timezone'));
-}
-```
-
-## Motivazione della Soluzione
-1. **Compatibilità**: `date_default_timezone_set()` è il metodo PHP standard per impostare il timezone
-2. **Laravel Integration**: Laravel utilizza automaticamente `app.timezone` per Carbon
-3. **Backward Compatibility**: Mantiene la funzionalità originale senza errori
-4. **Best Practice**: Segue le convenzioni PHP standard per la gestione del timezone
-
-## Alternative Considerate
-1. **Rimuovere completamente**: Laravel gestisce già il timezone automaticamente
-2. **Carbon::setTestNow()**: Solo per testing, non appropriato per produzione
-3. **Config timezone**: Laravel lo fa già automaticamente
-
-## Impatto della Correzione
-- ✅ **Risolve l'errore**: Elimina il crash dell'applicazione
-- ✅ **Mantiene funzionalità**: Il timezone viene ancora configurato correttamente
-- ✅ **Compatibilità**: Funziona con tutte le versioni di Carbon e PHP
-- ✅ **Performance**: Nessun impatto negativo sulle performance
-
-## Test di Verifica
-1. **Avvio applicazione**: L'applicazione si avvia senza errori
-2. **Timezone corretto**: Le date vengono visualizzate nel timezone configurato
-3. **Locale corretto**: La localizzazione funziona correttamente
-
-## Pattern Identificato
-**Pattern**: Verificare sempre la compatibilità API quando si risolvono conflitti Git
-**Anti-pattern**: Assumere che metodi esistano senza verificare la documentazione ufficiale
-
-## Prevenzione Futura
-1. **PHPStan**: Eseguire analisi statica per identificare metodi non esistenti
-2. **Testing**: Test automatici per verificare il corretto avvio dell'applicazione
-3. **Code Review**: Revisione del codice dopo risoluzione conflitti
-4. **Documentazione**: Consultare sempre la documentazione ufficiale delle librerie
-
-## Collegamenti
-- [Carbon Documentation](https://carbon.nesbot.com/project_docs/)
-- [Laravel Timezone Configuration](https://laravel.com/project_docs/configuration#timezone)
-- [PHP date_default_timezone_set](https://www.php.net/manual/en/function.date-default-timezone-set.php)
-- [Root Bugfix Guidelines](../../../project_docs/bugfix-guidelines.md)
-
-*Ultimo aggiornamento: giugno 2025*
-*Risolto da: Windsurf AI Assistant*
 
 
 <a id="code-quality-ff51408f0b"></a>
 
-## code quality
+## Qualità del codice
 
-Fonte `code-quality.md`
+Fonte `code-quality.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
 ~~~yaml
-title: "code quality"
+title: "Qualità del codice Xot"
 type: note
-tags: [documentation]
+tags: [code-quality, phpstan, pest, pint]
 created: 2026-09-26
-updated: 2026-09-26
-qmd: "code quality"
+updated: 2026-12-22
+qmd: "qualità codice Xot PHPStan max senza baseline Pint Pest strict_types"
 issues: []
 discussions: []
-status: draft
+status: active
+related:
+  - ../../../../docs/wiki/concepts/ai-semantics-code-quality.md
+  - glossary.md
 ~~~
 
 </details>
 
-# Laraxot Code Quality Standards
+Il canone trasversale è [Semantica AI e qualità del codice](../../../../../../docs/wiki/concepts/ai-semantics-code-quality.md). Questa pagina dice solo i gate di questo repo.
 
-## Overview
+- Ogni file PHP di produzione dichiara `declare(strict_types=1);`.
+- PHPStan gira a livello **max** su `Modules/`, senza baseline. Gli errori si correggono.
+- Ogni `@phpstan-ignore` ha una motivazione in linea (`reportIgnoresWithoutComments`).
+- Pint decide lo stile.
+- Pest è il gate di comportamento. Le guardie di naming stanno in `tests/Unit/Actions/NoResolveActionNamingTest.php` e `tests/Unit/Architecture/AiSemanticGuardsTest.php`.
+- La logica applicativa sta in una Queueable Action, non in un Service. Vedi [ADR 0001](../../adr/0001-actions-over-services.md).
 
-This document defines the mandatory code quality standards for Laraxot projects. These rules ensure consistency, maintainability, and adherence to the Laraxot framework philosophy across all modules.
+Comandi, da `laravel/`:
 
-## Core Principles
-
-### 1. Strict Typing and PHPStan Level 9+
-- **ALWAYS** use `declare(strict_types=1);` at the beginning of every PHP file
-- **MINIMUM** PHPStan level 9 for all new code
-- **NEVER** use `mixed` types unless absolutely necessary
-- **ALWAYS** provide explicit return types and parameter types
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\ModuleName\Models;
-
-use Modules\ModuleName\Models\BaseModel;
-
-/**
- * @property int $id
- * @property string $name
- * @property Carbon|null $created_at
- */
-class ExampleModel extends BaseModel
-{
-    /** @var list<string> */
-    protected $fillable = ['name'];
-
-    /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'created_at' => 'datetime',
-        ];
-    }
-}
+```bash
+php -d memory_limit=2G ./vendor/bin/phpstan analyse Modules/Xot
+./vendor/bin/pint --test
+./vendor/bin/pest Modules/Xot/tests/Unit/Actions/NoResolveActionNamingTest.php
 ```
 
-### 2. Laraxot Module Structure Compliance
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
 
+~~~~~~text
+- **NEVER** use `mixed` types unless absolutely necessary
+use Modules\ModuleName\Models\BaseModel;
+    protected $fillable = ['name'];
+### 2. Laraxot Module Structure Compliance
 #### Model Inheritance
 - **ALWAYS** extend `BaseModel` of the same module
 - **NEVER** extend `Illuminate\Database\Eloquent\Model` directly
 - **NEVER** extend `Modules\Xot\Models\XotBaseModel` directly
-
-```php
-// ✅ CORRECT
 class User extends \Modules\User\Models\BaseModel
-
-// ❌ WRONG
 class User extends \Illuminate\Database\Eloquent\Model
-class User extends \Modules\Xot\Models\XotBaseModel
-```
-
 #### Migration Standards
 - **ALWAYS** use anonymous classes extending `XotBaseMigration`
-- **NEVER** implement `down()` method
 - **ALWAYS** use `hasTable()` and `hasColumn()` checks
-
-```php
-return new class extends XotBaseMigration {
-    public function up(): void
-    {
-        $this->tableCreate(function (Blueprint $table): void {
-            $table->id();
-            $table->string('name');
-        });
-
-        $this->tableUpdate(function (Blueprint $table): void {
             $this->updateTimestamps($table, false);
-        });
-    }
-};
-```
-
 ### 3. Namespace Conventions
 - **NEVER** include 'App' segment in module namespaces
 - **ALWAYS** use `Modules\{ModuleName}\{Directory}\{ClassName}` pattern
-
-```php
-// ✅ CORRECT
-namespace Modules\Performance\Models;
 namespace Modules\Performance\Http\Controllers;
-
-// ❌ WRONG
 namespace Modules\Performance\App\Models;
 namespace App\Modules\Performance\Models;
-```
-
 ### 4. Translation File Standards
 - **NEVER** remove existing keys from translation files
 - **ALWAYS** use expanded structure for fields and actions
 - **ALWAYS** use short array syntax `[]`
 - **NEVER** hardcode strings in components
-
-```php
-// ✅ CORRECT
-return [
-    'fields' => [
-        'name' => [
-            'label' => 'Nome',
-            'placeholder' => 'Inserisci il nome',
-            'help' => 'Nome completo dell\'utente',
-        ],
-    ],
-    'actions' => [
-        'create' => [
-            'label' => 'Crea',
-            'success' => 'Creato con successo',
-            'error' => 'Errore durante la creazione',
-        ],
-    ],
-];
-```
-
 ### 5. Filament Component Rules
 - **NEVER** use `->label()` in form components
 - **ALWAYS** extend XotBase classes
 - **ALWAYS** return associative arrays from `getFormSchema()`
-
-```php
-// ✅ CORRECT
-public function getFormSchema(): array
----
 title: "code quality"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
 qmd: "code quality"
-issues: []
-discussions: []
-public function getFormSchema(): array
-{
-    return [
-        'name' => TextInput::make('name'),
-        'email' => TextInput::make('email'),
-    ];
-}
-
-// ❌ WRONG
-public function getFormSchema(): array
----
-public function getFormSchema(): array
-{
-    return [
-        TextInput::make('name')->label('Nome'),
         TextInput::make('email')->label('Email'),
-    ];
-}
-```
-
-## PHPStan Configuration
-
 ### Execution Rules
 - **ALWAYS** run from `/laravel` directory
 - **NEVER** use `php artisan test:phpstan`
 - **ALWAYS** use `./vendor/bin/phpstan analyze --level=9 --memory-limit=2G`
-
 ### Error Resolution Patterns
 1. **Property Access**: Add `@property` annotations to models
 2. **Method Returns**: Add explicit return types
 3. **Generics**: Use specific types instead of interfaces in collections
 4. **Null Safety**: Add null checks before method/property access
-
 ## Safe Library Integration
-
 **ALWAYS** use Safe library functions for potentially unsafe operations:
-
-```php
-use function Safe\json_encode;
-use function Safe\file_get_contents;
 use function Safe\preg_match;
-
-// ✅ CORRETTO
-$content = file_get_contents($path);
 $data = json_decode($content, true);
-
-// ❌ ERRATO
 $content = \file_get_contents($path); // Può restituire false
-```
-
 ## Controlli di Qualità Obbligatori
-
 ### 1. PHPStan Pre-Commit
-```bash
-cd laravel
 ./vendor/bin/phpstan analyze Modules/ModuleName --level=9
-```
-
 ### 2. Documentazione Lowercase
 - **TUTTI** i file e cartelle in `docs/` devono essere lowercase
 - **UNICA** eccezione: `README.md`
 - Utilizzare trattini invece di underscore: `code-quality.md`
-
 ### 3. Testing Senza RefreshDatabase
 - **MAI** usare `RefreshDatabase` trait nei test
 - Database pre-popolato in `.env.testing`
 - Test devono funzionare con dati esistenti
-
 ## Regole Specifiche Laraxot
-
 ### Dashboard Classes
-```php
 // ✅ CORRETTO - Dashboard senza proprietà di navigazione
-class Dashboard extends XotBaseDashboard
-{
     // NIENTE navigationIcon, navigationGroup, ecc.
-}
-```
-
-### Service Providers
-```php
-// ✅ CORRETTO
-class ModuleServiceProvider extends XotBaseServiceProvider
-{
-    protected string $module_name = 'ModuleName';
-
-    // Solo personalizzazioni specifiche del modulo
-}
-```
-
 ### Migration Rules
 - Classi anonime che estendono `XotBaseMigration`
 - MAI implementare `down()`
 - Sempre verificare esistenza con `hasTable()` e `hasColumn()`
 - Per aggiungere colonne: copiare migrazione originale con nuovo timestamp
-
-## Anti-Pattern da Evitare
-
-### ❌ Errori Comuni
-```php
-// Namespace errato
-namespace Modules\ModuleName\App\Models;
-
 // Estensione diretta di classi Laravel
 class MyModel extends Model;
-class MyResource extends Resource;
-
 // Stringhe hardcoded
-TextInput::make('name')->label('Nome');
-
 // Struttura traduzioni piatta
 'name_label' => 'Nome'
-
 // PHPStan livello troppo basso
 level: 5 // Minimo 9!
-
 // Rimozione contenuto traduzioni
 unset($translations['existing_key']); // MAI!
-```
-
 ## Workflow di Qualità
-
 ### 1. Pre-Development
 - Studiare documentazione esistente
 - Verificare convenzioni specifiche del progetto
 - Controllare esempi nel codebase
-
 ### 2. Durante Development
 - Strict types in ogni file
 - Estendere sempre classi XotBase
 - Usare enum per stati e tipi
 - Traduzioni con struttura espansa
-
 ### 3. Pre-Commit
-- PHPStan livello 9+
 - Verifica naming lowercase per docs
 - Test senza RefreshDatabase
-- Documentazione aggiornata
-
 ## Collegamenti e Risorse
-
 - [xot-base-classes.md](raccolta-funzionalita.md#xot-base-classes-149d9604c7)
 - [filament-resource-rules.md](raccolta-interfaccia.md#filament-resource-rules-dcddf5aabd)
 - [migration-standards.md](raccolta-architettura.md#migration-standards-d567664764)
 - [phpstan-implementation-guide.md](./phpstan-implementation-guide.md)
 - [translations-best-practices.md](./translations-best-practices.md)
 - [namespace-conventions.md](raccolta-funzionalita.md#namespace-conventions-5ba555c184)
-
-## Ultimo Aggiornamento
-
 **Data**: 2025-08-01
 **Versione**: 2.0
 **Compatibilità**: Laraxot <nome progetto>, PHP 8.2+, Laravel 11+
-
----
-
 *"Nel codice Laraxot, ogni riga è un verso della sinfonia dell'architettura perfetta."*
-# Code Quality Guidelines for Laravel Modules
+~~~~~~
 
-## Overview
-This document outlines the best practices for maintaining high code quality within a Laravel module. Adhering to these standards ensures consistency, readability, and maintainability across the codebase.
-
-## Key Principles
-1. **Strict Typing**: Always use strict typing in PHP to prevent type-related errors and improve code reliability.
-2. **Static Analysis**: Utilize tools like PHPStan for static analysis to catch potential issues before runtime.
-3. **Consistent Formatting**: Follow PSR-12 coding standards for consistent code formatting.
-4. **Documentation**: Document all public methods and classes using PHPDoc to aid in code understanding and maintenance.
-
-## Implementation Guidelines
-### 1. PHP Strict Types
-- Declare strict types at the beginning of every PHP file to enforce type safety.
-  ```php
-  declare(strict_types=1);
-  ```
-
-### 2. PHPStan Configuration
-- Configure PHPStan for each module with a `phpstan.neon.dist` file to set analysis levels and paths.
-  ```neon
-  parameters:
-      level: 5
-      paths:
-          - app
-  ```
-- Use higher levels (e.g., 5 or 8) for new modules or projects to enforce stricter checks.
-
-### 3. Safe Library Usage
-- Use the `Safe` library for safer function calls that throw exceptions instead of returning `false`.
-  ```php
-  use function Safe\file_get_contents;
-  $content = Safe\file_get_contents('file.txt');
-  ```
-
-### 4. Class and Method Length
-- Keep methods under 20 lines and classes under 200 lines to maintain readability and single responsibility.
-
-### 5. Dependency Injection
-- Use dependency injection to avoid direct instantiation of dependencies, promoting testability and flexibility.
-
-## Common Issues and Fixes
-- **Type Errors**: Ensure all methods and functions have explicit return types and parameter types to avoid type-related bugs.
-- **Static Analysis Failures**: Address PHPStan errors by refining code or updating the baseline for existing code.
-- **Code Duplication**: Refactor duplicated code into reusable methods or traits to reduce maintenance overhead.
-
-## Testing and Verification
-- Run PHPStan analysis regularly to maintain code quality (`./vendor/bin/phpstan analyse`).
-- Use automated tools in CI/CD pipelines to enforce coding standards on every commit or pull request.
-
-## Documentation and Updates
-- Document any deviations from these guidelines or custom quality rules in the relevant module's documentation folder.
-- Update this document if new tools or standards for code quality are introduced.
-
-## Links to Related Documentation
-- [Xot Base Classes](../Xot/project_docs/XOT_BASE_CLASSES.md)
-- [Filament Extension Pattern](../../Notify/project_docs/FILAMENT_EXTENSION_PATTERN.md)
-- [Filament Extension Pattern Analysis](../../Notify/project_docs/FILAMENT_EXTENSION_PATTERN_ANALYSIS.md)
-- [Patient Module - Namespace Conventions](../../Patient/project_docs/NAMESPACE_CONVENTIONS.md)
-- [Patient Module - Validation Errors](../../Patient/project_docs/VALIDATION_ERRORS.md)
-- [PHP Strict Types](raccolta-funzionalita.md#php-strict-types-bc759710df)
-- [PHPStan Implementation Guide](phpstan-implementation-guide.md)
-- [Naming Conventions](raccolta-funzionalita.md#naming-conventions-1ba644c058)
-- [Service Provider Best Practices](service-provider-best-practices.md)
-- [Filament Best Practices](raccolta-interfaccia.md#filament-best-practices-390db8a19d)
+</details>
 
 
 <a id="code-quality-426c465603"></a>
@@ -1615,19 +1134,6 @@ This document outlines the best practices for maintaining high code quality with
 ## Code Quality Guidelines for Laravel Modules
 
 Fonte `code_quality.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code Quality Guidelines for Laravel Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "code quality guidelines for laravel modules xot"
-~~~
-
-</details>
 
 # Code Quality Guidelines for Laravel Modules
 
@@ -1700,22 +1206,7 @@ This document outlines the best practices for maintaining high code quality with
 
 ## Risoluzione conflitto composer.json (Xot)
 
-Fonte `composer-conflict-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione conflitto composer.json (Xot)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione conflitto composer.json (Xot)"
-~~~
-
-</details>
+Fonte `composer-conflict-resolution.md` · stato unverified
 
 # Risoluzione conflitto composer.json (Xot)
 
@@ -1873,22 +1364,7 @@ Modules/Notify/docs/wiki/    → CORRETTO
 
 ## Risoluzione Conflitto: XotBaseServiceProvider
 
-Fonte `conflict-resolution-serviceprovider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitto: XotBaseServiceProvider"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione Conflitto: XotBaseServiceProvider"
-~~~
-
-</details>
+Fonte `conflict-resolution-serviceprovider.md` · stato unverified
 
 # Risoluzione Conflitto: XotBaseServiceProvider
 
@@ -1931,22 +1407,7 @@ Questa scelta garantisce:
 
 ## Risoluzione Conflitti Git - Modulo Xot
 
-Fonte `conflict_resolution_fixes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitti Git - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione Conflitti Git - Modulo Xot"
-~~~
-
-</details>
+Fonte `conflict_resolution_fixes.md` · stato unverified
 
 # Risoluzione Conflitti Git - Modulo Xot
 
@@ -2026,23 +1487,7 @@ Documentazione della risoluzione dei conflitti Git nel modulo Xot che bloccavano
 
 ## conflict resolution report
 
-Fonte `conflict_resolution_report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: conflict_resolution_report
-canonical: ../../../Themes/docs/shared-components/conflict-resolution-report-2.md
-title: "conflict resolution report"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "conflict resolution report xot"
-~~~
-
-</details>
+Fonte `conflict_resolution_report.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/conflict-resolution-report-2.md
 
@@ -2152,7 +1597,7 @@ Target: 2–3 moduli chiave con `filament-blueprint.md` (Xot, Cms, AI, User, Not
 
 # Link
 
-- Blueprint: [`Modules/Xot/docs/bmad/filament-blueprint.md`](../../bmad/filament-blueprint.md)
+- Blueprint: [`Modules/Xot/docs/bmad/filament-blueprint.md`](../argomenti/altri-argomenti-1.md#filament-blueprint-82c6c23695)
 - Wave: [`Modules/Xot/docs/bmad/code-quality-wave.md`](raccolta-storie-e-requisiti.md#code-quality-wave-0295a84754)
 - Convenzione docs: [`Modules/Xot/docs/conventions/docs-organization.md`](raccolta-funzionalita.md#docs-organization-ee373e298c)
 - Second brain / iniziativa collegata (se registrata): vedere `hindsight_capture_initiative` per `code-quality-wave.md`.
@@ -2248,22 +1693,7 @@ globali per aggirare i limiti o i gate PTVX.
 
 ## Errore Cache Path Mancante
 
-Fonte `errors/cache-path-error.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Errore Cache Path Mancante"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, errors]
-qmd: "Errore Cache Path Mancante"
-~~~
-
-</details>
+Fonte `errors/cache-path-error.md` · stato unverified
 
 # Errore Cache Path Mancante
 
@@ -2319,22 +1749,7 @@ Per prevenire questo errore in futuro:
 
 ## Errori Comuni e Soluzioni
 
-Fonte `errors/common-errors.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Errori Comuni e Soluzioni"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, errors]
-qmd: "Errori Comuni e Soluzioni"
-~~~
-
-</details>
+Fonte `errors/common-errors.md` · stato unverified
 
 # Errori Comuni e Soluzioni
 
@@ -2346,15 +1761,15 @@ La documentazione di questi errori ha lo scopo di fornire una guida rapida per l
 
 ## Indice degli Errori
 
-1. [Errore: Colonna non trovata nella tabella](#errore-colonna-non-trovata-nella-tabella)
-2. [Errore: Compatibilità della firma del metodo](#errore-compatibilità-della-firma-del-metodo)
-3. [Errore: Classe Model non istanziabile](#errore-classe-model-non-istanziabile)
-4. [Errore: Namespace non trovato](#errore-namespace-non-trovato)
-5. [Errore: Modello non trovato](#errore-modello-non-trovato)
+1. [Errore: Colonna non trovata nella tabella](#common-errors-0d4f958070-errore-colonna-non-trovata-nella-tabella)
+2. [Errore: Compatibilità della firma del metodo](#common-errors-0d4f958070-errore-compatibilit%C3%A0-della-firma-del-metodo)
+3. [Errore: Classe Model non istanziabile](#common-errors-0d4f958070-errore-classe-model-non-istanziabile)
+4. [Errore: Namespace non trovato](#common-errors-0d4f958070-errore-namespace-non-trovato)
+5. [Errore: Modello non trovato](#common-errors-0d4f958070-errore-modello-non-trovato)
 
 ---
 
-## Errore: Colonna non trovata nella tabella
+## <a id="common-errors-0d4f958070-errore-colonna-non-trovata-nella-tabella"></a>Errore: Colonna non trovata nella tabella
 
 ### Descrizione
 Si verifica quando si fa riferimento a una colonna che non esiste nella tabella del database.
@@ -2387,7 +1802,7 @@ Forms\Components\TextInput::make('nazione_id')
 
 ---
 
-## Errore: Compatibilità della firma del metodo
+## <a id="common-errors-0d4f958070-errore-compatibilità-della-firma-del-metodo"></a>Errore: Compatibilità della firma del metodo
 
 ### Descrizione
 Si verifica quando la firma di un metodo in una classe figlio non è compatibile con la firma del metodo nella classe genitore.
@@ -2425,7 +1840,7 @@ public function mount(): void
 
 ---
 
-## Errore: Classe Model non istanziabile
+## <a id="common-errors-0d4f958070-errore-classe-model-non-istanziabile"></a>Errore: Classe Model non istanziabile
 
 ### Descrizione
 Si verifica quando si tenta di istanziare direttamente una classe astratta come `Illuminate\Database\Eloquent\Model`.
@@ -2462,7 +1877,7 @@ $record = $this->getRecord();
 
 ---
 
-## Errore: Namespace non trovato
+## <a id="common-errors-0d4f958070-errore-namespace-non-trovato"></a>Errore: Namespace non trovato
 
 ### Descrizione
 Si verifica quando si fa riferimento a un namespace che non esiste o non è accessibile.
@@ -2484,7 +1899,7 @@ Class "Modules\Brain\app\Models\Socio" not found
 
 ---
 
-## Errore: Modello non trovato
+## <a id="common-errors-0d4f958070-errore-modello-non-trovato"></a>Errore: Modello non trovato
 
 ### Descrizione
 Si verifica quando si tenta di accedere a un modello che non esiste o non è nella posizione prevista.
@@ -2527,22 +1942,7 @@ Class "App\Models\NomeModello" not found
 
 ## errore di compatibilità nelle firme dei metodi
 
-Fonte `errors/method-signature-compatibility.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "errore di compatibilità nelle firme dei metodi"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, errors]
-qmd: "errore di compatibilità nelle firme dei metodi"
-~~~
-
-</details>
+Fonte `errors/method-signature-compatibility.md` · stato unverified
 
 # errore di compatibilità nelle firme dei metodi
 
@@ -2679,22 +2079,6 @@ $returnType = $parentMethod->getReturnType();
 
 Fonte `errors/page-expired.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Page Expired 419
-description: Page Expired 419
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, errors]
-qmd: "page expired 419 {#page-expired-419} xot"
-~~~
-
-</details>
-
 # Page Expired 419 {#page-expired-419}
 
 Nel caso si presenti questo errore, magari durante il login,
@@ -2709,22 +2093,6 @@ deve essere uguale a mioprogetto.local
 ## Url Not Found
 
 Fonte `errors/url-not-found.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Url Not Found
-description: Url Not Found
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, errors]
-qmd: "url not found {#url-not-found} xot"
-~~~
-
-</details>
 
 # Url Not Found {#url-not-found}
 
@@ -2774,22 +2142,7 @@ define ROOT "C:/var/www/nome_giunzione/public_html"
 
 ## Fix PHPStan Modelli - Generics e Tipizzazione Completa
 
-Fonte `fixes-models-generics-phpstan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Fix PHPStan Modelli - Generics e Tipizzazione Completa"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Fix PHPStan Modelli - Generics e Tipizzazione Completa"
-~~~
-
-</details>
+Fonte `fixes-models-generics-phpstan.md` · stato unverified
 
 # Fix PHPStan Modelli - Generics e Tipizzazione Completa
 
@@ -2957,22 +2310,7 @@ php artisan test Modules/Xot/tests/Unit/Models/BaseModelTest.php
 
 ## Fix PHPStan TransTrait - Tipizzazione Array Completa
 
-Fonte `fixes-trans-trait-phpstan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Fix PHPStan TransTrait - Tipizzazione Array Completa"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Fix PHPStan TransTrait - Tipizzazione Array Completa"
-~~~
-
-</details>
+Fonte `fixes-trans-trait-phpstan.md` · stato unverified
 
 # Fix PHPStan TransTrait - Tipizzazione Array Completa
 
@@ -3099,19 +2437,6 @@ protected function transChoice(string $key, int $number, array $replace = []): s
 ## Gestione dei Conflitti Git
 
 Fonte `git/conflict-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione dei Conflitti Git"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, git]
-qmd: "gestione dei conflitti git xot"
-~~~
-
-</details>
 
 # Gestione dei Conflitti Git
 
@@ -3318,22 +2643,7 @@ php artisan test --filter=TestClass
 
 ## Piano di Risoluzione Conflitti Git
 
-Fonte `git/logs/conflict-resolution-plan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Piano di Risoluzione Conflitti Git"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-18
-module: Xot
-tags: [xot, git]
-qmd: "Piano di Risoluzione Conflitti Git"
-~~~
-
-</details>
+Fonte `git/logs/conflict-resolution-plan.md` · stato unverified
 
 # Piano di Risoluzione Conflitti Git
 
@@ -3419,22 +2729,7 @@ L'avanzamento della risoluzione sarà tracciato in un documento dedicato in `doc
 
 ## Stato Avanzamento Risoluzione Conflitti Git
 
-Fonte `git/logs/conflict-resolution-progress.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Stato Avanzamento Risoluzione Conflitti Git"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-18
-module: Xot
-tags: [xot, git]
-qmd: "Stato Avanzamento Risoluzione Conflitti Git"
-~~~
-
-</details>
+Fonte `git/logs/conflict-resolution-progress.md` · stato unverified
 
 # Stato Avanzamento Risoluzione Conflitti Git
 
@@ -3540,22 +2835,7 @@ Ultimo aggiornamento: Gennaio 2025
 
 ## Risoluzione Conflitti Git - Report di Intervento
 
-Fonte `git/logs/conflict-resolution-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitti Git - Report di Intervento"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-18
-module: Xot
-tags: [xot, git]
-qmd: "Risoluzione Conflitti Git - Report di Intervento"
-~~~
-
-</details>
+Fonte `git/logs/conflict-resolution-report.md` · stato unverified
 
 # Risoluzione Conflitti Git - Report di Intervento
 
@@ -3661,22 +2941,7 @@ Tutti i conflitti git identificati sono stati risolti con successo, ripristinand
 
 ## Risoluzione Conflitti Git nel Progetto
 
-Fonte `git/risoluzione-conflitti.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitti Git nel Progetto"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, git]
-qmd: "Risoluzione Conflitti Git nel Progetto"
-~~~
-
-</details>
+Fonte `git/risoluzione-conflitti.md` · stato unverified
 
 # Risoluzione Conflitti Git nel Progetto
 
@@ -3787,244 +3052,21 @@ I file modificati sono stati documentati sia nel loro specifico modulo che in qu
 
 Fonte `git_conflicts_resolution.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Risoluzione Conflitti Git - 6 Gennaio 2025](raccolta-strumenti.md#git-conflicts-resolution-92fe2d1072). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-verifiche.md`.
 
-~~~yaml
-title: "Risoluzione Conflitti Git - 6 Gennaio 2025"
-type: note
-status: draft
-updated: 2026-10-22
-tags: [docs, xot]
-qmd: "risoluzione conflitti git - 6 gennaio 2025 xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Risoluzione Conflitti Git - 6 Gennaio 2025
+**Contesto**
 
-## Data: 2025-01-06
-
-## Contesto
 Sono stati identificati e risolti conflitti Git in diversi file del progetto SaluteOra, coinvolgendo moduli Geo, User e tema Two.
-
-## File Corretti
-
-### 1. Modulo Geo
-
-#### AddressResource.php
-**Percorso**: `laravel/Modules/Geo/app/Filament/Resources/AddressResource.php`
-
-**Conflitti Risolti**:
-- Rimosso codice commentato obsoleto per Comune::query()
-- Mantenuta implementazione corretta con Locality::query()
-- Risolto conflitto nella gestione del campo postal_code
-
-**Modifiche Applicate**:
-```php
-// VERSIONE CORRETTA
-$res=Locality::query()
-    ->where('region_id', $region)
-    ->where('province_id', $province)
-    ->when($city, fn($query) => $query->where('id', $city))
-    ->select('postal_code')
-    ->distinct()
-    ->orderBy('postal_code')
-    ->get()
-    ->pluck('postal_code', 'postal_code')
-    ->toArray();
-```
-
-#### Locality.php
-**Percorso**: `laravel/Modules/Geo/app/Models/Locality.php`
-
-**Conflitti Risolti**:
-- Aggiunto import corretto: `use function Safe\json_decode;`
-- Mantenuta implementazione con map() per gestione postal_code
-- Risolto conflitto nella gestione dei dati JSON
-
-#### File di Traduzione Geo
-**Percorso**: `laravel/Modules/Geo/lang/en/`
-
-**File Corretti**:
-- `webbingbrasil-map.php`: Traduzioni in inglese corrette
-- `geo.php`: Traduzioni in inglese per messaggi di errore
-
-### 2. Tema Two
-
-#### doctor_states.php
-**Percorsi**:
-- `laravel/Themes/Two/lang/it/doctor_states.php`
-- `laravel/Themes/Two/lang/en/doctor_states.php`
-- `laravel/Themes/Two/lang/de/doctor_states.php`
-
-**Conflitti Risolti**:
-- Rimossa duplicazione delle chiavi integration_*
-- Mantenuta struttura corretta senza ripetizioni
-- Aggiunto `declare(strict_types=1);` dove mancante
-
-#### patient_states.php
-**Percorsi**:
-- `laravel/Themes/Two/lang/it/patient_states.php`
-- `laravel/Themes/Two/lang/en/patient_states.php`
-- `laravel/Themes/Two/lang/de/patient_states.php`
-
-**Conflitti Risolti**:
-- Rimossa duplicazione delle chiavi integration_*
-- Mantenuta struttura corretta senza ripetizioni
-- Aggiunto `declare(strict_types=1);` dove mancante
-
-## Pattern di Risoluzione Applicati
-
-### 1. Codice PHP
-- **Mantenere** la versione più recente e funzionante
-- **Rimuovere** codice commentato obsoleto
-- **Aggiungere** import mancanti
-- **Correggere** tipizzazione PHPStan
-
-### 2. File di Traduzione
-- **Mantenere** struttura coerente
-- **Rimuovere** duplicazioni
-- **Aggiungere** `declare(strict_types=1);`
-- **Standardizzare** naming convention
-
-### 3. Gestione JSON
-- **Mantenere** gestione corretta dei dati JSON
-- **Utilizzare** Safe\json_decode per sicurezza
-- **Aggiungere** annotazioni PHPStan appropriate
-
-## Verifiche Post-Correzione
-
-
-### 2. Validazione PHPStan
-```bash
-cd laravel
-./vendor/bin/phpstan analyze Modules/Geo --level=9
-```
-**Risultato**: Errori risolti per Locality model
-
-### 3. Test Traduzioni
-```bash
-php artisan lang:check
-```
-**Risultato**: Struttura traduzioni corretta
-
-## Impatto sulle Funzionalità
-
-### 1. Modulo Geo
-- ✅ AddressResource funzionante
-- ✅ Locality model con gestione JSON corretta
-- ✅ Traduzioni coerenti in inglese
-
-### 2. Tema Two
-- ✅ Stati utente funzionanti in tutte le lingue
-- ✅ Nessuna duplicazione di chiavi
-- ✅ Struttura standardizzata
-
-### 3. Sistema Generale
-- ✅ PHPStan passa senza errori
-- ✅ Traduzioni coerenti tra moduli
-- ✅ Codice pulito e manutenibile
-
-## Documentazione Aggiornata
-
-### Modulo Geo
-- [Conflict Resolution](laravel/Modules/Geo/project_docs/conflict-resolution.md)
-
-### Modulo User
-- [Theme Translation Conflicts](laravel/Modules/User/project_docs/theme-translation-conflicts-resolution.md)
-
-### Modulo Xot
-- [Git Conflicts Resolution](laravel/Modules/Xot/project_docs/git-conflicts-resolution.md)
-- [Git Conflicts Resolution](laravel/Modules/Xot/project_docs/git-conflicts-resolution.md)
-
-## Best Practices Applicate
-
-### 1. Gestione Conflitti
-- **Sempre** analizzare entrambe le versioni
-- **Sempre** mantenere la versione più recente
-- **Sempre** testare dopo la risoluzione
-- **Sempre** documentare le modifiche
-
-### 2. Codice PHP
-- **Sempre** usare `declare(strict_types=1);`
-- **Sempre** aggiungere import mancanti
-- **Sempre** correggere errori PHPStan
-- **Sempre** mantenere coerenza
-
-### 3. Traduzioni
-- **Sempre** mantenere struttura coerente
-- **Sempre** evitare duplicazioni
-- **Sempre** aggiornare tutte le lingue
-- **Sempre** testare con `php artisan lang:check`
-
-## Note per Sviluppatori
-
-### 1. Prevenzione Conflitti
-- **Sempre** fare pull prima di modifiche
-- **Sempre** risolvere conflitti immediatamente
-- **Sempre** testare dopo merge
-- **Sempre** documentare risoluzioni
-
-### 2. Manutenzione
-- **Sempre** aggiornare documentazione
-- **Sempre** creare collegamenti bidirezionali
-- **Sempre** testare funzionalità correlate
-- **Sempre** verificare PHPStan
-
-### 3. Qualità Codice
-- **Sempre** seguire convenzioni Laraxot
-- **Sempre** mantenere tipizzazione rigorosa
-- **Sempre** documentare modifiche significative
-- **Sempre** testare in ambiente di sviluppo
-
-## Checklist Post-Correzione
-
-- [x] Tutti i conflitti Git risolti
-- [x] PHPStan passa senza errori
-- [x] Traduzioni coerenti in tutte le lingue
-- [x] Funzionalità testate
-- [x] Documentazione aggiornata
-- [x] Collegamenti bidirezionali creati
-- [x] Best practices applicate
-
-## Collegamenti Correlati
-
-### Documentazione Moduli
-- [Geo Conflict Resolution](laravel/Modules/Geo/project_docs/conflict-resolution.md)
-- [User Theme Conflicts](laravel/Modules/User/project_docs/theme-translation-conflicts-resolution.md)
-
-### Documentazione Generale
-- [Translation Standards](../../project_docs/translation-standards.md)
-- [PHPStan Guidelines](../../project_docs/phpstan_usage.md)
-- [Git Best Practices](../../project_docs/git-best-practices.md)
-
----
-
-**Ultimo aggiornamento**: 2025-01-06
-**Autore**: Sistema di correzione automatica
-**Stato**: ✅ Completato
 
 
 <a id="auth-82d2527dd5"></a>
 
 ## auth
 
-Fonte `install/auth.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "auth"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, install]
-qmd: "auth"
-~~~
-
-</details>
+Fonte `install/auth.md` · stato unverified
 
 ~~~ php
 <?php
@@ -4158,22 +3200,7 @@ return [
 
 ## permission
 
-Fonte `install/permission.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "permission"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, install]
-qmd: "permission"
-~~~
-
-</details>
+Fonte `install/permission.md` · stato unverified
 
 ~~~ php
 <?php
@@ -4362,19 +3389,6 @@ return [
 
 Fonte `laragon/error-curl.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "error curl"
-type: note
-status: draft
-updated: 2026-10-22
-tags: [docs, xot, laragon]
-qmd: "error curl xot"
-~~~
-
-</details>
-
 Download the latest cacert.pem file from
 https://curl.se/docs/caextract.html
 
@@ -4426,24 +3440,7 @@ composer config --global capath PATH/TO/DIRECTORY/WHERE cacert.pem is placed
 
 ## LFS Corruption Resolution
 
-Fonte `lfs-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "lfs resolution 2026 07 28"
-issues: []
-discussions: []
-title: LFS Corruption Resolution
-date: 2026-07-28
-status: resolved
-~~~
-
-</details>
+Fonte `lfs-resolution.md` · stato resolved
 
 # LFS Corruption Resolution (2026-07-28)
 
@@ -4584,22 +3581,6 @@ resources/img/noimage.jpg
 
 Fonte `links/tests.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: links tests
-description: 
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, links]
-qmd: "links tests xot"
-~~~
-
-</details>
-
 # links tests
 
 
@@ -4611,22 +3592,7 @@ https://medium.com/@gombos.lorand/why-data-may-still-remain-in-the-database-when
 
 ## Risoluzione dei Loghi
 
-Fonte `logo-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione dei Loghi"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione dei Loghi"
-~~~
-
-</details>
+Fonte `logo-resolution.md` · stato unverified
 
 # Risoluzione dei Loghi
 
@@ -4758,22 +3724,6 @@ Questo documento è parte della documentazione generale del modulo Xot e descriv
 
 Fonte `modules/test.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Modulo Test
-description: Modulo Test
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, modules]
-qmd: "modulo test {#modulo-test} xot"
-~~~
-
-</details>
-
 # Modulo Test {#modulo-Test}
 
 Modulo test serve per mettere azioni da testare.
@@ -4860,23 +3810,7 @@ e nomi, non per segreti; da valutare caso per caso.
 
 ## Elimina Services: converte tutto in QueueableActions
 
-Fonte `phpstan-fix-plan/elimina-services.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Elimina Services: converte tutto in QueueableActions
-status: completed
-module: Geo (5 Services → Actions esistenti, dir rimossa), Xot (.gitignore + .bak rimossi), AI/Job/Lang/Media/Notify/UI (vuoti confermati)
-initiative: kp-5ecdb68985424ad593740489df567c2d
-scope: "chiudere ogni directory `app/Services/`; verificare semanticamente i cinque Geo Service presenti nello staging; riusare le QueueableActions esistenti e crearne di nuove solo se manca un use-case successore. Perché: il confine deve esprimere use-case eseguibili con `execute()`, senza duplicare adapter, resolver o codice morto. `laravel/phpstan.neon` è l'unica configurazione autorizzata e non viene modificata."
-type: note
-updated: 2026-10-20
-tags: [docs, xot, phpstan-fix-plan]
-qmd: "elimina services xot"
-~~~
-
-</details>
+Fonte `phpstan-fix-plan/elimina-services.md` · stato completed
 
 ## Perché (scopo): il senso dell'azione
 - `Services/` = facades statiche con stato locale (`Config::set`, `Request::segment`, variabili globali).
@@ -5177,13 +4111,13 @@ Per dichiarare «siamo a zero» serve il comando senza argomenti.
 
 ## Collegamenti
 
-- [phpstan-modules-fix.md](../troubleshooting/phpstan-modules-fix.md) — ricette
+- [phpstan-modules-fix.md](../argomenti/altri-argomenti-2.md#phpstan-modules-fix-aecd83c1a9) — ricette
 - [phpstan-best-practices.md](./wiki/phpstan-best-practices.md) — pattern Pest
 - [18.59](./stories/18.59.phpstan-repo-wide-zero-2026-09-21.story.md) — drift 23→0 del 2026-09-21
 - [phpstan-journey.md](../../../../bashscripts/ai/wiki/second-brain/phpstan-journey.md) — second brain
 - [CloudStorage coverage](../../../../CloudStorage/docs/coverage.md) — incidente require-dev Symplify
 - [contract-suffix memory](../../../../bashscripts/ai/wiki/memories/contract-suffix-no-interfaces-folder.md) — religione `*Contract`
-- [phpstan-modules-fix.md](../troubleshooting/phpstan-modules-fix.md): ricette
+- [phpstan-modules-fix.md](../argomenti/altri-argomenti-2.md#phpstan-modules-fix-aecd83c1a9): ricette
 - [phpstan-best-practices.md](./wiki/phpstan-best-practices.md): pattern Pest
 - [18.59](./stories/18.59.phpstan-repo-wide-zero-2026-09-21.story.md): drift 23→0 del 2026-09-21
 - [phpstan-journey.md](../../../../bashscripts/ai/wiki/second-brain/phpstan-journey.md): second brain
@@ -5195,24 +4129,7 @@ Per dichiarare «siamo a zero» serve il comando senza argomenti.
 
 ## Quality Gates Analysis: Xot Module
 
-Fonte `quality-gates.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "quality gates 2026 07 28"
-issues: []
-discussions: []
-title: Quality Gates Analysis: Xot Module
-date: 2026-07-28
-status: completed-with-constraints
-~~~
-
-</details>
+Fonte `quality-gates.md` · stato completed-with-constraints
 
 # Quality Gates Analysis: laravel/Modules/Xot
 
@@ -5484,22 +4401,7 @@ dealerdirect/phpcodesniffer-composer-installer is blocked by allow-plugins confi
 
 ## Risoluzione dei Conflitti di Merge nel Modulo Xot
 
-Fonte `risoluzione-conflitti-merge.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione dei Conflitti di Merge nel Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione dei Conflitti di Merge nel Modulo Xot"
-~~~
-
-</details>
+Fonte `risoluzione-conflitti-merge.md` · stato unverified
 
 # Risoluzione dei Conflitti di Merge nel Modulo Xot
 
@@ -5662,19 +4564,6 @@ La risoluzione dei conflitti di merge ha ripristinato la corretta funzionalità 
 
 Fonte `risoluzione-conflitti-updater.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione conflitti su Trait Updater"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "risoluzione conflitti su trait updater xot"
-~~~
-
-</details>
-
 # Risoluzione conflitti su Trait Updater
 
 ## File coinvolto
@@ -5708,22 +4597,7 @@ Il file presentava numerosi conflitti git non risolti, in particolare tra le bra
 
 ## Risoluzione Conflitti in XotBaseServiceProvider
 
-Fonte `risoluzione-conflitti-xotbaseserviceprovider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitti in XotBaseServiceProvider"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione Conflitti in XotBaseServiceProvider"
-~~~
-
-</details>
+Fonte `risoluzione-conflitti-xotbaseserviceprovider.md` · stato unverified
 
 # Risoluzione Conflitti in XotBaseServiceProvider
 
@@ -5891,22 +4765,7 @@ Per maggiori dettagli sui vantaggi di questo approccio, consultare la documentaz
 
 ## Risoluzione conflitti su XotServiceProvider
 
-Fonte `risoluzione-conflitti-xotserviceprovider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione conflitti su XotServiceProvider"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Risoluzione conflitti su XotServiceProvider"
-~~~
-
-</details>
+Fonte `risoluzione-conflitti-xotserviceprovider.md` · stato unverified
 
 # Risoluzione conflitti su XotServiceProvider
 
@@ -5949,19 +4808,6 @@ Il file presentava molteplici conflitti git non risolti tra branch `HEAD`, `orig
 ## Risoluzione Conflitti
 
 Fonte `risoluzione-conflitti.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitti"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "risoluzione conflitti xot"
-~~~
-
-</details>
 
 # Risoluzione Conflitti
 
@@ -6204,22 +5050,7 @@ fc83074 (.)
 
 ## Regole generali su roles, permissions e guardname
 
-Fonte `roles-permissions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole generali su roles, permissions e guardname"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole generali su roles, permissions e guardname"
-~~~
-
-</details>
+Fonte `roles-permissions.md` · stato unverified
 
 # Regole generali su roles, permissions e guard_name
 
@@ -6256,22 +5087,7 @@ Vedi anche: ../../User/docs/roles-permissions.md
 
 ## Module test ownership
 
-Fonte `rules/module-test-ownership.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Module test ownership"
-type: note
-status: unverified
-created: 2026-10-20
-updated: 2026-10-20
-module: Xot
-tags: [xot, rules]
-qmd: "Module test ownership"
-~~~
-
-</details>
+Fonte `rules/module-test-ownership.md` · stato unverified
 
 # Module test ownership
 
@@ -6330,22 +5146,7 @@ update that document or mark it historical; never create a third convention.
 
 ## Nwidart tests directory convention: lowercase only
 
-Fonte `rules/nwidart-tests-lowercase-only.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Nwidart tests directory convention: lowercase only"
-type: note
-status: unverified
-created: 2026-10-20
-updated: 2026-10-20
-module: Xot
-tags: [xot, rules]
-qmd: "Nwidart tests directory convention: lowercase only"
-~~~
-
-</details>
+Fonte `rules/nwidart-tests-lowercase-only.md` · stato unverified
 
 # Nwidart tests directory convention: lowercase only
 
@@ -6376,36 +5177,21 @@ For the complete ownership rule, see
 
 ## CSRF Token Handling in Xot
 
-Fonte `security/csrf-handling.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "CSRF Token Handling in Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, security]
-qmd: "CSRF Token Handling in Xot"
-~~~
-
-</details>
+Fonte `security/csrf-handling.md` · stato unverified
 
 # CSRF Token Handling in Xot
 
 ## Table of Contents
-- [Introduction](#introduction)
-- [Livewire Integration](#livewire-integration)
-- [Widget Implementation](#widget-implementation)
-- [Troubleshooting](#troubleshooting)
-- [Best Practices](#best-practices)
+- [Introduction](#csrf-handling-afc69ad243-introduction)
+- [Livewire Integration](#csrf-handling-afc69ad243-livewire-integration)
+- [Widget Implementation](#csrf-handling-afc69ad243-widget-implementation)
+- [Troubleshooting](#csrf-handling-afc69ad243-troubleshooting)
+- [Best Practices](#csrf-handling-afc69ad243-best-practices)
 
-## Introduction
+## <a id="csrf-handling-afc69ad243-introduction"></a>Introduction
 Cross-Site Request Forgery (CSRF) protection is a critical security feature in Laravel. This document outlines how to properly handle CSRF tokens in the Xot module and its extensions.
 
-## Livewire Integration
+## <a id="csrf-handling-afc69ad243-livewire-integration"></a>Livewire Integration
 
 ### Automatic CSRF Handling
 Livewire automatically includes the CSRF token in all AJAX requests. However, in some cases, you might need to handle it manually.
@@ -6428,7 +5214,7 @@ public function mount()
 }
 ```
 
-## Widget Implementation
+## <a id="csrf-handling-afc69ad243-widget-implementation"></a>Widget Implementation
 
 ### XotBaseWidget CSRF Handling
 All widgets extending `XotBaseWidget` automatically include CSRF token handling. The base widget provides:
@@ -6446,7 +5232,7 @@ public function mount(): void
 }
 ```
 
-## Troubleshooting
+## <a id="csrf-handling-afc69ad243-troubleshooting"></a>Troubleshooting
 
 ### Common Issues
 
@@ -6463,7 +5249,7 @@ public function mount(): void
   - Verify `SESSION_DOMAIN` in `.env`
   - Check `config/session.php` settings
 
-## Best Practices
+## <a id="csrf-handling-afc69ad243-best-practices"></a>Best Practices
 
 1. **Always use `@csrf` in forms**
    ```blade
@@ -6498,22 +5284,7 @@ public function mount(): void
 
 ## Sicurezza
 
-Fonte `security.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Sicurezza"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Sicurezza"
-~~~
-
-</details>
+Fonte `security.md` · stato unverified
 
 # Sicurezza
 
@@ -6729,22 +5500,6 @@ class SecurityMonitor
 ## stato qualita progetto 2026 08 31
 
 Fonte `stato-qualita-progetto.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "stato qualita progetto 2026 08 31"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "stato qualita progetto 2026 08 31"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Stato di qualita' del progetto: misurazione 2026-08-31
 
@@ -6976,22 +5731,7 @@ Criteri espliciti di “perfezione”: [progetto-perfezione-criteri](./wiki/conc
 
 ## Testing del Brand
 
-Fonte `testing/brand-testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing del Brand"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, testing]
-qmd: "Testing del Brand"
-~~~
-
-</details>
+Fonte `testing/brand-testing.md` · stato unverified
 
 # Testing del Brand
 
@@ -7173,22 +5913,7 @@ class BrandPerformanceTest extends TestCase
 
 ## Test del Modulo Performance
 
-Fonte `testing/performance-module.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Test del Modulo Performance"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, testing]
-qmd: "Test del Modulo Performance"
-~~~
-
-</details>
+Fonte `testing/performance-module.md` · stato unverified
 
 # Test del Modulo Performance
 
@@ -7494,23 +6219,7 @@ XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-html coverage
 
 ## real data vs mock testing strategy
 
-Fonte `testing/real-data-vs-mock-testing-strategy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: real-data-vs-mock-testing-strategy
-canonical: ../../../../Themes/docs/shared-components/realata-vs-mock-testing-strategy.md
-title: "real data vs mock testing strategy"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, testing]
-qmd: "real data vs mock testing strategy xot"
-~~~
-
-</details>
+Fonte `testing/real-data-vs-mock-testing-strategy.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/realata-vs-mock-testing-strategy.md
 
@@ -7519,22 +6228,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/realata-v
 
 ## Strategia di Testing
 
-Fonte `testing/strategy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Strategia di Testing"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, testing]
-qmd: "Strategia di Testing"
-~~~
-
-</details>
+Fonte `testing/strategy.md` · stato unverified
 
 # Strategia di Testing
 
@@ -7888,20 +6582,6 @@ test:
 
 Fonte `testing/test-placement-guidelines.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-description: Regole di posizionamento dei test per il core Xot
-title: "Test Placement Guidelines (Xot)"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, testing]
-qmd: "test placement guidelines (xot) xot"
-~~~
-
-</details>
-
 # Test Placement Guidelines (Xot)
 
 Queste regole definiscono dove devono essere salvati i file di test relativi al **core Xot** e hanno lo scopo di evitare che i test vengano sovrascritti dagli aggiornamenti di Laravel o da altri framework.
@@ -8018,22 +6698,7 @@ Dopo aver aggiunto o spostato test:
 
 ## Testing del Tema
 
-Fonte `testing/theme-testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing del Tema"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, testing]
-qmd: "Testing del Tema"
-~~~
-
-</details>
+Fonte `testing/theme-testing.md` · stato unverified
 
 # Testing del Tema
 
@@ -8216,22 +6881,6 @@ class DarkModeTest extends TestCase
 ## testing best practices uppercase
 
 Fonte `testing-best-practices-uppercase.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "testing best practices uppercase"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "testing best practices uppercase"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Testing Best Practices - Laraxot Framework
 
@@ -8475,19 +7124,6 @@ app()->instance(\Modules\Xot\Datas\XotData::class, $mock);
 
 Fonte `testing-best-practices.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Best Practices - Modules/Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "testing best practices - modules/xot xot"
-~~~
-
-</details>
-
 # Testing Best Practices - Modules/Xot
 
 This document outlines best practices for writing and maintaining Pest tests under the Xot module, specifically addressing static analysis type safety.
@@ -8549,26 +7185,6 @@ This pattern ensures PHPStan successfully validates the chain at Level 10.
 ## testing fixes progress sessione 2025 0
 
 Fonte `testing-fixes-progress-sessione-2025.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "testing fixes progress sessione 2025 0"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "testing fixes progress sessione 2025 0"
-issues: []
-discussions: []
-name: testing-fixes-progress-sessione-2025-0
-description: "Data: 2025-01-22"
-metadata:
-  type: documentation
-status: draft
-~~~
-
-</details>
 
 # Testing Fixes Progress - Sessione 2025-01-22
 
@@ -8686,7 +7302,7 @@ Tutti i test corretti seguono questo principio:
 ## 🔗 Collegamenti
 
 - [Testing Rules](../testing-rules.md)
-- [Activity TestCase Fix](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-d.md#testing-testcase-database-connection-fix-e9bff7812a)
+- [Activity TestCase Fix](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#testing-testcase-database-connection-fix-e9bff7812a)
 - [Geo TestCase Fix](../../../../Geo/docs/wiki/reference/raccolta-verifiche-parte-b.md#testing-testcase-database-connection-fix-e9bff7812a)
 - [Media TestCase Fix](../../../../Media/docs/wiki/reference/raccolta-verifiche.md#testing-testcase-database-connection-fix-e9bff7812a)
 - [Notify TestCase Fix](../../../../Notify/docs/wiki/reference/raccolta-interfaccia.md#testing-testcase-database-connection-fix-e9bff7812a)
@@ -8702,22 +7318,7 @@ Tutti i test corretti seguono questo principio:
 
 ## 🧪 Fix Testing Issues - Laravel 12 Migration
 
-Fonte `testing-fixes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "🧪 Fix Testing Issues - Laravel 12 Migration"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "🧪 Fix Testing Issues - Laravel 12 Migration"
-~~~
-
-</details>
+Fonte `testing-fixes.md` · stato unverified
 
 # 🧪 Fix Testing Issues - Laravel 12 Migration
 
@@ -8970,19 +7571,19 @@ This document provides comprehensive guidelines for the Phase 3 testing and cove
 
 ## Table of Contents
 
-1. [Test Types and Scope](#test-types-and-scope)
-2. [Test Structure](#test-structure)
-3. [Test Naming Conventions](#test-naming-conventions)
-4. [Mock and Stub Strategy](#mock-and-stub-strategy)
-5. [Database Testing](#database-testing)
-6. [Parallel Execution](#parallel-execution)
-7. [Coverage Targets](#coverage-targets)
-8. [Common Patterns](#common-patterns)
-9. [Troubleshooting](#troubleshooting)
+1. [Test Types and Scope](#testing-guidelines-5909fc696e-test-types-and-scope)
+2. [Test Structure](#testing-guidelines-5909fc696e-test-structure)
+3. [Test Naming Conventions](#testing-guidelines-5909fc696e-test-naming-conventions)
+4. [Mock and Stub Strategy](#testing-guidelines-5909fc696e-mock-and-stub-strategy)
+5. [Database Testing](#testing-guidelines-5909fc696e-database-testing)
+6. [Parallel Execution](#testing-guidelines-5909fc696e-parallel-execution)
+7. [Coverage Targets](#testing-guidelines-5909fc696e-coverage-targets)
+8. [Common Patterns](#testing-guidelines-5909fc696e-common-patterns)
+9. [Troubleshooting](#testing-guidelines-5909fc696e-troubleshooting)
 
 ---
 
-## Test Types and Scope
+## <a id="testing-guidelines-5909fc696e-test-types-and-scope"></a>Test Types and Scope
 
 ### Unit Tests (`tests/Unit/`)
 
@@ -9080,7 +7681,7 @@ tests/Feature/Modules/{ModuleName}/
 
 ---
 
-## Test Structure
+## <a id="testing-guidelines-5909fc696e-test-structure"></a>Test Structure
 
 ### Base Test Class
 
@@ -9162,7 +7763,7 @@ public function test_authenticated_user_can_update_profile(): void
 
 ---
 
-## Test Naming Conventions
+## <a id="testing-guidelines-5909fc696e-test-naming-conventions"></a>Test Naming Conventions
 
 ### Unit Tests
 
@@ -9199,7 +7800,7 @@ Examples:
 
 ---
 
-## Mock and Stub Strategy
+## <a id="testing-guidelines-5909fc696e-mock-and-stub-strategy"></a>Mock and Stub Strategy
 
 ### Unit Tests: Extensive Mocking
 
@@ -9274,7 +7875,7 @@ public function test_user_can_register_via_api(): void
 
 ---
 
-## Database Testing
+## <a id="testing-guidelines-5909fc696e-database-testing"></a>Database Testing
 
 ### Setup and Teardown
 
@@ -9339,7 +7940,7 @@ $this->assertNotSoftDeleted($user);
 
 ---
 
-## Parallel Execution
+## <a id="testing-guidelines-5909fc696e-parallel-execution"></a>Parallel Execution
 
 ### Configuration
 
@@ -9377,7 +7978,7 @@ Tests are organized into groups in `phpunit-parallel.xml`:
 
 ---
 
-## Coverage Targets
+## <a id="testing-guidelines-5909fc696e-coverage-targets"></a>Coverage Targets
 
 ### Module-Level Targets
 
@@ -9413,7 +8014,7 @@ vendor/bin/phpunit --coverage-text Modules/Xot/app/Models/Module.php
 
 ---
 
-## Common Patterns
+## <a id="testing-guidelines-5909fc696e-common-patterns"></a>Common Patterns
 
 ### Testing Model Relationships
 
@@ -9535,7 +8136,7 @@ public function test_create_article_title_must_be_unique(): void
 
 ---
 
-## Troubleshooting
+## <a id="testing-guidelines-5909fc696e-troubleshooting"></a>Troubleshooting
 
 ### Common Issues
 
@@ -9602,43 +8203,12 @@ vendor/bin/phpunit tests/Unit/Path/To/TestFile.php::TestClass::test_method_name
 
 Fonte `testing-phpstan-verification-2025.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "testing phpstan verification 2025"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "testing phpstan verification 2025"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="testing-psr4-compliance-a722aa690e"></a>
 
 ## PSR-4 Compliance per Test - Modulo Xot
 
 Fonte `testing-psr4-compliance.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PSR-4 Compliance per Test - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "psr-4 compliance per test - modulo xot xot"
-~~~
-
-</details>
 
 # PSR-4 Compliance per Test - Modulo Xot
 
@@ -9761,22 +8331,7 @@ composer dump-autoload
 
 ## Testing Strategy: MySQL-Based Testing Without RefreshDatabase
 
-Fonte `testing-strategy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Strategy: MySQL-Based Testing Without RefreshDatabase"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Testing Strategy: MySQL-Based Testing Without RefreshDatabase"
-~~~
-
-</details>
+Fonte `testing-strategy.md` · stato unverified
 
 # Testing Strategy: MySQL-Based Testing Without RefreshDatabase
 
@@ -9947,19 +8502,6 @@ Our current MySQL-based testing approach without `RefreshDatabase` provides the 
 ## Testing Guidelines - Modulo Xot
 
 Fonte `testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Guidelines - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "testing guidelines - modulo xot xot"
-~~~
-
-</details>
 
 # Testing Guidelines - Modulo Xot
 
@@ -10663,235 +9205,7 @@ test('no memory leaks in repeated operations', function (): void {
 
 Fonte `testing_best_practices_uppercase.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Testing Best Practices - Laraxot Framework"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "testing best practices - laraxot framework xot"
-~~~
-
-</details>
-
-# Testing Best Practices - Laraxot Framework
-
-## 🏆 **Gold Standard Pattern**
-
-Basato sui successi misurabili dei test RegisterTypeWidgetTest.php (9/9 test passati) e RegisterTypeTest.php (10/14 test passati).
-
-## ✅ **Pattern Vincente per Widget Test**
-
-### Struttura Base Obbligatoria
-
-```php
-<?php
-
-declare(strict_types=1);
-
-use Livewire\Livewire;
-use Modules\{Module}\Filament\Widgets\{WidgetName};
-
-// ✅ CRITICO: TestCase specifico
-uses(\Modules\Xot\Tests\TestCase::class);
-
-// ✅ CRITICO: Mock XotData per ogni test
-beforeEach(function (): void {
-    mockXotData();
-});
-
-// ✅ CRITICO: Test diretti senza describe() o dataset()
-test('widget can be rendered', function () {
-    Livewire::test({WidgetName}::class)
-        ->assertStatus(200);
-});
-```
-
-### XotData Mock Pattern (Obbligatorio)
-
-```php
-function mockXotData(): void
-{
-    $mockXotData = \Mockery::mock(\Modules\Xot\Datas\XotData::class)->makePartial();
-
-    $mockXotData->shouldReceive('getUserClass')
-        ->andReturn(\Modules\SaluteOra\Models\User::class);
-
-    $mockXotData->shouldReceive('make')
-        ->andReturn($mockXotData);
-
-    // ✅ CRITICO: Bind nel container
-    app()->instance(\Modules\Xot\Datas\XotData::class, $mockXotData);
-}
-```
-
-## 🚨 **Regole Architetturali Critiche**
-
-### 1. **Separazione Assoluta**
-- **Page Tests**: Solo per route e rendering pagine Laravel Folio
-- **Widget Tests**: Solo per componenti Filament/Livewire logic
-
-### 2. **TestCase Selection**
-- **SEMPRE** usare `\Modules\Xot\Tests\TestCase::class`
-- **MAI** usare namespace con `Modules\Cms\Tests\TestCase`
-
-### 3. **XotData Dependency**
-- **SEMPRE** mock XotData nei `beforeEach()`
-- **SEMPRE** usare `makePartial()` per flessibilità
-- **SEMPRE** bind nel container con `app()->instance()`
-
-## ❌ **Anti-Pattern Critici da Evitare**
-
-### 1. **Pattern che Causano Errori Fatali**
-
-```php
-// ❌ MAI usare describe() con Pest
-describe('Widget Tests', function () {
-    // Causa: "Undefined property: $__latestDescription"
-});
-
-// ❌ MAI usare dataset() complessi
-dataset('userTypes', function () {
-    // Causa errori di inizializzazione Pest
-});
-
-// ❌ MAI TestCase sbagliato
-uses(Tests\TestCase::class); // Causa conflict resolution
-```
-
-### 2. **Mock Pattern Problematici**
-
-```php
-// ❌ Mock rigido senza makePartial()
-\Mockery::mock(\Modules\Xot\Datas\XotData::class);
-
-// ❌ Mock senza binding nel container
-$mock = \Mockery::mock(...);
-// Non basta, serve app()->instance()
-
-// ✅ Pattern corretto
-$mock = \Mockery::mock(...)->makePartial();
-app()->instance(\Modules\Xot\Datas\XotData::class, $mock);
-```
-
-## 📊 **Test Coverage Strategy**
-
-### Widget Tests (Target: 100%)
-1. **Core Rendering** (Obbligatorio)
-   - Basic rendering per ogni tipo supportato
-   - Status assertions (200)
-   - View assertions quando applicabile
-
-2. **Form Interaction** (Raccomandato)
-   - Input/output data flow
-   - State management
-   - Livewire compatibility
-
-3. **Business Logic** (Avanzato)
-   - Validation rules
-   - Error handling
-   - Process flow
-
-4. **Integration** (Critico)
-   - XotData resolution
-   - Resource dynamics
-   - Widget lifecycle
-
-### Page Tests (Target: 70%+)
-1. **Route Rendering** (Obbligatorio)
-   - HTTP status assertions
-   - Content presence
-   - Layout structure
-
-2. **Middleware** (Raccomandato)
-   - Authentication flow
-   - Authorization checks
-   - Redirect behavior
-
-3. **UI Elements** (Avanzato)
-   - Component presence
-   - Dynamic content
-   - Responsive behavior
-
-## 🔧 **Development Workflow**
-
-### Pre-Development
-1. **Identificare architettura** target (Page vs Widget)
-2. **Scegliere template** appropriato
-3. **Setup mock XotData** se necessario
-
-### During Development
-1. **Test-driven approach**: Scrivere test prima dell'implementazione
-2. **Iterative testing**: Eseguire test frequentemente
-3. **Performance monitoring**: Mantenere < 5s per test suite
-
-### Post-Development
-1. **Code review**: Verificare pattern compliance
-2. **Documentation update**: Aggiornare docs se nuovi pattern
-3. **Performance validation**: Benchmark vs obiettivi
-
-## 🎯 **Quality Gates**
-
-### Minimum Acceptance Criteria
-- ✅ **Success Rate**: > 70% test passati
-- ✅ **Zero Errors**: Nessun errore fatale Pest
-- ✅ **Performance**: < 5 secondi per test suite
-- ✅ **Architecture**: Separazione rispettata
-
-### Gold Standard Criteria
-- ✅ **Success Rate**: > 90% test passati
-- ✅ **Zero Warnings**: Nessun warning PHP/Pest
-- ✅ **Performance**: < 3 secondi per test suite
-- ✅ **Coverage**: Tutti i path critici testati
-
-## 📈 **Metrics & Monitoring**
-
-### Key Performance Indicators
-- **Test Execution Time**: Target < 5s per widget suite
-- **Success Rate**: Trend verso 100%
-- **Error Rate**: Target 0 errori fatali
-- **Coverage**: Incremento continuo
-
-### Monitoring Commands
-```bash
-# Execution time monitoring
-./vendor/bin/pest -v {TestFile} | grep -E "(seconds|ms)"
-
-# Success rate calculation
-./vendor/bin/pest {TestFile} --compact
-
-# Memory usage monitoring
-./vendor/bin/pest {TestFile} --memory-limit=64M
-```
-
-## 🔄 **Continuous Improvement**
-
-### Pattern Evolution
-- **Document** nuovi pattern che emergono
-- **Validate** pattern con test suite completa
-- **Standardize** pattern che dimostrano successo
-- **Deprecate** pattern che causano problemi
-
-### Knowledge Sharing
-- **Code Reviews**: Enforce pattern compliance
-- **Documentation**: Update con nuove discoveries
-- **Training**: Onboard team sui pattern stabiliti
-- **Retrospectives**: Analizzare fallimenti per migliorare
-
-## 🔗 **Related Documentation**
-
-- [Widget Test Patterns](../Cms/project_docs/tests/widget-test-patterns.md)
-- [Architecture Separation Rules](../Cms/project_docs/tests/architecture-separation-rules.md)
-- [XotData Testing Strategy](XOTDATA_TESTING.md)
-
----
-
-**Status**: ✅ Best Practices Validate
-**Enforcement**: Obbligatorio per tutti i test
-**Version**: 1.0 - Gold Standard
-**Last Update**: Dicembre 2024
+Testo uguale o quasi a [testing best practices uppercase](#testing-best-practices-uppercase-8e21ffcc29). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="tests-location-rule-2762e432e1"></a>
@@ -10945,22 +9259,7 @@ Per la regola completa e il checklist operativo vedere
 
 ## Trait HasAuthenticationLogTrait
 
-Fonte `traits/has-authentication-log.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Trait HasAuthenticationLogTrait"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, traits]
-qmd: "Trait HasAuthenticationLogTrait"
-~~~
-
-</details>
+Fonte `traits/has-authentication-log.md` · stato unverified
 
 # Trait HasAuthenticationLogTrait
 
@@ -11027,19 +9326,6 @@ class User extends Authenticatable
 
 Fonte `troubleshooting/README.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Troubleshooting Guide"
-type: index
-status: draft
-updated: 2026-10-20
-tags: [docs, xot, troubleshooting]
-qmd: "troubleshooting guide xot"
-~~~
-
-</details>
-
 # Troubleshooting Guide
 
 ## Common Issues
@@ -11083,22 +9369,7 @@ qmd: "troubleshooting guide xot"
 
 ## Problemi Comuni e Soluzioni
 
-Fonte `troubleshooting/common-issues.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Problemi Comuni e Soluzioni"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, troubleshooting]
-qmd: "Problemi Comuni e Soluzioni"
-~~~
-
-</details>
+Fonte `troubleshooting/common-issues.md` · stato unverified
 
 # Problemi Comuni e Soluzioni
 
@@ -11258,22 +9529,7 @@ Log::channel('daily')->error('Errore specifico', [
 
 ## Debugging Guide
 
-Fonte `troubleshooting/debugging.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Debugging Guide"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, troubleshooting]
-qmd: "Debugging Guide"
-~~~
-
-</details>
+Fonte `troubleshooting/debugging.md` · stato unverified
 
 # Debugging Guide
 
@@ -11485,22 +9741,7 @@ ray()->measure();
 
 ## Risoluzione Problemi PHPStan
 
-Fonte `troubleshooting/phpstan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Problemi PHPStan"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, troubleshooting]
-qmd: "Risoluzione Problemi PHPStan"
-~~~
-
-</details>
+Fonte `troubleshooting/phpstan.md` · stato unverified
 
 # Risoluzione Problemi PHPStan
 
@@ -11683,19 +9924,6 @@ Per ulteriori dettagli sulle soluzioni ai problemi di PHPStan, consulta:
 ## **Troubleshooting Modulo Xot**
 
 Fonte `troubleshooting.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "**Troubleshooting Modulo Xot**"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "**troubleshooting modulo xot** xot"
-~~~
-
-</details>
 
 # 🚨 **Troubleshooting Modulo Xot**
 
@@ -12388,22 +10616,6 @@ dd(DB::getQueryLog());
 
 Fonte `wiki/concepts/phpstan-partial-scope-false-positives.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PHPStan — falsi positivi da scope parziale (trait.unused cross-modulo)"
-title: "PHPStan: falsi positivi da scope parziale (trait.unused cross-modulo)"
-type: concept
-module: Xot
-tags: [phpstan, trait, scope, cross-module, false-positive, second-brain]
-created: 2026-07-06
-updated: 2026-09-24
-related:
-  - ./phpstan-fixes-log.md
-~~~
-
-</details>
-
 # PHPStan — falsi positivi da scope parziale
 # PHPStan: falsi positivi da scope parziale
 
@@ -12544,10 +10756,11 @@ created: 2026-11-23
 updated: 2026-12-16
 qmd: "phpstan modules zero standing order flock cache parse prima dei tipi mixed ultima spiaggia safe glob array_filter is_string dashboard stub"
 related:
-  - ../../../../../../bashscripts/docs/prompts/quality-gates.md
-  - ../../../../../../bashscripts/docs/prompts/testing.md
-  - ../../../../../../bashscripts/docs/prompts/agent-workflow.md
-  - ../../sprint-status.yaml
+  - ../../../../../../bashscripts/docs/prompts/00-master-prompt.md
+  - ../../../../../../bashscripts/docs/prompts/11-phpstan.md
+  - ../../../../../../bashscripts/docs/prompts/INDEX.md
+  - ../../stories/phpstan-merge-bootstrap.story.md
+  - ../../stories/module-sync-stale-snapshot-and-phpstan-zero.story.md
   - ./merge-marker-spazzatura-worktree.md
 ~~~
 
@@ -12604,7 +10817,7 @@ Non fermarsi: boy scout, Services→Actions, docs moduli/temi, prompt canonici a
 
 ## coverage 100 execution notes
 
-Fonte `wiki/testing/coverage-100-execution-notes.md`
+Fonte `wiki/testing/coverage-100-execution-notes.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -12623,25 +10836,7 @@ superseded_by: ../../bmad/coverage-100-execution-notes.md
 
 </details>
 
-# Coverage 100 - Execution Notes
-
-Updated: 2026-03-04
-
-## Scope
-
-Questo documento traccia le decisioni operative per convergere al 100% Pest coverage nel monolite.
-
-## Decisioni attive
-
-1. Test con skip legacy non recuperabili nel ciclo corrente sono rinominati in `.old`.
-2. I warning sono trattati come blocker (uso di `--stop-on-warning`).
-3. Le assertion fragili basate su conteggi globali vengono riscritte su invarianti funzionali.
-
-## Riferimenti
-
-- https://pestphp.com/docs/test-coverage
-- https://pestphp.com/docs/type-coverage
-- https://laravelmodules.com/docs/12/advanced/tests
+Testo uguale o quasi a [coverage 100 execution notes](raccolta-storie-e-requisiti.md#coverage-100-execution-notes-fdcb6fd7df). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="coverage-12ddf99979"></a>
@@ -12699,43 +10894,12 @@ All tests are passing and coverage is being maintained.
 
 Fonte `xot_base_panel_provider_issues.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xot base panel provider issues"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "xot base panel provider issues"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="xotbaserouteserviceprovider-conflict-resolution-c731bd1ff0"></a>
 
 ## Risoluzione conflitto XotBaseRouteServiceProvider.php
 
 Fonte `xotbaserouteserviceprovider-conflict-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione conflitto XotBaseRouteServiceProvider.php"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "risoluzione conflitto xotbaserouteserviceprovider.php xot"
-~~~
-
-</details>
 
 # Risoluzione conflitto XotBaseRouteServiceProvider.php
 

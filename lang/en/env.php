@@ -7,11 +7,11 @@ return [
         'name' => 'Ambiente',
         'plural' => 'Ambiente',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Configuration',
             'description' => 'Environment variable and system configuration management',
         ],
         'label' => 'Environment',
-        'sort' => '12',
+        'sort' => 10,
         'icon' => 'xot-env',
     ],
     'fields' => [

@@ -89,10 +89,26 @@ use function Safe\preg_match;
  * cambia la lettura delle stringhe e poi applicata senza rifiuto.
  * Ora @`x` ha la stessa provenienza di @x e @'x', in assegnazione,
  * in INTO e come valore assegnato (anche @@`sql_mode`).
+ *
+ * VIV-NT-A08-12 (quaeris-tv/base_quaeris_fila5#1284): `mariadb-dump` recente
+ * apre ogni dump con la riga di `SANDBOX_PROLOGUES`, che toglie al client i
+ * comandi pericolosi (shell, source, connect). Contiene un backslash e la
+ * guardia rifiutava quindi ogni copia fatta con quel client. Si accetta solo
+ * quel testo esatto e solo dal primo byte: ovunque altrove il backslash resta
+ * rifiutato.
  */
 final class CheckBackupDumpStatementsAction
 {
     use QueueableAction;
+
+    /** @var list<string> */
+    private const array SANDBOX_PROLOGUES = [
+        '/*M!999999\\- enable the sandbox mode */',
+        '/*!999999\\- enable the sandbox mode */',
+    ];
+
+    /** Inizio del dump trattenuto finche' puo' ancora essere un prologo; null = gia' deciso. */
+    private ?string $head = '';
 
     private string $mode = 'normal';
 
@@ -197,7 +213,9 @@ final class CheckBackupDumpStatementsAction
      * delle tabelle attese da un dump gia' confinato dal chiamante
      * (GetBackupDumpTableNamesAction). Il ripristino usa sempre confine=true.
      */
-    public function __construct(private readonly bool $confine = true) {}
+    public function __construct(private readonly bool $confine = true)
+    {
+    }
 
     /**
      * @param  iterable<int, string>  $chunks  pezzi decompressi del dump, in ordine
@@ -215,6 +233,30 @@ final class CheckBackupDumpStatementsAction
 
     /** @throws \RuntimeException */
     public function feed(string $chunk): void
+    {
+        if ($this->head !== null) {
+            $this->head .= $chunk;
+            foreach (self::SANDBOX_PROLOGUES as $prologue) {
+                if (str_starts_with($this->head, $prologue)) {
+                    $chunk = substr($this->head, \strlen($prologue));
+                    $this->head = null;
+
+                    break;
+                }
+                if (str_starts_with($prologue, $this->head)) {
+                    return;
+                }
+            }
+            if ($this->head !== null) {
+                $chunk = $this->head;
+                $this->head = null;
+            }
+        }
+        $this->scan($chunk);
+    }
+
+    /** @throws \RuntimeException */
+    private function scan(string $chunk): void
     {
         $length = \strlen($chunk);
         for ($i = 0; $i < $length; $i++) {
@@ -296,6 +338,12 @@ final class CheckBackupDumpStatementsAction
     /** @throws \RuntimeException */
     public function finish(): void
     {
+        if ($this->head !== null && $this->head !== '') {
+            // Dump piu' corto di un prologo: si legge com'e'.
+            $head = $this->head;
+            $this->head = null;
+            $this->scan($head);
+        }
         if ($this->quotePending) {
             $this->quotePending = false;
             $this->closeQuote();

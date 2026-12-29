@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Datas;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -86,7 +87,8 @@ class XotData extends Data implements Wireable
 
     public string $membership_class = 'Modules\User\Models\Membership'; // = Membership::class;
 
-    public string $tenant_pivot_class = 'Modules\User\Models\TenantUser'; // = Membership::class;
+    /** Pivot tra utenti e tabella `tenants` (chiave `tenant_id`): non la pivot di un `tenant_class` diverso, es. un cliente. */
+    public string $tenant_pivot_class = 'Modules\User\Models\TenantUser';
 
     public ?string $super_admin = null;
 
@@ -236,9 +238,12 @@ class XotData extends Data implements Wireable
         return $class;
     }
 
+    /**
+     * @return class-string<Pivot>
+     */
     public function getTenantPivotClass(): string
     {
-        Assert::classExists($this->tenant_pivot_class, '['.__LINE__.']['.class_basename($this).']');
+        Assert::subclassOf($this->tenant_pivot_class, Pivot::class, '['.__LINE__.']['.class_basename($this).']');
 
         return $this->tenant_pivot_class;
     }

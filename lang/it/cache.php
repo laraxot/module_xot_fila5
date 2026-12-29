@@ -7,11 +7,11 @@ return [
         'name' => 'Cache',
         'plural' => 'Cache',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
         'label' => 'Cache',
         'icon' => 'heroicon-o-circle-stack',
-        'sort' => 90,
+        'sort' => 50,
     ],
     'pages' => [
         'health_check_results' => [
@@ -28,7 +28,7 @@ return [
             ],
         ],
     ],
-    'label' => 'Cache',
+    'label' => 'Voce della cache',
     'plural_label' => 'Cache (Plurale)',
     'fields' => [
         'id' => [
@@ -38,13 +38,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -55,15 +55,15 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Cache',
+            'label' => 'Crea cache',
             'icon' => 'create',
         ],
         'edit' => [
-            'label' => 'Modifica Cache',
+            'label' => 'Modifica cache',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Cache',
+            'label' => 'Elimina cache',
             'icon' => 'delete',
         ],
         'createAnother' => [
@@ -76,20 +76,21 @@ return [
             'icon' => 'view',
         ],
         'route:list' => [
-            'icon' => 'route:list',
-            'label' => 'route:list',
+            'icon' => 'heroicon-o-list-bullet',
+            'label' => 'Elenca le rotte',
         ],
         'icons:cache' => [
-            'icon' => 'icons:cache',
-            'label' => 'icons:cache',
+            'icon' => 'heroicon-o-photo',
+            'label' => 'Metti in cache le icone',
         ],
         'filament:cache-components' => [
-            'icon' => 'filament:cache-components',
-            'label' => 'filament:cache-components',
+            'icon' => 'heroicon-o-bolt',
+            'label' => 'Metti in cache i componenti Filament',
         ],
         'filament:clear-cached-components' => [
-            'icon' => 'filament:clear-cached-components',
-            'label' => 'filament:clear-cached-components',
+            'icon' => 'heroicon-o-trash',
+            'label' => 'Svuota la cache dei componenti Filament',
         ],
     ],
+    'groups' => ['commands' => 'Comandi'],
 ];

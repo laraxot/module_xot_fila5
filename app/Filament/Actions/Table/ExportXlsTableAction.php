@@ -12,6 +12,7 @@ use Filament\Resources\RelationManagers\RelationManager;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Actions\Export\ExportXlsByCollection;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Filament\Actions\XotBaseAction;
@@ -27,6 +28,7 @@ class ExportXlsTableAction extends XotBaseAction
             // ->icon('fas-file-excel')
             ->icon('xot-files.xls')
             ->action(static function (RelationManager $livewire) {
+                app(EnsureRecentIdentityConfirmationAction::class)->execute();
                 $livewireClass = $livewire::class;
                 $filterParts = array_map(
                     static fn (mixed $value): string => is_scalar($value) ? (string) $value : '',

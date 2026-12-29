@@ -16,7 +16,8 @@ final readonly class BackupDumpCheckData
     public function __construct(
         public int $bytes,
         public ?string $problem = null,
-    ) {}
+    ) {
+    }
 
     public function isValid(): bool
     {

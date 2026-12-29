@@ -3,8 +3,37 @@
 declare(strict_types=1);
 
 return [
+    'panel_overview' => [
+        'title' => 'Panoramica pannello',
+        'description' => 'Sezioni disponibili in questo pannello',
+        'empty' => [
+            'title' => 'Nessuna sezione disponibile',
+            'description' => 'Non hai accesso a nessuna sezione di questo pannello.',
+        ],
+    ],
     'modules_overview' => [
-        'title' => 'Moduli Disponibili',
+        'module_descriptions' => [
+            'Quaeris' => 'Questionari, gestori e conformità',
+            'Limesurvey' => 'Integrazione LimeSurvey',
+            'Notify' => 'Notifiche',
+            'Job' => 'Lavori e processi',
+            'Activity' => 'Monitoraggio attività e log',
+            'Cms' => 'Gestione contenuti',
+            'Media' => 'File multimediali',
+            'Chart' => 'Grafici e visualizzazioni',
+            'AI' => 'Intelligenza artificiale',
+            'Lang' => 'Lingue e traduzioni',
+            'Geo' => 'Dati geografici e mappe',
+            'CloudStorage' => 'Archiviazione in cloud',
+            'User' => 'Utenti e autenticazione',
+            'Tenant' => 'Tenant e domini',
+            'Gdpr' => 'Privacy e protezione dati',
+            'Setting' => 'Impostazioni',
+            'UI' => 'Componenti interfaccia',
+            'DbForge' => 'Strumenti database',
+            'Xot' => 'Utilità di base',
+        ],
+        'title' => 'Moduli disponibili',
         'description' => 'Seleziona un modulo per accedere alla sua amministrazione',
         'empty' => [
             'title' => 'Nessun modulo disponibile',
@@ -65,6 +94,10 @@ return [
         'description' => 'Widget di base da cui derivano gli altri widget.',
         'warning' => 'Attenzione',
         'abstract_widget_message' => 'Questo è un widget astratto e non deve essere usato direttamente.',
+    ],
+    'clock' => [
+        'server_time' => 'Ora del server',
+        'refresh' => 'Aggiorna ora',
     ],
     'schema' => [
         'submit' => [

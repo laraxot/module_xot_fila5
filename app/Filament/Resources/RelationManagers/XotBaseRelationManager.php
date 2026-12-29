@@ -55,6 +55,14 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
     protected static string $resource;
 
     /**
+     * Una voce per classe: scritta in `static::$resource`, che vive qui nella base, la Resource del primo
+     * RelationManager valeva anche per tutti gli altri della stessa richiesta (#1315).
+     *
+     * @var array<class-string<self>, class-string<XotBaseResource>>
+     */
+    private static array $resolvedResources = [];
+
+    /**
      * Resolve the parent Resource class for this RelationManager.
      *
      * @return class-string<XotBaseResource>
@@ -66,7 +74,7 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
 
     /**
      * La classe Resource genitrice, derivata dal namespace del RelationManager e
-     * memoizzata in `static::$resource`.
+     * memoizzata per classe.
      *
      * Statica e non `getResource()` (di istanza) perché serve anche a `trans()`,
      * chiamato durante la build delle azioni tabella in un ciclo Livewire in cui
@@ -79,6 +87,9 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
     {
         if (isset(static::$resource) && static::$resource !== '') {
             return static::$resource;
+        }
+        if (isset(self::$resolvedResources[static::class])) {
+            return self::$resolvedResources[static::class];
         }
 
         $relationManagerClass = static::class;
@@ -97,9 +108,9 @@ abstract class XotBaseRelationManager extends FilamentRelationManager
         Assert::true(is_subclass_of($resource, XotBaseResource::class), 'Resource must extend XotBaseResource: '.$resource);
 
         /** @var class-string<XotBaseResource> $resource */
-        static::$resource = $resource;
+        self::$resolvedResources[static::class] = $resource;
 
-        return static::$resource;
+        return $resource;
     }
 
     public static function getModuleName(): string

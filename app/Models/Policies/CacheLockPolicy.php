@@ -6,9 +6,12 @@ namespace Modules\Xot\Models\Policies;
 
 use Modules\Xot\Contracts\UserContract;
 use Modules\Xot\Models\CacheLock;
+use Modules\Xot\Models\Policies\Concerns\DeniesFrameworkRowWriting;
 
 class CacheLockPolicy extends XotBasePolicy
 {
+    use DeniesFrameworkRowWriting;
+
     /**
      * Determine whether the user can view any models.
      */

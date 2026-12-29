@@ -8,11 +8,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Safe\Exceptions\JsonException;
 use Safe\Exceptions\UrlException;
 use Symfony\Component\HttpFoundation\Response;
 use Webmozart\Assert\Assert;
 
+use function Safe\json_decode;
 use function Safe\mb_convert_encoding;
 use function Safe\parse_url;
 use function Safe\preg_match;
@@ -28,6 +30,17 @@ class SecurityMiddleware
 {
     /** Richieste al minuto per IP (pagine, Livewire, API). */
     private const int DEFAULT_LIMIT = 300;
+
+    /** Tetto ordinario di una stringa di input (validateStringInput). */
+    private const int MAX_STRING_LENGTH = 10000;
+
+    /**
+     * Tetto dedicato allo snapshot Livewire firmato (components.*.snapshot
+     * su POST livewire/update): un form o una tabella grandi lo portano
+     * legittimamente oltre i 10.000 caratteri ordinari, ma resta un tetto
+     * duro, non un'esenzione senza limite.
+     */
+    private const int MAX_LIVEWIRE_SNAPSHOT_LENGTH = 1048576;
 
     /** Invii al minuto per IP verso indirizzi sensibili. */
     private const array STRICT_LIMITS = [
@@ -76,12 +89,17 @@ class SecurityMiddleware
         $this->validateInputs($request);
         $this->enhanceCSRFProtection($request);
 
-        // 3. Headers di sicurezza
+        // 3. Nonce CSP prima del body: le viste FO stampano Vite::cspNonce() sugli
+        // script inline (dark-mode, cookiebar) e Filament su filamentData; generato
+        // solo in apply() dopo $next() restava vuoto e l enforcement lo bloccava.
+        app(GetCspNonceAction::class)->execute();
+
+        // 4. Headers di sicurezza
         $response = $next($request);
         Assert::isInstanceOf($response, Response::class);
         $this->addSecurityHeaders($response, $request);
 
-        // 4. Logging sicurezza
+        // 5. Logging sicurezza
         $this->logSecurityEvents($request, $response);
 
         return $response;
@@ -288,6 +306,10 @@ class SecurityMiddleware
     private function validateInputs(Request $request): void
     {
         $inputs = $request->all();
+        // Solo l'endpoint di aggiornamento Livewire porta snapshot firmati:
+        // la stessa chiave su qualunque altra rotta resta input ordinario.
+        $isLivewireUpdate = $request->isMethod('POST')
+            && ($request->is('livewire/update') || $request->is('*/livewire/update'));
 
         foreach ($inputs as $key => $value) {
             // D112 (#76): chiave numerica (corpo JSON lista) passata a
@@ -297,9 +319,65 @@ class SecurityMiddleware
             if ($value !== null && is_string($value)) {
                 $this->validateStringInput($key, $value);
             } elseif (is_array($value)) {
-                $this->validateArrayInput($key, $value);
+                $this->validateArrayInput($key, $value, $isLivewireUpdate);
             }
         }
+    }
+
+    /**
+     * Snapshot Livewire (audit 2026-12-29, P1): il JSON firmato da Livewire
+     * contiene per costruzione piu' di 10 caratteri fra <>"'&;(){}[] e nei
+     * form grandi supera i 10.000 caratteri, quindi il controllo ordinario
+     * lo segnalava a ogni richiesta e poteva chiudere Livewire con un 400.
+     *
+     * Esenzione mirata, non indebolimento generale:
+     * - vale solo per components.<indice>.snapshot su POST livewire/update
+     *   (deciso in validateInputs); updates, calls e ogni altro campo
+     *   restano sotto il controllo ordinario, tetto 10.000 incluso;
+     * - vale solo se il valore ha la forma di uno snapshot (JSON con data
+     *   e memo array e checksum esadecimale di 64 caratteri): un blob
+     *   arbitrario con quel nome ricade nel controllo ordinario;
+     * - resta un tetto duro dedicato (MAX_LIVEWIRE_SNAPSHOT_LENGTH).
+     *
+     * L'autenticita' dello snapshot non si riverifica qui: il checksum lo
+     * verifica Livewire con la chiave dell'applicazione prima di idratare
+     * il componente, e duplicare quel HMAC qui lo renderebbe fragile a
+     * rotazione chiave e cambi di versione. Qui si smette solo di trattare
+     * come input sospetto un payload che Livewire accettera' o rifiutera'
+     * per conto suo.
+     */
+    private function validateLivewireSnapshotInput(string $key, string $value): void
+    {
+        if (strlen($value) > self::MAX_LIVEWIRE_SNAPSHOT_LENGTH) {
+            Log::warning('Suspicious input length', [
+                'key' => self::safeUserAgent($key),
+                'length' => strlen($value),
+            ]);
+            abort(400, 'Input too long');
+        }
+
+        if (! self::hasLivewireSnapshotShape($value)) {
+            $this->validateStringInput($key, $value);
+        }
+    }
+
+    private static function hasLivewireSnapshotShape(string $value): bool
+    {
+        try {
+            $decoded = json_decode($value, true);
+        } catch (JsonException) {
+            return false;
+        }
+        if (! is_array($decoded)) {
+            return false;
+        }
+
+        $checksum = $decoded['checksum'] ?? null;
+
+        return is_array($decoded['data'] ?? null)
+            && is_array($decoded['memo'] ?? null)
+            && is_string($checksum)
+            && preg_match('/\A[a-f0-9]{64}\z/', $checksum) === 1;
     }
 
     /**
@@ -308,7 +386,7 @@ class SecurityMiddleware
     private function validateStringInput(string $key, string $value): void
     {
         // Controlla lunghezza eccessiva
-        if (strlen($value) > 10000) {
+        if (strlen($value) > self::MAX_STRING_LENGTH) {
             Log::warning('Suspicious input length', [
                 // D89 (#76): la chiave e' input attaccante, nel log va
                 // ripulita come lo User-Agent (a-capo/invisibili/tetto).
@@ -339,7 +417,7 @@ class SecurityMiddleware
      *
      * @param  array<array-key, mixed>  $value
      */
-    private function validateArrayInput(string $key, array $value): void
+    private function validateArrayInput(string $key, array $value, bool $isLivewireUpdate = false): void
     {
         // Controlla profondità array
         if ($this->getArrayDepth($value) > 10) {
@@ -365,10 +443,15 @@ class SecurityMiddleware
         // stringhe di primo livello; annidata in un array una stringa
         // enorme passava. La discesa e' limitata dalla profondita' sopra.
         foreach ($value as $nestedKey => $nested) {
+            $nestedPath = $key.'.'.$nestedKey;
             if (is_string($nested)) {
-                $this->validateStringInput($key.'.'.$nestedKey, $nested);
+                if ($isLivewireUpdate && preg_match('/\Acomponents\.\d+\.snapshot\z/', $nestedPath) === 1) {
+                    $this->validateLivewireSnapshotInput($nestedPath, $nested);
+                } else {
+                    $this->validateStringInput($nestedPath, $nested);
+                }
             } elseif (is_array($nested)) {
-                $this->validateArrayInput($key.'.'.$nestedKey, $nested);
+                $this->validateArrayInput($nestedPath, $nested, $isLivewireUpdate);
             }
         }
     }

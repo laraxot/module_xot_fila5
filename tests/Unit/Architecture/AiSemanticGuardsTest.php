@@ -17,7 +17,6 @@ use function Safe\preg_match_all;
  * INV-2 nessuna nuova classe generica (Manager/Handler/Processor/Helper/Util/Service) in app/Actions.
  *
  * @see Modules/Xot/docs/stories/6033-semantica-ai-e-qualita-del-codice.story.md
- * @see ../../../../../../docs/wiki/concepts/ai-semantics-code-quality.md
  */
 
 const AI_SEMANTIC_GENERIC_CLASS_SUFFIX = '/(?:Manager|Handler|Processor|Helper|Util|Utils|Service)$/';
@@ -25,7 +24,6 @@ const AI_SEMANTIC_GENERIC_CLASS_SUFFIX = '/(?:Manager|Handler|Processor|Helper|U
 /** @var list<string> debito storico dichiarato: puo' solo calare, mai aggiungere righe */
 const AI_SEMANTIC_GENERIC_ACTION_DEBT = [
     'Modules/Notify/app/Actions/NotificationManager.php',
-    'Modules/Xot/app/Actions/Artisan/Handlers/ModuleCommandHandler.php',
 ];
 
 /** @return list<string> percorsi assoluti dei file PHP di produzione */

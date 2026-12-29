@@ -1,4 +1,5 @@
 ---
+created: 2026-11-25
 title: "Actions, Data objects e Behavioral Contract"
 type: rule
 status: active

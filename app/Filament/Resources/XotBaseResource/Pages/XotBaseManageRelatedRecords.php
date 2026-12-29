@@ -85,11 +85,11 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
         return [
             'id' => IDColumn::make('id'),
             'name' => TextColumn::make('name')
-                ->label('Nome')
+                ->label(__('xot::hardcoded_ui.name'))
                 ->searchable()
                 ->sortable(),
             'created_at' => TextColumn::make('created_at')
-                ->label('Data Creazione')
+                ->label(__('xot::hardcoded_ui.creation_date'))
                 ->dateTime('d/m/Y H:i')
                 ->sortable(),
         ];
@@ -106,7 +106,7 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
     public function getTableHeaderActions(): array
     {
         return [
-            'create' => CreateAction::make()->label('Crea Nuovo')->createAnother(false),
+            'create' => CreateAction::make()->label(__('xot::hardcoded_ui.create_new'))->createAnother(false),
         ];
     }
 
@@ -127,7 +127,7 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
 
         return [
             'view' => Action::make('view')
-                ->label('Visualizza')
+                ->label(__('xot::hardcoded_ui.view'))
                 ->icon('heroicon-o-eye')
                 ->visible(static fn (): bool => (bool) $hasView)
                 ->url(function (Model $record) use ($resource): string {
@@ -141,7 +141,7 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
                     return SafeStringCastAction::cast($url);
                 }),
             'edit' => Action::make('edit')
-                ->label('Modifica')
+                ->label(__('xot::hardcoded_ui.edit'))
                 ->icon('heroicon-o-pencil')
                 ->url(function (Model $record) use ($resource): string {
                     // Prova il guessing degli URL nested di Filament (funziona con nesting multi-livello in richieste normali).
@@ -154,7 +154,7 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
                     return SafeStringCastAction::cast($url);
                 }),
             // 'view' => Action::make('view')
-            //     ->label('Visualizza')
+            //     ->label(__('xot::hardcoded_ui.view'))
             //     ->icon('heroicon-o-eye')
             //     ->url(fn (Model $record): string => static::getResource()::getUrl('view', ['record' => $record])),
         ];
@@ -171,7 +171,7 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
      * ->bulkActions([])
      * ->emptyStateActions([
      * 'create' => CreateAction::make()
-     * ->label('Crea Nuovo')
+     * ->label(__('xot::hardcoded_ui.create_new'))
      * ->disableCreateAnother(),
      * ]);
      * }.
@@ -185,7 +185,7 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
      * ->bulkActions([])
      * ->emptyStateActions([
      * 'create' => CreateAction::make()
-     * ->label('Crea Nuovo')
+     * ->label(__('xot::hardcoded_ui.create_new'))
      * ->disableCreateAnother(),
 
     /**

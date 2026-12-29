@@ -34,7 +34,7 @@ function chatFilesWithDateInName(): array
     $offenders = [];
 
     /** @var list<string> $files */
-    $files = glob(base_path('../docs/chat/*.md'));
+    $files = glob(base_path('../docs/rendicontazione/chat/*.md'));
 
     foreach ($files as $file) {
         $name = basename($file);
@@ -74,7 +74,7 @@ test('il tetto e allineato al debito reale, cosi il test resta utile', function 
 
 test('i file senza data sono la forma corretta', function (): void {
     /** @var list<string> $files */
-    $files = glob(base_path('../docs/chat/*.md'));
+    $files = glob(base_path('../docs/rendicontazione/chat/*.md'));
 
     expect($files)->not->toBeEmpty();
 

@@ -8,12 +8,14 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Modules\Xot\Datas\ComponentFileData;
+use Safe\Exceptions\JsonException;
 use Spatie\LaravelData\DataCollection;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 use function Safe\json_decode;
 use function Safe\json_encode;
+use function Safe\touch;
 
 /**
  * Scansiona una cartella di classi componente, ne ricava nome, classe e namespace, e li salva in
@@ -58,16 +60,15 @@ class GetComponentsAction
             $force_recreate = true;
         }
 
-        if ($exists && ! $force_recreate) {
-            Assert::string(
-                $content = File::get($components_json),
-                '['.__LINE__.']['.class_basename(static::class).']',
-            );
-            $decoded = json_decode($content, true);
-            /** @var array<int, array<string, mixed>> $comps */
-            $comps = is_array($decoded) ? array_values($decoded) : [];
+        $cached = $exists ? $this->readCache($components_json) : [];
 
-            if ($this->hasCurrentSchema($comps)) {
+        if ($exists && ! $force_recreate) {
+            /** @var array<int, array<string, mixed>> $comps */
+            $comps = array_values($cached);
+
+            // Un elenco vuoto non basta: un provider col namespace sbagliato ne ha salvato uno in Xot e 18 comandi sono spariti.
+            // Rileggere la cartella costa poco proprio quando e' vuota davvero.
+            if ($comps !== [] && $this->hasCurrentSchema($comps)) {
                 return ComponentFileData::collection($comps);
             }
 
@@ -127,14 +128,51 @@ class GetComponentsAction
             ])->toArray();
         }
 
-        $content = json_encode($comps, JSON_THROW_ON_ERROR);
-        $old_content = File::exists($components_json) ? File::get($components_json) : '';
-
-        if ($old_content !== $content) {
-            File::put($components_json, $content);
+        // Si confronta l'elenco, non il testo ne' l'ordine: una cache versionata con gli a capo veniva riscritta su una riga e
+        // risultava sempre modificata in git. Se l'elenco e' lo stesso si aggiorna solo la data: senza, `isStale()` resterebbe
+        // vero e la cartella si rileggerebbe per intero a ogni richiesta.
+        if ($exists && $this->byNamespace($cached) === $this->byNamespace($comps)) {
+            if (is_writable($components_json)) {
+                touch($components_json);
+            }
+        } else {
+            File::put($components_json, json_encode($comps, JSON_THROW_ON_ERROR));
         }
 
         return ComponentFileData::collection($comps);
+    }
+
+    /**
+     * Il contenuto della cache, vuoto se il file non e' JSON valido (scrittura interrotta, marcatori di conflitto): si rigenera
+     * invece di fermare l'avvio di sito e artisan.
+     *
+     * @return array<array-key, mixed>
+     */
+    private function readCache(string $componentsJson): array
+    {
+        try {
+            $decoded = json_decode(File::get($componentsJson), true);
+        } catch (JsonException) {
+            Log::warning('GetComponentsAction: cache non leggibile, la rigenero', ['file' => $componentsJson]);
+
+            return [];
+        }
+
+        return is_array($decoded) ? $decoded : [];
+    }
+
+    /**
+     * L'elenco indicizzato per classe e ordinato, per confrontarne due senza guardare come sono scritti.
+     *
+     * @param  array<array-key, mixed>  $comps
+     * @return array<array-key, mixed>
+     */
+    private function byNamespace(array $comps): array
+    {
+        $indexed = array_column($comps, null, 'ns');
+        ksort($indexed);
+
+        return $indexed;
     }
 
     /**

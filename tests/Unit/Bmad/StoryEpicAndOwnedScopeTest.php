@@ -32,7 +32,7 @@ uses(TestCase::class);
  * La rinumerazione delle story esistenti e' un atto di planning e passa da
  * `bmad-correct-course`, mai da una `mv`.
  *
- * @see docs/epics.md
+ * @see docs/progetto/planning-artifacts/epics.md
  * @see bmad-output/decision-log.md — «Le story "18.x" sono numerate su un epic che non esiste»
  */
 $repoRoot = \dirname(__DIR__, 6);
@@ -53,7 +53,7 @@ $storyFiles = static function () use ($repoRoot): array {
                 continue;
             }
             $path = $file->getPathname();
-            if (str_ends_with($path, '.story.md') && str_contains($path, '/docs/stories/')) {
+            if (str_ends_with($path, '.story.md') && preg_match('#/docs/(?:progetto/)?stories/#', $path) === 1) {
                 $files[] = $path;
             }
         }

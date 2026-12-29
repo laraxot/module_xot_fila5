@@ -71,21 +71,21 @@ return [
             'tooltip' => 'Identificativo univoco del record',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
         ],
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Exceptions',
+            'label' => 'Crea exceptions',
         ],
         'edit' => [
-            'label' => 'Modifica Exceptions',
+            'label' => 'Modifica exceptions',
         ],
         'delete' => [
-            'label' => 'Elimina Exceptions',
+            'label' => 'Elimina exceptions',
         ],
     ],
 ];

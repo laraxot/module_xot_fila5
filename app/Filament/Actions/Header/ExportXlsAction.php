@@ -16,6 +16,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Export\ExportXlsByCollection;
 use Modules\Xot\Actions\Export\ExportXlsSheetsByCollection;
@@ -59,6 +60,7 @@ class ExportXlsAction extends XotBaseAction
                 $modelClass = $livewire->getResource()::getModel();
                 /** @var class-string<Model> $modelClass */
                 Gate::authorize('xlsExport', new $modelClass);
+                app(EnsureRecentIdentityConfirmationAction::class)->execute();
                 // Stesso nome file del canale nativo (XotBaseExportAction::fileName).
                 $filename = app(GetExportFileNameAction::class)->execute($livewire).'.xlsx';
                 $transKey = app(GetTransKeyAction::class)->execute($livewire::class);

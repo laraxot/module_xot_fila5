@@ -7,11 +7,11 @@ return [
         'name' => 'Extra',
         'plural' => 'estras',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
         'label' => 'Extra',
         'icon' => 'heroicon-o-plus',
-        'sort' => 38,
+        'sort' => 70,
     ],
     'pages' => [
         'health_check_results' => [
@@ -38,13 +38,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -55,15 +55,15 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Extra',
+            'label' => 'Crea extra',
             'icon' => 'create',
         ],
         'edit' => [
-            'label' => 'Modifica Extra',
+            'label' => 'Modifica extra',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Extra',
+            'label' => 'Elimina extra',
             'icon' => 'delete',
         ],
         'createAnother' => [
@@ -73,13 +73,13 @@ return [
             'icon' => 'save',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
     ],
 ];

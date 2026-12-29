@@ -19,6 +19,12 @@ class FakeSeederAction
 {
     use QueueableAction;
 
+    /** Un solo tentativo: un secondo giro inserirebbe di nuovo i record gia' scritti. */
+    public int $tries = 1;
+
+    /** MAX_RECORDS (200) per giro, il resto va in un job nuovo. */
+    public int $timeout = 60;
+
     private const int MAX_RECORDS = 200;
 
     private const int CHUNK_SIZE = 50;

@@ -21,7 +21,7 @@ use function Safe\preg_split;
  * Punto d'ingresso del calcolo di disponibilita' dichiarata (REQ-29, module_quaeris_fila5#167):
  * prende il report del monitor esterno (intervalli di fermo) e il registro delle manutenzioni in
  * un file JSON locale e stampa percentuale troncata, giorni di fermo contato (unita' della penale
- * dell'art. 12) e i totali. Il metodo e' `docs/audit/metodo-calcolo-disponibilita.md`; il calcolo
+ * dell'art. 12) e i totali. Il metodo e' `docs/qualita/audit/metodo-calcolo-disponibilita.md`; il calcolo
  * e' `GetAvailabilityByDowntimeIntervalsAction`. Senza questo comando la percentuale si otteneva
  * solo scrivendo codice sul momento, e i cinque giorni delle controdeduzioni si spendevano li'.
  *

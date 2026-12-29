@@ -9,6 +9,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 use Nwidart\Modules\Facades\Module;
 use Nwidart\Modules\Module as NwidartModule;
 use Spatie\QueueableAction\QueueableAction;
@@ -87,16 +88,18 @@ final class PanelModuleAction
 
     public static function navigationIcon(Panel $panel): string
     {
-        $icon = Arr::get(self::moduleConfig($panel), 'icon');
-        if (! is_string($icon) || $icon === '') {
-            return 'heroicon-o-cube';
-        }
-
-        return $icon;
+        // Registro unico in PanelModuleAdapter (#1315 lotto A): qui non si
+        // rilegge `icon` dal config modulo, che per AI/Xot era rotto.
+        return PanelModuleAdapter::navigationIcon($panel);
     }
 
     public static function navigationSort(Panel $panel): int
     {
-        return 0;
+        return PanelModuleAdapter::navigationSort($panel);
+    }
+
+    public static function navigationGroup(Panel $panel): string
+    {
+        return PanelModuleAdapter::navigationGroup($panel);
     }
 }

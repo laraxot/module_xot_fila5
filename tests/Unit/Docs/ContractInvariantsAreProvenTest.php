@@ -15,7 +15,7 @@ use function Safe\preg_match;
 use function Safe\preg_match_all;
 
 /*
- * @see Modules/Xot/docs/rules/action-behavioral-contract.md (sezione «Invarianti: un ID, un test»)
+ * @see Modules/Xot/docs/adr/rules/action-behavioral-contract.md (sezione «Invarianti: un ID, un test»)
  * @see Modules/Xot/docs/adr/0012-behavioral-contract-governance.md
  *
  * Source-level (nessuna app, nessun DB). Il contratto e' la promessa, il group Pest e' la prova.

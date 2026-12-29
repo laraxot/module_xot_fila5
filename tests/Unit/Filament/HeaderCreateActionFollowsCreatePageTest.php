@@ -19,7 +19,7 @@ uses(XotBaseTestCase::class)->group('no-db');
  * `create` (Marco, Xot e29b74f8c7): senza, il pulsante portava a una rotta inesistente.
  * I RelationManager restano fuori di proposito, perche' il loro getResource() d'istanza
  * e' la Resource dell'owner. Guardia scritta quando la logica e' stata resa tipizzata
- * (story docs/stories/rebase-pull-untracked-ignored-files-restore.story.md, PHPStan post-pull).
+ * (story docs/progetto/stories/rebase-pull-untracked-ignored-files-restore.story.md, PHPStan post-pull).
  */
 
 /**

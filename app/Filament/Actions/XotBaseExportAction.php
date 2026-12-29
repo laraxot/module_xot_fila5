@@ -7,6 +7,7 @@ namespace Modules\Xot\Filament\Actions;
 use Filament\Actions\ExportAction as FilamentExportAction;
 use Filament\Resources\Pages\ListRecords;
 use Livewire\Component;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Actions\Export\GetEffectiveTableFiltersAction;
 use Modules\Xot\Actions\Export\GetExportFileNameAction;
 use Modules\Xot\Exports\Jobs\XotPrepareCsvExport;
@@ -30,6 +31,11 @@ abstract class XotBaseExportAction extends FilamentExportAction
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Nuova autenticazione prima di esportare (User, discussione 605).
+        $this->before(static function (): void {
+            app(EnsureRecentIdentityConfirmationAction::class)->execute();
+        });
 
         // CSV intermedio senza escape `\` (vendor): un valore che finisce con `\`
         // inghiottirebbe il resto della riga. Reader: XotCreateXlsxFile (bound

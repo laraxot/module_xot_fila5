@@ -22,6 +22,12 @@ use SplTempFileObject;
  */
 class XotPrepareCsvExport extends PrepareCsvExport
 {
+    /**
+     * Secondi per tentativo (#1343): il vendor dichiara `$tries = 1` ma non un timeout. Gira sulla connessione di
+     * serie (`database`, `retry_after` 90): sopra, un secondo worker lo riprenderebbe mentre gira.
+     */
+    public int $timeout = 60;
+
     #[\Override]
     public function handle(): void
     {

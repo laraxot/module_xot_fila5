@@ -56,6 +56,8 @@ declare(strict_types=1);
                         @endif
                     @endforeach
                 @endif
+            @else
+                <p>{{ __('xot::artisan-commands-manager.select_command') }}</p>
             @endif
         </div>
 

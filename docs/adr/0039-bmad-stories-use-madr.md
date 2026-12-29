@@ -13,7 +13,7 @@ related:
   - ../stories/0000-template.story.md
   - ../bmad/stories/bmad-stories-madr-format.story.md
   - ./0000-template.md
-  - ./0040-bmad-stories-numbered-filenames.md
+  - ../wiki/argomenti/decisioni-adr.md
   - ./0049-adopt-madr-4.md
   - ../../../../../bashscripts/ai/wiki/memories/bmad-stories-madr-format.md
 ---
@@ -38,7 +38,7 @@ Le story BMAD dei vari moduli usavano forme ad hoc (Fact-gate / Fix / Verifica, 
 
 - Lasciare a ogni autore la propria forma libera.
 - Inventare uno schema solo-BMAD scollegato da MADR.
-- Imporre un prefisso numerico su ogni story — **decisione sul corpo rinviata; il nome file è deciso in [0040](0040-bmad-stories-numbered-filenames.md)**.
+- Imporre un prefisso numerico su ogni story — **decisione sul corpo rinviata; il nome file è deciso in [0040](../wiki/argomenti/decisioni-adr.md#0040-bmad-stories-numbered-filenames-bf5c919e59)**.
 - **Adottare l'ordine di sezioni MADR inglese per le story, con le estensioni BMAD dopo Confirmation, e come fonte unica il template Xot `0000-template.story.md`** (scelta).
 
 ## Decisione
@@ -50,7 +50,7 @@ Regole:
 1. Ogni story **nuova** o **modificata** sotto `Modules/*/docs/stories/` o `Modules/*/docs/stories/` (e gli equivalenti dei temi) segue [0000-template.story.md](../wiki/reference/raccolta-storie-e-requisiti.md#0000-template-story-db2282d44a).
 2. Sezioni obbligatorie del corpo (intestazioni inglesi, per stabilità del grep): Context and Problem Statement, Decision Drivers, Considered Options, Decision Outcome, Consequences, Confirmation; poi le estensioni BMAD Acceptance Criteria ed Esito. Le intestazioni inglesi valgono per le **story**; ~~gli **ADR** usano le intestazioni italiane~~ — **superata da [0049](./0049-adopt-madr-4.md)**: anche gli ADR nuovi usano le intestazioni MADR 4.0.0 inglesi; gli italiani legacy si migrano al tocco.
 3. **Legacy:** si migra al template quando il file viene toccato; nessuna riscrittura obbligatoria della flotta.
-4. **Nome file (superata):** la regola kebab-only / senza prefisso numerico che stava qui è **superata da [0040](0040-bmad-stories-numbered-filenames.md)** — le nuove story usano `NNN-slug.story.md`; le legacy a quattro cifre e `0000-template.story.md` restano compatibili.
+4. **Nome file (superata):** la regola kebab-only / senza prefisso numerico che stava qui è **superata da [0040](../wiki/argomenti/decisioni-adr.md#0040-bmad-stories-numbered-filenames-bf5c919e59)** — le nuove story usano `NNN-slug.story.md`; le legacy a quattro cifre e `0000-template.story.md` restano compatibili.
 5. Le regole sul nome degli ADR (`NNNN-slug.md`) non cambiano: vedi [0000-template.md](./0000-template.md) e la memoria `adr-numbered-madr-template`.
 
 ## Conseguenze

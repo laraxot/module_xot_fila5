@@ -22,7 +22,7 @@ use function Safe\glob;
  * che non finiscono in `Interface` e non sono toccate da questa regola.
  *
  * @see Modules/Xot/docs/adr/0046-contracts-suffix-contract-not-interface.md
- * @see Modules/Xot/docs/digests/stories-aperte.md
+ * @see Modules/Xot/docs/wiki/digests/stories-aperte.md
  */
 
 /**

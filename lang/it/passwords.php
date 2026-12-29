@@ -29,13 +29,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -43,13 +43,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Passwords',
+            'label' => 'Crea passwords',
         ],
         'edit' => [
-            'label' => 'Modifica Passwords',
+            'label' => 'Modifica passwords',
         ],
         'delete' => [
-            'label' => 'Elimina Passwords',
+            'label' => 'Elimina passwords',
         ],
     ],
 ];

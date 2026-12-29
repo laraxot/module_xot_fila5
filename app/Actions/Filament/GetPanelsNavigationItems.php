@@ -29,7 +29,7 @@ class GetPanelsNavigationItems
             $navs[] = NavigationItem::make($panel->getId())
                 ->url('/'.$panel->getPath())
                 ->icon(PanelModuleAdapter::navigationIcon($panel))
-                ->group('Modules')
+                ->group(PanelModuleAdapter::navigationGroup($panel))
                 ->label(PanelModuleAdapter::navigationLabel($panel))
                 ->sort(PanelModuleAdapter::navigationSort($panel))
                 ->visible(static function () use ($panel): bool {

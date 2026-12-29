@@ -64,7 +64,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | ADR | Stato | Scopo | Conferma |
 |---|---|---|---|
 | [0001-actions-over-services](0001-actions-over-services.md) | accepted | Le operazioni di business nuove si scrivono come Queueable Actions ; i Services di AI, Geo, Job sono debito (Stato attuale: il codice contraddice) | test: `ArchitectureTest.php`, `NoServicesTest.php` |
-| [00010-no-ticket-logic-in-page-slug-middleware](0010-no-ticket-logic-in-page-slug-middleware.md) | superseded da `0010-no-ticket-logic-in-page-slug-middleware.md` | No ticket logic in PageSlugMiddleware | review |
+| [00010-no-ticket-logic-in-page-slug-middleware](../wiki/argomenti/decisioni-adr.md#0010-no-ticket-logic-in-page-slug-middleware-77c6a340bd) | superseded da `0010-no-ticket-logic-in-page-slug-middleware.md` | No ticket logic in PageSlugMiddleware | review |
 | [00011-contract-docblock-reference](0011-contract-docblock-reference.md) | superseded da `0011-contract-docblock-reference.md` | @contract docblock reference on Actions | test: `ActionContractsAreCompleteTest.php` |
 | [0002-queueable-actions-over-framework-jobs](0002-queueable-actions-over-framework-jobs.md) | accepted | Le operazioni applicative usano Queueable Actions, non Job duplicati | test: `NoJobsTest.php`, `NoServicesTest.php` |
 | [0003-pest-as-test-runner](0003-pest-as-test-runner.md) | accepted | Pest e' il formato e il runner dei test applicativi | comando |
@@ -75,11 +75,11 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0007-module-local-pest-testcase-binding](0007-module-local-pest-testcase-binding.md) | accepted | Il TestCase Pest si lega nel file di test che lo usa | test: `ModulePestBootstrapDoesNotBindTestCaseTest.php` |
 | [0008-filament-widgets-over-standalone-livewire](0008-filament-widgets-over-standalone-livewire.md) | accepted | No standalone Livewire, usa Filament widget | test: `NoLivewireDirectoriesInModulesTest.php` |
 | [0009-laravel-bootstrap-provider-registry](0009-laravel-bootstrap-provider-registry.md) | accepted | Bootstrap Laravel 13 minimale e discovery dei moduli (Stato attuale: applicata solo in parte) | comando |
-| [0010-no-ticket-logic-in-page-slug-middleware](0010-no-ticket-logic-in-page-slug-middleware.md) | accepted | Niente logica di dominio ticket in `PageSlugMiddleware` del Cms | comando |
+| [0010-no-ticket-logic-in-page-slug-middleware](../wiki/argomenti/decisioni-adr.md#0010-no-ticket-logic-in-page-slug-middleware-77c6a340bd) | accepted | Niente logica di dominio ticket in `PageSlugMiddleware` del Cms | comando |
 | [0011-contract-docblock-reference](0011-contract-docblock-reference.md) | accepted | @contract docblock reference su Actions | test: `ActionContractsAreCompleteTest.php` |
 | [0012-behavioral-contract-governance](0012-behavioral-contract-governance.md) | accepted | Governance dei Behavioral Contract con invarianti verificabili | test: `ActionContractsAreCompleteTest.php`, `PackagesHaveContractsAndAdrTest.php` |
 | [0013-dati-sacri-migrazioni-e-test](0013-dati-sacri-migrazioni-e-test.md) | accepted | I dati sono sacri: mai migrate:fresh/reset/rollback/force, mai RefreshDatabase o reset del database nei test, test solo con .env.testing | test: `GuardTest.php` |
-| [0014-merge-misto-ultima-spiaggia](0014-merge-misto-ultima-spiaggia.md) | accepted | La risoluzione mista dei conflitti Git è l'ultima spiaggia, non la strategia | comando |
+| [0014-merge-misto-ultima-spiaggia](../wiki/argomenti/decisioni-adr.md#0014-merge-misto-ultima-spiaggia-8c4cb83466) | accepted | La risoluzione mista dei conflitti Git è l'ultima spiaggia, non la strategia | comando |
 | [0014-mixed-last-resort](0015-mixed-solo-come-ultima-spiaggia.md) | superseded da `0015-mixed-solo-come-ultima-spiaggia.md` | mixed solo come ultima spiaggia | comando |
 | [0015-mixed-solo-come-ultima-spiaggia](0015-mixed-solo-come-ultima-spiaggia.md) | accepted | mixed solo come ultima spiaggia: tipi veri, narrowing al confine, motivazione scritta | comando |
 | [0016-action-names-get-not-resolve](0016-action-names-get-not-resolve.md) | accepted | I nomi delle Queueable Action non iniziano con Resolve | comando |
@@ -87,7 +87,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0019-architecture-rules-phparkitect](0020-architecture-tests-pest-arch.md) | superseded da `0020-architecture-tests-pest-arch.md` | Le regole architetturali sulle classi si verificano con PHPArkitect, con baseline | review |
 | [0020-architecture-tests-pest-arch](0020-architecture-tests-pest-arch.md) | accepted | Le regole di architettura si verificano con Pest arch(), con ambito esplicito, debito dichiarato e cinque trappole chiuse | comando |
 | [0021-auth-register-livewire-tenant-url-defaults](0021-auth-register-livewire-tenant-url-defaults.md) | accepted | La registrazione pubblica non eredita il default tenant (URL) del pannello Filament | test: `SetDefaultTenantForUrlsMiddlewareTest.php` |
-| [0022-bashscripts-e-claude-fuori-dal-versionamento](0022-bashscripts-e-claude-fuori-dal-versionamento.md) | accepted | bashscripts e .claude non si versionano nel root | test: `TenantConfigTrackedTest.php` |
+| [0022-bashscripts-e-claude-fuori-dal-versionamento](../wiki/argomenti/decisioni-adr.md#0022-bashscripts-e-claude-fuori-dal-versionamento-9f0c5fb309) | accepted | bashscripts e .claude non si versionano nel root | test: `TenantConfigTrackedTest.php` |
 | [0028-mixed-is-last-resort](0015-mixed-solo-come-ultima-spiaggia.md) | superseded da `0015-mixed-solo-come-ultima-spiaggia.md` | mixed solo come ultima spiaggia | review |
 | [0029-no-shared-empty-route-file](0029-no-shared-empty-route-file.md) | accepted | Nessun file di route vuoto condiviso in Modules/Xot/routes/empty.php (Stato attuale: il codice contraddice) | test: `NoSharedEmptyRouteFileTest.php`, `CanonicalEmptyRouteEntrypointsTest.php` |
 | [0031-one-model-one-migration](0004-one-model-one-migration.md) | superseded da `0004-one-model-one-migration.md` | Un modello persistente, una migrazione di creazione | review |
@@ -97,7 +97,7 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0036-route-entrypoints-canonical-empty](0036-route-entrypoints-canonical-empty.md) | superseded da `0029-no-shared-empty-route-file.md` | Xot — entrypoint route no-op canonico | test: `CanonicalEmptyRouteEntrypointsTest.php` |
 | [0037-translation-key-protocol](0037-translation-key-protocol.md) | accepted | Protocollo delle chiavi di traduzione: namespace, file, collezione, chiave e tipo esplicito | comando |
 | [0039-bmad-stories-use-madr](0039-bmad-stories-use-madr.md) | accepted | Le story BMAD usano MADR (stesso spirito del template ADR dell'harness) | test: `BmadStoriesAreMadrFormatTest.php` |
-| [0040-bmad-stories-numbered-filenames](0040-bmad-stories-numbered-filenames.md) | accepted | Le nuove story BMAD usano `NNN-slug.story.md`; la cartella è solo `docs/stories/` (0059 supera `docs/bmad/stories/`); nomi legacy a quattro cifre ammessi | test: `BmadStoriesAreMadrFormatTest.php` |
+| [0040-bmad-stories-numbered-filenames](../wiki/argomenti/decisioni-adr.md#0040-bmad-stories-numbered-filenames-bf5c919e59) | accepted | Le nuove story BMAD usano `NNN-slug.story.md`; la cartella è solo `docs/stories/` (0059 supera `docs/bmad/stories/`); nomi legacy a quattro cifre ammessi | test: `BmadStoriesAreMadrFormatTest.php` |
 | [0041-no-docs-archive-folders](0041-no-docs-archive-folders.md) | accepted | Nessuna cartella di archivio nei docs: il ripristino passa da Git (Stato attuale: il codice contraddice) | comando |
 | [0042-laravel-day-harness-adoption-boundary](0042-laravel-day-harness-adoption-boundary.md) | accepted | adozione incrementale dell'harness Laravel Day | test: `PackagesHaveContractsAndAdrTest.php`, `GuardTest.php` |
 | [0078-github-readme-per-pacchetto](0078-github-readme-per-pacchetto.md) | accepted | Ogni modulo e tema ha `.github/README.md`, generato da fatti verificati | test: `PackagesHaveGithubReadmeTest.php` |
@@ -106,19 +106,19 @@ Un file per decisione. Colonne: stato dalla frontmatter, scopo (il titolo dell'A
 | [0076-export-filter-state-merge-parity](0076-export-filter-state-merge-parity.md) | accepted | Stato filtri della lista unito allo stesso modo in `export_xls` e `export_xlsx` | revisione |
 | [0043-design-for-reuse-owner-actions](0043-design-for-reuse-owner-actions.md) | accepted | Action/Data nel modulo owner condiviso, mai copie locali | revisione |
 | [0044-getxlsfields-mixed-contract](0044-getxlsfields-mixed-contract.md) | accepted | `getXlsFields` e' il catalogo colonne Excel: contratto misto path/label | revisione |
-| [0077-xls-multi-sheet-by-column](0077-xls-multi-sheet-by-column.md) | accepted | Export XLS con un foglio per valore di colonna (type scheda) | test: `ExportXlsSheetsByCollectionTest.php` |
+| [0077-xls-multi-sheet-by-column](../wiki/argomenti/decisioni-adr.md#0077-xls-multi-sheet-by-column-27c3c0d1bc) | accepted | Export XLS con un foglio per valore di colonna (type scheda) | test: `ExportXlsSheetsByCollectionTest.php` |
 | [0046-contracts-suffix-contract-not-interface](0046-contracts-suffix-contract-not-interface.md) | accepted | Interfacce di contratto con suffisso `Contract`, mai `Interface`; guardia statica su tutti i moduli e temi (PSR: nessun suffisso imposto fuori da `Psr\`) | test: `Xot/tests/Unit/Architecture/NoInterfaceSuffixTest.php` + `Notify/tests/Unit/Contracts/ContractsUseContractSuffixTest.php` |
 | [0047-mfa-mode-per-domain](0047-mfa-mode-per-domain.md) | accepted | MFA dei pannelli scelta per dominio in `xra.php` (`disabled`/`optional`/`required`) | test: `ApplyMultiFactorAuthenticationToPanelActionTest.php` |
-| [0048-console-commands-are-autoregistered](0048-console-commands-are-autoregistered.md) | accepted | I comandi console si autoregistrano: nessun provider li elenca (2026-12-04) | test: `CommandAutoregistrationTest.php`, `ConsoleComponentsCacheTest.php` |
+| [0048-console-commands-are-autoregistered](../wiki/argomenti/decisioni-adr.md#0048-console-commands-are-autoregistered-ed9b7fc301) | accepted | I comandi console si autoregistrano: nessun provider li elenca (2026-12-04) | test: `CommandAutoregistrationTest.php`, `ConsoleComponentsCacheTest.php` |
 | [0080-mfa-challenge-on-every-panel-entry](0080-mfa-challenge-on-every-panel-entry.md) | accepted | Chi ha l'MFA attiva inserisce il codice da qualunque ingresso nei pannelli (2026-12-09) | test: `StaffPanelsMultiFactorTest.php` (progetto ospite) |
 | [0050-view-per-convenzione-mai-dichiarata](0050-view-per-convenzione-mai-dichiarata.md) | accepted | La view di una pagina/campo XotBase si ricava dalla classe: mai `$view` nella sottoclasse (2026-12-09) | test: `XotBaseSubclassesDoNotDeclareViewTest.php` |
 | [0053-const-solo-come-ultima-spiaggia](0053-const-solo-come-ultima-spiaggia.md) | accepted | const solo come ultima spiaggia: enum per gli stati, config per i valori regolabili, il proprietario per il resto, `@see` su cio' che resta (2026-12-09) | test: ratchet in arrivo (story Trade 0052) |
 | [0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco](0054-docblock-di-classe-scopo-e-see-in-un-solo-blocco.md) | accepted | Ogni classe: docblock con scopo e `@see` in UN solo blocco (un secondo docblock stacca `@property`/`@method`); guardia statica `ClassDocblockIsSingleTest` |
-| [0055-story-sempre-numerate-nnnn](0055-story-sempre-numerate-nnnn.md) | accepted | Ogni story (`.md` nelle cartelle di story di root, moduli e temi) comincia con `NNNN-`; supera cartelle, cifre e divieto di rinomina di 0040; gate `StoryFilenamesAreNumberedTest` |
-| [0056-eloquent-collection-sempre-con-alias](0056-eloquent-collection-sempre-con-alias.md) | accepted | `Illuminate\Database\Eloquent\Collection` sempre importata `as EloquentCollection`: il nome nudo nasconde se è Support o Eloquent; gate `EloquentCollectionAliasTest` |
+| [0055-story-sempre-numerate-nnnn](../wiki/argomenti/decisioni-adr.md#0055-story-sempre-numerate-nnnn-58cf6f6c39) | accepted | Ogni story (`.md` nelle cartelle di story di root, moduli e temi) comincia con `NNNN-`; supera cartelle, cifre e divieto di rinomina di 0040; gate `StoryFilenamesAreNumberedTest` |
+| [0056-eloquent-collection-sempre-con-alias](../wiki/argomenti/decisioni-adr.md#0056-eloquent-collection-sempre-con-alias-ef82538903) | accepted | `Illuminate\Database\Eloquent\Collection` sempre importata `as EloquentCollection`: il nome nudo nasconde se è Support o Eloquent; gate `EloquentCollectionAliasTest` |
 | [0059-story-solo-in-docs-stories](0059-story-solo-in-docs-stories.md) | accepted | Le story vivono solo in `docs/stories/`; `docs/bmad/stories/` non si usa più | test: `StoryFilenamesAreNumberedTest.php`, `BmadStoriesAreMadrFormatTest.php` |
-| [0074-corpi-vuoti-sempre-su-piu-righe](0074-corpi-vuoti-sempre-su-piu-righe.md) | accepted | I corpi vuoti si scrivono su più righe, mai `{}` in coda alla firma (`single_line_empty_body: false`) | test: `EmptyBodyMultilineTest.php` |
-| [0075-niente-migrazioni-add-update-fix-solo-create-owner](0075-niente-migrazioni-add-update-fix-solo-create-owner.md) | accepted | Niente migrazioni `add_`/`update_`/`fix_`: una sola create owner per tabella, rigirata con timestamp nuovo | test: `MigrationsOnlyCreateOwnerTest.php` |
+| [0074-corpi-vuoti-sempre-su-piu-righe](../wiki/argomenti/decisioni-adr.md#0074-corpi-vuoti-sempre-su-piu-righe-623674d5fa) | accepted | I corpi vuoti si scrivono su più righe, mai `{}` in coda alla firma (`single_line_empty_body: false`) | test: `EmptyBodyMultilineTest.php` |
+| [0075-niente-migrazioni-add-update-fix-solo-create-owner](../wiki/argomenti/decisioni-adr.md#0075-niente-migrazioni-add-update-fix-solo-create-owner-33acc9d2dc) | accepted | Niente migrazioni `add_`/`update_`/`fix_`: una sola create owner per tabella, rigirata con timestamp nuovo | test: `MigrationsOnlyCreateOwnerTest.php` |
 
 Per tema: codice e architettura 0001, 0002, 0006, 0008, 0009, 0010, 0020, 0021, 0037; test, dati e migrazioni 0003, 0004, 0007, 0013; documentazione, contratti e harness 0005, 0011, 0012, 0018, 0022.
 
@@ -147,7 +147,7 @@ Una conferma «test» o «comando» dice che un controllo esiste, non che passa:
 - **Numeri doppi** (verificato il 2026-12-08): anche 0042, 0043, 0044 e 0045 hanno due file ciascuno.
 - **Alias a cinque cifre**: `00010`, `00011` sono copie superseded di `0010` e `0011` (restano per i link storici).
 - **Numeri non usati** (nessun file): 0017, 0023, 0024, 0025, 0026, 0027, 0030, 0032, 0038.
-- **Superseded**: `00010` → `0010`, `00011` → `0011`, `0006/no` → `0008`, `0014/mixed` → `0015`, `0019` → `0020`, `0028` → `0015`, `0031` → `0004`, `0033` → `0003`, `0034` → `0007`, `0035` → `0002`, `0036` → `0029`. Per `0036` (entrypoint no-op condiviso con `require` di `empty.php`) vedi anche la [story](../digests/stories-log.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`.
+- **Superseded**: `00010` → `0010`, `00011` → `0011`, `0006/no` → `0008`, `0014/mixed` → `0015`, `0019` → `0020`, `0028` → `0015`, `0031` → `0004`, `0033` → `0003`, `0034` → `0007`, `0035` → `0002`, `0036` → `0029`. Per `0036` (entrypoint no-op condiviso con `require` di `empty.php`) vedi anche la [story](../wiki/digests/stories-log.md): `routes/web.php` e `routes/api.php` esistono in ogni modulo, anche con il solo `<?php`.
 - **Non sono decisioni** ma stanno in questa cartella: `README.md`, index.md. `0000-template.md` non è presente: il modello è quello remoto dell'harness. Nessun log o piano da spostare.
 
 ## Backlog conferme
@@ -180,12 +180,12 @@ Voci aggiunte il 2026-12-18 perché l'indice non le citava (gate `PackagesHaveCo
 
 - [Tutti gli ADR e le story BMAD seguono MADR 4.0.0](0049-adopt-madr-4.md) — accepted
 - [ADR — Relation manager verso pesi per rating (superseded da Progressioni 0015 e Rating 0007)](../wiki/reference/raccolta-funzionalita.md#documenti-condensati-a67bf47cb7) — superseded
-- [ADR — Many-to-many solo con belongsToManyX e morphToManyX, mai belongsToMany/morphToMany](0052-many-to-many-solo-via-relation-x.md) — accepted
-- [I mode change dei file (`100755 => 100644`) non si versionano mai, in nessun progetto](0057-mode-change-mai-versionati.md) — accepted
+- [ADR — Many-to-many solo con belongsToManyX e morphToManyX, mai belongsToMany/morphToMany](../wiki/argomenti/decisioni-adr.md#0052-many-to-many-solo-via-relation-x-d5e65f78d1) — accepted
+- [I mode change dei file (`100755 => 100644`) non si versionano mai, in nessun progetto](../wiki/argomenti/decisioni-adr.md#0057-mode-change-mai-versionati-9bad17e5a8) — accepted
 - [0058-staging-isolato-per-configurazione-e-fail-closed.md](0058-staging-isolato-per-configurazione-e-fail-closed.md) — accepted
 - [Una pagina canonica per i log: la risorsa Xot resta, in sola lettura](0073-una-pagina-canonica-per-i-log-la-risorsa-xot-resta-in-sola-lettura.md) — accepted
 - [Un repo git per pacchetto, nessun lock versionato, `.git` sotto i 10 MB](0081-un-repo-git-per-pacchetto-lock-ignorati-git-sotto-10mb.md) — accepted
 - [`docs/graphify/` non sta mai nei repo dei moduli e dei temi](0082-docs-graphify-mai-nei-repo-dei-pacchetti.md) — accepted
 - [Continuita': default tecnici decisi da Rat-Man, evidenze esterne mai dichiarate](0083-continuita-decisioni-default-d10.md) — accepted
 
-- [0084 — Dipendenze vulnerabili](0084-dipendenze-vulnerabili-correggere-senza-deroghe.md)
+- [0084 — Dipendenze vulnerabili](../wiki/argomenti/decisioni-adr.md#0084-dipendenze-vulnerabili-correggere-senza-deroghe-d4cc86b43f)

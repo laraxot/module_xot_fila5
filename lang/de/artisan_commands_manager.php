@@ -7,11 +7,11 @@ return [
         'name' => 'Comandi Artisan',
         'plural' => 'Comandi Artisan',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Gestione dei comandi Artisan',
         ],
-        'sort' => '28',
-        'label' => 'Comandi Artisan',
+        'sort' => 80,
+        'label' => 'Artisan-Befehle',
         'icon' => 'heroicon-o-command-line',
     ],
     'pages' => [

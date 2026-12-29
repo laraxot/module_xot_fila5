@@ -73,13 +73,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -87,13 +87,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Menus',
+            'label' => 'Crea menus',
         ],
         'edit' => [
-            'label' => 'Modifica Menus',
+            'label' => 'Modifica menus',
         ],
         'delete' => [
-            'label' => 'Elimina Menus',
+            'label' => 'Elimina menus',
         ],
     ],
 ];

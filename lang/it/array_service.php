@@ -27,13 +27,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -41,13 +41,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Array Service',
+            'label' => 'Crea array service',
         ],
         'edit' => [
-            'label' => 'Modifica Array Service',
+            'label' => 'Modifica array service',
         ],
         'delete' => [
-            'label' => 'Elimina Array Service',
+            'label' => 'Elimina array service',
         ],
     ],
 ];

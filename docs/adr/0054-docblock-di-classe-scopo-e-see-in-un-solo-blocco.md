@@ -11,7 +11,7 @@ related:
   - ./0011-contract-docblock-reference.md
   - ./0045-docs-ceiling-100-md-enforced.md
   - ./0050-view-per-convenzione-mai-dichiarata.md
-  - ../stories/0224-composer-update-w-e-toolchain-phpstan.story.md
+  - ../wiki/argomenti/storie-aperte-0042-0275.md
   - ../../tests/Unit/Architecture/ClassDocblockIsSingleTest.php
 ---
 
@@ -105,6 +105,6 @@ l'unione dei blocchi nessuna classe del progetto la fa scattare.
 
 ## More Information
 
-- Danno e correzione: story [0196](../stories/0224-composer-update-w-e-toolchain-phpstan.story.md) (Activity, Job).
+- Danno e correzione: story [0196](../wiki/argomenti/storie-aperte-0042-0275.md#0224-composer-update-w-e-toolchain-phpstan-be70f7523d) (Activity, Job).
 - Contratti delle Action e `@contract`: [0011](./0011-contract-docblock-reference.md). Eccezioni alla `$view` con `@see`: [0050](./0050-view-per-convenzione-mai-dichiarata.md).
 - Regola operativa nella wiki: `bashscripts/ai/wiki/rules/documentation.md` («ogni classe o metodo toccato porta un `@see`»).

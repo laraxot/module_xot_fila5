@@ -25,13 +25,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Xot Base',
+            'label' => 'Crea Xot base',
         ],
         'edit' => [
-            'label' => 'Modifica Xot Base',
+            'label' => 'Modifica Xot base',
         ],
         'delete' => [
-            'label' => 'Elimina Xot Base',
+            'label' => 'Elimina Xot base',
         ],
     ],
     'plural' => [

@@ -91,6 +91,6 @@ normalizzazione del nome. Per i lookup per chiave scalare vale `Get{Entita}By{Ch
 
 **Cosa e' cambiato.** 18 file spostati, 8 gemelli tolti, 4 trait/concern rinominati, 12 test e 10 contratti
 allineati, 201 file riscritti; il test guardia ora copre `Resolve*Action.php` ovunque sotto `app/` e `Resolves*`.
-Dettaglio e verifiche: story [0199](../digests/stories-aperte.md).
+Dettaglio e verifiche: story [0199](../wiki/digests/stories-aperte.md).
 Restano fuori `Cms\Datas\ResolvePageData` (un DTO) e i metodi `resolve*()`: questo ADR parla di classi Action e di
 concern.

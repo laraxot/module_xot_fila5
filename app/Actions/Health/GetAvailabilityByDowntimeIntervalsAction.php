@@ -12,7 +12,7 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Il calcolo della disponibilita' dichiarata (REQ-29, module_quaeris_fila5#167), puro: riceve periodo, intervalli di
  * fermo misurati dal monitor esterno e finestre di manutenzione, non legge nulla. Il metodo scritto e' in
- * `docs/audit/metodo-calcolo-disponibilita.md`; qui sta la stessa regola in codice, cosi' il numero dichiarato si
+ * `docs/qualita/audit/metodo-calcolo-disponibilita.md`; qui sta la stessa regola in codice, cosi' il numero dichiarato si
  * ricalcola invece di fidarsi di una percentuale gia' fatta da qualcun altro.
  *
  * Una finestra di manutenzione si esclude solo se era comunicata preventivamente (almeno `$maintenanceLeadHours` prima

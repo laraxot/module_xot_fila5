@@ -1,215 +1,167 @@
 ---
-title: "Manuale utente — Xot (pannello amministrazione)"
-type: user-manual
+title: "Manuale utente — Pannello Xot"
+document_type: guide
 status: active
 module: Xot
-screenshots: assets/*.webp (catturati 2026-11-25 dall'istanza di prova isolata, DB senza dati)
-updated: 2026-12-23
+created: 2026-11-23
+updated: 2026-12-28
 qmd: "manuale utente xot pannello admin"
 ---
 
-# Xot — pannello di amministrazione
+# Manuale utente — Pannello Xot
+
+Questo manuale descrive il pannello del modulo **Xot**, su `/xot/admin`. Ogni schermata è una cattura reale, con
+data e rotta nella didascalia e la sua impronta in `screenshots.json`. I dati che si vedono sono inventati per la prova.
 
 ## Scopo
 
-Xot è il framework Laraxot / XotBase. Non ha un front office proprio: il suo
-contributo visibile all'utente è il **pannello Filament `xot/admin`**, usato per
-controllare moduli, log, cache, sessioni, salute dell'applicazione e impostazioni
-generali. Le pagine sotto descritte sono quelle verificate con screenshot reali.
-
-Gli screenshot provengono da un'istanza di prova con database usa-e-getta: le
-tabelle sono vuote tranne i log e i moduli (16 moduli, 2 file di log). Dove una
-lista è vuota è indicato «Nessun risultato», che è lo stato reale della prova e
-non un difetto.
+Xot è la base tecnica su cui poggiano gli altri moduli. Non ha funzioni per l'utente finale: il suo pannello serve a chi
+gestisce l'installazione per vedere moduli attivi, log, cache, sessioni e stato dell'applicazione.
 
 ## Accesso
 
-- URL di accesso: `/xot/admin/login` (pagina di login del pannello, screenshot `login`).
-- Il pannello richiede autenticazione; dopo il login l'utente va alla dashboard.
-- **Dashboard e ruoli:** `MainDashboard::mount()` (`app/Filament/Pages/MainDashboard.php`)
-  mostra i moduli per cui l'utente ha il ruolo `<modulo>::admin`
-  (`User/app/Models/Traits/HasModules.php`). Se l'utente non ha nessun modulo,
-  la dashboard reindirizza alla home pubblica `/{locale}`. Con un solo modulo
-  reindirizza direttamente a `/<modulo>/admin`. Nella prova l'utente sintetico non
-  aveva ruoli `<modulo>::admin`: la dashboard non è stata catturata (vedi Difetti).
-- **Una sola voce Dashboard** (#1284, story Quaeris 6167, 2026-12-23): la dashboard del
-  pannello è `MainDashboard` (slug `dashboard`, rotta `/`). `Pages/Dashboard.php` ha
-  `$isDiscovered = false`: prima la scoperta automatica la registrava sulla stessa rotta e il
-  menu mostrava «Dashboard» e «Main Dashboard» verso la stessa pagina. Guardia:
-  `tests/Feature/Filament/XotPanelOneDashboardTest.php` (rotte, nomi di rotta e label unici).
-- Health e Ambiente (`EnvPage`) sono riservate al super-admin
-  (`SuperAdminOnlyTrait`).
+Pagina di accesso: `/xot/admin/login`. Campi **Email** e **Password** (il pulsante «Mostra password» la rende
+leggibile), casella **Ricordami** e link **Hai smarrito la password?**.
 
-## Attori
+![Pagina di accesso con i campi Email e Password, la casella Ricordami e il pulsante Accedi](assets/xot-admin-login.webp)
 
-| Attore | Accesso verificato nel codice |
+*Figura: pagina di accesso al pannello — schermata reale del 28 dicembre 2026 (`/xot/admin/login`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+Chi può entrare, secondo il codice:
+
+- **Comandi Artisan**, **Stato dell'applicazione**, **Impostazioni** e, di default, **Log** sono del solo `super-admin`
+  (`LogPolicy`);
+- **Ambiente** e **Metatag** rispondono solo su un'installazione locale; in produzione danno 403;
+- chi ha un solo modulo assegnato, dalla dashboard viene portato direttamente al pannello di quel modulo
+  (`MainDashboard::mount()`).
+
+Le schermate sono state prese con un utente `super-admin`; gli altri ruoli non sono stati provati.
+
+## Dashboard
+
+Rotta: `/xot/admin`.
+
+![Dashboard con un riquadro per ogni modulo disponibile e una breve descrizione](assets/xot-admin-dashboard.webp)
+
+*Figura: dashboard del pannello Xot — schermata reale del 28 dicembre 2026 (`/xot/admin`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+Un riquadro per modulo: premilo per aprire il suo pannello. Il menu a sinistra ha due gruppi: **Sistema** (Comandi
+Artisan, Stato dell'applicazione, Moduli, Log, Sessioni, Cache, Blocchi della cache, Extra) e **Configurazione**
+(Ambiente, Metatag, Impostazioni).
+
+## Moduli
+
+Rotta: `/xot/admin/modules`.
+
+![Elenco dei moduli con nome, descrizione, stato attivo e priorità](assets/xot-admin-modules.webp)
+
+*Figura: elenco dei moduli — schermata reale del 28 dicembre 2026 (`/xot/admin/modules`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+Dice quali moduli sono installati e attivi. L'occhio apre il dettaglio; «Filtra» separa attivi e disattivati.
+
+## Log
+
+Rotta: `/xot/admin/logs`.
+
+![Elenco dei file di log con nome e dimensione](assets/xot-admin-logs.webp)
+
+*Figura: elenco dei file di log — schermata reale del 28 dicembre 2026 (`/xot/admin/logs`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+I file in cui l'applicazione annota errori e avvisi. L'occhio ne mostra il contenuto, in sola lettura. Possono contenere
+dati personali: non condividerli fuori dai canali riservati. Per cercare per livello o per testo è più comodo
+**Log di sistema** nel [pannello Activity](../../../Activity/docs/manuals/manuale-utente.md).
+
+## Cache
+
+Rotta: `/xot/admin/caches`.
+
+![Elenco delle voci di cache con chiave, scadenza e il menu Comandi in alto a destra](assets/xot-admin-caches.webp)
+
+*Figura: elenco delle voci di cache — schermata reale del 28 dicembre 2026 (`/xot/admin/caches`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+La cache conserva risultati già calcolati per andare più veloci. In rosso le voci scadute, in verde quelle ancora valide.
+Il menu **Comandi** raccoglie i comandi tecnici su rotte, icone e componenti; non sono stati eseguiti.
+
+**Blocchi della cache** (`/xot/admin/cache-locks`) elenca i blocchi che impediscono a due processi di fare lo stesso
+lavoro insieme. Eliminarne uno mentre il lavoro è in corso può farlo partire due volte.
+
+## Sessioni
+
+Rotta: `/xot/admin/sessions`.
+
+![Elenco delle sessioni con identificativo utente, indirizzo IP e ultima attività](assets/xot-admin-sessions.webp)
+
+*Figura: elenco delle sessioni — schermata reale del 28 dicembre 2026 (`/xot/admin/sessions`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+Chi è collegato, da quale indirizzo e da quando non fa nulla. L'utente è indicato con il suo identificativo, non con il
+nome. L'elenco si riempie solo se le sessioni sono salvate nel database. Sessioni e voci di cache
+non si creano né si modificano a mano, nemmeno da super-admin (`DeniesFrameworkRowWriting`).
+
+## Stato dell'applicazione
+
+Rotta: `/xot/admin/health-page` (solo `super-admin`).
+
+![Pagina Stato dell'applicazione prima del primo controllo, con il pulsante Aggiorna](assets/xot-admin-health-page.webp)
+
+*Figura: stato dell'applicazione — schermata reale del 28 dicembre 2026 (`/xot/admin/health-page`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+I controlli girano ogni cinque minuti se lo scheduler del server è attivo; **Aggiorna** li esegue subito. La schermata è di prima del primo controllo: il
+pulsante non è stato premuto per il manuale.
+
+## Comandi Artisan
+
+Rotta: `/xot/admin/artisan-commands-manager` (solo `super-admin`).
+
+![Gestore comandi Artisan con i menu Cache e ottimizzazione e Manutenzione e il riquadro del risultato](assets/xot-admin-artisan-commands-manager.webp)
+
+*Figura: gestore dei comandi Artisan — schermata reale del 28 dicembre 2026 (`/xot/admin/artisan-commands-manager`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+Comandi di manutenzione, in due menu:
+
+- **Cache e ottimizzazione**: ottimizza Filament; mette in cache viste, configurazione, rotte, eventi;
+- **Manutenzione**: migrazioni del database, asset di Filament, riavvio dei worker, autoload di Composer, importazione dei
+  vecchi template di email e SMS.
+
+Ogni comando chiede conferma e scrive il risultato nel riquadro scuro. **Le migrazioni cambiano la struttura del
+database**: solo con un backup recente. Nessun comando è stato eseguito per questo manuale.
+
+## Impostazioni
+
+Rotta: `/xot/admin/setting` (solo `super-admin`).
+
+![Impostazioni generali: modulo principale, lingua primaria, forza https e notifiche del pannello](assets/xot-admin-setting.webp)
+
+*Figura: impostazioni generali — schermata reale del 28 dicembre 2026 (`/xot/admin/setting`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+| Campo | A cosa serve |
 |---|---|
-| Ospite | Nessuno: il pannello reindirizza al login. |
-| Utente con ruolo `<modulo>::admin` | Vede la dashboard e le risorse del proprio modulo. |
-| Super-admin | Pagine di sistema: Health, Ambiente, Artisan Commands Manager, Impostazioni. |
+| Modulo principale | Il suo pannello è quello predefinito |
+| Lingua primaria | Usata quando manca la traduzione nella lingua corrente |
+| Forza https | Genera gli indirizzi con https; ignorato in locale |
+| Nascondi le notifiche del pannello | Acceso: nessuna campanella. Spento: la campanella legge le notifiche dal database |
 
-## Menu laterale
+Premi **Salva** per applicare.
 
-Il menu raggruppa le voci in: **Sistema** (Artisan Commands Manager),
-**Admin** (Health Page, Lock Cache, Ambiente, Extra, Log, Meta Tag, Moduli,
-Sessione, Cache), **Sviluppo** (Test), **Configurazione** (Impostazioni).
-I badge numerici accanto alle voci mostrano il conteggio dei record (es. Moduli 16,
-Log 2).
+## Pagine non illustrate
 
-## Pagine
+- **Ambiente** (`/xot/admin/env-page`): modifica il file `.env`. Solo super-admin e solo in locale. Password e chiavi sono
+  coperte e si leggono premendo l'occhio (`EnvWidget::getFormSchema()`). Non è fotografata: contiene comunque segreti.
+- **Metatag** (`/xot/admin/metatag-page`): pagina di sviluppo, solo in locale.
+- **Extra** (`/xot/admin/extras`): attributi aggiuntivi dei record. Ognuno vede i propri e quelli dei colleghi dello stesso
+  gestore (`ScopeRecordsToViewerAction`); possono contenere dati personali.
 
-### Moduli — `/xot/admin/modules` (screenshot `modules`)
+## Riferimenti per gli agenti AI
 
-Lista dei moduli Laraxot.
-
-- Colonne visibili: **Name**, **Description**, **Status** (icona booleana),
-  **Priority**. La colonna **path** è nascosta di default (`ModulesTable.php`).
-- Azioni di riga: visualizza, modifica, elimina. Pulsante **Nuovo** / **Crea Module**
-  per creare un record.
-- Form di modifica: `ModuleForm.php`; sola lettura: `ModuleInfolist.php`.
-
-### Log — `/xot/admin/logs` (screenshot `logs`)
-
-Elenco dei file di log dello storage.
-
-- Colonne: **Name** (es. `laravel`, `browser`), **Size**.
-- Filtro **Level name** (valori Tutti / livelli), pulsante **Applica filtri** e **Reimposta**.
-- Azioni di riga: **Vedi** (apre `/xot/admin/logs/{record}`) ed **Elimina**.
-  Non verificato a fondo cosa cancelli l'azione Elimina: leggere `LogResource/Tables/LogsTable.php` prima di usarla.
-
-### Cache — `/xot/admin/caches` (screenshot `caches`)
-
-Elenco delle voci di cache gestite dal pannello.
-
-- Colonne: **Key**, **Expiration**. Nella prova la lista era vuota.
-- Pulsanti di intestazione (presenti, **non eseguiti** durante la cattura):
-  **Nuovo**, **Route:list**, **Icons:cache**, **Filament:cache components**,
-  **Filament:clear cached components**. Eseguono comandi Artisan/Filament:
-  verificare la definizione in `CacheResource/Pages/ListCaches.php` prima di usarli.
-
-### Lock Cache — `/xot/admin/cache-locks` (screenshot `cache-locks`)
-
-Elenco dei lock della cache (`CacheLockResource`).
-
-- Colonne: **Chiave** (key), **Scadenza** (expiration). La colonna **Proprietario**
-  (owner) è nascosta di default.
-- Pulsante **Crea Cache Lock** per creare un lock manuale (`CacheLockForm.php`).
-- Nella prova la lista era vuota.
-
-### Sessione — `/xot/admin/sessions` (screenshot `sessions`)
-
-Elenco delle sessioni utente registrate nel database (`SessionResource`).
-
-- Colonne: **Utente** (user_id), **Indirizzo IP** (ip_address), **Ultima attività**
-  (last_activity). Nascoste di default: user agent e identificativo.
-- Pulsante **Crea Session** presente. Nella prova la lista era vuota.
-
-### Health Page — `/xot/admin/health-page` (screenshot `health-page`, solo super-admin)
-
-Controlli di salute dell'applicazione (`HealthPage.php`, check Spatie Health).
-
-- Titolo **Salute applicazione** e sottotitolo con la descrizione dei controlli.
-- Pulsante **Aggiorna**: esegue tutti i check e salva i risultati (`refresh()`).
-  Non è stato premuto durante la cattura, perché scrive i risultati nello store.
-- Nella cattura il corpo della pagina era vuoto prima di premere **Aggiorna**.
-- Vista: `resources/views/filament/pages/health.blade.php`, che mostra «Ultimo controllo».
-
-### Impostazioni — `/xot/admin/setting` (screenshot `setting`)
-
-Impostazioni generali del pannello (`SettingPage.php`, `lang/it/setting.php`).
-
-| Campo | Tipo | Significato |
-|---|---|---|
-| Modulo principale | Select (obbligatorio) | Modulo il cui pannello è quello predefinito. Default nella prova: Meetup. |
-| Lingua primaria | Select (obbligatorio) | Lingua dei contenuti usata quando manca la traduzione (nella prova: italiano). |
-| Forza https | Toggle | Genera URL https. Ignorato in locale (localhost, 127.0.0.1). |
-| Nascondi le notifiche del pannello | Toggle | Attivo: nessuna campanella nei pannelli. Spento: la campanella legge le notifiche dal database. |
-
-Pulsante **Salva**.
-
-### Artisan Commands Manager — `/xot/admin/artisan-commands-manager` (screenshot `artisan-commands-manager`)
-
-Pagina con pulsanti che lanciano comandi Artisan (`ArtisanCommandsManager.php`).
-
-- Pulsanti visibili: **Migrazione Database**, **Aggiorna Filament**,
-  **Ottimizza Filament**, **Cache delle View**, **Cache della Configurazione**,
-  **Cache delle Route**, **Cache degli Eventi**, **Riavvia Code**,
-  **Composer Dump Autoload**, **Importa Vecchi Template Email/SMS**.
-- Ogni pulsante esegue il comando in modo sincrono (`executeCommand`). Alcuni
-  richiedono conferma. **Migrazione Database** modifica lo schema del database.
-- Non eseguiti durante la cattura. Prima di usarli leggere la documentazione dei
-  singoli comandi.
-
-### Ambiente — `/xot/admin/env-page` (non catturata)
-
-Pagina del file `.env` per il super-admin (`EnvPage.php`, `Widgets/EnvWidget.php`).
-Non è stata catturata: vedi Difetti noti, punto 3. Campi: gruppi Generale (app_url,
-debugbar, Google Maps, token Telegram), SMS (driver, token Netfun), Mail (mailer,
-host, porta, cifratura, utente, password, mittente). Il salvataggio chiama
-`config:clear`.
-
-## Difetti noti
-
-1. **Dashboard non catturabile con l'utente di prova.** `MainDashboard::mount()`
-   reindirizza a `/it` quando `getModules()` è vuoto (`MainDashboard.php`, riga 39-49).
-   Nella prova lo screenshot `dashboard` ha restituito «redirect a /it».
-   Causa: l'utente non ha il ruolo `<modulo>::admin`, non un errore di pagina.
-   Il manuale non documenta la dashboard con screenshot.
-
-2. **Password in chiaro nel form Ambiente.** `EnvWidget.php` (riga ~173) usa
-   `TextInput::make('mail_password')` senza `->password()`; stesso problema per
-   `google_maps_api_key`, `telegram_bot_token` e `netfun_token`. Il valore del
-   `.env` viene mostrato in chiaro a chiunque abbia accesso alla pagina e allo
-   schermo. Non corretto: cambia il comportamento del form. Da correggere
-   aggiungendo `->password()->revealable()`.
-
-3. **Ambiente non fotografata.** Per il punto 2, lo screenshot della pagina
-   Ambiente non è stato prodotto: avrebbe mostrato segreti in chiaro.
-
-4. **Etichette in inglese residue.** Corrette nella stessa modifica:
-   `lang/it/cache_locks.php` (key, owner, expiration) e `lang/it/sessions.php`
-   (user_id, ip_address, last_activity, user_agent). Restano in inglese:
-   «Crea Session», «Modifica Session», «Elimina Session» (`lang/it/session.php`,
-   righe 55-63); «Level name» nel filtro dei log; «Crea Module» (`ModuleResource`, pulsante di intestazione).
-
-5. **Chiavi di traduzione grezze in Health (corrette).** La pagina mostrava
-   `xot::health.heading` e `xot::health.sub_heading`, e il titolo della finestra
-   `xot::health.title`: `NavigationPageLabelTrait` cerca le chiavi al primo livello
-   di `lang/it/health.php`, che le aveva solo sotto `pages.health_check_results`.
-   Aggiunte al primo livello in `lang/it/health.php`. `lang/en/health.php` ha lo
-   stesso problema e non è stato toccato.
-
-6. **Refuso nel testo Impostazioni (corretto).** «Il suo pannello e' quello
-   predefinito» in `lang/it/setting.php` (riga 19) è diventato «è».
-
-## Fonti verificate
-
-- Screenshot: `assets/login.webp`, `modules.webp`, `logs.webp`, `caches.webp`,
-  `cache-locks.webp`, `sessions.webp`, `health-page.webp`, `setting.webp`,
-  `artisan-commands-manager.webp` (aperti e verificati a vista; manifest
-  `screenshots.json` con data, HTTP e sha256).
-- Codice letto: `app/Filament/Pages/{MainDashboard,HealthPage,SettingPage,EnvPage,ArtisanCommandsManager}.php`,
-  `app/Filament/Widgets/EnvWidget.php`,
-  `app/Filament/Resources/{ModuleResource,LogResource,CacheResource,CacheLockResource,SessionResource}/Tables/*.php`,
-  `User/app/Models/Traits/HasModules.php`, `lang/it/{health,setting,sessions,cache_locks}.php`.
-- Route: `php artisan route:list --path=xot/admin` (prefisso `filament.xot::admin.*`).
-
-## Riferimenti semantici per gli agenti AI (@see)
-
-@see laravel/Modules/Xot/app/Filament/Pages/MainDashboard.php
-@see laravel/Modules/Xot/app/Filament/Pages/HealthPage.php
-@see laravel/Modules/Xot/app/Filament/Pages/SettingPage.php
-@see laravel/Modules/Xot/app/Filament/Pages/EnvPage.php
-@see laravel/Modules/Xot/app/Filament/Pages/ArtisanCommandsManager.php
+@see laravel/Modules/Xot/app/Filament/Pages
+@see laravel/Modules/Xot/app/Filament/Resources
 @see laravel/Modules/Xot/app/Filament/Widgets/EnvWidget.php
-@see laravel/Modules/Xot/app/Filament/Resources/ModuleResource
-@see laravel/Modules/Xot/app/Filament/Resources/LogResource
-@see laravel/Modules/Xot/app/Filament/Resources/CacheResource
-@see laravel/Modules/Xot/app/Filament/Resources/CacheLockResource
-@see laravel/Modules/Xot/app/Filament/Resources/SessionResource
-@see laravel/Modules/Xot/lang/it/health.php
-@see laravel/Modules/Xot/lang/it/setting.php
-@see laravel/Modules/Xot/lang/it/sessions.php
-@see laravel/Modules/Xot/lang/it/cache_locks.php
-@see laravel/Modules/User/app/Models/Traits/HasModules.php
-@see laravel/Modules/Xot/docs/manuals/screenshots.json
+@see laravel/Modules/UI/docs/linee-guida-interfaccia.md

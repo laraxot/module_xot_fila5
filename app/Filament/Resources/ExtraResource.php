@@ -11,10 +11,13 @@ use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\ExtraResource\Pages\CreateExtra;
 use Modules\Xot\Filament\Resources\ExtraResource\Pages\EditExtra;
 use Modules\Xot\Filament\Resources\ExtraResource\Pages\ListExtras;
+use Modules\Xot\Filament\Traits\ReadOnlyResourceTrait;
 use Modules\Xot\Models\Extra;
 
 class ExtraResource extends XotBaseResource
 {
+    use ReadOnlyResourceTrait;
+
     protected static ?string $model = Extra::class;
 
     /**

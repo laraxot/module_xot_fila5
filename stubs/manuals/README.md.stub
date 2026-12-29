@@ -1,0 +1,15 @@
+<!--
+  Prototipo dei manuali di un modulo o tema. Story 6273 e 4796, #1337.
+  NON copiare questo file in docs/manuals/: l'ingresso è uno solo, index.md (dal 2026-12-28).
+  Un README.md accanto a index.md duplica l'ingresso e consuma il tetto di 100 .md.
+-->
+# Come creare i manuali di un modulo
+
+| File | Quando serve |
+|---|---|
+| `index.md` | Sempre. È l'unico ingresso: da `index.md.stub` |
+| `manuale-utente.md` | Solo se il modulo ha schermate: da `manuale-utente.md.stub` |
+| `screenshots.json` | Solo se ci sono schermate, fatte o da fare: da `screenshots.json.stub` |
+| Guide con un nome proprio, per esempio `configurazione-provider-email.md` | Solo se il compito è lungo e autonomo |
+
+I ruoli (utente, amministratore, super-admin) sono righe di una tabella in `index.md`, non file separati.

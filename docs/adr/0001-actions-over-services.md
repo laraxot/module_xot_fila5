@@ -11,7 +11,7 @@ issues: []
 qmd: "0001 adr actions over services operazioni business queueable action spatie no services rule legacy AI Geo Job get not resolve"
 related:
   - ./0016-action-names-get-not-resolve.md
-  - ../rules/action-behavioral-contract.md
+  - rules/action-behavioral-contract.md
   - ./0020-architecture-tests-pest-arch.md
 ---
 
@@ -42,7 +42,7 @@ Che forma ha un'operazione applicativa nuova, sapendo che i Services legacy rest
   `app(XAction::class)->execute(...)` o `->onQueue()->execute(...)`.
 - L'Action vive nel modulo del suo dominio, mai in Xot per comodità (`AI/Ollama` → `Modules/AI`).
 - Un'Action che scrive dati, chiama servizi esterni o ha effetti collaterali ha il contratto in `docs/contracts/` e
-  `@contract` nel docblock ([regola](../rules/action-behavioral-contract.md)).
+  `@contract` nel docblock ([regola](rules/action-behavioral-contract.md)).
 - I Services legacy elencati sopra **non sono un modello**: si correggono se rotti, non si estendono con metodi pubblici
   nuovi; la loro migrazione ad Actions è una story del modulo owner.
 

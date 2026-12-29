@@ -5,7 +5,7 @@ type: decision
 module: Xot
 tags: [adr, architettura, pest, arch, ci, qualita]
 created: 2026-11-18
-updated: 2026-11-18
+updated: 2026-12-26
 status: accepted
 issues:
   - "progetto ospite #732"
@@ -107,3 +107,27 @@ progetto ha scelto Pest, gia' installato e nella stessa suite, senza dipendenze 
 - `cd laravel && vendor/bin/pest Modules/Xot/tests/Arch/ArchitectureTest.php`: fallisce se una classe fuori da
   `ARCH_DEBT` (`Modules/Xot/tests/Arch/debt.php`) viola una regola; l'ambito sta in `Modules/Xot/tests/Arch/scope.php`.
 - In revisione: una voce nuova in `debt.php` senza motivo nella PR si respinge.
+
+## Emendamento 2026-12-26: motore a scansione token, stesse regole
+
+Misurato il 2026-12-26 su `dev` (story 6221, #1321): `ArchitectureTest.php` da solo moriva
+in OOM a `memory_limit=2G` (fatal in `PhpParser\Lexer` sulla regola strict_types, 27,7s,
+RSS 2,13 GB) e la suite Xot intera non produceva nessun risultato. Causa: Pest arch parsa
+ogni classe raggiungibile con php-parser e `ObjectsRepository` trattiene le descrizioni in
+cache per prefisso; il solo preset `php` impiegava 32s e portava il processo a RSS 2,10 GB,
+cosi' la regola successiva (strict, poi XotBase) chiedeva una seconda copia e moriva.
+Inoltre la regola moduli->temi era incompleta (18 incomplete): in questo repo nessun tema
+dichiara un prefisso PSR-4 `app/` (Themes\Zero non ha autoload), ambito temi vuoto.
+
+Decisione: le regole restano identiche (liste preset `php`/`security`, strict_types, niente
+`Services`, moduli senza dipendenza dai temi, otto famiglie XotBase, debito per pacchetto),
+ma il motore e' una scansione token un file alla volta in `tests/Arch/scope.php`
+(`file_forbidden_calls`, `file_declares_strict_types`, `file_parent_class`,
+`file_theme_references`). Risultato misurato: 34 test verdi in 3,25s, RSS 127 MB.
+Differenze dichiarate: echo/print/goto/global/die dei preset sono costrutti che Pest arch
+non vedeva come dipendenze (echo in produzione esisteva e il preset passava) e non sono
+vietati; `eval` e' vietato esplicitamente dal token (zero occorrenze). La prima corsa ha
+trovato una violazione vera prima nascosta dall'OOM: `sha1` in
+`Modules\User\Actions\Auth\ResendEmailVerificationAction`, corretta con `hash('sha256', ...)`.
+Controllo negativo: file sintetico con `dump()`, `\sha1()`, `eval` intercettati; metodo,
+statica, dichiarazione, stringa e commento ignorati.

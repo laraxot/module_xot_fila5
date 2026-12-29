@@ -54,6 +54,6 @@ abstract class XotBaseLogin extends Login
         $email = is_array($this->data) ? ($this->data['email'] ?? '') : '';
         $email = is_string($email) ? Str::lower(trim($email)) : '';
 
-        return 'livewire-rate-limiter:'.sha1($component.'|'.$method.'|'.request()->ip().'|'.$email);
+        return 'livewire-rate-limiter:'.hash('sha256', $component.'|'.$method.'|'.request()->ip().'|'.$email);
     }
 }

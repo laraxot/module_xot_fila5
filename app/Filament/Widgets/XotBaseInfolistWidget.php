@@ -22,7 +22,6 @@ abstract class XotBaseInfolistWidget extends XotBaseWidget implements HasSchemas
 {
     use InteractsWithSchemas;
 
-
     protected int|string|array $columnSpan = 'full';
 
     public function __construct()

@@ -10,6 +10,7 @@ use Filament\Notifications\Notification;
 use Filament\Panel;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Contracts\Session\Session;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Modules\Xot\Actions\Auth\IsPrivilegedAccountAction;
@@ -62,7 +63,7 @@ class EnsureMultiFactorChallengePassedMiddleware
             return $next($request);
         }
 
-        $enrolled = $this->hasMultiFactorEnabled($user);
+        $enrolled = self::hasMultiFactorEnabled($user);
         $panel = Filament::getCurrentOrDefaultPanel();
         $required = self::isMultiFactorRequired($panel);
         $privilegedDue = ! $required && ! $enrolled && self::isPrivilegedWithoutFactor($user, $panel);
@@ -79,7 +80,7 @@ class EnsureMultiFactorChallengePassedMiddleware
                 return new RedirectResponse($profileUrl);
             }
 
-            throw new AuthenticationException(redirectTo: $this->loginUrl());
+            throw new AuthenticationException(redirectTo: self::loginUrl());
         }
 
         // Enrollment dovuto e rotta fuori dal pannello: nessun middleware di Filament rimanda al
@@ -91,10 +92,10 @@ class EnsureMultiFactorChallengePassedMiddleware
                 return new RedirectResponse($setUpUrl);
             }
 
-            throw new AuthenticationException(redirectTo: $this->loginUrl());
+            throw new AuthenticationException(redirectTo: self::loginUrl());
         }
 
-        if ($this->isVerified($request, $user)) {
+        if (self::isVerified($request->session(), $user)) {
             return $next($request);
         }
 
@@ -108,16 +109,31 @@ class EnsureMultiFactorChallengePassedMiddleware
             return $next($request);
         }
 
+        throw new AuthenticationException(redirectTo: self::closeUnverifiedSession($request->session()));
+    }
+
+    /**
+     * Sessione aperta con la sola password (login del front office, SSO) di chi ha un fattore attivo. Per i componenti
+     * Livewire, dove questo middleware non gira: vedi `RequiresMultiFactorChallenge` nel modulo User (#1310).
+     */
+    public static function isChallengeDue(Authenticatable $user): bool
+    {
+        return self::hasMultiFactorEnabled($user) && ! self::isVerified(app(Session::class), $user);
+    }
+
+    /** Chiude la sessione senza secondo fattore e restituisce il login del pannello, che chiede il codice. */
+    public static function closeUnverifiedSession(Session $session): ?string
+    {
         Filament::auth()->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $session->invalidate();
+        $session->regenerateToken();
 
         Notification::make()
             ->title(__('xot::auth.multi_factor.challenge_required'))
             ->warning()
             ->send();
 
-        throw new AuthenticationException(redirectTo: $this->loginUrl());
+        return self::loginUrl();
     }
 
     public static function markSessionAsVerified(Authenticatable $user): void
@@ -136,7 +152,7 @@ class EnsureMultiFactorChallengePassedMiddleware
     {
         $panel = Filament::getCurrentOrDefaultPanel();
         $required = self::isMultiFactorRequired($panel);
-        if (! (new self)->hasMultiFactorEnabled($user)
+        if (! self::hasMultiFactorEnabled($user)
             && ($required || self::isPrivilegedWithoutFactor($user, $panel))) {
             return;
         }
@@ -181,14 +197,14 @@ class EnsureMultiFactorChallengePassedMiddleware
         return $panel?->isMultiFactorAuthenticationRequired() ?? true;
     }
 
-    private function isVerified(Request $request, Authenticatable $user): bool
+    private static function isVerified(Session $session, Authenticatable $user): bool
     {
-        $verified = $request->session()->get(self::SESSION_KEY);
+        $verified = $session->get(self::SESSION_KEY);
 
         return \is_string($verified) && hash_equals($verified, Filament::getUserScopedAuthIdentifier($user));
     }
 
-    private function hasMultiFactorEnabled(Authenticatable $user): bool
+    private static function hasMultiFactorEnabled(Authenticatable $user): bool
     {
         foreach (Filament::getMultiFactorAuthenticationProviders() as $provider) {
             if ($provider->isEnabled($user)) {
@@ -211,7 +227,7 @@ class EnsureMultiFactorChallengePassedMiddleware
     }
 
     /** Il pannello principale senza login proprio (c'e' il Cms) rimanda al login del pannello predefinito. */
-    private function loginUrl(): ?string
+    private static function loginUrl(): ?string
     {
         return Filament::getLoginUrl() ?? Filament::getDefaultPanel()->getLoginUrl();
     }

@@ -69,7 +69,7 @@ abstract class XotBaseRouteServiceProvider extends RouteServiceProvider
     {
         if ($this->name === '') {
             Notification::make()
-                ->title('Error')
+                ->title(__('xot::hardcoded_ui.error'))
                 ->danger()
                 ->persistent()
                 ->body('on [Name]ServiceProvider and RouteServiceProvider add $name variable')

@@ -21,12 +21,18 @@ use function Safe\preg_match_all;
 $settingsPath = dirname(__DIR__, 6).'/.claude/settings.json';
 
 test('.claude/settings.json non contiene marker di conflitto', function () use ($settingsPath): void {
+    if (! is_file($settingsPath)) {
+        $this->markTestSkipped('.claude non installato in questo checkout (symlink locale a bashscripts, non tracciato)');
+    }
     $raw = file_get_contents($settingsPath);
 
     expect(preg_match('/^(<{7,}|={7,}|>{7,})( |$)/m', $raw))->toBe(0);
 });
 
 test('.claude/settings.json e\' JSON valido con hooks come oggetto', function () use ($settingsPath): void {
+    if (! is_file($settingsPath)) {
+        $this->markTestSkipped('.claude non installato in questo checkout (symlink locale a bashscripts, non tracciato)');
+    }
     $settings = json_decode(file_get_contents($settingsPath), true);
 
     expect($settings)->toBeArray();
@@ -36,6 +42,9 @@ test('.claude/settings.json e\' JSON valido con hooks come oggetto', function ()
 });
 
 test('gli script hook sotto bashscripts/ citati in settings.json esistono', function () use ($settingsPath): void {
+    if (! is_file($settingsPath)) {
+        $this->markTestSkipped('.claude non installato in questo checkout (symlink locale a bashscripts, non tracciato)');
+    }
     $raw = file_get_contents($settingsPath);
     preg_match_all('#\$CLAUDE_PROJECT_DIR/(bashscripts/[A-Za-z0-9_./-]+)#', $raw, $matches);
     $root = dirname($settingsPath, 2);

@@ -41,13 +41,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -55,13 +55,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Navs',
+            'label' => 'Crea navs',
         ],
         'edit' => [
-            'label' => 'Modifica Navs',
+            'label' => 'Modifica navs',
         ],
         'delete' => [
-            'label' => 'Elimina Navs',
+            'label' => 'Elimina navs',
         ],
     ],
 ];

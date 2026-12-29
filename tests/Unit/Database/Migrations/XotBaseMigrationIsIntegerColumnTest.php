@@ -13,7 +13,9 @@ function migrationWithIdType(string $type): XotBaseMigration
 {
     return new class($type) extends XotBaseMigration
     {
-        public function __construct(private readonly string $fakeType) {}
+        public function __construct(private readonly string $fakeType)
+        {
+        }
 
         public function hasColumn(string $column): bool
         {

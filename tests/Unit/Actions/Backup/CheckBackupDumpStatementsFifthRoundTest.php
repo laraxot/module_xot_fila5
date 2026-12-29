@@ -147,3 +147,28 @@ it('non rompe sql_mode sicuro adiacente e assegnazioni dopo virgola (cluster CC 
     expect(fn () => (new CheckBackupDumpStatementsAction)->execute([$sql]))
         ->not->toThrow(RuntimeException::class);
 });
+
+it('dump di mariadb-dump recente: la riga del modo protetto si accetta solo identica e in testa (VIV-NT-A08-12)', function (string $prologue): void {
+    $dump = $prologue."\nCREATE TABLE `contacts` (`id` int);\n";
+    $guard = new CheckBackupDumpStatementsAction;
+    // Anche un byte alla volta: i pezzi decompressi tagliano dove capita.
+    foreach (str_split($dump) as $chunk) {
+        $guard->feed($chunk);
+    }
+    $guard->finish();
+    expect($guard->tableNames())->toBe(['contacts']);
+
+    foreach ([
+        "CREATE TABLE a (id int);\n".$prologue,
+        ' '.$prologue,
+        str_replace('mode', 'mode \\! id', $prologue),
+        str_replace('\\-', '\\!', $prologue),
+        $prologue."\n\\! id\n",
+        substr($prologue, 0, 13),
+    ] as $evasion) {
+        expect(fn () => (new CheckBackupDumpStatementsAction)->execute([$evasion]))->toThrow(RuntimeException::class);
+    }
+})->with([
+    'MariaDB' => ['/*M!999999\\- enable the sandbox mode */'],
+    'forma precedente' => ['/*!999999\\- enable the sandbox mode */'],
+]);

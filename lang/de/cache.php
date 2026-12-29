@@ -7,11 +7,11 @@ return [
         'name' => 'Cache',
         'plural' => 'Cache',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Gestione della cache del sistema',
         ],
         'label' => 'Cache',
-        'sort' => '29',
+        'sort' => 50,
         'icon' => 'xot-cache',
     ],
     'fields' => [
@@ -128,6 +128,10 @@ return [
             'success' => 'Cache preriscaldata con successo',
             'error' => 'Errore durante il preriscaldamento della cache',
         ],
+        'route:list' => ['label' => 'Routen auflisten', 'icon' => 'heroicon-o-list-bullet'],
+        'icons:cache' => ['label' => 'Icons cachen', 'icon' => 'heroicon-o-photo'],
+        'filament:cache-components' => ['label' => 'Filament-Komponenten cachen', 'icon' => 'heroicon-o-bolt'],
+        'filament:clear-cached-components' => ['label' => 'Cache der Filament-Komponenten leeren', 'icon' => 'heroicon-o-trash'],
     ],
     'messages' => [
         'validation' => [
@@ -167,6 +171,7 @@ return [
             ],
         ],
     ],
-    'label' => 'Missing Label',
+    'label' => 'Cache-Eintrag',
     'plural_label' => 'Missing Plural label',
+    'groups' => ['commands' => 'Befehle'],
 ];

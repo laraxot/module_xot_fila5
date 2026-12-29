@@ -34,7 +34,7 @@ class HealthPage extends XotBasePage
         Artisan::call(RunHealthChecksCommand::class);
         $this->dispatch('refresh-component');
         Notification::make()
-            ->title('Health check results refreshed')
+            ->title(__('xot::hardcoded_ui.health_refreshed'))
             ->success()
             ->send();
     }
@@ -46,7 +46,7 @@ class HealthPage extends XotBasePage
     {
         return [
             Action::make('refresh')
-                ->tooltip('refresh')
+                ->tooltip(__('xot::health.actions.refresh.tooltip'))
                 ->icon('heroicon-o-arrow-path')
                 ->button()
                 ->action('refresh'),

@@ -180,6 +180,12 @@ abstract class XotBaseServiceProvider extends ServiceProvider
 
     protected function registerConfig(): void
     {
+        // Con config:cache i valori sono gia' quelli calcolati con l'ambiente caricato: rileggere
+        // i file qui li sostituirebbe con i difetti di env() (story 6030).
+        if ($this->app->configurationIsCached()) {
+            return;
+        }
+
         try {
             $configPath = app(GetModulePathByGeneratorAction::class)->execute($this->name, 'config');
             $files = File::glob($configPath.'/*.php');

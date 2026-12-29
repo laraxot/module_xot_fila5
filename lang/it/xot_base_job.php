@@ -26,13 +26,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -40,13 +40,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Xot Base Job',
+            'label' => 'Crea Xot base job',
         ],
         'edit' => [
-            'label' => 'Modifica Xot Base Job',
+            'label' => 'Modifica Xot base job',
         ],
         'delete' => [
-            'label' => 'Elimina Xot Base Job',
+            'label' => 'Elimina Xot base job',
         ],
     ],
 ];

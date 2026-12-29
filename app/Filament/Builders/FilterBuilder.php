@@ -36,8 +36,8 @@ class FilterBuilder
     public static function activeToggle(string $column = 'is_active'): TernaryFilter
     {
         return TernaryFilter::make($column)
-            ->label('Status')
-            ->placeholder('All')
+            ->label(__('xot::hardcoded_ui.status'))
+            ->placeholder(__('xot::hardcoded_ui.all'))
             ->trueLabel('Active')
             ->falseLabel('Inactive');
     }
@@ -48,8 +48,8 @@ class FilterBuilder
     public static function publishedToggle(string $column = 'is_published'): TernaryFilter
     {
         return TernaryFilter::make($column)
-            ->label('Published')
-            ->placeholder('All')
+            ->label(__('xot::hardcoded_ui.published'))
+            ->placeholder(__('xot::hardcoded_ui.all'))
             ->trueLabel('Published')
             ->falseLabel('Unpublished');
     }
@@ -60,8 +60,8 @@ class FilterBuilder
     public static function featuredToggle(string $column = 'is_featured'): TernaryFilter
     {
         return TernaryFilter::make($column)
-            ->label('Featured')
-            ->placeholder('All')
+            ->label(__('xot::hardcoded_ui.featured'))
+            ->placeholder(__('xot::hardcoded_ui.all'))
             ->trueLabel('Featured')
             ->falseLabel('Not Featured');
     }
@@ -77,7 +77,7 @@ class FilterBuilder
     ): TernaryFilter {
         return TernaryFilter::make($column)
             ->label($label)
-            ->placeholder('All')
+            ->placeholder(__('xot::hardcoded_ui.all'))
             ->trueLabel($trueLabel)
             ->falseLabel($falseLabel);
     }
@@ -90,9 +90,9 @@ class FilterBuilder
         return Filter::make($column)
             ->form([
                 DatePicker::make('from')
-                    ->label('From'),
+                    ->label(__('xot::hardcoded_ui.from')),
                 DatePicker::make('until')
-                    ->label('Until'),
+                    ->label(__('xot::hardcoded_ui.until')),
             ])
             ->query(function (Builder $query, array $data) use ($column): Builder {
                 return $query
@@ -261,8 +261,8 @@ class FilterBuilder
     public static function trashedFilter(): TernaryFilter
     {
         return TernaryFilter::make('trashed')
-            ->label('Deleted')
-            ->placeholder('Without trashed')
+            ->label(__('xot::hardcoded_ui.deleted'))
+            ->placeholder(__('xot::hardcoded_ui.without_trashed'))
             ->trueLabel('Only trashed')
             ->falseLabel('Without trashed')
             ->queries(

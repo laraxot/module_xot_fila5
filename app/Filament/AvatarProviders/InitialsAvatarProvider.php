@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
  * IP e le iniziali di chi amministra, e una CSP con `img-src 'self'` lo bloccherebbe. Qui le iniziali (al massimo due) diventano un SVG incorporato
  * (`data:`), senza nessuna richiesta di rete e senza trasferire dati personali a terzi.
  *
- * @see docs/ecc/00-index.md
+ * @see docs/bmad/ecc/00-index.md
  */
 final class InitialsAvatarProvider implements AvatarProvider
 {

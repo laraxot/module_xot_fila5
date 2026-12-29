@@ -19,7 +19,8 @@ class LogInfolist extends XotBaseResourceInfolist
         return [
             'name' => TextEntry::make('name')
                 ->columnSpanFull(),
-            'file-content' => FileContentEntry::make('file-content'),
+            'file-content' => FileContentEntry::make('file-content')
+                ->columnSpanFull(),
         ];
     }
 }

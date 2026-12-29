@@ -5,11 +5,16 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Resources;
 
 use Filament\Resources\Pages\Page;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Modules\Xot\Filament\Traits\ReadOnlyResourceTrait;
 use Modules\Xot\Models\Module;
 
 class ModuleResource extends XotBaseResource
 {
+    use ReadOnlyResourceTrait;
+
     protected static ?string $model = Module::class;
 
     #[\Override]
@@ -40,5 +45,16 @@ class ModuleResource extends XotBaseResource
             'create' => $create::route('/create'),
             'edit' => $edit::route('/{record}/edit'),
         ];
+    }
+
+    /** Le righe vengono dalla configurazione: "Elimina" rispondeva "fatto" e alla lettura dopo la riga era ancora li'. */
+    public static function getDeleteAuthorizationResponse(Model $record): Response
+    {
+        return Response::deny();
+    }
+
+    public static function getDeleteAnyAuthorizationResponse(): Response
+    {
+        return Response::deny();
     }
 }

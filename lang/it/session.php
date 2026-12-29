@@ -7,11 +7,11 @@ return [
         'name' => 'sessione',
         'plural' => 'sessioni',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
-        'label' => 'Sessione',
+        'label' => 'Sessioni',
         'icon' => 'heroicon-o-user',
-        'sort' => 21,
+        'sort' => 40,
     ],
     'pages' => [
         'health_check_results' => [
@@ -28,7 +28,7 @@ return [
             ],
         ],
     ],
-    'label' => 'Session',
+    'label' => 'Sessione',
     'plural_label' => 'Session (Plurale)',
     'fields' => [
         'id' => [
@@ -38,13 +38,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -52,15 +52,15 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Session',
+            'label' => 'Crea session',
             'icon' => 'create',
         ],
         'edit' => [
-            'label' => 'Modifica Session',
+            'label' => 'Modifica session',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Session',
+            'label' => 'Elimina session',
             'icon' => 'delete',
         ],
         'createAnother' => [
@@ -73,13 +73,13 @@ return [
             'icon' => 'view',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
     ],
 ];

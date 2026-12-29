@@ -10,9 +10,10 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * /.well-known/security.txt (RFC 9116).
  *
- * Il contatto non si inventa: arriva da SECURITY_TXT_CONTACT (config app.security_contact).
- * Senza contatto configurato il file resta servito con gli altri campi e il residuo e'
- * dichiarato: impostare SECURITY_TXT_CONTACT per la conformita' RFC 9116 completa.
+ * Il contatto non si inventa: arriva da SECURITY_TXT_CONTACT (config app.security_contact),
+ * mailbox reale approvata dal titolare (D7, Marco 2026-12-25). Senza contatto, o con il
+ * segnaposto di .env.example rimasto tale, il file resta servito senza Contact: mai
+ * pubblicare un indirizzo finto come se fosse il canale di segnalazione.
  */
 final class GetSecurityTxtAction
 {
@@ -23,8 +24,12 @@ final class GetSecurityTxtAction
         $lines = [];
 
         $contact = config('app.security_contact');
-        if (is_string($contact) && $contact !== '') {
-            $lines[] = 'Contact: '.$contact;
+        if (is_string($contact)) {
+            $contact = trim($contact);
+            $isPlaceholder = str_contains($contact, 'DA-COMPILARE') || str_contains($contact, 'example.invalid');
+            if ($contact !== '' && ! $isPlaceholder) {
+                $lines[] = 'Contact: '.$contact;
+            }
         }
 
         $lines[] = 'Expires: '.now()->addYear()->utc()->format('Y-m-d\TH:i:s\Z');

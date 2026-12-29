@@ -10,7 +10,6 @@ use PHPUnit\Framework\Assert;
  *
  * PHPUnit Assert (non Pest expect) → PHPStan L10 senza method.internalClass.
  *
- * @see Themes/One/docs/bmad/folio-pages-structure.md
  * @see bashscripts/tools/verify-no-semantic-folio-pages.sh
  */
 test('ptvx theme pages non contiene directory semantiche vietate', function (): void {

@@ -16,10 +16,23 @@ use Webmozart\Assert\Assert;
 /**
  * Trait Modules\Xot\Models\Traits\RelationX.
  *
- * @see Modules/Xot/docs/traits/relation-x.md
+ * @see Modules/Xot/docs/dominio/traits/relation-x.md
  */
 trait RelationX
 {
+    /**
+     * Laravel chiama la relazione come il metodo che la definisce, saltando i metodi elencati in `$manyMethods`: senza
+     * i nostri ogni relazione si chiamerebbe `belongsToManyX` (touches, relazione inversa, messaggi di errore sbagliati).
+     */
+    public static function bootRelationX(): void
+    {
+        static::$manyMethods = array_values(array_unique([
+            ...static::$manyMethods,
+            'belongsToManyX',
+            'morphToManyX',
+        ]));
+    }
+
     /**
      * Many-to-many del progetto: usarla sempre al posto di `belongsToMany()` (regola e guardia in relation-x.md).
      *
@@ -36,7 +49,7 @@ trait RelationX
      * @param  class-string<TPivot>|null  $pivotClass  Pivot che non segue la convenzione dei nomi (es. `*Pivot`)
      * @return BelongsToMany<TRelatedModel, $this, ($pivotClass is null ? Pivot : TPivot), 'pivot'>
      *
-     * @see Modules/Xot/docs/traits/relation-x.md
+     * @see Modules/Xot/docs/dominio/traits/relation-x.md
      */
     public function belongsToManyX(
         string $related,
@@ -54,7 +67,6 @@ trait RelationX
             Model::class,
             '['.__LINE__.']['.class_basename($this).']',
         );
-        $relation ??= $this->relationXCaller();
         $pivot = $pivotClass !== null ? app($pivotClass) : $this->guessPivot($related);
         Assert::isInstanceOf($pivot, Pivot::class);
         $table = $pivot->getTable();
@@ -108,7 +120,7 @@ trait RelationX
      * @param  class-string<TPivot>|null  $pivotClass  Concrete pivot class; inferred from convention when null
      * @return MorphToMany<TRelatedModel, $this, ($pivotClass is null ? MorphPivot : TPivot), 'pivot'>
      *
-     * @see Modules/Xot/docs/traits/relation-x.md
+     * @see Modules/Xot/docs/dominio/traits/relation-x.md
      */
     public function morphToManyX(
         string $related,
@@ -125,7 +137,6 @@ trait RelationX
         Assert::subclassOf($related, Model::class);
         Assert::isInstanceOf($related_model = app($related), Model::class);
 
-        $relation ??= $this->relationXCaller();
         $pivot = $pivotClass !== null ? app($pivotClass) : $this->guessMorphPivot($related);
         Assert::isInstanceOf($pivot, MorphPivot::class);
         $table = $this->qualifyPivotTable($pivot, $related_model, $pivot->getTable());
@@ -145,22 +156,6 @@ trait RelationX
             ->using($pivot::class)
             ->withPivot($pivotFields)
             ->withTimestamps();
-    }
-
-    /**
-     * Nome della relazione = metodo del modello che ha chiamato `belongsToManyX()`/`morphToManyX()`. Laravel lo
-     * deduce dal backtrace saltando solo i propri metodi, quindi senza questo la relazione si chiamerebbe
-     * `belongsToManyX` (touches, relazione inversa, messaggi di errore sbagliati).
-     */
-    private function relationXCaller(): ?string
-    {
-        foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 5) as $trace) {
-            if (! in_array($trace['function'], ['relationXCaller', 'belongsToManyX', 'morphToManyX'], true)) {
-                return $trace['function'];
-            }
-        }
-
-        return null;
     }
 
     /**

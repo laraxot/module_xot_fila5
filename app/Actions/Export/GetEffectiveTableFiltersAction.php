@@ -23,7 +23,6 @@ use Spatie\QueueableAction\QueueableAction;
  * Callers: ExportXlsAction, ExportXlsLazyAction, XotBaseExportAction,
  * XotBaseExporter::getColumns.
  *
- * @see Modules\Rating\docs\adr\0003-rating-host-export-includes-everything-compila-shows.md
  * @see Modules\Xot\docs\adr\0043-design-for-reuse-owner-actions.md
  */
 final class GetEffectiveTableFiltersAction

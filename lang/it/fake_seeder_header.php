@@ -8,7 +8,7 @@ return [
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
-            'label' => 'qty',
+            'label' => 'Quantità',
         ],
     ],
     'label' => 'Fake Seeder Header',
@@ -26,13 +26,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Fake Seeder Header',
+            'label' => 'Crea fake seeder header',
         ],
         'edit' => [
-            'label' => 'Modifica Fake Seeder Header',
+            'label' => 'Modifica fake seeder header',
         ],
         'delete' => [
-            'label' => 'Elimina Fake Seeder Header',
+            'label' => 'Elimina fake seeder header',
         ],
     ],
 ];

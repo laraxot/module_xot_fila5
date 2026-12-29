@@ -10,13 +10,13 @@ return [
             'name' => 'Sistema',
             'description' => 'Gestione dei comandi Artisan',
         ],
-        'sort' => 28,
+        'sort' => 80,
         'label' => 'Comandi Artisan',
         'icon' => 'heroicon-o-command-line',
     ],
     'pages' => [
         'artisan-commands' => [
-            'title' => 'Gestione Comandi Artisan',
+            'title' => 'Gestione comandi Artisan',
             'description' => 'Esegui e gestisci i comandi Artisan',
             'commands' => [
                 'migrate' => [
@@ -28,7 +28,7 @@ return [
                     'description' => 'Ottimizza le prestazioni dell\'applicazione',
                 ],
                 'cache' => [
-                    'label' => 'Gestione Cache',
+                    'label' => 'Gestione cache',
                     'description' => 'Comandi per la gestione della cache',
                 ],
             ],
@@ -84,11 +84,11 @@ return [
         ],
         'composer_dump_autoload' => [
             'icon' => 'composer_dump_autoload',
-            'label' => 'composer_dump_autoload',
+            'label' => 'Rigenera l\'autoload di Composer',
         ],
         'notify_migrate_themes_to_mail_templates' => [
             'icon' => 'notify_migrate_themes_to_mail_templates',
-            'label' => 'notify_migrate_themes_to_mail_templates',
+            'label' => 'Converti i temi in modelli di email',
         ],
         'submit' => [
             'icon' => 'submit',
@@ -108,13 +108,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',

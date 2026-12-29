@@ -122,13 +122,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -136,13 +136,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Strings',
+            'label' => 'Crea strings',
         ],
         'edit' => [
-            'label' => 'Modifica Strings',
+            'label' => 'Modifica strings',
         ],
         'delete' => [
-            'label' => 'Elimina Strings',
+            'label' => 'Elimina strings',
         ],
     ],
 ];

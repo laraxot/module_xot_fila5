@@ -3,7 +3,8 @@ title: "Xot · Funzionalita"
 type: reference
 qmd: "Xot Funzionalita indice delle fonti consolidate"
 tags: [wiki, reference, laraxot]
-updated: 2026-12-23
+created: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Xot · Funzionalita
@@ -173,7 +174,6 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Analisi Dettagliata dei Colli di Bottiglia - Modulo Xot](#bottlenecks-detailed-16cc60eed6) · `bottlenecks-detailed.md`
 - [Colli di Bottiglia e Soluzioni - Modulo Xot](#bottlenecks-162feaeb51) · `bottlenecks.md`
 - [La Via del Brand](#brand-way-c6d27f01e7) · `brand/brand-way.md`
-- [Changelog - Modulo Xot](#changelog-9149336d07) · `changelog.MD`
 - [Pipeline CI (GitHub Actions)](#ci-pipeline-96f9a5713d) · `ci/ci-pipeline.md`
 - [links ci](#links-c5214034cf) · `ci/links.md`
 - [php codesniffer](#php-codesniffer-54276404c1) · `ci/php-codesniffer.md`
@@ -277,7 +277,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Convenzioni di Nomenclatura in  nome progetto](#naming-conventions-uppercase-dc8e0f036d) · `naming_conventions_uppercase.md`
 - [Comandi per il singolo modulo](#on-module-39c34ec30c) · `no-console/on-module.md`
 - [No Console](#no-console-65d1dfe1ef) · `no-console.md`
-- [Note di codice — Xot](#readme-b1b399617f) · `note-codice/README.md`
+- [Note di codice](#readme-b1b399617f) · `note-codice/README.md` · stato active
 - [console commands links](#console-commands-links-4002a68fc2) · `note-codice/console-commands-links.md`
 - [console commands workerstop](#console-commands-workerstop-9dcaf6f8f3) · `note-codice/console-commands-workerstop.md`
 - [console commands](#console-commands-9943b195b7) · `note-codice/console-commands.md`
@@ -302,7 +302,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Ottimizzazioni Modulo Xot - DRY + KISS](#ottimizzazioni-modulo-xot-ea9c326c2d) · `ottimizzazioni-modulo-xot.md`
 - [Ottimizzazioni Super DRY + KISS - Modulo Xot](#ottimizzazioni-super-dry-kiss-4ca0d1a195) · `ottimizzazioni-super-dry-kiss.md`
 - [panel provider](#panel-provider-1de655e861) · `panel-provider.md`
-- [File parcheggiati — Xot](#readme-37e0869f9f) · `parcheggio/README.md`
+- [File parcheggiati](#readme-37e0869f9f) · `parcheggio/README.md` · stato active
 - [PHP Strict Types in Laravel Modules](#php-strict-types-bc759710df) · `php-strict-types.md`
 - [PHP Strict Types in Laravel Modules](#php-strict-types-5ad6ad22d7) · `php_strict_types.md`
 - [Lacune di completamento: Xot](#project-completion-gaps-864d728f9e) · `project-completion-gaps.md`
@@ -331,7 +331,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [XotBaseServiceProvider: Architettura, Ruolo e Best Practice](#service-provider-02ed2ff8e0) · `service-provider.md`
 - [Service Provider](#service-providers-391a4bd73a) · `service-providers.md`
 - [Staging: URL Dedicato Ai Gestori E Cookie Di Sessione Non Condiviso](#staging-url-gestori-e-cookie-di-sessione-0eaa2aa21b) · `staging-url-gestori-e-cookie-di-sessione.md`
-- [Xot - README.md](#readme-5aa908a6af) · `standards/README.md`
+- [Standard di Codice](#readme-5aa908a6af) · `standards/README.md` · stato active
 - [Xot - coding-standards.md](#coding-standards-e2b269cefc) · `standards/coding-standards.md`
 - [Xot - namespace-rules.md](#namespace-rules-4c9a9ca45b) · `standards/namespace-rules.md`
 - [Xot - naming-conventions.md](#naming-conventions-963520893a) · `standards/naming-conventions.md`
@@ -380,19 +380,6 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 Fonte `-integration/---to-integrate.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "___to_integrate"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "___to_integrate xot"
-~~~
-
-</details>
-
 # ___to_integrate
 
 <!-- Contenuto migrato da _docs/___to_integrate.txt -->
@@ -405,19 +392,6 @@ https://medium.com/@keljtanoski/modular-laravel-personal-boilerplate-project-sta
 ## __tips
 
 Fonte `-integration/--tips.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "__tips"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "__tips xot"
-~~~
-
-</details>
 
 # __tips
 
@@ -460,19 +434,6 @@ protected function callAction(array $match)
 
 Fonte `-integration/--to-study.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "__to_study"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "__to_study xot"
-~~~
-
-</details>
-
 # __to_study
 
 <!-- Contenuto migrato da _docs/__to_study.txt -->
@@ -484,23 +445,7 @@ https://github.com/brendt/aggregate.stitcher.io/tree/v2/app/Jobs
 
 ## certificate
 
-Fonte `-integration/-certificate.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -certificate
-canonical: ../../../../Themes/docs/shared-components/-4.md
-title: " certificate"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " certificate xot"
-~~~
-
-</details>
+Fonte `-integration/-certificate.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-4.md
 
@@ -509,23 +454,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-4.md
 
 ## filters
 
-Fonte `-integration/-filters.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -filters
-canonical: ../../../../Themes/docs/shared-components/-8.md
-title: " filters"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " filters xot"
-~~~
-
-</details>
+Fonte `-integration/-filters.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-8.md
 
@@ -535,19 +464,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-8.md
 ## _inodes
 
 Fonte `-integration/-inodes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "_inodes"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "_inodes xot"
-~~~
-
-</details>
 
 # _inodes
 
@@ -596,23 +512,7 @@ dove 100M sono le dimensioni in cui il file di log deve stare ossia verranno sca
 
 ## lazy
 
-Fonte `-integration/-lazy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -lazy
-canonical: ../../../../Themes/docs/shared-components/-6.md
-title: " lazy"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " lazy xot"
-~~~
-
-</details>
+Fonte `-integration/-lazy.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-6.md
 
@@ -622,19 +522,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-6.md
 ## _macro
 
 Fonte `-integration/-macro.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "_macro"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "_macro xot"
-~~~
-
-</details>
 
 # _macro
 
@@ -648,19 +535,6 @@ https://www.larashout.com/laravel-macros-extending-laravels-core-classes
 ## _nwidart
 
 Fonte `-integration/-nwidart.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "_nwidart"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "_nwidart xot"
-~~~
-
-</details>
 
 # _nwidart
 
@@ -676,19 +550,6 @@ https://bayramblog.medium.com/laravel-9-modules-hmvc-522d5fd52fd3
 ## _pivot
 
 Fonte `-integration/-pivot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "_pivot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "_pivot xot"
-~~~
-
-</details>
 
 # _pivot
 
@@ -719,23 +580,7 @@ class UserResource extends JsonResource
 
 ## process
 
-Fonte `-integration/-process.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -process
-canonical: ../../../../Themes/docs/shared-components/-15.md
-title: " process"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " process xot"
-~~~
-
-</details>
+Fonte `-integration/-process.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-15.md
 
@@ -744,23 +589,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-15.md
 
 ## scraping
 
-Fonte `-integration/-scraping.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -scraping
-canonical: ../../../../Themes/docs/shared-components/-7.md
-title: " scraping"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " scraping xot"
-~~~
-
-</details>
+Fonte `-integration/-scraping.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-7.md
 
@@ -769,23 +598,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-7.md
 
 ## search
 
-Fonte `-integration/-search.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -search
-canonical: ../../../../Themes/docs/shared-components/-20.md
-title: " search"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " search xot"
-~~~
-
-</details>
+Fonte `-integration/-search.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-20.md
 
@@ -794,23 +607,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-20.md
 
 ## slug
 
-Fonte `-integration/-slug.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -slug
-canonical: ../../../../Themes/docs/shared-components/-19.md
-title: " slug"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " slug xot"
-~~~
-
-</details>
+Fonte `-integration/-slug.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-19.md
 
@@ -819,23 +616,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-19.md
 
 ## soketi
 
-Fonte `-integration/-soketi.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -soketi
-canonical: ../../../../Themes/docs/shared-components/-5.md
-title: " soketi"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " soketi xot"
-~~~
-
-</details>
+Fonte `-integration/-soketi.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-5.md
 
@@ -844,23 +625,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-5.md
 
 ## stats
 
-Fonte `-integration/-stats.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -stats
-canonical: ../../../../Themes/docs/shared-components/-21.md
-title: " stats"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " stats xot"
-~~~
-
-</details>
+Fonte `-integration/-stats.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-21.md
 
@@ -869,23 +634,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-21.md
 
 ## todo
 
-Fonte `-integration/-todo.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: -todo
-canonical: ../../../../Themes/docs/shared-components/-14.md
-title: " todo"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: " todo xot"
-~~~
-
-</details>
+Fonte `-integration/-todo.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/-14.md
 
@@ -895,19 +644,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/-14.md
 ## _uuid
 
 Fonte `-integration/-uuid.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "_uuid"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "_uuid xot"
-~~~
-
-</details>
 
 # _uuid
 
@@ -923,19 +659,6 @@ https://www.larashout.com/using-uuids-in-laravel-models
 ## admin_template
 
 Fonte `-integration/admin-template.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "admin_template"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "admin_template xot"
-~~~
-
-</details>
 
 # admin_template
 
@@ -954,19 +677,6 @@ https://github.com/InfyOmLabs/laravel-generator
 
 Fonte `-integration/amazon.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "amazon"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "amazon xot"
-~~~
-
-</details>
-
 # amazon
 
 <!-- Contenuto migrato da _docs/amazon.txt -->
@@ -979,19 +689,6 @@ https://amazon-affiliate.eu/it/i-migliori-10-plugin-wordpress-per-blogger/
 ## annotations
 
 Fonte `-integration/annotations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "annotations"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "annotations xot"
-~~~
-
-</details>
 
 # annotations
 
@@ -1072,19 +769,6 @@ https://tomgrohl.medium.com/using-php-traits-for-laravel-eloquent-relationships-
 
 Fonte `-integration/api-urls.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "api_urls"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "api_urls xot"
-~~~
-
-</details>
-
 # api_urls
 
 <!-- Contenuto migrato da _docs/api_urls.txt -->
@@ -1097,19 +781,6 @@ https://rapidapi.com/blog/most-popular-api/?utm_source=google&utm_medium=cpc&utm
 ## artisan
 
 Fonte `-integration/artisan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "artisan"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "artisan xot"
-~~~
-
-</details>
 
 # artisan
 
@@ -1129,19 +800,6 @@ php artisan make:controller TestController --invokable
 ## auto_routes
 
 Fonte `-integration/auto-routes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "auto_routes"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "auto_routes xot"
-~~~
-
-</details>
 
 # auto_routes
 
@@ -1163,19 +821,6 @@ che corrisponde al nome della relazione o della funzione
 
 Fonte `-integration/backend.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "backend"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "backend xot"
-~~~
-
-</details>
-
 # backend
 
 <!-- Contenuto migrato da _docs/backend.txt -->
@@ -1189,19 +834,6 @@ https://github.com/juliomotol/laravel-admin-panel/blob/main/src/Views/Component.
 
 Fonte `-integration/bad-practices.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "bad_practices"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "bad_practices xot"
-~~~
-
-</details>
-
 # bad_practices
 
 <!-- Contenuto migrato da _docs/bad_practices.txt -->
@@ -1214,19 +846,6 @@ https://mhdhamzashammout.medium.com/top-8-bad-security-practices-in-laravel-you-
 ## big_projects
 
 Fonte `-integration/big-projects.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "big_projects"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "big_projects xot"
-~~~
-
-</details>
 
 # big_projects
 
@@ -1243,19 +862,6 @@ https://readme.so/it/editor
 
 Fonte `-integration/botman.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "botman"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "botman xot"
-~~~
-
-</details>
-
 # botman
 
 <!-- Contenuto migrato da _docs/botman.txt -->
@@ -1268,19 +874,6 @@ https://medium.com/@alexmlndz1u/botman-for-laravel-9-and-php-8-1-631725332d3e
 ## cache
 
 Fonte `-integration/cache.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "cache"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "cache xot"
-~~~
-
-</details>
 
 # cache
 
@@ -1295,19 +888,6 @@ https://www.devrohit.com/cache-in-laravel/
 ## cart_session
 
 Fonte `-integration/cart-session.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "cart_session"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "cart_session xot"
-~~~
-
-</details>
 
 # cart_session
 
@@ -1380,19 +960,6 @@ https://github.com/Codexshaper/laravel-woocommerce
 ## cashier
 
 Fonte `-integration/cashier.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "cashier"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "cashier xot"
-~~~
-
-</details>
 
 # cashier
 
@@ -1626,19 +1193,6 @@ https://git.tibidono.com/package/laravelshoppingcart
 
 Fonte `-integration/clean-code.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "clean_code"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "clean_code xot"
-~~~
-
-</details>
-
 # clean_code
 
 <!-- Contenuto migrato da _docs/clean_code.txt -->
@@ -1651,19 +1205,6 @@ https://github.com/jupeter/clean-code-php#use-meaningful-and-pronounceable-varia
 ## cms
 
 Fonte `-integration/cms.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "cms"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "cms xot"
-~~~
-
-</details>
 
 # cms
 
@@ -1690,19 +1231,6 @@ https://ghost.org/
 ## code_analyse
 
 Fonte `-integration/code-analyse.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "code_analyse"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "code_analyse xot"
-~~~
-
-</details>
 
 # code_analyse
 
@@ -1791,19 +1319,6 @@ https://github.com/enlightn/enlightn
 
 Fonte `-integration/collections.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "collections"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "collections xot"
-~~~
-
-</details>
-
 # collections
 
 <!-- Contenuto migrato da _docs/collections.txt -->
@@ -1861,19 +1376,6 @@ link:
 
 Fonte `-integration/command-bus.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "command_bus"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "command_bus xot"
-~~~
-
-</details>
-
 # command_bus
 
 <!-- Contenuto migrato da _docs/command_bus.txt -->
@@ -1902,19 +1404,6 @@ https://github.com/broadway/broadway
 
 Fonte `-integration/composer-packages.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "composer_packages"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "composer_packages xot"
-~~~
-
-</details>
-
 # composer_packages
 
 <!-- Contenuto migrato da _docs/composer_packages.txt -->
@@ -1928,24 +1417,6 @@ https://github.com/asantibanez/laravel-eloquent-state-machines
 ## Content selection and highlighting
 
 Fonte `-integration/content-selection-and-highlighting.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: 'Content selection and highlighting'
-module: Xot
-type: reference
-slug: content-selection-and-highlighting
-description: 'https://javascript.plainenglish.io/medium-like-text-highlighting-in-react-afa35a29a81a'
-tags: [migrato-da-txt, xot]
-converted_from: content_selection_and_highlighting.txt
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "content selection and highlighting xot"
-~~~
-
-</details>
 
 https://javascript.plainenglish.io/medium-like-text-highlighting-in-react-afa35a29a81a
 
@@ -2040,19 +1511,6 @@ transform: translate(589px, 1810px);">
 
 Fonte `-integration/custom-casts.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "custom_casts"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "custom_casts xot"
-~~~
-
-</details>
-
 # custom_casts
 
 <!-- Contenuto migrato da _docs/custom_casts.txt -->
@@ -2076,24 +1534,6 @@ $table->json('address')->nullable();
 
 Fonte `-integration/datatables.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: 'Datatables'
-module: Xot
-type: reference
-slug: datatables
-description: 'Server-Side Rendering of DataTables in Laravel https://dev.to/sharman/server-side-rendering-of-datatables-in-laravel-4c1i'
-tags: [migrato-da-txt, xot]
-converted_from: DataTables.txt
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "datatables xot"
-~~~
-
-</details>
-
 Server-Side Rendering of DataTables in Laravel
 https://dev.to/sharman/server-side-rendering-of-datatables-in-laravel-4c1i
 
@@ -2103,19 +1543,6 @@ https://dev.to/sharman/server-side-rendering-of-datatables-in-laravel-4c1i
 ## documentation
 
 Fonte `-integration/documentation.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "documentation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "documentation xot"
-~~~
-
-</details>
 
 # documentation
 
@@ -2156,19 +1583,6 @@ https://flarum.org/
 
 Fonte `-integration/ecoomerce.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ecoomerce"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "ecoomerce xot"
-~~~
-
-</details>
-
 # ecoomerce
 
 <!-- Contenuto migrato da _docs/ecoomerce.txt -->
@@ -2181,19 +1595,6 @@ https://madewithlaravel.com/laravel-elegant-markplace
 ## elastic_search
 
 Fonte `-integration/elastic-search.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "elastic_search"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "elastic_search xot"
-~~~
-
-</details>
 
 # elastic_search
 
@@ -2234,19 +1635,6 @@ meilisearch
 
 Fonte `-integration/exercises.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "exercises"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "exercises xot"
-~~~
-
-</details>
-
 # exercises
 
 <!-- Contenuto migrato da _docs/exercises.txt -->
@@ -2259,19 +1647,6 @@ https://www.hackerrank.com/interview/interview-preparation-kit?h_l=domains&h_r=h
 ## factory
 
 Fonte `-integration/factory.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "factory"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "factory xot"
-~~~
-
-</details>
 
 # factory
 
@@ -2293,19 +1668,6 @@ https://medium.com/@yohan7788/seeders-and-faker-in-laravel-6806084a0c7
 ## ffmpeg
 
 Fonte `-integration/ffmpeg.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ffmpeg"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "ffmpeg xot"
-~~~
-
-</details>
 
 # ffmpeg
 
@@ -2341,19 +1703,6 @@ Il modulo di riferimento per tutta la business logic media è `Modules/Media`:
 ## fill_field_with_lorem
 
 Fonte `-integration/fill-field-with-lorem.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "fill_field_with_lorem"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "fill_field_with_lorem xot"
-~~~
-
-</details>
 
 # fill_field_with_lorem
 
@@ -2437,19 +1786,6 @@ https://www.fakenamegenerator.com/gen-male-fr-fr.php
 ## filters
 
 Fonte `-integration/filters.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filters"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "filters xot"
-~~~
-
-</details>
 
 # filters
 
@@ -2552,19 +1888,6 @@ https://appdividend.com/2022/03/01/how-to-create-filters-in-laravel/  !
 
 Fonte `-integration/flags.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "flags"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "flags xot"
-~~~
-
-</details>
-
 # flags
 
 <!-- Contenuto migrato da _docs/flags.txt -->
@@ -2577,19 +1900,6 @@ https://smaine-milianni.medium.com/emoji-flag-in-the-symfony-countrytype-f794f39
 ## google_drive
 
 Fonte `-integration/google-drive.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "google_drive"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "google_drive xot"
-~~~
-
-</details>
 
 # google_drive
 
@@ -2623,19 +1933,6 @@ https://flysystem.thephpleague.com/v1/project_docs/adapter/google-cloud-storage/
 ## graph
 
 Fonte `-integration/graph.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "graph"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "graph xot"
-~~~
-
-</details>
 
 # graph
 
@@ -2695,19 +1992,6 @@ Browseless o urlbox. Entrambi esterni e a pagamento ma ti risparmiano mesi di sv
 
 Fonte `-integration/hack.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "hack"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "hack xot"
-~~~
-
-</details>
-
 # hack
 
 <!-- Contenuto migrato da _docs/hack.txt -->
@@ -2721,19 +2005,6 @@ https://stephenreescarter.net/talks/hacking-laravel/
 ## htaccess
 
 Fonte `-integration/htaccess.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "htaccess"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "htaccess xot"
-~~~
-
-</details>
 
 # htaccess
 
@@ -2776,19 +2047,6 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 Fonte `-integration/image.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "image"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "image xot"
-~~~
-
-</details>
-
 # image
 
 <!-- Contenuto migrato da _docs/image.txt -->
@@ -2805,19 +2063,6 @@ https://dev.to/matthewbdaly/dynamic-image-handling-with-glide-and-graphql-2n3l
 
 Fonte `-integration/job.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "job"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "job xot"
-~~~
-
-</details>
-
 # job
 
 <!-- Contenuto migrato da _docs/job.txt -->
@@ -2831,19 +2076,6 @@ dispatch(new GeneratePdfJob($contract));
 ## laravel_mix
 
 Fonte `-integration/laravel-mix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "laravel_mix"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "laravel_mix xot"
-~~~
-
-</details>
 
 # laravel_mix
 
@@ -2912,19 +2144,6 @@ https://frostbutter.com/articles/use-laravel-mix-without-laravel-using-npm/
 ## machine_learning
 
 Fonte `-integration/machine-learning.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "machine_learning"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "machine_learning xot"
-~~~
-
-</details>
 
 # machine_learning
 
@@ -3049,40 +2268,12 @@ https://accidentalfactors.com/part-of-speech-tagging/
 
 Fonte `-integration/mail.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "mail"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "mail xot"
-~~~
-
-</details>
-
-
-
 
 <a id="markdown-0893baff3b"></a>
 
 ## markdown
 
 Fonte `-integration/markdown.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "markdown"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "markdown xot"
-~~~
-
-</details>
 
 # markdown
 
@@ -3097,19 +2288,6 @@ https://laravel.io/forum/01-31-2014-markdown-reference
 
 Fonte `-integration/modules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "modules xot"
-~~~
-
-</details>
-
 # modules
 
 <!-- Contenuto migrato da _docs/modules.txt -->
@@ -3123,19 +2301,6 @@ https://caffeinatedpackages.com/guide/packages/modules.html#basic-usage
 ## nwidart
 
 Fonte `-integration/nwidart.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "nwidart"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "nwidart xot"
-~~~
-
-</details>
 
 # nwidart
 
@@ -3156,19 +2321,6 @@ https://bayramblog.medium.com/laravel-9-modules-hmvc-522d5fd52fd3
 ## page_builder
 
 Fonte `-integration/page-builder.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "page_builder"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "page_builder xot"
-~~~
-
-</details>
 
 # page_builder
 
@@ -3194,19 +2346,6 @@ https://github.com/HansSchouten/Laravel-Pagebuilder
 
 Fonte `-integration/panel.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "panel"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "panel xot"
-~~~
-
-</details>
-
 # panel
 
 <!-- Contenuto migrato da _docs/panel.txt -->
@@ -3220,19 +2359,6 @@ https://dev.to/solomon04/get-started-with-graphql-and-laravel-4eh9
 ## payment_gateway
 
 Fonte `-integration/payment-gateway.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "payment_gateway"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "payment_gateway xot"
-~~~
-
-</details>
 
 # payment_gateway
 
@@ -3249,19 +2375,6 @@ https://techsolutionstuff.com/post/how-to-integrate-paypal-payment-gateway-in-la
 ## pdf_to_txt
 
 Fonte `-integration/pdf-to-txt.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pdf_to_txt"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "pdf_to_txt xot"
-~~~
-
-</details>
 
 # pdf_to_txt
 
@@ -3371,19 +2484,6 @@ https://www.thetechplatform.com/post/how-to-easily-extract-any-text-from-a-pdf-i
 
 Fonte `-integration/pdf.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pdf"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "pdf xot"
-~~~
-
-</details>
-
 # pdf
 
 <!-- Contenuto migrato da _docs/pdf.txt -->
@@ -3402,19 +2502,6 @@ wkhtmltopdf and wkhtmltoimage are open source (LGPLv3) command line tools to ren
 
 Fonte `-integration/phpunit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "phpunit"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "phpunit xot"
-~~~
-
-</details>
-
 # phpunit
 
 <!-- Contenuto migrato da _docs/phpunit.txt -->
@@ -3428,19 +2515,6 @@ https://github.com/VisualPHPUnit/VisualPHPUnit
 ## pipeline
 
 Fonte `-integration/pipeline.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pipeline"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "pipeline xot"
-~~~
-
-</details>
 
 # pipeline
 
@@ -3456,19 +2530,6 @@ https://www.youtube.com/watch?v=7XqEJO-wt7s
 ## pivot
 
 Fonte `-integration/pivot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pivot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "pivot xot"
-~~~
-
-</details>
 
 # pivot
 
@@ -3540,19 +2601,6 @@ class UserResource extends JsonResource
 
 Fonte `-integration/presenter.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "presenter"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "presenter xot"
-~~~
-
-</details>
-
 # presenter
 
 <!-- Contenuto migrato da _docs/presenter.txt -->
@@ -3585,19 +2633,6 @@ foreach($posts->items('data') as $item)
 
 Fonte `-integration/pwa.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pwa"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "pwa xot"
-~~~
-
-</details>
-
 # pwa
 
 <!-- Contenuto migrato da _docs/pwa.txt -->
@@ -3621,19 +2656,6 @@ https://demos.telerik.com/aspnet-mvc/tripxpert/   !!!!!
 
 Fonte `-integration/query.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "query"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "query xot"
-~~~
-
-</details>
-
 # query
 
 <!-- Contenuto migrato da _docs/query.txt -->
@@ -3654,19 +2676,6 @@ $sql = Str::replaceArray('?', $query->getBindings(), $query->toSql());
 ## regexp
 
 Fonte `-integration/regexp.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "regexp"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "regexp xot"
-~~~
-
-</details>
 
 # regexp
 
@@ -3713,19 +2722,6 @@ extract attribute data-
 
 Fonte `-integration/repositories.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "repositories"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "repositories xot"
-~~~
-
-</details>
-
 # repositories
 
 <!-- Contenuto migrato da _docs/repositories.txt -->
@@ -3747,19 +2743,6 @@ https://www.programmersought.com/article/8489242324/
 
 Fonte `-integration/response.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "response"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "response xot"
-~~~
-
-</details>
-
 # response
 
 <!-- Contenuto migrato da _docs/response.txt -->
@@ -3773,19 +2756,6 @@ qmd: "response xot"
 
 Fonte `-integration/route.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "route"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "route xot"
-~~~
-
-</details>
-
 # route
 
 <!-- Contenuto migrato da _docs/route.txt -->
@@ -3798,19 +2768,6 @@ https://medium.com/@bikramtuladhar/eloquent-route-presenter-bf313165e136
 ## scope
 
 Fonte `-integration/scope.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "scope"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "scope xot"
-~~~
-
-</details>
 
 # scope
 
@@ -3838,19 +2795,6 @@ $doctors = User::doctorFields()->paginate(100);
 
 Fonte `-integration/scrape.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "scrape"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "scrape xot"
-~~~
-
-</details>
-
 # scrape
 
 <!-- Contenuto migrato da _docs/scrape.txt -->
@@ -3866,19 +2810,6 @@ https://hendrikprinsza.medium.com/practical-guide-how-to-build-a-web-scraper-wit
 ## search
 
 Fonte `-integration/search.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "search"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "search xot"
-~~~
-
-</details>
 
 # search
 
@@ -3898,19 +2829,6 @@ https://freek.dev/1182-searching-models-using-a-where-like-query-in-laravel#addi
 
 Fonte `-integration/send-sms.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "send_sms"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "send_sms xot"
-~~~
-
-</details>
-
 # send_sms
 
 <!-- Contenuto migrato da _docs/send_sms.txt -->
@@ -3923,19 +2841,6 @@ https://www.twilio.com/blog/create-database-queue-send-sms-php-laravel-queues-tw
 ## sentiment-analyzer
 
 Fonte `-integration/sentiment-analyzer.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "sentiment-analyzer"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "sentiment-analyzer xot"
-~~~
-
-</details>
 
 # sentiment-analyzer
 
@@ -3953,19 +2858,6 @@ https://github.com/davmixcool/php-sentiment-analyzer
 ## seo
 
 Fonte `-integration/seo.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "seo"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "seo xot"
-~~~
-
-</details>
 
 # seo
 
@@ -3999,19 +2891,6 @@ One more handy Package of SEO that helps you by inserting, delete and managing t
 ## sortable
 
 Fonte `-integration/sortable.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "sortable"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "sortable xot"
-~~~
-
-</details>
 
 # sortable
 
@@ -4051,19 +2930,6 @@ https://codecanyon.net/item/ultimate-drag-and-drop-engine/8950566
 
 Fonte `-integration/speed-up.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "speed_up"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "speed_up xot"
-~~~
-
-</details>
-
 # speed_up
 
 <!-- Contenuto migrato da _docs/speed_up.txt -->
@@ -4080,19 +2946,6 @@ https://dev.to/techsolutionstuff/how-to-check-ram-and-cpu-usage-in-laravel-4idf
 
 Fonte `-integration/star-rating.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "star_rating"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "star_rating xot"
-~~~
-
-</details>
-
 # star_rating
 
 <!-- Contenuto migrato da _docs/star_rating.txt -->
@@ -4106,19 +2959,6 @@ https://developers.google.com/web/ilt/pwa/caching-files-with-service-worker
 
 Fonte `-integration/status.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "status"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "status xot"
-~~~
-
-</details>
-
 # status
 
 <!-- Contenuto migrato da _docs/status.txt -->
@@ -4131,19 +2971,6 @@ https://www.doctrine-project.org/projects/doctrine-orm/en/2.7/cookbook/mysql-enu
 ## stubs
 
 Fonte `-integration/stubs.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "stubs"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "stubs xot"
-~~~
-
-</details>
 
 # stubs
 
@@ -4160,19 +2987,6 @@ https://laravel-news.com/laravel-populated-factory
 ## todo
 
 Fonte `-integration/todo.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "todo"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "todo xot"
-~~~
-
-</details>
 
 # todo
 
@@ -4195,19 +3009,6 @@ https://github.com/spatie/laravel-health
 ## tree
 
 Fonte `-integration/tree.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "tree"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "tree xot"
-~~~
-
-</details>
 
 # tree
 
@@ -4288,19 +3089,6 @@ https://www.silverstripe.org/
 ## type_hinting
 
 Fonte `-integration/type-hinting.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "type_hinting"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "type_hinting xot"
-~~~
-
-</details>
 
 # type_hinting
 
@@ -4440,19 +3228,6 @@ https://github.com/oucil/Code-Hint-Aggregator
 
 Fonte `-integration/upload.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "upload"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "upload xot"
-~~~
-
-</details>
-
 # upload
 
 <!-- Contenuto migrato da _docs/upload.txt -->
@@ -4466,24 +3241,6 @@ https://victorighalo.medium.com/how-to-upload-base64-encoded-image-and-other-ima
 ## Uuid
 
 Fonte `-integration/uuid.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: 'Uuid'
-module: Xot
-type: reference
-slug: uuid
-description: 'Using UUIDs in Laravel Models https://www.larashout.com/using-uuids-in-laravel-models Universally Unique Identifiers'
-tags: [migrato-da-txt, xot]
-converted_from: UUID.txt
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "_uuid xot"
-~~~
-
-</details>
 
 Using UUIDs in Laravel Models
 https://www.larashout.com/using-uuids-in-laravel-models
@@ -4503,19 +3260,6 @@ https://www.larashout.com/using-uuids-in-laravel-models
 
 Fonte `-integration/video-editor.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "video_editor"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "video_editor xot"
-~~~
-
-</details>
-
 # video_editor
 
 <!-- Contenuto migrato da _docs/video_editor.txt -->
@@ -4533,19 +3277,6 @@ composer require pbmedia/laravel-ffmpeg
 ## video_player
 
 Fonte `-integration/video-player.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "video_player"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "video_player xot"
-~~~
-
-</details>
 
 # video_player
 
@@ -4658,24 +3389,6 @@ https://github.com/shotstack/php-demos  a pagamento ..
 
 Fonte `-integration/web-scraping.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: 'Web scraping'
-module: Xot
-type: reference
-slug: web-scraping
-description: 'Introduction to Web Scraping With Laravel https://zubairidrisaweda.medium.com/introduction-to-web-scraping-with-laravel-a217e1444f7c'
-tags: [migrato-da-txt, xot]
-converted_from: web_scraping.txt
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "web scraping xot"
-~~~
-
-</details>
-
 Introduction to Web Scraping With Laravel
 https://zubairidrisaweda.medium.com/introduction-to-web-scraping-with-laravel-a217e1444f7c
 
@@ -4687,19 +3400,6 @@ https://sergeyzhuk.me/2018/02/12/fast-webscraping-with-reactphp/
 ## webpack
 
 Fonte `-integration/webpack.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "webpack"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "webpack xot"
-~~~
-
-</details>
 
 # webpack
 
@@ -4735,19 +3435,6 @@ mapScripts('resources/js', 'public/js');
 
 Fonte `-integration/worker.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "worker"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "worker xot"
-~~~
-
-</details>
-
 # worker
 
 <!-- Contenuto migrato da _docs/worker.txt -->
@@ -4772,19 +3459,6 @@ https://github.com/f9webltd/laravel-queue-check/blob/master/src/Console/Commands
 ## wysiwyg
 
 Fonte `-integration/wysiwyg.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "wysiwyg"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "wysiwyg xot"
-~~~
-
-</details>
 
 # wysiwyg
 
@@ -4825,19 +3499,6 @@ https://oliver.mx/tiptap-laravel
 
 Fonte `-integration/xls.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xls"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "xls xot"
-~~~
-
-</details>
-
 # xls
 
 <!-- Contenuto migrato da _docs/xls.txt -->
@@ -4850,17 +3511,6 @@ https://www.itsolutionstuff.com/post/laravel-9-import-export-excel-and-csv-file-
 ## Changelog - Modulo Xot
 
 Fonte `CHANGELOG.MD`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Changelog - Modulo Xot"
-qmd: "xot changelog md"
-type: note
-tags: [documentation]
-~~~
-
-</details>
 
 # Changelog - Modulo Xot
 
@@ -4907,22 +3557,7 @@ Tutte le modifiche significative al modulo Xot saranno documentate in questo fil
 
 ## Analisi Completa del Codice - Sistema Laraxot
 
-Fonte `COMPREHENSIVE_CODE_ANALYSIS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Completa del Codice - Sistema Laraxot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Analisi Completa del Codice - Sistema Laraxot"
-~~~
-
-</details>
+Fonte `COMPREHENSIVE_CODE_ANALYSIS.md` · stato unverified
 
 # Analisi Completa del Codice - Sistema Laraxot
 
@@ -5371,22 +4006,7 @@ return [
 
 ## Comprehensive Improvement Recommendations
 
-Fonte `COMPREHENSIVE_IMPROVEMENT_RECOMMENDATIONS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Comprehensive Improvement Recommendations"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Comprehensive Improvement Recommendations"
-~~~
-
-</details>
+Fonte `COMPREHENSIVE_IMPROVEMENT_RECOMMENDATIONS.md` · stato unverified
 
 # Comprehensive Improvement Recommendations
 ## DRY + KISS + SOLID + Robust + Filament 4 + Laravel 12 + PHP 8.3
@@ -6099,22 +4719,7 @@ Questa comprehensive analysis fornisce una roadmap dettagliata per trasformare i
 
 ## Correction: docs organization: INDEX.md condiviso e correzione Ticket
 
-Fonte `CORRECTION-docs-organization.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correction: docs organization: INDEX.md condiviso e correzione Ticket"
-status: correction
-scope: [laravel/Modules/docs, laravel/Themes/docs, laravel/Modules/Ticket/docs]
-updated: 2026-10-20
-reference: Modules/Xot/docs/conventions/docs-organization.md
-type: note
-tags: [docs, xot]
-qmd: "correzione   docs organization xot"
-~~~
-
-</details>
+Fonte `CORRECTION-docs-organization.md` · stato correction
 
 # Correzione: docs organization
 
@@ -6139,24 +4744,6 @@ Riferimenti integri:
 
 Fonte `DOCS_CONSOLIDATION_PLAN.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "DOCS CONSOLIDATION PLAN"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "DOCS CONSOLIDATION PLAN"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="docs-consolidation-report-31ba3b5275"></a>
 
@@ -6164,45 +4751,12 @@ status: draft
 
 Fonte `DOCS_CONSOLIDATION_REPORT.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "DOCS CONSOLIDATION REPORT"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "DOCS CONSOLIDATION REPORT"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="missing-traits-and-improvements-2ab05fef09"></a>
 
 ## Trait Mancanti e Miglioramenti Architetturali
 
-Fonte `MISSING_TRAITS_AND_IMPROVEMENTS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Trait Mancanti e Miglioramenti Architetturali"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Trait Mancanti e Miglioramenti Architetturali"
-~~~
-
-</details>
+Fonte `MISSING_TRAITS_AND_IMPROVEMENTS.md` · stato unverified
 
 # Trait Mancanti e Miglioramenti Architetturali
 
@@ -6834,22 +5388,7 @@ class AlertWidget extends BaseTableWidget
 
 ## Modern Tech Stack Optimization Guide
 
-Fonte `MODERN_TECH_STACK_OPTIMIZATION.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Modern Tech Stack Optimization Guide"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Modern Tech Stack Optimization Guide"
-~~~
-
-</details>
+Fonte `MODERN_TECH_STACK_OPTIMIZATION.md` · stato unverified
 
 # Modern Tech Stack Optimization Guide
 ## Filament 4 + Laravel 12 + PHP 8.3 Best Practices
@@ -7819,48 +6358,12 @@ Questa guida fornisce una roadmap completa per modernizzare il tech stack e sfru
 
 Fonte `REFACTORING_XOTBASEPANELPROVIDER_COMPLETATO.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "REFACTORING XOTBASEPANELPROVIDER COMPLETATO"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "REFACTORING XOTBASEPANELPROVIDER COMPLETATO"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="svg-icon-standards-c05cb9b7a6"></a>
 
 ## SVG ICON STANDARDS
 
 Fonte `SVG_ICON_STANDARDS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "SVG ICON STANDARDS"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "SVG ICON STANDARDS"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="trait-method-signature-rules-9cde890da3"></a>
@@ -7869,48 +6372,12 @@ status: draft
 
 Fonte `TRAIT_METHOD_SIGNATURE_RULES.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "TRAIT METHOD SIGNATURE RULES"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "TRAIT METHOD SIGNATURE RULES"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="xotbase-extension-rules-c52514719d"></a>
 
 ## XOTBASE EXTENSION RULES
 
 Fonte `XOTBASE_EXTENSION_RULES.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XOTBASE EXTENSION RULES"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "XOTBASE EXTENSION RULES"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="to-integrate-ce12bc715e"></a>
@@ -7919,48 +6386,12 @@ status: draft
 
 Fonte `_integration/---to-integrate.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " to integrate"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " to integrate"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="tips-d4a9396b75"></a>
 
 ## tips
 
 Fonte `_integration/--tips.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " tips"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " tips"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="to-study-275aff3d28"></a>
@@ -7969,48 +6400,12 @@ status: draft
 
 Fonte `_integration/--to-study.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " to study"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " to study"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="certificate-dcc1aa8522"></a>
 
 ## certificate
 
 Fonte `_integration/-certificate.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " certificate"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " certificate"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="filters-e3f1f77b48"></a>
@@ -8019,48 +6414,12 @@ status: draft
 
 Fonte `_integration/-filters.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " filters"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " filters"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="inodes-c2594ee489"></a>
 
 ## inodes
 
 Fonte `_integration/-inodes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " inodes"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " inodes"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="lazy-65c322a0f7"></a>
@@ -8069,48 +6428,12 @@ status: draft
 
 Fonte `_integration/-lazy.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " lazy"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " lazy"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="macro-028d422ca4"></a>
 
 ## macro
 
 Fonte `_integration/-macro.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " macro"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " macro"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="nwidart-3da0992415"></a>
@@ -8119,48 +6442,12 @@ status: draft
 
 Fonte `_integration/-nwidart.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " nwidart"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " nwidart"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="pivot-d1684a93a2"></a>
 
 ## pivot
 
 Fonte `_integration/-pivot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " pivot"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " pivot"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="process-bc9f899f2c"></a>
@@ -8169,48 +6456,12 @@ status: draft
 
 Fonte `_integration/-process.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " process"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " process"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="scraping-998cd34901"></a>
 
 ## scraping
 
 Fonte `_integration/-scraping.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " scraping"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " scraping"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="search-c573cdec10"></a>
@@ -8219,48 +6470,12 @@ status: draft
 
 Fonte `_integration/-search.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " search"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " search"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="slug-eb7768c2a1"></a>
 
 ## slug
 
 Fonte `_integration/-slug.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " slug"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " slug"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="soketi-bdf7068fef"></a>
@@ -8269,48 +6484,12 @@ status: draft
 
 Fonte `_integration/-soketi.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " soketi"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " soketi"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="stats-292596c673"></a>
 
 ## stats
 
 Fonte `_integration/-stats.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " stats"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " stats"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="todo-15330dce4e"></a>
@@ -8319,48 +6498,12 @@ status: draft
 
 Fonte `_integration/-todo.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " todo"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " todo"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="uuid-9a1cf8c2e1"></a>
 
 ## uuid
 
 Fonte `_integration/-uuid.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " uuid"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " uuid"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="admin-template-a271595b2a"></a>
@@ -8369,42 +6512,12 @@ status: draft
 
 Fonte `_integration/admin-template.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "admin template"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "admin template xot"
-~~~
-
-</details>
-
-
-
 
 <a id="api-urls-3a80a461bd"></a>
 
 ## api urls
 
 Fonte `_integration/api-urls.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "api urls"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "api urls xot"
-~~~
-
-</details>
-
-
 
 
 <a id="auto-routes-90c1190165"></a>
@@ -8413,42 +6526,12 @@ qmd: "api urls xot"
 
 Fonte `_integration/auto-routes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "auto routes"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "auto routes xot"
-~~~
-
-</details>
-
-
-
 
 <a id="bad-practices-8fe5c6a669"></a>
 
 ## bad practices
 
 Fonte `_integration/bad-practices.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "bad practices"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "bad practices xot"
-~~~
-
-</details>
-
-
 
 
 <a id="big-projects-6c52da3c97"></a>
@@ -8457,42 +6540,12 @@ qmd: "bad practices xot"
 
 Fonte `_integration/big-projects.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "big projects"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "big projects xot"
-~~~
-
-</details>
-
-
-
 
 <a id="cart-session-fc886dbd15"></a>
 
 ## cart session
 
 Fonte `_integration/cart-session.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "cart session"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "cart session xot"
-~~~
-
-</details>
-
-
 
 
 <a id="clean-code-139b5fcdf7"></a>
@@ -8501,42 +6554,12 @@ qmd: "cart session xot"
 
 Fonte `_integration/clean-code.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "clean code"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "clean code xot"
-~~~
-
-</details>
-
-
-
 
 <a id="code-analyse-e25527ac5e"></a>
 
 ## code analyse
 
 Fonte `_integration/code-analyse.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "code analyse"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "code analyse xot"
-~~~
-
-</details>
-
-
 
 
 <a id="command-bus-8bdf2bf6b2"></a>
@@ -8545,42 +6568,12 @@ qmd: "code analyse xot"
 
 Fonte `_integration/command-bus.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "command bus"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "command bus xot"
-~~~
-
-</details>
-
-
-
 
 <a id="composer-packages-28213540f3"></a>
 
 ## composer packages
 
 Fonte `_integration/composer-packages.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "composer packages"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "composer packages xot"
-~~~
-
-</details>
-
-
 
 
 <a id="content-selection-and-highlighting-6dcab23234"></a>
@@ -8589,42 +6582,12 @@ qmd: "composer packages xot"
 
 Fonte `_integration/content-selection-and-highlighting.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "content selection and highlighting"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "content selection and highlighting xot"
-~~~
-
-</details>
-
-
-
 
 <a id="custom-casts-93ee78ba3b"></a>
 
 ## custom casts
 
 Fonte `_integration/custom-casts.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "custom casts"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "custom casts xot"
-~~~
-
-</details>
-
-
 
 
 <a id="elastic-search-f138181033"></a>
@@ -8633,42 +6596,12 @@ qmd: "custom casts xot"
 
 Fonte `_integration/elastic-search.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "elastic search"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "elastic search xot"
-~~~
-
-</details>
-
-
-
 
 <a id="fill-field-with-lorem-99e7530613"></a>
 
 ## fill field with lorem
 
 Fonte `_integration/fill-field-with-lorem.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "fill field with lorem"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "fill field with lorem xot"
-~~~
-
-</details>
-
-
 
 
 <a id="google-drive-402fa6d8f8"></a>
@@ -8677,42 +6610,12 @@ qmd: "fill field with lorem xot"
 
 Fonte `_integration/google-drive.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "google drive"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "google drive xot"
-~~~
-
-</details>
-
-
-
 
 <a id="laravel-mix-d4ff36cdc8"></a>
 
 ## laravel mix
 
 Fonte `_integration/laravel-mix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "laravel mix"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "laravel mix xot"
-~~~
-
-</details>
-
-
 
 
 <a id="machine-learning-62ff9c40a0"></a>
@@ -8721,42 +6624,12 @@ qmd: "laravel mix xot"
 
 Fonte `_integration/machine-learning.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "machine learning"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "machine learning xot"
-~~~
-
-</details>
-
-
-
 
 <a id="page-builder-8c5036b86c"></a>
 
 ## page builder
 
 Fonte `_integration/page-builder.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "page builder"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "page builder xot"
-~~~
-
-</details>
-
-
 
 
 <a id="payment-gateway-273d44c8f0"></a>
@@ -8765,42 +6638,12 @@ qmd: "page builder xot"
 
 Fonte `_integration/payment-gateway.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "payment gateway"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "payment gateway xot"
-~~~
-
-</details>
-
-
-
 
 <a id="pdf-to-txt-0b0760b987"></a>
 
 ## pdf to txt
 
 Fonte `_integration/pdf-to-txt.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pdf to txt"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "pdf to txt xot"
-~~~
-
-</details>
-
-
 
 
 <a id="send-sms-598e9d6563"></a>
@@ -8809,42 +6652,12 @@ qmd: "pdf to txt xot"
 
 Fonte `_integration/send-sms.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "send sms"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "send sms xot"
-~~~
-
-</details>
-
-
-
 
 <a id="speed-up-40612651c3"></a>
 
 ## speed up
 
 Fonte `_integration/speed-up.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "speed up"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "speed up xot"
-~~~
-
-</details>
-
-
 
 
 <a id="star-rating-d0eba9f165"></a>
@@ -8853,42 +6666,12 @@ qmd: "speed up xot"
 
 Fonte `_integration/star-rating.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "star rating"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "star rating xot"
-~~~
-
-</details>
-
-
-
 
 <a id="type-hinting-93e8b43f59"></a>
 
 ## type hinting
 
 Fonte `_integration/type-hinting.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "type hinting"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "type hinting xot"
-~~~
-
-</details>
-
-
 
 
 <a id="video-editor-4c4e95f20e"></a>
@@ -8897,42 +6680,12 @@ qmd: "type hinting xot"
 
 Fonte `_integration/video-editor.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "video editor"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "video editor xot"
-~~~
-
-</details>
-
-
-
 
 <a id="video-player-3a9f5317a2"></a>
 
 ## video player
 
 Fonte `_integration/video-player.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "video player"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "video player xot"
-~~~
-
-</details>
-
-
 
 
 <a id="web-scraping-ba45a23ac8"></a>
@@ -8941,43 +6694,12 @@ qmd: "video player xot"
 
 Fonte `_integration/web-scraping.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "web scraping"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "web scraping xot"
-~~~
-
-</details>
-
-
-
 
 <a id="event-sourcing-aba79e755b"></a>
 
 ## Event Sourcing
 
 Fonte `activity/event-sourcing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Event Sourcing
-description: Event Sourcing
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, activity]
-qmd: "video xot"
-~~~
-
-</details>
 
 # Video
 https://www.youtube.com/watch?v=_8daXQAlzd4
@@ -9019,22 +6741,7 @@ avere un controllo su un eventuale corruzione dei dati (bug, malicius, errore um
 
 ## 🔧 analisi e ottimizzazioni - modulo xot (core)
 
-Fonte `analisi-ottimizzazioni.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "🔧 analisi e ottimizzazioni - modulo xot (core)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "🔧 analisi e ottimizzazioni - modulo xot (core)"
-~~~
-
-</details>
+Fonte `analisi-ottimizzazioni.md` · stato unverified
 
 # 🔧 analisi e ottimizzazioni - modulo xot (core)
 
@@ -9450,7 +7157,7 @@ php artisan test --testsuite=Xot
 
 ## Url Not Found
 
-Fonte `base/url-not-found.md`
+Fonte `base/url-not-found.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -9469,48 +7176,7 @@ qmd: "url not found {#url-not-found} xot"
 
 </details>
 
-# Url Not Found {#url-not-found}
-
-###  Errore
-
-#### Not Found
-The requested URL was not found on this server.
-Apache/2.4.54 (Ubuntu) Server at virtualhost.local Port 80
-
-
-###  Soluzione
-
-Abilitare **rewrite** nei Modulo della configurazione globale di Apache Webserver su Webmin
-
-### Altra possibile soluzione
-
-Se si verifica in locale, dopo aver creato la giunzione, è possibile che la giunzione punti alla cartella public e non a public_html
-
-La soluzione è andare nella cartella dove è si trovano tutte le configurazioni delle giunzioni di laragon
-
-"laragon\etc\apache2\sites-enabled"
-
-aprire il file .conf relativo alla giunzione non funzionante e modificare la riga che definisce la ROOT, facendola puntare a public_html
-
-esempio:
-da
-define ROOT "C:/var/www/nome_giunzione/public"
-a
-define ROOT "C:/var/www/nome_giunzione/public_html"
-
-### Versione HEAD
-
-**NB**: dopo aver fatto questa modifica, riavviare laragon
-## Collegamenti tra versioni di url-not-found.md
-* [url-not-found.md](raccolta-funzionalita.md#url-not-found-21e3da3108)
-* [url-not-found.md](raccolta-verifiche.md#url-not-found-6b6efe2574)
-
-
-### Versione Incoming
-
-**NB**: dopo aver fatto questa modifica, riavviare laragon
-
----
+Testo uguale o quasi a [Url Not Found](raccolta-verifiche.md#url-not-found-6b6efe2574). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="best-practices-10fe161b5a"></a>
@@ -9519,109 +7185,14 @@ define ROOT "C:/var/www/nome_giunzione/public_html"
 
 Fonte `best_practices.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Best Practices per Laraxot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "best practices per laraxot xot"
-~~~
-
-</details>
-
-# Best Practices per Laraxot
-
-## Riferimenti al modello User
-
-Una pratica fondamentale in Laraxot è **non fare mai riferimento diretto** alla classe specifica di implementazione dell'utente (`\Modules\User\Models\User`), poiché il modello utente effettivamente utilizzato viene configurato nei file di configurazione del sistema.
-
-### ❌ Pratica scorretta
-
-```php
-/**
- * @var \Modules\User\Models\User $user
- */
-public function handle($user) {
-    // Codice che usa $user
-}
-```
-
-### ✓ Pratica corretta
-
-```php
-use Modules\Xot\Contracts\UserContract;
-
-/**
- * @var UserContract $user
- */
-public function handle($user) {
-    // Codice che usa $user
-}
-```
-
-### Motivi per utilizzare UserContract
-
-1. **Configurabilità**: Il modello User effettivo può cambiare in base alla configurazione.
-2. **Disaccoppiamento**: Riduce le dipendenze verso implementazioni specifiche.
-3. **Testabilità**: Facilita il testing con implementazioni mock dell'interfaccia.
-4. **Flessibilità**: Consente di estendere o cambiare l'implementazione senza impattare il codice esistente.
-
-### Come ottenere la classe User corretta
-
-Se è necessario ottenere programmaticamente la classe User configurata:
-
-```php
-use Modules\Xot\Datas\XotData;
-
-// Ottenere la classe User configurata
-$userClass = XotData::make()->getUserClass();
-
-// Creare un'istanza
-$user = new $userClass();
-```
-
-### Tipizzazione nei parametri di metodo
-
-Quando si tipizzano i parametri di un metodo:
-
-```php
-use Modules\Xot\Contracts\UserContract;
-
-// Corretto
-public function process(UserContract $user) {
-    // Codice
-}
-
-// Errato
-public function process(\Modules\User\Models\User $user) {
-    // Codice
-}
-```
+Testo uguale o quasi a [best practices](raccolta-strumenti.md#best-practices-85c42c903f). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="bottlenecks-detailed-16cc60eed6"></a>
 
 ## Analisi Dettagliata dei Colli di Bottiglia - Modulo Xot
 
-Fonte `bottlenecks-detailed.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Dettagliata dei Colli di Bottiglia - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Analisi Dettagliata dei Colli di Bottiglia - Modulo Xot"
-~~~
-
-</details>
+Fonte `bottlenecks-detailed.md` · stato unverified
 
 # Analisi Dettagliata dei Colli di Bottiglia - Modulo Xot
 
@@ -9928,19 +7499,6 @@ trait HasXotOptimizations
 ## Colli di Bottiglia e Soluzioni - Modulo Xot
 
 Fonte `bottlenecks.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Colli di Bottiglia e Soluzioni - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "colli di bottiglia e soluzioni - modulo xot xot"
-~~~
-
-</details>
 
 # Colli di Bottiglia e Soluzioni - Modulo Xot
 
@@ -10641,22 +8199,7 @@ Implementando queste soluzioni, il modulo Xot potrà superare i principali colli
 
 ## La Via del Brand
 
-Fonte `brand/brand-way.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "La Via del Brand"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, brand]
-qmd: "La Via del Brand"
-~~~
-
-</details>
+Fonte `brand/brand-way.md` · stato unverified
 
 # La Via del Brand
 
@@ -10821,20 +8364,6 @@ Ogni volta che scrivi un getter del brand, chiediti:
 
 Fonte `ci/ci-pipeline.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Pipeline CI (GitHub Actions)"
-type: reference
-created: 2026-11-10
-updated: 2026-11-10
-related:
-  - ../stories/ci-deploy-ops-hardening.story.md
-  - ../ops/production-runbook.md
-~~~
-
-</details>
-
 # Pipeline CI
 
 La CI è definita in un solo workflow, `.github/workflows/ci.yml`. Il setup comune a tutti i job sta nella composite action `.github/actions/setup-laravel`.
@@ -10899,22 +8428,6 @@ automatici su `dev`.
 
 Fonte `ci/links.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: links ci
-description: links ci
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, ci]
-qmd: "alcuni links xot"
-~~~
-
-</details>
-
 # alcuni links
 
 https://tsh.io/blog/php-static-code-analysis/
@@ -10977,10 +8490,10 @@ Deptrac
 * [links.md](raccolta-funzionalita.md#links-c5214034cf)
 * [links.md](../../../Xot/docs/open_sources/links.md)
 * [links.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
-* [links.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
+* [links.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#links-53870392a0)
 * [links.md](../../../../Job/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
 * [links.md](../../../Tenant/docs/it/links/links.md)
-* [links.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-d.md#links-53870392a0)
+* [links.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#links-53870392a0)
 * [links.md](../../../../Themes/One/docs/links.md)
 
 ### Versione Incoming
@@ -11026,7 +8539,7 @@ Deptrac
   > Sistema di code per operazioni asincrone. Gestione dei processi in background.
 
 - [Modulo Cache](../../../cache/docs/links.md)
-- [Modulo Lang](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
+- [Modulo Lang](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#links-53870392a0)
   > Gestione delle traduzioni per il core system. Fondamentale per l'internazionalizzazione.
 
 - [Modulo User](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
@@ -11226,22 +8739,7 @@ return [
 
 ## php codesniffer
 
-Fonte `ci/php-codesniffer.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "php codesniffer"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, ci]
-qmd: "php codesniffer"
-~~~
-
-</details>
+Fonte `ci/php-codesniffer.md` · stato unverified
 
 [PHP_CodeSniffer](https://github.com/squizlabs/PHP_CodeSniffer)
 
@@ -11250,22 +8748,7 @@ qmd: "php codesniffer"
 
 ## psalm
 
-Fonte `ci/psalm.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "psalm"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, ci]
-qmd: "psalm"
-~~~
-
-</details>
+Fonte `ci/psalm.md` · stato unverified
 
 [psalm](https://psalm.dev/)
 
@@ -11274,22 +8757,7 @@ qmd: "psalm"
 
 ## xot module code and documentation optimization analysis
 
-Fonte `code-optimization-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xot module code and documentation optimization analysis"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "xot module code and documentation optimization analysis"
-~~~
-
-</details>
+Fonte `code-optimization-analysis.md` · stato unverified
 
 # xot module code and documentation optimization analysis
 
@@ -11469,22 +8937,6 @@ this comprehensive optimization will transform xot from a complex, hard-to-maint
 
 Fonte `completion-status.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot: cosa manca per completare"
-type: status
-module: Xot
-updated: 2026-10-28
-repository: "https://github.com/provtv/base_ptv_fila5_mono"
-github_issue: "https://github.com/provtv/base_ptv_fila5_mono/issues"
-github_discussion: "https://github.com/provtv/base_ptv_fila5_mono/discussions"
-related:
-  - ../../Xot/docs/project-completion-status.md
-~~~
-
-</details>
-
 # Xot: cosa manca per completare
 
 Fotografia misurata il 2026-10-28 (sola lettura). Si rigenera con gli stessi controlli: story nel frontmatter,
@@ -11515,66 +8967,66 @@ Problemi trasversali (valgono per tutto il progetto): vedi `project-completion-s
 
 | Stato | Story |
 |---|---|
-| in_progress | [Fix PHPStan Level 10 Errors in Xot Module](docs/bmad/stories/1.1-phpstan-xot-fixes.story.md) |
-| in-progress | [Consolidate orphan docs across modules](docs/bmad/stories/10.01-docs-orphan-consolidation.story.md) |
-| in-progress | [Story 5.249: BMAD docs fleet: documenti canonici mancanti in ogni modulo](docs/bmad/stories/5.249-bmad-docs-fleet-completion.story.md) |
-| in-progress | [Story 5.256: Modulo User: cluster, widget, azioni, DRY/KISS/UI-UX/a11y](docs/bmad/stories/5.256-user-module-clusters-widgets-actions.story.md) |
-| in-progress | [Story 5.258: Eseguire e poi migliorare tutti i prompt di bashscripts/docs/prompts (swarm,](docs/bmad/stories/5.258-prompts-execute-improve.story.md) |
-| in-progress | [Story 5.260: PHPStan Modules: remediation del baseline corrente](docs/bmad/stories/5.260-phpstan-modules-current-remediation.story.md) |
-| in-progress | [PHPStan analyse Modules: 480 errori su 68 file (Sigma 302, Tenant 177, Performance 1)](docs/bmad/stories/5.261-phpstan-modules-480-errors.story.md) |
-| in-progress | [Story 5.300: Le base List per-modulo vuote in Resources/Pages/ sono un anti-pattern: la b](docs/bmad/stories/5.300-no-empty-list-base-classes.story.md) |
-| in-progress | [Story 5.301: PSR-4 autoload compliance fleet + runtime smoke verde](docs/bmad/stories/5.301-psr-4-autoload-compliance-fleet.story.md) |
-| in-progress | [Story 8.25: Docs Consolidation Audit: strategy per moduli e temi](docs/bmad/stories/8.25.docs-consolidation-audit-strategy.story.md) |
-| in-progress | [Installazione setup automazioni per Codex](docs/bmad/stories/codex-project-setup.story.md) |
-| in-progress | [Approfondimento "scheda" pattern (IndennitaResponsabilita vs Progressioni)](docs/bmad/stories/deep-dive-scheda-pattern.story.md) |
-| in-progress | [Epic: Docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05)](docs/bmad/stories/docs-100-fleet-merge.story.md) |
-| in-progress | [Docs consolidation: orphan files + structure normalization: 2026-10-06](docs/bmad/stories/docs-consolidation-orphan-files.story.md) |
-| in-progress | [Riorganizzazione continua docs moduli e temi (lotto C, prima passata)](docs/bmad/stories/docs-modules-themes-continuous-reorg.story.md) |
-| in-progress | [Riorganizzazione massiva docs moduli, temi e prompt](docs/bmad/stories/docs-prompts-reorganization.story.md) |
-| in_progress | [STORY-492 (Xot/bmad/stories): `getTableColumns()`: che cosa usare al suo posto (guida + d](docs/bmad/stories/gettablecolumns-deprecation-guidance.story.md) |
-| in_progress | [Eliminare Modules/*/app/Http/Livewire: canon Framework: Filament widget](docs/bmad/stories/lw2fw-01.livewire-to-filament.story.md) |
-| in-progress | [Igiene della root dei moduli: cartelle, tooling, workspace, md](docs/bmad/stories/module-root-hygiene.story.md) |
-| in-progress | [Approfondimento orientamento progetto (deep dive)](docs/bmad/stories/project-orientation-deep-dive.story.md) |
-| in-progress | [Qualità progetto: verifica e correzioni prioritarie](docs/bmad/stories/project-quality-audit.story.md) |
-| in-progress | [Fleet: Services to Queueable Actions](docs/bmad/stories/services-to-queueable-actions-fleet.story.md) |
-| in_progress | [8.6 - PHPStan Type Safety: method.nonObject and assign.propertyType Fixes](docs/stories/8.6-phpstan-type-safety-method-nonobject-fixes.story.md) |
-| in-progress | [DCP-184: getFormSchemaOld() diventa final in XotBaseResource, migrazione dei 9 override e ](docs/stories/dcp-184-getformschemaold-final-migrazione-e-consumatori-diretti.story.md) |
-| in-progress | [Marker di merge committati nei docs dei moduli: risoluzione senza perdite e per scopo](docs/stories/docs-committed-merge-markers.story.md) |
-| in-progress | [Copie numerate dei docs (-1.md, -2.md): consolidamento senza perdite](docs/stories/docs-numbered-copies-consolidation.story.md) |
-| in-progress | [Xot: riordino della docs, numeri prima e dopo](docs/stories/docs-organization-xot.story.md) |
-| in-progress | [Xot - fix-xot-convention-tests.story.md](docs/stories/fix-xot-convention-tests.story.md) |
-| in-progress | [Xot - fix-xot-unit-misc-tests.story.md](docs/stories/fix-xot-unit-misc-tests.story.md) |
-| in-progress | [Dossier di ripresa, verso zero PHPStan e sidebar admin](docs/stories/handoff-zero-phpstan-ripresa.story.md) |
-| in_progress | [HasXotFactory count/state + Module registry Sushi](docs/stories/hasxotfactory-count-state-and-module-registry.story.md) |
-| in-progress | [Vietare migrate --force nei test di Xot con un test di architettura](docs/stories/xot-no-destructive-migrate-in-tests.story.md) |
-| review | [Fleet: git status + marker HEAD + quality per ogni modulo](docs/bmad/stories/cleanup-all-modules.story.md) |
-| review | [Studio e configurazione ECC per Codex](docs/bmad/stories/ecc-codex-plugin-setup.story.md) |
-| review | [Normalizzazione README root dei moduli](docs/bmad/stories/module-readmes-normalization.story.md) |
-| review | [[STORY] Adeguamento test dopo rimozione ModuleService](docs/bmad/stories/module-service-test-decision.story.md) |
-| review | [Generazione password: lunghezza e casualità crittografica](docs/bmad/stories/password-generation-quality.story.md) |
-| review | [Esegui e migliora 03-quality-gates.md](docs/bmad/stories/quality-gates-prompt-exec.story.md) |
-| review | [8.5-file-type-icons-heroicons-outline.story.md](docs/stories/8.5-file-type-icons-heroicons-outline.story.md) |
-| review | [Datas, mai Data ne' DTOs: causa alla fonte e guardia a test](docs/stories/datas-folder-convention-guard.story.md) |
-| review | [[STORY] Residui di debug in produzione: Xot, Cms, Lang, UI](docs/stories/debug-leftovers-cleanup-xot.story.md) |
-| review | [Mai app/Jobs ne' app/Services: il perche' nella regola, eccezioni e guardie](docs/stories/no-jobs-no-services-rule-why.story.md) |
-| ready-for-dev | [Correzione max 5 .md in root per tutti i moduli](docs/bmad/stories/5.128-module-root-md-max5-fix.story.md) |
-| ready-for-dev | [Story 5.163: ExportXlsLazyAction perde i title rating](docs/bmad/stories/5.163-lazy-export-labelled-headings.story.md) |
-| ready-for-dev | [TRIGGER_MAP: voce export ratings XLS / getXlsFields](docs/bmad/stories/5.175-trigger-map-export-ratings-xls.story.md) |
-| ready-for-dev | [Export XLS/XLSX: sanitizzare formula injection (=, +, -, @)](docs/bmad/stories/5.176-export-xls-formula-injection-sanitize.story.md) |
-| ready-for-dev | [Supersede Xot/5.161 export-xls-headings → collection-export intestazioni](docs/bmad/stories/5.177-export-xls-headings-supersede.story.md) |
-| ready-for-dev | [Dedup story lazy export labels (5.163 + export-lazy-action-labels)](docs/bmad/stories/5.178-export-lazy-labels-dedup.story.md) |
-| ready-for-dev | [Xot: pack export lazy + TRIGGER_MAP per domani](docs/bmad/stories/5.247-tomorrow-pack-export-lazy-and-trigger-map.story.md) |
-| ready-for-dev | [Story 5.255: Doppi header actions in ogni List page (Create due volte)](docs/bmad/stories/5.255-doppi-header-actions-list-page.story.md) |
-| ready | [Story: doppio tracking laravel/Modules: repo root + submoduli](docs/bmad/stories/double-tracking-modules-root.story.md) |
-| ready | [Story: contratto getXlsEagerLoad su Resource](docs/bmad/stories/export-eager-load-contract.story.md) |
-| ready | [Story: ExportXlsLazyAction: label degradate a path tecnico](docs/bmad/stories/export-lazy-action-labels.story.md) |
-| ready-for-dev | [Migrare i custom Livewire UI a Filament Widgets](docs/bmad/stories/livewire-to-filament-widgets-fleet.story.md) |
-| ready | [Story: bonifica marker merge residui fleet](docs/bmad/stories/merge-marker-fleet-residue.story.md) |
-| ready-for-dev | [Xot: baseline BMAD e analisi completa](docs/bmad/stories/module-bmad-audit.story.md) |
-| ready-for-dev | [Verifica e correzione max 5 .md in root modulo ($MODULO)](docs/bmad/stories/root-md-max5-verify.story.md) |
-| ready | [Story: gap tooling quality: phpinsights assente, qmd embed backlog, graphify lento](docs/bmad/stories/tooling-quality-gaps.story.md) |
-| ready-for-dev | [Rimozione delle icone statiche dalle XotBaseResource](docs/bmad/stories/xot-base-resource-navigation-icon-translation.story.md) |
-| ready-for-dev | [Code quality: audit label hardcoded Filament](docs/stories/code-quality-filament-label-audit.story.md) |
+| in_progress | [Fix PHPStan Level 10 Errors in Xot Module](../../../../../../docs/progetto/bmad/stories/1.1-phpstan-xot-fixes.story.md) |
+| in-progress | [Consolidate orphan docs across modules](../../../../../../docs/progetto/bmad/stories/10.01-docs-orphan-consolidation.story.md) |
+| in-progress | [Story 5.249: BMAD docs fleet: documenti canonici mancanti in ogni modulo](../../../../../../docs/progetto/bmad/stories/5.249-bmad-docs-fleet-completion.story.md) |
+| in-progress | [Story 5.256: Modulo User: cluster, widget, azioni, DRY/KISS/UI-UX/a11y](../../../../../../docs/progetto/bmad/stories/5.256-user-module-clusters-widgets-actions.story.md) |
+| in-progress | [Story 5.258: Eseguire e poi migliorare tutti i prompt di bashscripts/docs/prompts (swarm,](../../../../../../docs/progetto/bmad/stories/5.258-prompts-execute-improve.story.md) |
+| in-progress | [Story 5.260: PHPStan Modules: remediation del baseline corrente](../../../../../../docs/progetto/bmad/stories/5.260-phpstan-modules-current-remediation.story.md) |
+| in-progress | [PHPStan analyse Modules: 480 errori su 68 file (Sigma 302, Tenant 177, Performance 1)](../../../../../../docs/progetto/bmad/stories/5.261-phpstan-modules-480-errors.story.md) |
+| in-progress | [Story 5.300: Le base List per-modulo vuote in Resources/Pages/ sono un anti-pattern: la b](../../../../../../docs/progetto/bmad/stories/5.300-no-empty-list-base-classes.story.md) |
+| in-progress | [Story 5.301: PSR-4 autoload compliance fleet + runtime smoke verde](../../../../../../docs/progetto/bmad/stories/5.301-psr-4-autoload-compliance-fleet.story.md) |
+| in-progress | [Story 8.25: Docs Consolidation Audit: strategy per moduli e temi](../../../../../../docs/progetto/bmad/stories/8.25.docs-consolidation-audit-strategy.story.md) |
+| in-progress | [Installazione setup automazioni per Codex](../../../../../../docs/progetto/bmad/stories/codex-project-setup.story.md) |
+| in-progress | [Approfondimento "scheda" pattern (IndennitaResponsabilita vs Progressioni)](../../../../../../docs/progetto/bmad/stories/deep-dive-scheda-pattern.story.md) |
+| in-progress | [Epic: Docs ≤100 .md ricorsivi via merge (fleet-wide, 2026-10-05)](../../../../../../docs/progetto/bmad/stories/docs-100-fleet-merge.story.md) |
+| in-progress | [Docs consolidation: orphan files + structure normalization: 2026-10-06](../../../../../../docs/progetto/bmad/stories/docs-consolidation-orphan-files.story.md) |
+| in-progress | [Riorganizzazione continua docs moduli e temi (lotto C, prima passata)](../../../../../../docs/progetto/bmad/stories/docs-modules-themes-continuous-reorg.story.md) |
+| in-progress | [Riorganizzazione massiva docs moduli, temi e prompt](../../../../../../docs/progetto/bmad/stories/docs-prompts-reorganization.story.md) |
+| in_progress | [STORY-492 (Xot/bmad/stories): `getTableColumns()`: che cosa usare al suo posto (guida + d](../../../../../../docs/progetto/bmad/stories/gettablecolumns-deprecation-guidance.story.md) |
+| in_progress | [Eliminare Modules/*/app/Http/Livewire: canon Framework: Filament widget](../../../../../../docs/progetto/bmad/stories/lw2fw-01.livewire-to-filament.story.md) |
+| in-progress | [Igiene della root dei moduli: cartelle, tooling, workspace, md](../../../../../../docs/progetto/bmad/stories/module-root-hygiene.story.md) |
+| in-progress | [Approfondimento orientamento progetto (deep dive)](../../../../../../docs/progetto/bmad/stories/project-orientation-deep-dive.story.md) |
+| in-progress | [Qualità progetto: verifica e correzioni prioritarie](../../../../../../docs/progetto/bmad/stories/project-quality-audit.story.md) |
+| in-progress | [Fleet: Services to Queueable Actions](../../../../../../docs/progetto/bmad/stories/services-to-queueable-actions-fleet.story.md) |
+| in_progress | [8.6 - PHPStan Type Safety: method.nonObject and assign.propertyType Fixes](../../../../../../docs/progetto/stories/8.6-phpstan-type-safety-method-nonobject-fixes.story.md) |
+| in-progress | [DCP-184: getFormSchemaOld() diventa final in XotBaseResource, migrazione dei 9 override e ](../../../../../../docs/progetto/stories/dcp-184-getformschemaold-final-migrazione-e-consumatori-diretti.story.md) |
+| in-progress | [Marker di merge committati nei docs dei moduli: risoluzione senza perdite e per scopo](../../../../../../docs/progetto/stories/docs-committed-merge-markers.story.md) |
+| in-progress | [Copie numerate dei docs (-1.md, -2.md): consolidamento senza perdite](../../../../../../docs/progetto/stories/docs-numbered-copies-consolidation.story.md) |
+| in-progress | [Xot: riordino della docs, numeri prima e dopo](../../../../../../docs/progetto/stories/docs-organization-xot.story.md) |
+| in-progress | [Xot - fix-xot-convention-tests.story.md](../../../../../../docs/progetto/stories/fix-xot-convention-tests.story.md) |
+| in-progress | [Xot - fix-xot-unit-misc-tests.story.md](../../../../../../docs/progetto/stories/fix-xot-unit-misc-tests.story.md) |
+| in-progress | [Dossier di ripresa, verso zero PHPStan e sidebar admin](../../../../../../docs/progetto/stories/handoff-zero-phpstan-ripresa.story.md) |
+| in_progress | [HasXotFactory count/state + Module registry Sushi](../../../../../../docs/progetto/stories/hasxotfactory-count-state-and-module-registry.story.md) |
+| in-progress | [Vietare migrate --force nei test di Xot con un test di architettura](../../../../../../docs/progetto/stories/xot-no-destructive-migrate-in-tests.story.md) |
+| review | [Fleet: git status + marker HEAD + quality per ogni modulo](../../../../../../docs/progetto/bmad/stories/cleanup-all-modules.story.md) |
+| review | [Studio e configurazione ECC per Codex](../../../../../../docs/progetto/bmad/stories/ecc-codex-plugin-setup.story.md) |
+| review | [Normalizzazione README root dei moduli](../../../../../../docs/progetto/bmad/stories/module-readmes-normalization.story.md) |
+| review | [[STORY] Adeguamento test dopo rimozione ModuleService](docs/progetto/bmad/stories/module-service-test-decision.story.md) |
+| review | [Generazione password: lunghezza e casualità crittografica](../../../../../../docs/progetto/bmad/stories/password-generation-quality.story.md) |
+| review | [Esegui e migliora 03-quality-gates.md](../../../../../../docs/progetto/bmad/stories/quality-gates-prompt-exec.story.md) |
+| review | [8.5-file-type-icons-heroicons-outline.story.md](../../../../../../docs/progetto/stories/8.5-file-type-icons-heroicons-outline.story.md) |
+| review | [Datas, mai Data ne' DTOs: causa alla fonte e guardia a test](../../../../../../docs/progetto/stories/datas-folder-convention-guard.story.md) |
+| review | [[STORY] Residui di debug in produzione: Xot, Cms, Lang, UI](docs/progetto/stories/debug-leftovers-cleanup-xot.story.md) |
+| review | [Mai app/Jobs ne' app/Services: il perche' nella regola, eccezioni e guardie](../../../../../../docs/progetto/stories/no-jobs-no-services-rule-why.story.md) |
+| ready-for-dev | [Correzione max 5 .md in root per tutti i moduli](../../../../../../docs/progetto/bmad/stories/5.128-module-root-md-max5-fix.story.md) |
+| ready-for-dev | [Story 5.163: ExportXlsLazyAction perde i title rating](../../../../../../docs/progetto/bmad/stories/5.163-lazy-export-labelled-headings.story.md) |
+| ready-for-dev | [TRIGGER_MAP: voce export ratings XLS / getXlsFields](../../../../../../docs/progetto/bmad/stories/5.175-trigger-map-export-ratings-xls.story.md) |
+| ready-for-dev | [Export XLS/XLSX: sanitizzare formula injection (=, +, -, @)](../../../../../../docs/progetto/bmad/stories/5.176-export-xls-formula-injection-sanitize.story.md) |
+| ready-for-dev | [Supersede Xot/5.161 export-xls-headings → collection-export intestazioni](../../../../../../docs/progetto/bmad/stories/5.177-export-xls-headings-supersede.story.md) |
+| ready-for-dev | [Dedup story lazy export labels (5.163 + export-lazy-action-labels)](../../../../../../docs/progetto/bmad/stories/5.178-export-lazy-labels-dedup.story.md) |
+| ready-for-dev | [Xot: pack export lazy + TRIGGER_MAP per domani](../../../../../../docs/progetto/bmad/stories/5.247-tomorrow-pack-export-lazy-and-trigger-map.story.md) |
+| ready-for-dev | [Story 5.255: Doppi header actions in ogni List page (Create due volte)](../../../../../../docs/progetto/bmad/stories/5.255-doppi-header-actions-list-page.story.md) |
+| ready | [Story: doppio tracking laravel/Modules: repo root + submoduli](../../../../../../docs/progetto/bmad/stories/double-tracking-modules-root.story.md) |
+| ready | [Story: contratto getXlsEagerLoad su Resource](../../../../../../docs/progetto/bmad/stories/export-eager-load-contract.story.md) |
+| ready | [Story: ExportXlsLazyAction: label degradate a path tecnico](../../../../../../docs/progetto/bmad/stories/export-lazy-action-labels.story.md) |
+| ready-for-dev | [Migrare i custom Livewire UI a Filament Widgets](../../../../../../docs/progetto/bmad/stories/livewire-to-filament-widgets-fleet.story.md) |
+| ready | [Story: bonifica marker merge residui fleet](../../../../../../docs/progetto/bmad/stories/merge-marker-fleet-residue.story.md) |
+| ready-for-dev | [Xot: baseline BMAD e analisi completa](../../../../../../docs/progetto/bmad/stories/module-bmad-audit.story.md) |
+| ready-for-dev | [Verifica e correzione max 5 .md in root modulo ($MODULO)](../../../../../../docs/progetto/bmad/stories/root-md-max5-verify.story.md) |
+| ready | [Story: gap tooling quality: phpinsights assente, qmd embed backlog, graphify lento](../../../../../../docs/progetto/bmad/stories/tooling-quality-gaps.story.md) |
+| ready-for-dev | [Rimozione delle icone statiche dalle XotBaseResource](../../../../../../docs/progetto/bmad/stories/xot-base-resource-navigation-icon-translation.story.md) |
+| ready-for-dev | [Code quality: audit label hardcoded Filament](../../../../../../docs/progetto/stories/code-quality-filament-label-audit.story.md) |
 
 ... e altre 47 (cercare `status:` diverso da done in `docs/**/*.story.md`).
 
@@ -11585,22 +9037,7 @@ Problemi trasversali (valgono per tutto il progetto): vedi `project-completion-s
 
 ## Analisi Conflitti - composer.json
 
-Fonte `conflicts-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Conflitti - composer.json"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Analisi Conflitti - composer.json"
-~~~
-
-</details>
+Fonte `conflicts-analysis.md` · stato unverified
 
 # Analisi Conflitti - composer.json
 
@@ -11621,19 +9058,6 @@ qmd: "Analisi Conflitti - composer.json"
 ## Risoluzione Conflitti di Merge
 
 Fonte `conflitti-merge-risolti.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitti di Merge"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "risoluzione conflitti di merge xot"
-~~~
-
-</details>
 
 # Risoluzione Conflitti di Merge
 
@@ -11761,24 +9185,6 @@ La risoluzione dei conflitti di merge ha ripristinato la corretta funzionalità 
 ## conflitti merge risolti
 
 Fonte `conflitti_merge_risolti.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "conflitti merge risolti"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "conflitti merge risolti"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="xot-asset-links-5aa6fc089a"></a>
@@ -11914,28 +9320,7 @@ php artisan xot:module-link --force
 
 ## Docs Organization Convention: Modules & Themes
 
-Fonte `conventions/docs-organization.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Docs Organization Convention: Modules & Themes
-status: standard
-scope: docs incrementali; nessun rinome massivo senza autorizzazione; solo piccoli lotti verificabili
-reference: Modules/Xot/docs/
-filament_blueprint: docs = componenti discreti, come Widget/Actions; ogni cartella attiva deve avere un ingresso chiaro
-qmd: "docs organization modules themes readme index kebab-case no dates second brain dry kiss"
-related:
-  - ../governance/docs-structure.md
-  - ../INDEX.md
-  - ../00-INDEX.md
-  - ../bmad/brainstorming-services-to-actions-wave.md
-type: note
-updated: 2026-10-27
-tags: [docs, xot, conventions]
-~~~
-
-</details>
+Fonte `conventions/docs-organization.md` · stato standard
 
 # Convenzione docs: moduli e temi
 
@@ -12018,22 +9403,7 @@ Riferimento storico (superseded): [docs-structure.md](raccolta-funzionalita.md#d
 
 ## Regole Generali di Comportamento
 
-Fonte `conventions/general-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole Generali di Comportamento"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conventions]
-qmd: "Regole Generali di Comportamento"
-~~~
-
-</details>
+Fonte `conventions/general-rules.md` · stato unverified
 
 # Regole Generali di Comportamento
 
@@ -12202,22 +9572,7 @@ app/
 
 ## Convenzioni per le Icone SVG
 
-Fonte `conventions/icons.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni per le Icone SVG"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conventions]
-qmd: "Convenzioni per le Icone SVG"
-~~~
-
-</details>
+Fonte `conventions/icons.md` · stato unverified
 
 # Convenzioni per le Icone SVG
 
@@ -12316,135 +9671,33 @@ Riferimento: 'icon' => 'shop-cart-add'
 
 ## Convenzioni
 
-Fonte `conventions/readme.md`
+Fonte `conventions/readme.md` · stato unverified
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Filament](raccolta-interfaccia.md#readme-440067d35e). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Convenzioni"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conventions]
-qmd: "Convenzioni"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Convenzioni
+**Convenzioni**
 
 Questa cartella contiene le convenzioni di nomenclatura e le regole di stile utilizzate nel progetto.
 
-## File Contenuti
+**File Contenuti**
 
 - `laravel.md` - Convenzioni specifiche per Laravel
 - `naming.md` - Convenzioni di nomenclatura
 - `style.md` - Regole di stile del codice
 
-## Note
+**Note**
 
 Queste convenzioni devono essere seguite per mantenere la coerenza del codice in tutto il progetto.
-## Collegamenti tra versioni di README.md
-* [README.md](bashscripts/docs/README.md)
-* [README.md](bashscripts/docs/it/README.md)
-* [README.md](docs/laravel-app/phpstan/README.md)
-* [README.md](docs/laravel-app/README.md)
-* [README.md](docs/moduli/struttura/README.md)
-* [README.md](docs/moduli/README.md)
-* [README.md](docs/moduli/manutenzione/README.md)
-* [README.md](docs/moduli/core/README.md)
-* [README.md](docs/moduli/installati/README.md)
-* [README.md](docs/moduli/comandi/README.md)
-* [README.md](docs/phpstan/README.md)
-* [README.md](../../README.md)
-* [README.md](docs/module-links/README.md)
-* [README.md](docs/troubleshooting/git-conflicts/README.md)
-* [README.md](docs/tecnico/laraxot/README.md)
-* [README.md](docs/modules/README.md)
-* [README.md](docs/conventions/README.md)
-* [README.md](docs/amministrazione/backup/README.md)
-* [README.md](docs/amministrazione/monitoraggio/README.md)
-* [README.md](docs/amministrazione/deployment/README.md)
-* [README.md](docs/translations/README.md)
-* [README.md](docs/roadmap/README.md)
-* [README.md](docs/ide/cursor/README.md)
-* [README.md](docs/implementazione/api/README.md)
-* [README.md](docs/implementazione/testing/README.md)
-* [README.md](docs/implementazione/pazienti/README.md)
-* [README.md](docs/implementazione/ui/README.md)
-* [README.md](docs/implementazione/dental/README.md)
-* [README.md](docs/implementazione/core/README.md)
-* [README.md](docs/implementazione/reporting/README.md)
-* [README.md](docs/implementazione/isee/README.md)
-* [README.md](docs/it/README.md)
-* [README.md](laravel/vendor/mockery/mockery/docs/README.md)
-* [README.md](../../../../Chart/docs/README.md)
-* [README.md](../../../Reporting/docs/README.md)
-* [README.md](../../../Gdpr/docs/phpstan/README.md)
-* [README.md](../../../../Gdpr/docs/README.md)
-* [README.md](../../../Notify/docs/phpstan/README.md)
-* [README.md](../../../../Notify/docs/README.md)
-* [README.md](raccolta-interfaccia.md#readme-440067d35e)
-* [README.md](../../../Xot/docs/phpstan/README.md)
-* [README.md](raccolta-funzionalita.md#readme-3f39ca44a1)
-* [README.md](../../README.md)
-* [README.md](raccolta-funzionalita.md#readme-5aa908a6af)
-* [README.md](../../../Xot/docs/conventions/README.md)
-* [README.md](raccolta-funzionalita.md#readme-c273290ecd)
-* [README.md](../../../Dental/docs/README.md)
-* [README.md](../../../User/docs/phpstan/README.md)
-* [README.md](../../../../User/docs/README.md)
-* [README.md](../../../../User/docs/README.md)
-* [README.md](../../../UI/docs/phpstan/README.md)
-* [README.md](../../../../UI/docs/README.md)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-5aa908a6af)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-g.md#readme-fa4c481899)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
-* [README.md](../../../Lang/docs/phpstan/README.md)
-* [README.md](../../../../Lang/docs/README.md)
-* [README.md](../../../Job/docs/phpstan/README.md)
-* [README.md](../../../../Job/docs/README.md)
-* [README.md](../../../Media/docs/phpstan/README.md)
-* [README.md](../../../../Media/docs/README.md)
-* [README.md](../../../Tenant/docs/phpstan/README.md)
-* [README.md](../../../../Tenant/docs/README.md)
-* [README.md](../../../Activity/docs/phpstan/README.md)
-* [README.md](../../../../Activity/docs/README.md)
-* [README.md](../../../Patient/docs/README.md)
-* [README.md](../../../Patient/docs/standards/README.md)
-* [README.md](../../../Patient/docs/value-objects/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-6d9504a376)
-* [README.md](../../../../Cms/docs/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-f.md#readme-5aa908a6af)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-81696727e7)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-036d95de51)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
-* [README.md](../../../../../Themes/Two/docs/README.md)
-* [README.md](../../../../Themes/One/docs/README.md)
 
 
 <a id="translations-7f9f26778e"></a>
 
 ## Convenzioni di Traduzione
 
-Fonte `conventions/translations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Traduzione"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conventions]
-qmd: "Convenzioni di Traduzione"
-~~~
-
-</details>
+Fonte `conventions/translations.md` · stato unverified
 
 # Convenzioni di Traduzione
 
@@ -12529,19 +9782,6 @@ return [
 ## Convenzioni di Naming
 
 Fonte `conventions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Naming"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni di naming xot"
-~~~
-
-</details>
 
 # Convenzioni di Naming
 
@@ -12705,22 +9945,7 @@ Modules/User/resources/views/pages/Auth/Logout.blade.php  # NO: maiuscole
 
 ## CoolModules Double Registration Fix
 
-Fonte `coolmodules-double-registration-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "CoolModules Double Registration Fix"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "CoolModules Double Registration Fix"
-~~~
-
-</details>
+Fonte `coolmodules-double-registration-fix.md` · stato unverified
 
 # CoolModules Double Registration Fix
 
@@ -12867,22 +10092,7 @@ class CoolModulesServiceProvider extends PackageServiceProvider
 
 ## Convenzioni di Naming - Modulo Xot
 
-Fonte `core/naming-conventions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Naming - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, core]
-qmd: "Convenzioni di Naming - Modulo Xot"
-~~~
-
-</details>
+Fonte `core/naming-conventions.md` · stato unverified
 
 # Convenzioni di Naming - Modulo Xot
 
@@ -13214,22 +10424,7 @@ parameters:
 
 ## Integrazione Cross-Module - Laraxot PTVX
 
-Fonte `cross-module-integration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Integrazione Cross-Module - Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Integrazione Cross-Module - Laraxot PTVX"
-~~~
-
-</details>
+Fonte `cross-module-integration.md` · stato unverified
 
 # Integrazione Cross-Module - Laraxot PTVX
 
@@ -13465,22 +10660,6 @@ Il modulo Progressioni integra il modello `Integparam` del modulo Sigma per gest
 
 Fonte `customizing-your-site.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Customizing Your Site
-description: Customizing your Jigsaw docs site
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "customizing your site {#customizing} xot"
-~~~
-
-</details>
-
 # Customizing Your Site {#customizing}
 
 ## Styles
@@ -13669,23 +10848,7 @@ class Foo extends bar
 
 ## customizing your site
 
-Fonte `customizing_your_site.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: customizing_your_site
-canonical: ../../../Themes/docs/shared-components/customizing-your-site-1-1.md
-title: "customizing your site"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "customizing your site xot"
-~~~
-
-</details>
+Fonte `customizing_your_site.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/customizing-your-site-1-1.md
 
@@ -13695,22 +10858,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/customizing-
 ## XotData
 
 Fonte `data/xotdata.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: XotData
-description: XotData
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, data]
-qmd: "xotdata xot"
-~~~
-
-</details>
 
 # XotData
 
@@ -13723,42 +10870,12 @@ Sono le variabili di xra.php
 
 Fonte `datas/metatagdata.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "metatagdata"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, datas]
-qmd: "metatagdata xot"
-~~~
-
-</details>
-
-
-
 
 <a id="coding-standards-2d31e18873"></a>
 
 ## Standard di Sviluppo
 
-Fonte `development/coding-standards.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Standard di Sviluppo"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Standard di Sviluppo"
-~~~
-
-</details>
+Fonte `development/coding-standards.md` · stato unverified
 
 # Standard di Sviluppo
 
@@ -14091,22 +11208,7 @@ Log::error('User creation failed', [
 
 ## Stato Attuale del Progetto (15 marzo 2024)
 
-Fonte `development/current-progress.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Stato Attuale del Progetto (15 marzo 2024)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Stato Attuale del Progetto (15 marzo 2024)"
-~~~
-
-</details>
+Fonte `development/current-progress.md` · stato unverified
 
 # Stato Attuale del Progetto (15 marzo 2024)
 
@@ -14157,22 +11259,7 @@ Abbiamo lavorato sulla correzione dei seguenti file per risolvere problemi rilev
 
 ## Enums Naming Convention
 
-Fonte `development/enums.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Enums Naming Convention"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Enums Naming Convention"
-~~~
-
-</details>
+Fonte `development/enums.md` · stato unverified
 
 # Enums Naming Convention
 
@@ -14230,22 +11317,7 @@ When renaming enums to follow this convention:
 
 ## Icone e SVG nei Moduli
 
-Fonte `development/icons.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Icone e SVG nei Moduli"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Icone e SVG nei Moduli"
-~~~
-
-</details>
+Fonte `development/icons.md` · stato unverified
 
 # Icone e SVG nei Moduli
 
@@ -14459,22 +11531,7 @@ class UserResource extends XotBaseResource
 
 ## Pacchetti e Risorse Consigliate
 
-Fonte `development/packages.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Pacchetti e Risorse Consigliate"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Pacchetti e Risorse Consigliate"
-~~~
-
-</details>
+Fonte `development/packages.md` · stato unverified
 
 # Pacchetti e Risorse Consigliate
 
@@ -14634,22 +11691,7 @@ class Performance extends Model
 
 ## Sviluppo
 
-Fonte `development/readme.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Sviluppo"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Sviluppo"
-~~~
-
-</details>
+Fonte `development/readme.md` · stato unverified
 
 # Sviluppo
 
@@ -14718,8 +11760,8 @@ Questa documentazione è essenziale per tutti gli sviluppatori che lavorano al p
 * [README.md](../../../../User/docs/README.md)
 * [README.md](../../../UI/docs/phpstan/README.md)
 * [README.md](../../../../UI/docs/README.md)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-5aa908a6af)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-g.md#readme-fa4c481899)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#readme-5aa908a6af)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-fa4c481899)
 * [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../Lang/docs/phpstan/README.md)
 * [README.md](../../../../Lang/docs/README.md)
@@ -14736,9 +11778,9 @@ Questa documentazione è essenziale per tutti gli sviluppatori che lavorano al p
 * [README.md](../../../Patient/docs/value-objects/README.md)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-6d9504a376)
 * [README.md](../../../../Cms/docs/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-f.md#readme-5aa908a6af)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-81696727e7)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-036d95de51)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#readme-5aa908a6af)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-81696727e7)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-036d95de51)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../../../Themes/Two/docs/README.md)
 * [README.md](../../../../Themes/One/docs/README.md)
@@ -14748,22 +11790,7 @@ Questa documentazione è essenziale per tutti gli sviluppatori che lavorano al p
 
 ## Standard di Sviluppo
 
-Fonte `development/standards.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Standard di Sviluppo"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Standard di Sviluppo"
-~~~
-
-</details>
+Fonte `development/standards.md` · stato unverified
 
 # Standard di Sviluppo
 
@@ -14871,848 +11898,129 @@ class CreateUserAction
 
 ## Regole Generali di Sviluppo del Progetto
 
-Fonte `development-rules.md`
+Fonte `development-rules.md` · stato unverified
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Xot - development-rules.md](raccolta-architettura.md#development-rules-aade7a55f1). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Regole Generali di Sviluppo del Progetto"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole Generali di Sviluppo del Progetto"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Regole Generali di Sviluppo del Progetto
+**Regola Fondamentale**
 
-## Collegamenti
-- [Documentazione generale progetto](/docs/README.md)
-- [Regole Filament](raccolta-interfaccia.md#filament-best-practices-390db8a19d)
-- [Convenzioni Namespace](raccolta-funzionalita.md#namespace-conventions-5ba555c184)
-- [Standard di Codice](code-standards.md)
-- [Documentazione](raccolta-strumenti.md#documentation-guidelines-c45c3b3f7b)
-
-## Processo di Correzione Errori
-
-### Metodologia Obbligatoria
-Ogni correzione di errore deve seguire questo processo:
-
-1. **COMPRENDI**: Analizza approfonditamente la causa dell'errore
-2. **DOCUMENTA**: Aggiorna la documentazione nella cartella docs più vicina all'errore (esclusa docs root)
-3. **COLLEGA**: Crea collegamenti bidirezionali ai file della cartella docs principale
-4. **STUDIA**: Studia approfonditamente le cartelle docs coinvolte prima di implementare
-5. **CORREGGI**: Implementa la correzione secondo un ordine di priorità
-6. **ESTENDI**: Correggi tutti i file che contengono lo stesso problema
-
-### Ordine di Priorità per Correzioni
-1. Errori di sicurezza
-2. Errori di funzionalità core
-3. Errori di namespace e struttura
-4. Errori di documentazione
-5. Miglioramenti di qualità
-
-### Filosofia della Correzione
-- Considerare sempre le implicazioni di politica, filosofia, religione e zen
-- Progettare pensando ai controlli di qualità elevati futuri
-- Seguire principi DRY (Don't Repeat Yourself) e KISS (Keep It Simple, Stupid)
-
-## Namespace e Struttura
-
-### Namespace Corretto
-Il namespace corretto per i moduli è:
-- ✅ `Modules\<nome>\Filament`
-- ❌ `Modules\<nome>\App\Filament`
-- ✅ `Modules\<nome>\`
-- ❌ `Modules\<nome>\App\`
-
-### Struttura Directory
-```
-Modules/<nome>/
-├── app/                    # Codice principale
-│   ├── Filament/          # Classi Filament
-│   ├── Models/            # Modelli Eloquent
-│   ├── Actions/           # Business logic
-│   └── ...
-├── docs/                  # Documentazione specifica modulo
-├── lang/                  # File traduzione
-│   ├── it/
-│   └── en/
-└── ...
-```
-
-## Filament e Estensioni
-
-### Regola Fondamentale
-**NON estendere mai classi Filament direttamente**. Utilizzare sempre classi astratte con prefisso `XotBase`.
-
-### 🚨 REGOLA CRITICA: CreateRecord con Modello Translatable
-**IMPORTANTE**: Se il MODELLO utilizza il trait `HasTranslations`, NON estendere `XotBaseCreateRecord`, ma estendere `LangBaseCreateRecord`.
-
-- ❌ Modello con `use HasTranslations` + `extends XotBaseCreateRecord`
-- ✅ Modello con `use HasTranslations` + `extends LangBaseCreateRecord`
-- **SEMPRE verificare**: Se il MODELLO ha `use Spatie\Translatable\HasTranslations`, usare `LangBase*` invece di `XotBase*`
-- **Controllo**: Verificare il MODELLO associato alla risorsa, non il CreateRecord stesso
-- **Applicazione**: Tutti i record (Create, Edit, View, etc.) devono usare `LangBase*`
-
-### Classi Base Obbligatorie
-- `XotBaseResource` invece di `Filament\Resources\Resource`
-- `XotBasePage` invece di `Filament\Resources\Pages\Page`
-- `XotBaseListRecords` invece di `Filament\Resources\Pages\ListRecords`
-- `XotBaseCreateRecord` invece di `Filament\Resources\Pages\CreateRecord` (se NON usa Translatable)
-- `LangBaseCreateRecord` invece di `Filament\Resources\Pages\CreateRecord` (se usa Translatable)
-- `XotBaseEditRecord` invece di `Filament\Resources\Pages\EditRecord` (se NON usa Translatable)
-- `LangBaseEditRecord` invece di `Filament\Resources\Pages\EditRecord` (se usa Translatable)
-
-### Esempi Corretti
-```php
-// ❌ ERRATO
-class PatientResource extends \Filament\Resources\Resource
-
-// ✅ CORRETTO
-class PatientResource extends \Modules\Xot\Filament\Resources\XotBaseResource
-
-// MODELLO con HasTranslations
-class Patient extends Model
-{
-    use Spatie\Translatable\HasTranslations; // ← QUESTO è il trigger!
-}
-
-// ❌ ERRATO - Modello ha HasTranslations ma uso XotBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord
-{
-    // Errore! Il modello Patient ha HasTranslations
-}
-
-// ✅ CORRETTO - Modello ha HasTranslations quindi uso LangBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\LangBaseCreateRecord
-{
-    // Corretto! Il modello Patient ha HasTranslations
-}
-
-// ✅ CORRETTO - Modello SENZA HasTranslations
-class CreateUser extends \Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord
-{
-    // Corretto! Il modello User NON ha HasTranslations
-}
-```
-
-### Struttura Namespace Filament
-Rispettare la struttura del namespace di Filament:
-```php
-// Se una classe estendeva:
-\Filament\Resources\Pages\Page
-
-// Ora estende:
-\Modules\Xot\Filament\Resources\Pages\XotBasePage
-```
-
-## Traduzioni e Localizzazione
-
-### Regole per Traduzioni
-- ❌ **NON usare** `->label()`
-- ✅ **Usare** file di traduzione del modulo: `Modules/<nome>/lang/<lingua>`
-- ✅ Tramite `LangServiceProvider` utilizziamo direttamente i file di traduzione
-
-### Struttura File Traduzione
-```
-Modules/<nome>/lang/
-├── it/
-│   ├── messages.php
-│   ├── validation.php
-│   ├── filament.php
-│   └── navigation.php
-└── en/
-    ├── messages.php
-    ├── validation.php
-    ├── filament.php
-    └── navigation.php
-```
-
-### Esempio Utilizzo
-```php
-// ❌ ERRATO
-TextInput::make('name')->label('Nome')
-
-// ✅ CORRETTO
-TextInput::make('name')
-// La traduzione viene gestita automaticamente dal LangServiceProvider
-```
-
-## Regole per XotBaseResource
-
-### Metodi NON Implementare
-Chi estende `XotBaseResource` NON deve implementare:
-- `getTableColumn`
-- `getTableFilters`
-- `getBulkActions`
-- `table`
-- `getPages` (se restituisce solo index,create,edit o index,create,edit,view)
-
-### Metodi con Array Associativo
-I seguenti metodi devono restituire array associativo con chiavi stringhe:
-- `getFormSchema`
-- `getTableActions`
-- `getTableColumns`
-- `getTableFilters`
-- `getTableBulkActions`
-
-```php
-// ✅ CORRETTO
-public function getFormSchema(): array
-{
-    return [
-        'personal_info' => Group::make([
-            'name' => TextInput::make('name'),
-            'email' => TextInput::make('email'),
-        ]),
-        'settings' => Group::make([
-            'active' => Toggle::make('active'),
-        ]),
-    ];
-}
-
-public function getTableColumns(): array
-{
-    return [
-        'id' => TextColumn::make('id'),
-        'name' => TextColumn::make('name'),
-        'email' => TextColumn::make('email'),
-        'created_at' => TextColumn::make('created_at'),
-    ];
-}
-```
-
-### Ragionamento Array Associativo
-Le chiavi stringhe permettono:
-1. **Organizzazione logica**: Raggruppare elementi correlati
-2. **Override selettivo**: Modificare solo specifici elementi
-3. **Estensibilità**: Aggiungere elementi in posizioni specifiche
-4. **Debugging**: Identificare facilmente gli elementi
-5. **Manutenibilità**: Codice più leggibile e modificabile
-
-## Form e Select
-
-### Enum per Options
-Se una select ha options che sono un array, convertire agli enum:
-
-```php
-// ❌ ERRATO
-Select::make('status')->options([
-    'active' => 'Attivo',
-    'inactive' => 'Inattivo',
-])
-
-// ✅ CORRETTO
-Select::make('status')->enum(StatusEnum::class)
-```
-
-## Codice Deprecato
-
-### Proprietà Deprecate
-- ❌ `protected $casts` (deprecato in Laravel 11+)
-- ❌ `protected $dates` (deprecato)
-
-### Alternative Moderne
-```php
-// ❌ DEPRECATO
-protected $casts = [
-    'created_at' => 'datetime',
-    'settings' => 'array',
-];
-
-// ✅ MODERNO
-protected function casts(): array
-{
-    return [
-        'created_at' => 'datetime',
-        'settings' => 'array',
-    ];
-}
-```
-
-## Documentazione
-
-### Regola Fondamentale
-- **docs/ (root)**: Solo informazioni generali del progetto + collegamenti ai moduli
 - **Modules/{Module}/docs/**: Documentazione specifica di ogni modulo
-- **Collegamenti bidirezionali**: Root ↔ Moduli per navigazione fluida
 
-### Naming Convention Docs
-- File e sottocartelle: **NO caratteri maiuscoli**
-- Eccezione: `README.md`
-- Formato: `kebab-case.md`
+**Struttura Obbligatoria**
 
-### Struttura Obbligatoria
-```
-docs/                           # Generale + collegamenti
-├── README.md                   # Panoramica progetto
-├── routing-localization.md     # Link al sistema routing (CMS)
-├── modules.md                  # Link ai moduli
-└── development/                # Guide sviluppo generali
-
+```text
 Modules/{Module}/docs/          # Specifica modulo
-├── index.md                    # Indice del modulo
-├── feature-name.md            # Documentazione feature specifica
-├── api/                       # Documentazione API
-└── examples/                  # Esempi di utilizzo
 ```
 
-## Moduli e Responsabilità
+**File da Aggiornare Sempre**
 
-### Scopo Specifico per Modulo
-- **Xot**: Core del sistema, regole generali, classi XotBase
-- **Cms**: Frontend, temi, contenuti, Laravel Folio
-- **Patient**: Gestione pazienti e dati ISEE
-- **Dental**: Gestione visite dentistiche e trattamenti
-- **User**: Gestione utenti, autenticazione, autorizzazione
-- **Tenant**: Supporto multi-tenant
-
-### Regole per Moduli
-- **Regole generali**: Vanno documentate nel modulo **Xot**
-- **Collegamenti bidirezionali**: Dagli altri moduli verso Xot
-- **Elementi frontend**: Vanno nel modulo **Cms**
-- **Ogni modulo**: Ha uno scopo specifico e ben definito
-
-## Qualità del Codice
-
-### Principi Fondamentali
-- **DRY**: Don't Repeat Yourself
-- **KISS**: Keep It Simple, Stupid
-- **SOLID**: Principi di design object-oriented
-- **Clean Code**: Codice leggibile e manutenibile
-
-### Standard di Qualità
-- Type hints obbligatori per tutti i parametri
-- Return types obbligatori per tutti i metodi
-- PHPDoc completo per metodi pubblici
-- Test coverage elevato (>80%)
-- Analisi statica con PHPStan (livello 9)
-
-### Controlli di Qualità
-Progettare sempre pensando che il codice dovrà superare:
-- PHPStan livello 9
-- PHP CS Fixer
-- PHPUnit tests
-- Code review rigoroso
-- Performance testing
-
-## Filosofia e Principi
-
-### Approccio Olistico
-- **Politica**: Considerare l'impatto delle decisioni tecniche
-- **Filosofia**: Applicare principi di design eleganti
-- **Religione**: Rispettare le convenzioni e le tradizioni del codice
-- **Zen**: Mantenere equilibrio tra funzionalità e semplicità
-
-### Zen del Codice
-- **Semplicità è eleganza**: Preferire soluzioni semplici
-- **Consistenza è armonia**: Mantenere pattern uniformi
-- **Documentazione è compassione**: Aiutare i futuri sviluppatori
-- **Test sono saggezza**: Prevenire problemi futuri
-- **Refactoring è crescita**: Migliorare continuamente
-
-## Memoria e Apprendimento
-
-### Aggiornamento Continuo
-- Aggiornare comprensione delle cartelle docs
-- Studiare regole e memorie esistenti
-- Imparare dagli errori precedenti
-- Documentare nuove scoperte
-
-### File da Aggiornare Sempre
-- `.cursor/rules/`
-- `.windsurf/rules/`
 - `Modules/Xot/docs/`
-- Memoria personale
-- Collegamenti bidirezionali
-
-### Processo di Apprendimento
-1. **Leggere** attentamente tutto il codice del progetto
-2. **Studiare** tutte le cartelle docs comprese le sottocartelle
-3. **Ragionare** sulla filosofia, logica, politica, religione, zen
-4. **Aggiornare** le cartelle docs coinvolte
-5. **Implementare** la correzione sempre ragionando
-
-## Esempi Pratici
-
-### Correzione Errore Namespace
-```php
-// ❌ PROBLEMA TROVATO
-namespace Modules\Patient\App\Filament\Resources;
-
-// ✅ CORREZIONE
-namespace Modules\Patient\Filament\Resources;
-```
-
-### Correzione Estensione Filament
-```php
-// ❌ PROBLEMA TROVATO
-class PatientResource extends \Filament\Resources\Resource
-
-// ✅ CORREZIONE
-class PatientResource extends \Modules\Xot\Filament\Resources\XotBaseResource
-```
-
-### Correzione Translatable
-```php
-// MODELLO con HasTranslations
-class Patient extends Model
-{
-    use Spatie\Translatable\HasTranslations; // ← QUESTO è il trigger!
-}
-
-// ❌ PROBLEMA TROVATO - Modello ha HasTranslations ma uso XotBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord
-{
-    // Errore! Il modello Patient ha HasTranslations
-}
-
-// ✅ CORREZIONE - Modello ha HasTranslations quindi uso LangBase
-class CreatePatient extends \Modules\Xot\Filament\Resources\Pages\LangBaseCreateRecord
-{
-    // Corretto! Il modello Patient ha HasTranslations
-}
-```
-
-### Correzione Traduzione
-```php
-// ❌ PROBLEMA TROVATO
-TextInput::make('name')->label('Nome del Paziente')
-
-// ✅ CORREZIONE
-TextInput::make('name')
-// Traduzione in Modules/Patient/lang/it/filament.php:
-// 'name' => 'Nome del Paziente'
-```
-
-## Checklist per Correzioni
-
-### Prima di Correggere
-- [ ] Ho compreso la causa dell'errore?
-- [ ] Ho studiato la documentazione correlata?
-- [ ] Ho identificato tutti i file con lo stesso problema?
-- [ ] Ho pianificato l'ordine di priorità?
-- [ ] **Il MODELLO ha `use HasTranslations`? Devo usare `LangBase*`!**
-
-### Durante la Correzione
-- [ ] Sto seguendo le convenzioni del progetto?
-- [ ] Sto aggiornando la documentazione?
-- [ ] Sto creando collegamenti bidirezionali?
-- [ ] Sto considerando le implicazioni filosofiche?
-- [ ] **Sto verificando se il MODELLO ha HasTranslations?**
-
-### Dopo la Correzione
-- [ ] Ho testato la correzione?
-- [ ] Ho aggiornato tutti i file correlati?
-- [ ] Ho documentato la soluzione?
-- [ ] Ho aggiornato le regole per evitare errori futuri?
-
----
-
-**Nota**: Queste regole sono fondamentali per mantenere la qualità e la consistenza del progetto. Devono essere sempre seguite e aggiornate quando necessario.
 
 
 <a id="documenti-condensati-a67bf47cb7"></a>
 
 ## Documenti condensati
 
-Fonte `digests/documenti-condensati.md`
+Fonte `digests/documenti-condensati.md` · stato active
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Overflow history (ceiling 100)](../argomenti/altri-argomenti-1.md#overflow-history-4ea2279b22), [Gate PHPStan: script senza falsa vittoria](../argomenti/altri-argomenti-2.md#phpstan-gate-wrapper-integrity-63c79df9ea), [Procedura dispositivo perso (MFA)](../argomenti/altri-argomenti-1.md#procedura-dispositivo-perso-mfa-593df9a688), [Alias/superseded rimossi](../argomenti/altri-argomenti-1.md#aliases-removed-549078eba4), [Issue #167 — Runbook uptime e richiesta formale al fornitore](../argomenti/altri-argomenti-1.md#issue-167-uptime-runbook-and-provider-request-45f614bffe), [Runbook Staging Separato e Dati Sintetici](../argomenti/altri-argomenti-2.md#runbook-staging-synthetic-data-7730cd39ec), [Note sui worker di coda](../argomenti/altri-argomenti-1.md#note-sui-worker-di-coda-af805f6f64), [Richiesta formale: Ambiente Staging Dedicato](../argomenti/modelli-e-inventari.md#richiesta-staging-dedicato-55319fe2de), [database:restore](../argomenti/altri-argomenti-1.md#database-restore-command-3c8dad9917), [Note di codice](#readme-b1b399617f), [Consolidation record](../argomenti/altri-argomenti-1.md#docs-consolidation-cfb2e99c24), [Architettura Xot](raccolta-architettura.md#readme-448404b69d), [LLM Wiki (module)](raccolta-strumenti.md#readme-33175a5247), [Xot - readme.md](#readme-c3185c252e), [Relation manager verso pesi per rating (superseded)](../argomenti/decisioni-adr.md#0051-relation-manager-pesi-ratings-14621011ca), [StoreJob di PanelCrud, implementazione storica](../argomenti/altri-argomenti-1.md#panelcrud-store-job-storico-45cb7f28cd), [Note su DTO, action e generics in PHP](../argomenti/altri-argomenti-1.md#note-su-dto-e-generics-52c6b7f717), [Digest parcheggio](../argomenti/altri-argomenti-1.md#archive-parcheggio-d6718b2a8b), [PHPStan da 37 errori a 0 dopo il composer update del 10/12](../argomenti/storie-concluse.md#0220-phpstan-a-zero-dopo-il-composer-update-del-10-12-0a57d93d14). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Documenti condensati"
-type: digest
-status: active
-qmd: "documenti condensati tetto 100 md"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Documenti condensati
+**Documenti condensati**
 
 Voci condensate per il tetto di 100 `.md` (ADR Xot 0045). Testo integrale: `git show b05b3ebd8656:docs/<file>` nel repo del pacchetto (serve la storia: `git fetch --unshallow`).
 
-## ADR — Relation manager verso pesi per rating (superseded da Progressioni 0015 e Rating 0007)
+**ADR — Relation manager verso pesi per rating (superseded da Progressioni 0015 e Rating 0007)**
 
 `adr/0051-relation-manager-pesi-ratings.md` · superseded · 2026-12-09
 
-**Context and Problem Statement**
-
-Scritta da un altro agente il 2026-12-09 per lo stesso problema (modificando `txt` del rating 3 peso e punteggio
-sparivano da compila1). Attribuiva la causa a una relazione pesi mancante e proponeva `RatingPesiRelationManager`
-con i 5 campi `peso_*`.
-
-**Decision Drivers**
-
-* Revisione incrociata: la causa va verificata sul DB, non dedotta.
-
-**Considered Options**
-
-* Tenere questa decisione.
-* Sostituirla con le ADR basate sulla causa verificata.
-
-**Decision Outcome […]**
-
-## Xot - readme.md
+**Xot - readme.md**
 
 `architecture/readme.md` · active
 
-**Classi Base**
-
-**XotBaseModel**
-
-Modello base per tutti i moduli.
-
-```php
-namespace Modules\Xot\Models;
-
-abstract class XotBaseModel extends Model
-{
-    use Updater;
-
-    protected function casts(): array
-    {
-        return [
-            'created_at' => 'datetime',
-            'updated_at' => 'datetime',
-        ];
-    }
-}
-```
-
-**XotBaseMigration**
-
-Migrazioni anonime standardizzate.
-
-```php
-return new class() extends XotBaseMigration {
-    protected string $table_name = 'example';
-
-    public function up(): void
-    {
-        $this->tableCreate(function (Blueprint $table): void { […]
-```
-
-## database:restore — ripristinare una connessione da un archivio di backup
+**database:restore — ripristinare una connessione da un archivio di backup**
 
 `database-restore-command.md` · active · 2026-12-15
 
-Ripristina **una** connessione MySQL da un archivio prodotto da `backup:run`
-(`spatie/laravel-backup`). La procedura completa di disaster recovery, con gli altri scenari,
-resta in `docs/audit/runbook-dr.md`: questa pagina
-descrive solo il comando.
-
-**Uso**
-
-```bash
-**Che cosa contiene l'archivio, senza scrivere niente:**
-php artisan database:restore ./archivio.zip --connection=mysql --dry-run
-
-| Opzione | A che serve |
-|---|---|
-| `--connection=` | la connessione da ripristinare; di difetto quella di default | […]
-```
-
-## Alias/superseded rimossi
+**Alias/superseded rimossi**
 
 `digests/aliases-removed.md` · active · 2026-12-16
 
-Rimossi 17 stub alias/superseded (consolidamento docs, lato `dev`):
-
-- `bashscripts/docs/source/docs/filament-version.md`
-- `stories/0230-auditcoverage-guard-hardening-24.story.md`
-- `stories/0238-gettable-methods-cleanup-independent-verification-29.story.md`
-- `stories/0231-git-conflicts-docs-markers-24.story.md`
-- `stories/0229-phpstan-analyse-modules-24.story.md`
-- `stories/0232-phpstan-merge-parse-recovery-25.story.md`
-- `stories/0233-phpstan-modules-24.story.md`
-- `bmad/stories/phpstan-zero-errors-modules.story.md`
-- `bmad/stories/st-xx-relationx-analysis-2.md` […]
-
-## Digest parcheggio
+**Digest parcheggio**
 
 `digests/archive-parcheggio.md` · active · 2026-12-16
 
-Sorgenti fuse da `parcheggio/` (2 file):
-
-- `parcheggio/panelcrud-store-job-storico.md` — StoreJob di PanelCrud, implementazione storica
-- `parcheggio/README.md` — File parcheggiati
-
-
-## Xot documentation consolidation digest — December 2026
+**Xot documentation consolidation digest — December 2026**
 
 `digests/docs-consolidation.md` · accepted · 2026-12-10
 
-This digest records completed or superseded Xot story templates, audits, and
-redundant nested indexes removed to satisfy the recursive 100-file ceiling.
-Contracts and accepted ADRs, including ADR 0045, remain untouched.
-
-The active XotBase, PHPStan, Composer/toolchain, harness, and release stories
-remain at their original paths. Removed completed material is recoverable from
-Git history; this digest is the current navigation record.
-
-
-## Overflow history (ceiling 100)
+**Overflow history (ceiling 100)**
 
 `digests/overflow-history.md` · active · 2026-12-16
 
-Overflow force-cap: 496 file oltre target 100.
-
-**`00-index.md` — Xot — indice canonico**
-
-- README — identità e aree della documentazione;
-- contracts/xotbase-classes.md — **cosa garantiscono le classi `XotBase*` a chi le
-  estende**: il contratto che rende prevedibile ogni modifica a questo modulo;
-- filament/record-anchor-return-to.md — tornare alla riga giusta dopo Crea/Modifica
-  e perche' `return_to` e' validato contro l'open redirect (`RecordAnchor`); […]
-
-## Issue
+**Issue**
 
 `issue-167-uptime-runbook-and-provider-request.md` · external-blocked · 2026-12-16
 
-REQ-29: disponibilità ≥ 99,5% annua escluse le manutenzioni programmate comunicate
-(43,8 ore di fermo tollerate/anno). La parte infrastrutturale non si implementa dal repo:
-si ottiene per iscritto. Serve un osservatore fuori dal server che conservi la misura per
-almeno 13 mesi e un metodo di calcolo dichiarato accanto al dato.
-
-**Stato verificato**
-
-- Check registrati all'avvio (`XotServiceProvider` + `GetHealthChecksAction`), non più solo
-  dal pulsante del pannello.
-- Scheduling in `laravel/routes/console.php`: `health:check` ogni 5 minuti, heartbeat […]
-
-## note-codice/DTOs/links.md
+**note-codice/DTOs/links.md**
 
 `note-codice/DTOs/links.md`
 
-https://martinjoo.dev/how-to-use-data-transfer-objects-and-actions-in-laravel
-
-//---- collezioni a mano
-https://blog.programster.org/php-creating-strict-type-arrays      !!!!!!!!!!!!!
-
-https://phpstan.org/r/813cc9a7-19d7-4127-ac1e-8275d38647d2
-
-https://stitcher.io/blog/generics-in-php-1   !!
-
-class Collection<Type> extends ArrayObject
-{
-    public function offsetGet(mixed $key): Type
-    { /* … */ }
-
-    // …
-}
-
-## note-codice/Jobs/PanelCrud/store.md
+**note-codice/Jobs/PanelCrud/store.md**
 
 `note-codice/Jobs/PanelCrud/store.md`
 
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\Xot\Jobs\PanelCrud;
-
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Arr;
-//----------- Requests ----------
-//------------ services ----------
-use Illuminate\Support\Str;
-use Modules\Cms\Contracts\PanelContract;
-use Modules\Xot\Services\ModelService;
-use Modules\Cms\Services\PanelService;
-
-/**
- * Class StoreJob.
- */
-class StoreJob extends XotBaseJob {
-    /**
-     * Execute the job.
-     */
-    public function handle(): PanelContract {
-        $row = $this->panel->getRow(); […]
-
-## note-codice/Jobs/links.md
+**note-codice/Jobs/links.md**
 
 `note-codice/Jobs/links.md`
 
-https://stackoverflow.com/questions/28623001/how-to-keep-laravel-queue-system-running-on-server/45582479
-https://gist.github.com/BenCavens/810758e74718a981c4cd2d2cf532407e
-
-App\Console\Kerner.php
-
-$schedule->command('queue:restart')->everyFiveMinutes();
-$schedule->command('queue:work --daemon')->everyMinute()->withoutOverlapping();
-
-protected function osProcessIsRunning($needle)
-    {
-        // get process status. the "-ww"-option is important to get the full output!
-        exec('ps aux -ww', $process_status);
-
-        // search $needle in process status […]
-
-## Note di codice — Xot
+**Note di codice — Xot**
 
 `note-codice/README.md` · active
 
-Appunti che stavano dentro `app/`, spostati qui il 2026-11-12
-([module_<nome progetto>_fila5#64](https://github.com/laraxot/module_<nome progetto>_fila5/issues/64)).
-
-**Perche' si sono spostati**
-
-In `app/` sta solo codice che gira. Questi file erano note utili — in gran
-parte raccolte di link di riferimento messe accanto alla classe che
-riguardavano — ma in un posto dove nessuno le cerca: chi guarda nei `docs/`
-non le trovava, e chi legge `app/` le trovava senza cercarle.
-
-Il nome di ogni file dice da quale cartella di `app/` viene, cosi' il legame […]
-
-## note-codice/Services/cacheservice.md
+**note-codice/Services/cacheservice.md**
 
 `note-codice/Services/cacheservice.md`
 
-https://tasb00429.medium.com/laravel-%E4%BD%BF%E7%94%A8-http-cache-etag-if-none-match-%E8%88%87-redis-%E6%87%89%E7%94%A8-9cd89a21b4fa
-
-## Procedura dispositivo perso — riattivazione MFA
+**Procedura dispositivo perso — riattivazione MFA**
 
 `procedura-dispositivo-perso-mfa.md` · draft · 2026-12-11
 
-REQ-02 (module_quaeris_fila5#118): l'MFA obbligatoria richiede una procedura scritta per
-l'utente che perde il dispositivo. Senza, l'utente resta bloccato fuori dalla piattaforma.
-
-**Quando si applica**
-
-- Telefono perso/rubato/sostituito senza migrazione dell'app di autenticazione
-- App di autenticazione cancellata/disinstallata
-- Codici di recupero esauriti e dispositivo non disponibile
-
-**Procedura**
-
-**1. Segnalazione (fuori banda)**
-
-L'utente contatta il supporto tramite un canale **diverso dalla piattaforma**:
-- Email di supporto registrata
-- Telefono del gestore convenzionato […]
-
-## Runbook staging separato e dati sintetici
+**Runbook staging separato e dati sintetici**
 
 `runbook-staging-synthetic-data.md` · external-blocked · 2026-12-11
 
-Issue: module_quaeris_fila5#75. Contratto: `docs/contracts/001-requisiti-gara.md`, REQ-37, REQ-38.
-Stato: **external-blocked** — infrastruttura non provisionabile dal repo.
-
-**Obiettivo**
-
-Avere un ambiente staging:
-1. Host, database, credenziali **separati** dalla produzione
-2. Dati **sintetici** (no PII reali) generati da factory/seeder
-3. Procedura di promozione staging → produzione documentata
-4. Account DB test con privilegi **solo** sui propri database
-
-**Infrastruttura richiesta (al provider hosting)**
-
-| Risorsa | Produzione | Staging (richiesto) |
-|---|---|---| […]
-
-## README
+**README**
 
 `standards/README.md` · 2026-09-26
 
-Questa cartella contiene gli standard di codice e le convenzioni utilizzate nel progetto.
-
-**File Contenuti**
-
-- `coding-standards.md` - Standard di codice generali
-- `phpstan-rules.md` - Regole PHPStan specifiche
-- `testing-standards.md` - Standard per i test
-
-**Note**
-
-Questi standard si applicano a tutti i moduli del progetto e devono essere seguiti per mantenere la coerenza del codice.
-
-**Collegamenti tra versioni di README.md**
-
-* README.md
-* README.md
-* README.md […]
-
-## Richiesta formale: ambiente staging dedicato
+**Richiesta formale: ambiente staging dedicato**
 
 `templates/richiesta-staging-dedicato.md` · external-blocked · 2026-12-11
 
-Da inviare al provider di hosting / responsabile infrastruttura.
-
-**Oggetto**
-
-Provisioning ambiente staging dedicato per piattaforma Quaeris (REQ-37, REQ-38 capitolato Viveracqua).
-
-**Richiesta**
-
-Si richiede la creazione di un ambiente staging **separato** dalla produzione con:
-
-1. **Host database separato** (non stesso server): `db-staging` vs `db-prod`
-2. **Tre database dedicati** con nomi `*_staging`:
-   - `quaeris_data_staging` (dati applicativi: customer, survey, contatti, risposte)
-   - `quaeris_users_staging` (utenti, ruoli, permessi, tenant) […]
-
-## Istruzioni Agenti Per Le Wiki Di Moduli E Temi
+**Istruzioni Agenti Per Le Wiki Di Moduli E Temi**
 
 `wiki/AGENTS.md` · 2026-12-16
-
 Fonte unica per `docs/wiki/` (e `docs/llm-wiki/`, dove esiste) di ogni modulo e tema: gli
 `AGENTS.md` delle singole wiki rimandano qui. Segue il pattern *LLM Wiki* di Karpathy.
-
 **Cartelle**
-
 - `docs/raw/`: fonti grezze, sola lettura. Non si modificano e non si cancellano.
 - `docs/wiki/`: pagine scritte dagli agenti; `index.md` è il catalogo, `log.md` registra gli ingest.
 - `_archive/` e `_templates/` dentro la wiki, dove esistono, restano intatte.
 - Le story non stanno nella wiki ma in `docs/stories/` (ADR 0059).
 
-**Regole […]**
-
-## Affidabilita' del gate PHPStan Modules
+**Affidabilita' del gate PHPStan Modules**
 
 `wiki/memories/phpstan-gate-wrapper-integrity.md` · active · 2026-12-16
 
-Il gate canonico e' `cd laravel && ./vendor/bin/phpstan analyse Modules`.
-Non dedurre il successo da un `grep` sul banner: preservare l'exit status,
-verificare analisi completa e il conteggio errori. Un inventario statico
-di nomi modulo puo' omettere moduli nuovi; uno skip intenzionale nei
-wrapper non rappresenta piu' il gate completo.
-
-I vecchi `laravel/check_all_modules.sh` e
-`laravel/run_phpstan_parallel.sh` sono mantenuti come interfacce
-compatibili, con un solo comando sottostante. Senza argomenti controllano
-`Modules` per intero; con `Modules/NomeModulo` controllano uno scope […]
-
-## Xot - readme.md
+**Xot - readme.md**
 
 `wiki/readme.md` · active
-
-Questa cartella contiene la wiki curata del modulo **Xot** per uso LLM.
-
-Usa `docs/` come sorgente raw e `docs/wiki/` come livello compilato/sintetico.
-
-**Cosa mettere qui**
-
-- sintesi riusabili
-- convenzioni e guardrail del modulo
-- pagine indice e log cronologico
-
-**Struttura consigliata**
-
-- `docs/raw/` sorgenti originali (se presenti)
-- `docs/wiki/` pagine compilate per LLM
-- `docs/wiki/index.md` indice
-- `docs/wiki/log.md` log append-only
-
-QMD: [https://github.com/tobi/qmd](https://github.com/tobi/qmd)
 
 
 <a id="directory-case-sensitivity-16e9a82dff"></a>
@@ -15721,156 +12029,42 @@ QMD: [https://github.com/tobi/qmd](https://github.com/tobi/qmd)
 
 Fonte `directory-case-sensitivity.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Case Sensitivity e Struttura Corretta delle Directory nei Moduli Laravel](#directory-case-sensitivity-c58b5c2241), [Laravel XOT Architecture Documentation](#laraxot-6ac5e92050). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Case Sensitivity e Struttura Corretta delle Directory nei Moduli Laravel"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "case sensitivity e struttura corretta delle directory nei moduli laravel xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Case Sensitivity e Struttura Corretta delle Directory nei Moduli Laravel
+**Problemi Identificati**
 
-## Problemi Identificati
-
-Sono stati rilevati diversi problemi di struttura delle directory all'interno dei moduli Laravel:
-
-1. **Case Sensitivity Errata**:
    - **Percorso ERRATO**: `Modules/User/Resources`
    - **Percorso CORRETTO**: `Modules/User/resources`
-
    - **Percorso ERRATO**: `Modules/User/Config`
    - **Percorso CORRETTO**: `Modules/User/config`
-
-2. **Posizione Errata del Codice PHP**:
    - **Percorso ERRATO**: `Modules/User/Filament/Widgets`
    - **Percorso CORRETTO**: `Modules/User/app/Filament/Widgets`
 
-## Regole Fondamentali
+**Come Verificare**
 
-In Laravel e nei moduli Laravel (incluso il package nwidart/laravel-modules), le seguenti regole sono fondamentali:
-
-1. **La case sensitivity dei nomi delle directory è cruciale** e deve essere rispettata rigorosamente.
-2. **Tutto il codice PHP deve essere posizionato all'interno della sottodirectory `app` del modulo.**
-
-### Directory Standard con Case Sensitivity e Struttura Corretta
-
-```
-Modules/NomeModulo/
-├── app/                  # TUTTO il codice PHP deve essere qui
-│   ├── Actions/          # Azioni (QueueableAction)
-│   ├── Console/          # Comandi Artisan
-│   ├── Datas/            # Data Objects
-│   ├── Enums/            # Classi Enum
-│   ├── Events/           # Eventi
-│   ├── Filament/         # Componenti Filament
-│   │   ├── Pages/
-│   │   ├── Resources/
-│   │   └── Widgets/      # Widget Filament (DEVE essere in app/)
-│   ├── Http/             # Controllers, Middleware, ecc.
-│   ├── Models/           # Modelli Eloquent
-│   ├── Providers/        # Service Providers
-│   └── Services/         # Servizi
-├── config/               # File di configurazione (minuscolo)
-├── database/             # Migrazioni, seeder, factories (minuscolo)
-├── docs/                 # Documentazione (minuscolo)
-├── resources/            # Risorse frontend (minuscolo)
-│   ├── assets/           # Asset statici (minuscolo)
-│   ├── images/           # Immagini (minuscolo)
-│   ├── js/               # JavaScript (minuscolo)
-│   ├── lang/             # Traduzioni (minuscolo)
-│   ├── sass/             # File SASS (minuscolo)
-│   └── views/            # Viste Blade (minuscolo)
-└── routes/               # Route del modulo (minuscolo)
-```
-
-## Namespace Corretti
-
-Importante: il namespace deve seguire la struttura del modulo **senza** includere il segmento `app`:
-
-```php
-// ✅ CORRETTO
-namespace Modules\User\Filament\Widgets;
-
-// ❌ ERRATO
-namespace Modules\User\App\Filament\Widgets;
-```
-
-## Impatto dei Problemi
-
-L'utilizzo di strutture di directory errate può causare:
-
-1. **Errori in produzione**: Su sistemi operativi case-sensitive (come Linux), i file potrebbero non essere trovati
-2. **Comportamenti incoerenti**: Funziona in locale (Windows) ma non in produzione (Linux)
-3. **Problemi con gli autoloader**: PSR-4 e altri autoloader potrebbero non trovare le classi
-4. **Errori con i package**: Package come nwidart/laravel-modules cercano directory con nomi specifici
-5. **Errori PHPStan**: L'analisi statica potrebbe fallire a causa di classi non trovate
-
-## Come Verificare
-
-Per verificare la corretta struttura delle directory nei moduli:
-
-```bash
-# Verifica case sensitivity errata
+```text
 find Modules -type d -name "Resources" -o -name "Config" -o -name "Views" -o -name "Lang" -o -name "Images"
-
-# Verifica codice PHP fuori da app/
 find Modules -type d -name "Filament" -o -name "Http" -o -name "Models" | grep -v "/app/"
 ```
 
-## Come Correggere
+**Per problemi di case sensitivity:**
 
-### Per problemi di case sensitivity:
-
-```bash
-# Rinomina la directory (su sistemi Linux/Unix)
+```text
 mv Modules/User/Resources Modules/User/resources_temp
 mv Modules/User/resources_temp Modules/User/resources
-
 mv Modules/User/Config Modules/User/config_temp
 mv Modules/User/config_temp Modules/User/config
 ```
 
-### Per problemi di posizione del codice PHP:
+**Per problemi di posizione del codice PHP:**
 
-```bash
-# Crea la directory app se non esiste
+```text
 mkdir -p Modules/User/app/Filament
-
-# Sposta i file nella posizione corretta
 mv Modules/User/Filament/Widgets Modules/User/app/Filament/
 ```
-
-## Best Practices
-
-1. **Case Sensitivity**: Tutte le directory standard di Laravel e dei moduli devono essere in minuscolo
-2. **Posizione del Codice**: Tutto il codice PHP deve essere nella sottodirectory `app`
-3. **Namespace**: I namespace non devono includere il segmento `app`
-4. **Verifica Prima del Deploy**: Controllare sempre la struttura prima di deployare in produzione
-5. **Configurazione IDE**: Configurare l'IDE per rispettare la case sensitivity anche su Windows
-
-## Collegamenti ad Altri Documenti
-
-- [DIRECTORY-STRUCTURE-GUIDE.md](directory-structure-guide.md) - Guida completa alla struttura delle directory
-- [MODULE-STRUCTURE.md](raccolta-funzionalita.md#module-structure-4b732588ac) - Struttura standard dei moduli
-- [naming-conventions.md](raccolta-funzionalita.md#naming-conventions-1ba644c058) - Convenzioni di naming nel progetto
-
-## Conclusione
-
-Rispettare la struttura corretta delle directory è fondamentale per garantire la portabilità e il corretto funzionamento dell'applicazione su tutti i sistemi operativi. Queste regole vanno applicate rigorosamente in tutti i moduli del progetto il progetto.
-
-## Collegamenti Bidirezionali
-
-- [README.md](../../README.md) - Indice principale della documentazione
-- [MODULE_STRUCTURE.md](./MODULE_STRUCTURE.md) - Struttura standard dei moduli
-- [NAMESPACE-RULES.md](raccolta-funzionalita.md#namespace-rules-c98ec950d8) - Regole per i namespace nei moduli
-- [FOLIO_VOLT_FILAMENT_INTEGRATION.md](./FOLIO_VOLT_FILAMENT_INTEGRATION.md) - Integrazione Folio, Volt e Filament
-- [filament/widgets/xot-base-widget.md](./filament/widgets/xot-base-widget.md) - Documentazione su XotBaseWidget
 
 
 <a id="directory-case-sensitivity-c58b5c2241"></a>
@@ -15878,19 +12072,6 @@ Rispettare la struttura corretta delle directory è fondamentale per garantire l
 ## Case Sensitivity e Struttura Corretta delle Directory nei Moduli Laravel
 
 Fonte `directory_case_sensitivity.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Case Sensitivity e Struttura Corretta delle Directory nei Moduli Laravel"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "case sensitivity e struttura corretta delle directory nei moduli laravel xot"
-~~~
-
-</details>
 
 # Case Sensitivity e Struttura Corretta delle Directory nei Moduli Laravel
 
@@ -16036,19 +12217,6 @@ Rispettare la struttura corretta delle directory è fondamentale per garantire l
 ## Correzione Struttura Cartelle Docs - Riepilogo Completo
 
 Fonte `docs-structure-correction-summary.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Correzione Struttura Cartelle Docs - Riepilogo Completo"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "correzione struttura cartelle docs - riepilogo completo xot"
-~~~
-
-</details>
 
 # Correzione Struttura Cartelle Docs - Riepilogo Completo
 
@@ -16269,22 +12437,7 @@ find laravel/Themes -name "docs" -type d
 
 ## Convenzioni per la documentazione in Laraxot PTVX
 
-Fonte `documentation-conventions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni per la documentazione in Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Convenzioni per la documentazione in Laraxot PTVX"
-~~~
-
-</details>
+Fonte `documentation-conventions.md` · stato unverified
 
 # Convenzioni per la documentazione in Laraxot PTVX
 
@@ -16400,22 +12553,7 @@ Utilizzare script nella cartella `bashscripts` per automatizzare le verifiche e 
 
 ## Gestione della Documentazione e delle Regole
 
-Fonte `documentation-management.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione della Documentazione e delle Regole"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Gestione della Documentazione e delle Regole"
-~~~
-
-</details>
+Fonte `documentation-management.md` · stato unverified
 
 # Gestione della Documentazione e delle Regole
 
@@ -16570,19 +12708,6 @@ Quando si identifica una nuova regola o pattern importante:
 ## Regole di Documentazione
 
 Fonte `documentation-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole di Documentazione"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "regole di documentazione xot"
-~~~
-
-</details>
 
 # Regole di Documentazione
 
@@ -16775,24 +12900,6 @@ Questo documento descrive le regole fondamentali per la creazione e la manutenzi
 
 Fonte `documentation_rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "documentation rules"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "documentation rules"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="00-index-747cd20276"></a>
 
@@ -16833,9 +12940,9 @@ Su worktree condiviso: prima di PHPStan rispettare saturazione HARD
 | Pest | skip documentato | DB di test configurato irraggiungibile + `TestDatabaseGuard` |
 | Security review | parziale | P2-X3 `HandleArtisanActRequestAction`; `--force` solo su SQLite di test e symlink opt-in |
 | Docs pack | aggiornato | audit, epics, decision-log, brainstorming, story |
-| Action naming `Resolve*` → `Get*` | verificato staticamente (2026-12-11); Pest non eseguito | ADR [0016](../../adr/0016-action-names-get-not-resolve.md) (ripristino 2026-12-11); Pest `NoResolveActionNamingTest` (ora anche `Resolves*` e `app/` intero); story [0199](../../digests/stories-aperte.md); il 2026-11-25 era dato per verificato ma 25 file erano tornati su `dev` |
+| Action naming `Resolve*` → `Get*` | verificato staticamente (2026-12-11); Pest non eseguito | ADR [0016](../../adr/0016-action-names-get-not-resolve.md) (ripristino 2026-12-11); Pest `NoResolveActionNamingTest` (ora anche `Resolves*` e `app/` intero); story [0199](../digests/stories-aperte.md); il 2026-11-25 era dato per verificato ma 25 file erano tornati su `dev` |
 | Design for reuse (owner Actions) | verificato (2026-11-25) |
-| getXlsFields contratto misto | verificato (2026-11-25) | ADR [0044](../../adr/0044-getxlsfields-mixed-contract.md); story [0178](../../digests/stories-log.md) | ADR [0043](../../adr/0043-design-for-reuse-owner-actions.md); root [0007](../../../../../docs/adr/0007-design-for-reuse-owner-actions.md); GetEffective compose Merge (ADR [0042](../../adr/0076-export-filter-state-merge-parity.md)); story [0177](../../digests/stories-log.md) |
+| getXlsFields contratto misto | verificato (2026-11-25) | ADR [0044](../../adr/0044-getxlsfields-mixed-contract.md); story [0178](../digests/stories-log.md) | ADR [0043](../../adr/0043-design-for-reuse-owner-actions.md); root [0007](../../../../../docs/adr/0007-design-for-reuse-owner-actions.md); GetEffective compose Merge (ADR [0042](../../adr/0076-export-filter-state-merge-parity.md)); story [0177](../digests/stories-log.md) |
 | No docs archive folders | verificato (2026-11-25) | ADR [0041](../../adr/0041-no-docs-archive-folders.md); root [0006](../../../../../docs/adr/0006-no-docs-archive-folders.md); Pest `NoDocsArchiveFoldersTest`; gitignore fleet |
 
 Dettaglio: xot-ecc-audit.md
@@ -17241,19 +13348,6 @@ hook e hash dopo ogni aggiornamento.
 
 Fonte `enum-standards.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Enum Standards in <nome progetto>"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "enum standards in <nome progetto> xot"
-~~~
-
-</details>
-
 # Enum Standards in <nome progetto>
 
 This document defines the standards and best practices for working with Enums in the <nome progetto> project.
@@ -17499,23 +13593,7 @@ class_alias(AppointmentTypeEnum::class, 'Modules\\<nome progetto>\\Enums\\Appoin
 
 ## enum standards
 
-Fonte `enum_standards.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: enum_standards
-canonical: ../../../Themes/docs/shared-components/enum-standards-2.md
-title: "enum standards"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "enum standards xot"
-~~~
-
-</details>
+Fonte `enum_standards.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/enum-standards-2.md
 
@@ -17524,22 +13602,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/enum-standar
 
 ## Eventi
 
-Fonte `events.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Eventi"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Eventi"
-~~~
-
-</details>
+Fonte `events.md` · stato unverified
 
 # Eventi
 
@@ -17787,19 +13850,6 @@ class SendShipmentNotification implements ShouldQueue
 ## Esempi Pratici di Utilizzo di SafeFloatCastAction
 
 Fonte `examples/safe-float-cast-usage.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Esempi Pratici di Utilizzo di SafeFloatCastAction"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, examples]
-qmd: "esempi pratici di utilizzo di safefloatcastaction xot"
-~~~
-
-</details>
 
 # Esempi Pratici di Utilizzo di SafeFloatCastAction
 
@@ -18253,22 +14303,6 @@ class Product extends BaseModel
 ## examples
 
 Fonte `examples.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "examples"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "examples"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # 💡 **Esempi Modulo Xot**
 
@@ -19408,22 +15442,7 @@ class ExampleRelationshipsTest extends XotBaseTestCase
 
 ## ExceptionHandler Types - Tipizzazione e Best Practices
 
-Fonte `exceptions/exception-handler-types.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ExceptionHandler Types - Tipizzazione e Best Practices"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, exceptions]
-qmd: "ExceptionHandler Types - Tipizzazione e Best Practices"
-~~~
-
-</details>
+Fonte `exceptions/exception-handler-types.md` · stato unverified
 
 # ExceptionHandler Types - Tipizzazione e Best Practices
 
@@ -19622,22 +15641,7 @@ class ModuleExceptionHandler
 
 ## Gestione delle Eccezioni
 
-Fonte `exceptions/readme.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione delle Eccezioni"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, exceptions]
-qmd: "Gestione delle Eccezioni"
-~~~
-
-</details>
+Fonte `exceptions/readme.md` · stato unverified
 
 # Gestione delle Eccezioni
 
@@ -19727,8 +15731,8 @@ Questo documento fornisce una panoramica del sistema di gestione delle eccezioni
 * [README.md](../../../../User/docs/README.md)
 * [README.md](../../../UI/docs/phpstan/README.md)
 * [README.md](../../../../UI/docs/README.md)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-5aa908a6af)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-g.md#readme-fa4c481899)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#readme-5aa908a6af)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-fa4c481899)
 * [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../Lang/docs/phpstan/README.md)
 * [README.md](../../../../Lang/docs/README.md)
@@ -19745,9 +15749,9 @@ Questo documento fornisce una panoramica del sistema di gestione delle eccezioni
 * [README.md](../../../Patient/docs/value-objects/README.md)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-6d9504a376)
 * [README.md](../../../../Cms/docs/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-f.md#readme-5aa908a6af)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-81696727e7)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-036d95de51)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#readme-5aa908a6af)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-81696727e7)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-036d95de51)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../../../Themes/Two/docs/README.md)
 * [README.md](../../../../Themes/One/docs/README.md)
@@ -19759,42 +15763,12 @@ Questo documento fornisce una panoramica del sistema di gestione delle eccezioni
 
 Fonte `final-method-override-fix.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "final method override fix"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "final method override fix xot"
-~~~
-
-</details>
-
-
-
 
 <a id="export-xls-collection-fix-addd8afa98"></a>
 
 ## Fix: ExportXlsByCollection Problemi di Sintassi e Compatibilità
 
-Fonte `fixes/export-xls-collection-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Fix: ExportXlsByCollection Problemi di Sintassi e Compatibilità"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, fixes]
-qmd: "Fix: ExportXlsByCollection Problemi di Sintassi e Compatibilità"
-~~~
-
-</details>
+Fonte `fixes/export-xls-collection-fix.md` · stato unverified
 
 # Fix: ExportXlsByCollection Problemi di Sintassi e Compatibilità
 
@@ -19936,19 +15910,6 @@ $response = $action->execute(
 
 Fonte `general-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole Generali del Progetto <nome progetto>"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "regole generali del progetto <nome progetto> xot"
-~~~
-
-</details>
-
 # Regole Generali del Progetto <nome progetto>
 
 Questo documento contiene le regole generali che devono essere seguite in tutto il progetto <nome progetto> per garantire coerenza e qualità del codice.
@@ -19982,22 +15943,6 @@ Queste regole devono essere seguite per garantire che il codice passi i controll
 ## Getting Started
 
 Fonte `getting-started.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Getting Started
-description: Getting started with Jigsaw's docs starter template is as easy as 1, 2, 3.
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "getting started {#getting-started} xot"
-~~~
-
-</details>
 
 # Getting Started {#getting-started}
 
@@ -20469,129 +16414,14 @@ npm run dev
 
 Fonte `getting_started.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Getting Started
-description: Getting started with Jigsaw's docs starter template is as easy as 1, 2, 3.
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "getting started {#getting-started} xot"
-~~~
-
-</details>
-
-# Getting Started {#getting-started}
-
-This is a starter template for creating a beautiful, customizable documentation site for your project with minimal effort. You’ll only have to change a few settings and you’re ready to go.
-
-## Configuration {#getting-started-configuration}
-
-As with all Jigsaw sites, configuration settings can be found in `config.php`; you can update the variables in that file with settings specific to your project. You can also add new configuration variables there to use across your site; take a look at the [Jigsaw documentation](http://jigsaw.tighten.co/project_docs/site-variables/) to learn more.
-
-```php
-// config.php
-return [
-    'baseUrl' => 'https://my-awesome-jigsaw-site.com/',
-    'production' => false,
-    'siteName' => 'My Site',
-    'siteDescription' => 'Give your documentation a boost with Jigsaw.',
-    'docsearchApiKey' => '',
-    'docsearchIndexName' => '',
-    'navigation' => require_once('navigation.php'),
-];
-```
-
-> Tip: This configuration file is also where you’ll define any "collections" (for example, a collection of the contributors to your site, or a collection of blog posts). Check out the official [Jigsaw documentation](https://jigsaw.tighten.co/project_docs/collections/) to learn more.
-
----
-
-### Adding Content {#getting-started-adding-content}
-
-You can write your content using a [variety of file types](http://jigsaw.tighten.co/project_docs/content-other-file-types/). By default, this starter template expects your content to be located in the `source/docs` folder. If you change this, be sure to update the URL references in [navigation.php](/project_docs/navigation.php).
-
-[Read more about navigation.](/project_docs/navigation)
-
-The first section of each content page contains a YAML header that specifies how it should be rendered. The `title` attribute is used to dynamically generate HTML `title` and OpenGraph tags for each page. The `extends` attribute defines which parent Blade layout this content file will render with (e.g. `_layouts.documentation` will render with `source/_layouts/documentation.blade.php`), and the `section` attribute defines the Blade "section" that expects this content to be placed into it.
-
-```yaml
----
-title: Navigation
-description: Building a navigation menu for your site
-extends: _layouts.documentation
-section: content
----
-```
-
-[Read more about Jigsaw layouts.](https://jigsaw.tighten.co/project_docs/content-blade/)
-
----
-
-### Adding Assets {#getting-started-adding-assets}
-
-Any assets that need to be compiled (such as JavaScript, Less, or Sass files) can be added to the `source/_assets/` directory, and Laravel Mix will process them when running `npm run dev` or `npm run prod`. The processed assets will be stored in `/source/assets/build/` (note there is no underscore on this second `assets` directory).
-
-Then, when Jigsaw builds your site, the entire `/source/assets/` directory containing your built files (and any other directories containing static assets, such as images or fonts, that you choose to store there) will be copied to the destination build folders (`build_local`, on your local machine).
-
-Files that don't require processing (such as images and fonts) can be added directly to `/source/assets/`.
-
-[Read more about compiling assets in Jigsaw using Laravel Mix.](http://jigsaw.tighten.co/project_docs/compiling-assets/)
-
----
-
-## Building Your Site {#getting-started-building-your-site}
-
-Now that you’ve edited your configuration variables and know how to customize your styles and content, let’s build the site.
-
-```bash
-# build static files with Jigsaw
-./vendor/bin/jigsaw build
-
-# compile assets with Laravel Mix
-# options: dev, prod
-npm run dev
-```
-### Versione HEAD
-
-
-## Collegamenti tra versioni di getting-started.md
-* [getting-started.md](../../../Gdpr/project_docs/getting-started.md)
-* [getting-started.md](../../../Xot/project_docs/getting-started.md)
-* [getting-started.md](../../../UI/project_docs/getting-started.md)
-* [getting-started.md](../../../Tenant/project_docs/it/getting-started.md)
-* [getting-started.md](../../../Cms/project_docs/getting-started.md)
-
-
-### Versione Incoming
-
-
----
+Testo uguale o quasi a [Getting Started](#getting-started-f007f6cb65). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="media-convert-resource-conflict-414e72205d"></a>
 
 ## Risoluzione Conflitto in MediaConvertResource
 
-Fonte `git/media-convert-resource-conflict.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitto in MediaConvertResource"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, git]
-qmd: "Risoluzione Conflitto in MediaConvertResource"
-~~~
-
-</details>
+Fonte `git/media-convert-resource-conflict.md` · stato unverified
 
 # Risoluzione Conflitto in MediaConvertResource
 
@@ -20743,22 +16573,7 @@ class MediaConvertResource extends XotBaseResource
 
 ## Risoluzione Conflitto in SushiToJsons
 
-Fonte `git/sushitojsons-conflict.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitto in SushiToJsons"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, git]
-qmd: "Risoluzione Conflitto in SushiToJsons"
-~~~
-
-</details>
+Fonte `git/sushitojsons-conflict.md` · stato unverified
 
 # Risoluzione Conflitto in SushiToJsons
 
@@ -20942,22 +16757,7 @@ trait SushiToJsons
 
 ## Risoluzione Conflitto in VideoEntry
 
-Fonte `git/video-entry-conflict.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitto in VideoEntry"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, git]
-qmd: "Risoluzione Conflitto in VideoEntry"
-~~~
-
-</details>
+Fonte `git/video-entry-conflict.md` · stato unverified
 
 # Risoluzione Conflitto in VideoEntry
 
@@ -21064,42 +16864,12 @@ public function getHeight(): ?string
 
 Fonte `gitignore-prototype.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "gitignore prototype"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "gitignore prototype xot"
-~~~
-
-</details>
-
-
-
 
 <a id="gitignore-standardization-35fe94963f"></a>
 
 ## gitignore standardization
 
 Fonte `gitignore-standardization.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "gitignore standardization"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "gitignore standardization xot"
-~~~
-
-</details>
-
-
 
 
 <a id="docs-structure-72c10b9ac1"></a>
@@ -21168,22 +16938,7 @@ accidentali dopo verifica dei link.
 
 ## 🚨 REGOLA FONDAMENTALE: HasTranslations
 
-Fonte `hastranslations-rule.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "🚨 REGOLA FONDAMENTALE: HasTranslations"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "🚨 REGOLA FONDAMENTALE: HasTranslations"
-~~~
-
-</details>
+Fonte `hastranslations-rule.md` · stato unverified
 
 # 🚨 REGOLA FONDAMENTALE: HasTranslations
 
@@ -21322,44 +17077,12 @@ grep -r "use HasTranslations" laravel/Modules/*/app/Models/
 
 Fonte `implementation/ordine-implementazione.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ordine implementazione"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "ordine implementazione"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="investigation-0eabc71487"></a>
 
 ## Investigation Core Contract Refactoring
 
 Fonte `investigation/investigation.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-type: investigation
-title: "Investigation Core Contract Refactoring"
-links: {github_issue: "#XXX"}
-status: draft
-updated: 2026-10-23
-tags: [docs, xot, investigation]
-qmd: "investigation: core contract refactoring xot"
-~~~
-
-</details>
 
 # Investigation: Core Contract Refactoring
 
@@ -21395,22 +17118,7 @@ Analisi delle feature mancanti nel modulo Xot.
 
 ## Export XLS - File di traduzione
 
-Fonte `lang/export-xls.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Export XLS - File di traduzione"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, lang]
-qmd: "Export XLS - File di traduzione"
-~~~
-
-</details>
+Fonte `lang/export-xls.md` · stato unverified
 
 # Export XLS - File di traduzione
 
@@ -21516,42 +17224,12 @@ Canonico: `laravel/Modules/Xot/docs/wiki/laragon/update-mysql-aggiornare.md`. Qu
 
 Fonte `laravel-framework.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "laravel framework"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "laravel framework xot"
-~~~
-
-</details>
-
-
-
 
 <a id="development-workflow-574df22a73"></a>
 
 ## Development Workflow in Laraxot
 
-Fonte `laraxot/development-workflow.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Development Workflow in Laraxot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, laraxot]
-qmd: "Development Workflow in Laraxot"
-~~~
-
-</details>
+Fonte `laraxot/development-workflow.md` · stato unverified
 
 # Development Workflow in Laraxot
 
@@ -21665,22 +17343,7 @@ return [
 
 ## Module Structure in Laraxot
 
-Fonte `laraxot/module-structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Module Structure in Laraxot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, laraxot]
-qmd: "Module Structure in Laraxot"
-~~~
-
-</details>
+Fonte `laraxot/module-structure.md` · stato unverified
 
 # Module Structure in Laraxot
 
@@ -21804,21 +17467,6 @@ Route::middleware('api')->prefix('api')->group(function () {
 
 Fonte `laraxot-conventions.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "laraxot conventions"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "laraxot conventions xot"
-~~~
-
-</details>
-
-
-
 
 <a id="laraxot-framework-d146b25253"></a>
 
@@ -21826,40 +17474,12 @@ qmd: "laraxot conventions xot"
 
 Fonte `laraxot-framework.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "laraxot framework"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "laraxot framework xot"
-~~~
-
-</details>
-
-
-
 
 <a id="laraxot-6ac5e92050"></a>
 
 ## Laravel XOT Architecture Documentation
 
 Fonte `laraxot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Laravel XOT Architecture Documentation"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "laravel xot architecture documentation xot"
-~~~
-
-</details>
 
 # Laravel XOT Architecture Documentation
 
@@ -30846,22 +26466,7 @@ and the old backlinks to `project_docs/` were replaced by the rule files linked 
 
 ## dto
 
-Fonte `links/dto.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dto"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, links]
-qmd: "dto"
-~~~
-
-</details>
+Fonte `links/dto.md` · stato unverified
 
 https://medium.com/@ahmedm3bead/understanding-data-transfer-objects-dtos-in-laravel-dd92b392d6f6
 
@@ -30871,22 +26476,6 @@ https://medium.com/@ahmedm3bead/understanding-data-transfer-objects-dtos-in-lara
 ## Filter
 
 Fonte `links/filter.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Filter
-description: 
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, links]
-qmd: "links filter xot"
-~~~
-
-</details>
 
 # links filter
 
@@ -30912,258 +26501,14 @@ https://medium.com/@dkthelearner/mastering-laravel-pipeline-and-query-builder-fo
 
 Fonte `links.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Links"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "links xot"
-~~~
-
-</details>
-
-# Links
-
-## Documentazione Generale
-
-### Framework e Architettura
-- [Laravel Framework](raccolta-funzionalita.md#laravel-framework-e0ae182d6b) - Documentazione completa del framework Laravel
-- [Convenzioni Laraxot](raccolta-funzionalita.md#conventions-a4df3bb974) - Regole e convenzioni per lo sviluppo
-- [Piano Consolidamento Docs](raccolta-funzionalita.md#docs-consolidation-plan-1c68aec0af) - Piano per consolidare la documentazione
-
-### Moduli Core
-- [Modulo Xot](../Xot/docs/README.md) - Core framework e funzionalità base
-- [Modulo User](../User/docs/README.md) - Gestione utenti e autenticazione
-- [Modulo UI](../UI/docs/README.md) - Componenti UI e design system
-- [Modulo Performance](../Performance/docs/README.md) - Sistema di valutazione e performance
-- [Modulo Lang](../Lang/docs/README.md) - Gestione multilingua e traduzioni
-
-## Documentazione Tecnica
-
-### Sviluppo e Qualità
-- [Coding Standards](coding-standards.md) - Standard di codifica e PHPStan Level 9
-- [PHPStan Usage](phpstan-usage.md) - Guida all'uso di PHPStan per l'analisi statica
-- [Testing Guidelines](raccolta-verifiche.md#testing-guidelines-5909fc696e) - Linee guida per i test
-- [Code Quality](raccolta-verifiche.md#code-quality-ff51408f0b) - Metriche e standard di qualità del codice
-
-### Architettura e Pattern
-- [Modular Architecture](modular-architecture.md) - Architettura modulare del progetto
-- [Design Patterns](design-patterns.md) - Pattern architetturali utilizzati
-- [Service Layer](service-layer.md) - Architettura del layer di servizi
-- [Data Flow](data-flow.md) - Flusso dei dati nell'applicazione
-
-### Database e Migrazioni
-- [Database Schema](database-schema.md) - Schema del database
-- [Migration Guidelines](raccolta-architettura.md#migration-guidelines-4d972ca5c7) - Linee guida per le migrazioni
-- [Model Relationships](model-relationships.md) - Relazioni tra i modelli
-- [Query Optimization](query-optimization.md) - Ottimizzazione delle query
-
-### API e Integrazioni
-- [API Documentation](api-documentation.md) - Documentazione delle API
-- [REST Guidelines](rest-guidelines.md) - Linee guida per API REST
-- [GraphQL Integration](graphql-integration.md) - Integrazione GraphQL
-- [External APIs](external-apis.md) - Integrazioni con API esterne
-
-### Frontend e UI
-- [Frontend Architecture](frontend-architecture.md) - Architettura frontend
-- [Component Library](component-library.md) - Libreria dei componenti
-- [Styling Guidelines](styling-guidelines.md) - Linee guida per lo styling
-- [Responsive Design](responsive-design.md) - Design responsive
-
-### Sicurezza e Performance
-- [Security Guidelines](security-guidelines.md) - Linee guida per la sicurezza
-- [Performance Optimization](PERFORMANCE-OPTIMIZATION.md) - Ottimizzazione delle performance
-- [Caching Strategy](caching-strategy.md) - Strategia di caching
-- [Monitoring](monitoring.md) - Monitoraggio e logging
-
-## Guide Pratiche
-
-### Setup e Configurazione
-- [Installation Guide](installation-guide.md) - Guida all'installazione
-- [Configuration](configuration.md) - Configurazione del progetto
-- [Environment Setup](environment-setup.md) - Setup dell'ambiente di sviluppo
-- [Docker Setup](docker-setup.md) - Setup con Docker
-
-### Sviluppo
-- [Development Workflow](development-workflow.md) - Workflow di sviluppo
-- [Git Workflow](git-workflow.md) - Workflow Git
-- [Code Review](code-review.md) - Processo di code review
-- [Deployment](deployment.md) - Processo di deployment
-
-### Troubleshooting
-- [Common Issues](common-issues.md) - Problemi comuni e soluzioni
-- [Debugging Guide](debugging-guide.md) - Guida al debugging
-- [Error Handling](error-handling.md) - Gestione degli errori
-- [Performance Issues](performance-issues.md) - Problemi di performance
-
-## Risorse Esterne
-
-### Framework e Librerie
-- [Laravel Documentation](https://laravel.com/docs) - Documentazione ufficiale Laravel
-- [Filament Documentation](https://filamentphp.com/docs) - Documentazione Filament
-- [Livewire Documentation](https://livewire.laravel.com/docs) - Documentazione Livewire
-- [Tailwind CSS](https://tailwindcss.com/docs) - Documentazione Tailwind CSS
-
-### Strumenti di Sviluppo
-- [PHPStan](https://phpstan.org/user-guide) - Documentazione PHPStan
-- [Pest Testing](https://pestphp.com/docs) - Documentazione Pest
-- [Laravel Pint](https://laravel.com/docs/pint) - Documentazione Laravel Pint
-- [Rector](https://getrector.org/documentation) - Documentazione Rector
-
-### Best Practices
-- [PSR Standards](https://www.php-fig.org/psr/) - Standard PSR
-- [Laravel Best Practices](https://github.com/alexeymezenin/laravel-best-practices) - Best practices Laravel
-- [Clean Code](https://clean-code-developer.com/) - Principi di clean code
-- [SOLID Principles](https://en.wikipedia.org/wiki/SOLID) - Principi SOLID
-
-## Documentazione Moduli Specifici
-
-### Modulo User
-- [Authentication](user/authentication.md) - Sistema di autenticazione
-- [Authorization](user/authorization.md) - Sistema di autorizzazione
-- [User Management](user/user-management.md) - Gestione utenti
-- [Roles and Permissions](user/roles-permissions.md) - Ruoli e permessi
-
-### Modulo Performance
-- [Evaluation System](performance/evaluation-system.md) - Sistema di valutazione
-- [Rating System](performance/rating-system.md) - Sistema di rating
-- [Reports](performance/reports.md) - Report e statistiche
-- [Analytics](performance/analytics.md) - Analytics e metriche
-
-### Modulo UI
-- [Component Library](ui/component-library.md) - Libreria componenti
-- [Design System](ui/design-system.md) - Sistema di design
-- [Theming](ui/theming.md) - Sistema di temi
-- [Accessibility](ui/accessibility.md) - Accessibilità
-
-### Modulo Lang
-- [Translation System](lang/translation-system.md) - Sistema di traduzione
-- [Multi-language](lang/multi-language.md) - Supporto multilingua
-- [Localization](lang/localization.md) - Localizzazione
-- [Language Management](lang/language-management.md) - Gestione lingue
-
-## Documentazione API
-
-### Endpoints
-- [User API](api/user-api.md) - API per gestione utenti
-- [Performance API](api/performance-api.md) - API per performance
-- [File API](api/file-api.md) - API per gestione file
-- [Notification API](api/notification-api.md) - API per notifiche
-
-### Authentication
-- [API Authentication](api/authentication.md) - Autenticazione API
-- [OAuth Integration](api/oauth.md) - Integrazione OAuth
-- [JWT Tokens](api/jwt.md) - Token JWT
-- [API Keys](api/api-keys.md) - Chiavi API
-
-## Documentazione Deployment
-
-### Ambienti
-- [Development](deployment/development.md) - Ambiente di sviluppo
-- [Staging](deployment/staging.md) - Ambiente di staging
-- [Production](deployment/production.md) - Ambiente di produzione
-- [Testing](deployment/testing.md) - Ambiente di test
-
-### Infrastruttura
-- [Server Requirements](deployment/server-requirements.md) - Requisiti server
-- [Database Setup](deployment/database-setup.md) - Setup database
-- [Web Server](deployment/web-server.md) - Configurazione web server
-- [SSL/TLS](deployment/ssl-tls.md) - Configurazione SSL/TLS
-
-## Contributi
-
-### Come Contribuire
-- [Contributing Guide](contributing/contributing-guide.md) - Guida per contribuire
-- [Code Style](contributing/code-style.md) - Stile del codice
-- [Pull Request](contributing/pull-request.md) - Processo pull request
-- [Issue Reporting](contributing/issue-reporting.md) - Segnalazione issue
-
-### Sviluppo
-- [Development Setup](contributing/development-setup.md) - Setup sviluppo
-- [Testing](contributing/testing.md) - Processo di testing
-- [Documentation](contributing/documentation.md) - Documentazione
-- [Release Process](contributing/release-process.md) - Processo di release
-
----
-
-**Data Creazione**: 27 Gennaio 2025
-**Stato**: Consolidato da docs/ root
-**Priorità**: MEDIA (Raccolta link)
-# Collegamenti Documentazione Modulo Xot
-
-## Documentazione Generica
-- [README](../../README.md) - Documentazione principale del progetto
-- [Roadmap](raccolta-storie-e-requisiti.md#roadmap-51abe96bc4) - Piano di sviluppo
-- [Filosofia](../docs/filosofia.md) - Principi e filosofia del progetto
-
-## Documentazione Tecnica
-- [Regole di Progetto](./rules/PROMPT_RULES.md)
-- [Standard di Codice](./standards/CODE-STANDARDS.md)
-- [Convenzioni di Nomenclatura](./conventions/NAMING-CONVENTIONS.md)
-- [Installazione](raccolta-strumenti.md#installation-a0ab6b4c22)
-- [Configurazione](./configuration.md)
-- [Risoluzione Problemi](raccolta-verifiche.md#troubleshooting-4fdfa57f3f)
-
-## Collegamenti ai Moduli
-- [Cms](../Cms/docs/README.md) - Frontend
-- [UI](../UI/docs/README.md) - Componenti
-- [User](../User/docs/README.md) - Utenti e Permessi
-- [Patient](../Patient/docs/README.md) - Pazienti
-- [Dental](../Dental/docs/README.md) - Odontoiatria
-- [Tenant](../Tenant/docs/README.md) - Multi-tenant
-- [Lang](../Lang/docs/README.md) - Traduzioni
-- [Media](../Media/docs/README.md) - Media
-- [Notify](../Notify/docs/README.md) - Notifiche
-- [Reporting](../Reporting/docs/README.md) - Report
-- [Gdpr](../Gdpr/docs/README.md) - GDPR
-- [Job](../Job/docs/README.md) - Jobs
-- [Chart](../Chart/docs/README.md) - Grafici
-
-## Collegamenti tra versioni di LINKS.md
-* [LINKS.md](../../../Xot/docs/LINKS.md)
-* [LINKS.md](../../../User/docs/LINKS.md)
-* [LINKS.md](../../../UI/docs/LINKS.md)
-* [LINKS.md](../../../Cms/docs/LINKS.md)
-* [LINKS.md](../../../../Themes/One/docs/LINKS.md)
-
-## Collegamenti tra versioni di links.md
-* [links.md](../../../../Gdpr/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
-* [links.md](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
-* [links.md](raccolta-funzionalita.md#links-c5214034cf)
-* [links.md](open_sources/links.md)
-* [links.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
-* [links.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
-* [links.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-a.md#links-53870392a0)
-* [links.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
-* [links.md](../../../../Job/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
-* [links.md](../../Tenant/docs/it/links/links.md)
-* [links.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-d.md#links-53870392a0)
-* [links.md](../../../Themes/One/docs/links.md)
+Elenco di file generato, tolto perché non contiene conoscenza propria. Testo originale: `git cat-file -p f29cf36e6db24cde3a1a343896df21c0259d63ec`; le altre copie erano in `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="logo-determination-cfb7a71c93"></a>
 
 ## Determinazione del Logo Basata sul Dominio
 
-Fonte `logo-determination.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Determinazione del Logo Basata sul Dominio"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Determinazione del Logo Basata sul Dominio"
-~~~
-
-</details>
+Fonte `logo-determination.md` · stato unverified
 
 # Determinazione del Logo Basata sul Dominio
 
@@ -31196,7 +26541,7 @@ Questo documento descrive il processo per determinare il logo di un'applicazione
 ## Collegamenti Bidirezionali
 - Per ulteriori dettagli sul progetto specifico, consultare la documentazione nella root del progetto: [INDEX.md](../../../../../../docs/INDEX.md).
 - Linee guida generali per i loghi: [Linee Guida per i Loghi](../../../docs/standards/logo_guidelines.md).
-- Convenzioni sui namespace e Filament: [Convenzioni Namespace Filament](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#convenzioni-namespace-filament-24fe25af78).
+- Convenzioni sui namespace e Filament: [Convenzioni Namespace Filament](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#convenzioni-namespace-filament-24fe25af78).
 
 
 <a id="magic-properties-cleanup-report-2025-497b45c6f6"></a>
@@ -31205,90 +26550,12 @@ Questo documento descrive il processo per determinare il logo di un'applicazione
 
 Fonte `magic-properties-cleanup-report-2025.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Magic Properties Cleanup Report - 2025-11-17](../argomenti/altri-argomenti-1.md#magic-properties-cleanup-report-1ba248129b). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "magic properties cleanup report 2025 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "magic properties cleanup report 2025 1"
-issues: []
-discussions: []
-name: magic-properties-cleanup-report-2025-1
-description: "Report 2025-11-17: sostituzione di property_exists() con isset() sulle proprietà magiche dei modelli Eloquent"
-metadata:
-  type: documentation
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Magic Properties Cleanup Report - 2025-11-17
-
-## Summary
-
-Fixed all instances of `property_exists()` usage in Eloquent models across the codebase, replacing them with proper magic property checks using `isset()`.
-
-## Files Fixed
-
-### ✅ Media Module
-- **IconMediaColumn.php:36** - Fixed `property_exists($media, 'file_name')` → `isset($media->file_name)`
-- **CloudFrontIconMediaColumn.php:35** - Already fixed (uses `isset`)
-
-### ✅ Geo Module
-- **OSMMapWidget.php:117** - Fixed `property_exists($placeType, 'slug')` → `isset($placeType->slug)`
-
-### ✅ Xot Module
-- **FilamentOptimizationServiceProvider.php:67,76-79** - Fixed multiple `property_exists($query, 'time')` → `isset($query->time)`
-
-### ✅ Quaeris Module
-- **ViewQuestionChartVisualizationWidget.php:185** - Fixed `property_exists($this, 'livewire')` → `isset($this->livewire)`
-
-### ✅ Chart Module
-- **LineSubQuestionAction.php:65** - Already using proper `isset()` pattern
-
-### ✅ User Module
-- **UserResource.php:70** - Already using proper `hasAttribute()` pattern
-- **ListProfiles.php:43,47,53,72,78** - Already using proper `isset()` pattern
-- **InteractsWithTenant.php:77** - Already using proper `isFillable()` pattern
-
-## Quality Analysis Results
-
-### PHPStan Level 10 ✅
-All fixed files pass PHPStan Level 10 analysis with zero errors.
-
-### PHPMD Analysis
-Some files have complexity issues (not related to magic properties):
-- **IconMediaColumn.php** - Cyclomatic complexity (15)
-- **FilamentOptimizationServiceProvider.php** - Static access warnings
-- **LineSubQuestionAction.php** - Complexity and naming issues
-- **UserResource.php** - Static access and else expression
-- **ListProfiles.php** - Complexity and unused variables
-
-### PHPInsights Analysis
-Files generally have good scores with minor style issues:
-- **IconMediaColumn.php** - 100% code, 66.7% complexity
-- **OSMMapWidget.php** - 97.8% code, 66.7% complexity
-
-## Key Learnings
-
-1. **Magic Properties Rule**: Eloquent models use `__get()` and `__isset()` magic methods, not real PHP properties
-2. **Always Use isset()**: `isset()` respects the `__isset()` magic method, `property_exists()` does not
-3. **Type Safety**: `isset()` works perfectly with PHPStan type narrowing
-4. **Performance**: No performance impact - both functions are fast
-
-## Documentation Updated
-
-- **eloquent-magic-properties-rule.md** - Comprehensive guide already exists
-- **CLAUDE.md** - Already contains the critical rule about magic properties
-
-## Status
-
-**✅ COMPLETED**: All `property_exists()` usage in Eloquent models has been eliminated and replaced with proper magic property checks.
-
-**Next Steps**: Continue monitoring code quality tools and update documentation as needed.
+**Magic Properties Cleanup Report - 2025-11-17**
 
 
 <a id="manuale-uso-attori-6680cd78d3"></a>
@@ -31420,21 +26687,6 @@ proprietà dei dati gestiti.
 
 Fonte `memory-optimization-dashboard-fixes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "memory optimization dashboard fixes"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "memory optimization dashboard fixes xot"
-~~~
-
-</details>
-
-
-
 
 <a id="memory-optimization-48fcc5693b"></a>
 
@@ -31442,42 +26694,12 @@ qmd: "memory optimization dashboard fixes xot"
 
 Fonte `memory-optimization.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "memory optimization"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "memory optimization xot"
-~~~
-
-</details>
-
-
-
 
 <a id="middleware-fccb3f9d74"></a>
 
 ## Middleware
 
-Fonte `middleware.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Middleware"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Middleware"
-~~~
-
-</details>
+Fonte `middleware.md` · stato unverified
 
 # Middleware
 
@@ -31765,19 +26987,6 @@ class Cors
 ## Modulo Xot - Ottimizzazioni per Modularità
 
 Fonte `modularity-optimizations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Modulo Xot - Ottimizzazioni per Modularità"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "modulo xot - ottimizzazioni per modularità xot"
-~~~
-
-</details>
 
 # Modulo Xot - Ottimizzazioni per Modularità
 
@@ -32097,19 +27306,6 @@ Dopo l'ottimizzazione completa, i comandi devono restituire **0 occorrenze**.
 
 Fonte `module-analysis-complete.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Completa Modulo Xot - Factory, Seeder e Test"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "analisi completa modulo xot - factory, seeder e test xot"
-~~~
-
-</details>
-
 # Analisi Completa Modulo Xot - Factory, Seeder e Test
 
 ## 📊 Panoramica Generale
@@ -32369,22 +27565,7 @@ Il modulo Xot è la base fondamentale del sistema <nome progetto>, fornendo clas
 
 ## convenzioni per namespace e percorsi dei moduli
 
-Fonte `module-namespace-path-convention.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "convenzioni per namespace e percorsi dei moduli"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "convenzioni per namespace e percorsi dei moduli"
-~~~
-
-</details>
+Fonte `module-namespace-path-convention.md` · stato unverified
 
 # convenzioni per namespace e percorsi dei moduli
 
@@ -32458,19 +27639,6 @@ questo è **errato** perché omette la directory `app/` nel percorso fisico.
 
 Fonte `module-namespace-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regola generale: Label e traduzioni in Filament"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "regola generale: label e traduzioni in filament xot"
-~~~
-
-</details>
-
 # Regola generale: Label e traduzioni in Filament
 
 ## Regola
@@ -32503,19 +27671,6 @@ Ultimo aggiornamento: maggio 2025.
 ## Struttura dei Moduli in il progetto
 
 Fonte `module-structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura dei Moduli in il progetto"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "struttura dei moduli in il progetto xot"
-~~~
-
-</details>
 
 # Struttura dei Moduli in il progetto
 
@@ -32973,22 +28128,7 @@ Se trovi una directory con case errato:
 
 ## Modulo Xot
 
-Fonte `module-xot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Modulo Xot"
-~~~
-
-</details>
+Fonte `module-xot.md` · stato unverified
 
 # Modulo Xot
 
@@ -33104,22 +28244,7 @@ Le modifiche vengono tracciate nel repository GitHub.
 
 ## Struttura dei Moduli Laravel (nwidart/laravel-modules)
 
-Fonte `modules/structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura dei Moduli Laravel (nwidart/laravel-modules)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, modules]
-qmd: "Struttura dei Moduli Laravel (nwidart/laravel-modules)"
-~~~
-
-</details>
+Fonte `modules/structure.md` · stato unverified
 
 # Struttura dei Moduli Laravel (nwidart/laravel-modules)
 
@@ -33212,19 +28337,6 @@ Se si riceve un errore "File not found" quando si tenta di accedere a un file:
 ## Convenzioni per i Namespace nei Moduli
 
 Fonte `namespace-conventions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni per i Namespace nei Moduli"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni per i namespace nei moduli xot"
-~~~
-
-</details>
 
 # Convenzioni per i Namespace nei Moduli
 
@@ -34283,19 +29395,6 @@ php artisan view:clear
 
 Fonte `namespace-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole Namespace PSR-4 per Tutti i Moduli (Regola Globale)"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "regole namespace psr-4 per tutti i moduli (regola globale) xot"
-~~~
-
-</details>
-
 # Regole Namespace PSR-4 per Tutti i Moduli (Regola Globale)
 
 ## Regola Fondamentale
@@ -34335,261 +29434,70 @@ qmd: "regole namespace psr-4 per tutti i moduli (regola globale) xot"
 
 Fonte `namespace_conventions.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Convenzioni per i Namespace nei Moduli](#namespace-conventions-5ba555c184). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Convenzioni per i Namespace nei Moduli"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni per i namespace nei moduli xot"
-~~~
-
-</details>
-
-# Convenzioni per i Namespace nei Moduli
-
-## Struttura Base
-I namespace nei moduli di OrisBroker Framework devono seguire una struttura precisa per mantenere la coerenza del codebase.
-
-### Regola Fondamentale
-Il namespace base di ogni modulo è `Modules\{ModuleName}`. È importante notare che **NON** si deve includere `app` nel namespace.
-
-### Esempi Corretti
-```php
-namespace Modules\Xot\Console\Commands;
-namespace Modules\Broker\Models;
-namespace Modules\User\Services;
-namespace Modules\Tenant\Repositories;
-```
-
-### Esempi Errati
-```php
-namespace Modules\Xot\app\Console\Commands;
-
-### Versione HEAD
+Righe presenti solo qui:
 
 
-### Versione Incoming
+**errore comune da evitare assolutamente**
 
-namespace Modules\Xot\Console\Commands;
-
----
-
-namespace Modules\Broker\app\Models;
-namespace Modules\User\app\Services;
-namespace Modules\Tenant\app\Repositories;
-```
-
-## Struttura delle Directory
-Anche se i file possono essere fisicamente collocati in una directory `app/`, il namespace non deve riflettere questa struttura.
-
-### Esempio di Struttura Directory
-```
-Modules/
-  Xot/
-    app/
-      Console/
-        Commands/
-          ImportMdbToMySQL.php  // namespace Modules\Xot\Console\Commands;
-    Models/
-    Services/
-    Repositories/
-```
-
-## Motivazione
-Questa convenzione:
-
-# convenzioni per i namespace nei moduli
-
-## regola assoluta e inviolabile
-
-il namespace base di ogni modulo è **sempre e solo** `Modules\{ModuleName}` (dove ModuleName è il nome del modulo con la prima lettera maiuscola).
-
-### errore comune da evitare assolutamente
-
-**MAI** includere `App` o `app` nel namespace, anche se i file sono fisicamente nella cartella `app/`.
-
-Questo è l'errore più comune e grave nelle convenzioni di namespace:
-
-```php
-// GRAVEMENTE ERRATO
-namespace Modules\<nome progetto>\App\Controllers;
-
-// CORRETTO
-namespace Modules\<nome progetto>\Controllers;
+```text
 namespace Modules\SaluteOra\App\Controllers;
-
-// CORRETTO
 namespace Modules\SaluteOra\Controllers;
 ```
 
-## esempi corretti vs errati
+**corretti ✓**
 
-### corretti ✓
-```php
-namespace Modules\Xot\Console\Commands;
-namespace Modules\<nome progetto>\Models;
-namespace Modules\User\Services;
-namespace Modules\Tenant\Repositories;
-namespace Modules\<nome progetto>\Filament\Resources;
+```text
 namespace Modules\SaluteOra\Models;
-namespace Modules\User\Services;
-namespace Modules\Tenant\Repositories;
 namespace Modules\SaluteOra\Filament\Resources;
 ```
 
-### errati ✗
-```php
-namespace Modules\Xot\app\Console\Commands;       // errato: 'app' nel namespace
-namespace Modules\<nome progetto>\App\Models;           // errato: 'App' nel namespace
-namespace Modules\User\App\Services;              // errato: 'App' nel namespace
-namespace Modules\Tenant\app\Repositories;        // errato: 'app' nel namespace
-namespace App\Modules\<nome progetto>\Controllers;      // errato: struttura completamente sbagliata
+**errati ✗**
+
+```text
 namespace Modules\SaluteOra\App\Models;           // errato: 'App' nel namespace
-namespace Modules\User\App\Services;              // errato: 'App' nel namespace
-namespace Modules\Tenant\app\Repositories;        // errato: 'app' nel namespace
 namespace App\Modules\SaluteOra\Controllers;      // errato: struttura completamente sbagliata
 ```
 
-## struttura fisica vs namespace
+**importante: separazione tra percorso fisico e namespace**
 
-### importante: separazione tra percorso fisico e namespace
-
-Anche se i file sono fisicamente collocati in una directory `app/`, il namespace **non deve mai riflettere** questa struttura.
-
-```
+```text
 Percorso fisico:    /Modules/SaluteOra/app/Models/Patient.php
 Namespace corretto: namespace Modules\SaluteOra\Models;
 ```
 
-### mappatura corretta percorso-namespace
+**mappatura corretta percorso-namespace**
 
-| percorso fisico | namespace corretto |
-|-----------------|--------------------|
 | `/Modules/SaluteOra/app/Models/Patient.php` | `Modules\SaluteOra\Models` |
 | `/Modules/SaluteOra/app/Filament/Resources/PatientResource.php` | `Modules\SaluteOra\Filament\Resources` |
-| `/Modules/Xot/app/Providers/XotServiceProvider.php` | `Modules\Xot\Providers` |
 
-### struttura directory completa
+**struttura directory completa**
 
-```
-Modules/
-  <nome progetto>/
-    app/                        // directory fisica
-      Console/
-        Commands/
-          ImportPatient.php     // namespace Modules\<nome progetto>\Console\Commands;
-      Models/
-        Patient.php            // namespace Modules\<nome progetto>\Models;
-      Filament/
-        Resources/
-          PatientResource.php  // namespace Modules\<nome progetto>\Filament\Resources;
+```text
   SaluteOra/
-    app/                        // directory fisica
-      Console/
-        Commands/
           ImportPatient.php     // namespace Modules\SaluteOra\Console\Commands;
-      Models/
         Patient.php            // namespace Modules\SaluteOra\Models;
-      Filament/
-        Resources/
           PatientResource.php  // namespace Modules\SaluteOra\Filament\Resources;
 ```
 
-## come verificare i namespace
+**uso di phpstan**
 
-### verifica manuale
-
-Prima di committare un file, verifica sempre che:
-
-1. Il namespace **non** contenga `app` o `App`
-2. Il namespace inizi sempre con `Modules\NomeModulo\`
-3. Il resto del namespace rifletta la struttura logica delle classi
-
-### uso di phpstan
-
-Utilizza phpstan per verificare automaticamente i namespace:
-
-```bash
+```text
 php artisan phpstan:analyse --level=1 Modules/SaluteOra
 ```
 
-## motivazione di questa convenzione
-- Mantiene i namespace puliti e coerenti
-- Evita confusione con la struttura delle directory
-- Facilita l'autoloading e la navigazione del codice
-- Segue le best practice di Laravel per i moduli
+**Pattern di Errore: Inclusione di `App` nel Namespace**
 
-## Note Importanti
-- Questa convenzione si applica a TUTTI i moduli del framework
-- Non ci sono eccezioni a questa regola
-- I file possono essere fisicamente in `app/` ma il namespace non deve rifletterlo
-- Questa convenzione è obbligatoria per mantenere la compatibilità con il framework
-
-## Errori Comuni
-
-### Pattern di Errore: Inclusione di `App` nel Namespace
-
-Un errore comune è includere `App` nel namespace:
-
-```php
-// ERRATO ❌
-namespace Modules\<nome progetto>\App\Console\Commands;
-
-// CORRETTO ✓
-namespace Modules\<nome progetto>\Console\Commands;
+```text
 namespace Modules\SaluteOra\App\Console\Commands;
-
-// CORRETTO ✓
 namespace Modules\SaluteOra\Console\Commands;
 ```
 
-### Conseguenze dell'Errore
-- Class not found exceptions
-- Problemi con l'autoloading
-- Errori di binding resolution nel container Laravel
-- Failure nei comandi artisan
-- Errori di tipo "Target class does not exist"
+**Verifica Manuale**
 
-## Strumenti di Verifica e Prevenzione
-
-### Verifica Manuale
-Utilizzare grep per trovare tutti i file con namespace errato:
-
-```bash
+```text
 grep -r "namespace Modules\\\\.*\\\\App\\\\" /var/www/html/base_saluteora/laravel/Modules
-```
-
-### PHP Stan
-Configurare PHP Stan per verificare i namespace corretti:
-
-```yaml
-
-# phpstan.neon
-parameters:
-  checkMissingIterableValueType: false
-  checkGenericClassInNonGenericObjectType: false
-  checkAlwaysTrueInstanceof: false
-  rules:
-    - Modules\Xot\Rules\CorrectNamespaceRule
-```
-
-### IDE Configuration
-Configurare il tuo IDE (PhpStorm, VSCode) per applicare automaticamente le convenzioni di namespace quando si creano nuovi file.
-
-## Come Correggere
-
-1. Individuare tutti i file con namespace errato
-2. Correggere il namespace rimuovendo `App\` dal percorso
-3. Aggiornare eventuali riferimenti a queste classi in altri file
-4. Pulire la cache dell'applicazione dopo le modifiche
-
-```bash
-php artisan cache:clear
-php artisan config:clear
-php artisan view:clear
 ```
 
 
@@ -34598,19 +29506,6 @@ php artisan view:clear
 ## Convenzioni di Naming nella Documentazione
 
 Fonte `naming-conventions-docs.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Naming nella Documentazione"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni di naming nella documentazione xot"
-~~~
-
-</details>
 
 # Convenzioni di Naming nella Documentazione
 
@@ -34841,19 +29736,6 @@ Prima di committare modifiche alla documentazione di un modulo, verificare:
 ## Convenzioni di Nomenclatura in  nome progetto
 
 Fonte `naming-conventions-uppercase.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Nomenclatura in <nome progetto>"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni di nomenclatura in <nome progetto> xot"
-~~~
-
-</details>
 
 # Convenzioni di Nomenclatura in <nome progetto>
 
@@ -35208,76 +30090,7 @@ Tipi: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 
 Fonte `naming-conventions.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Nomenclatura in Laravel Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni di nomenclatura in laravel modules xot"
-~~~
-
-</details>
-
-# Convenzioni di Nomenclatura in Laravel Modules
-
-Questo documento definisce le convenzioni ufficiali di nomenclatura da utilizzare in tutto il progetto Laravel Modules.
-
-## Panoramica
-Questo documento descrive le convenzioni di denominazione da seguire all'interno di un modulo Laravel per garantire coerenza e chiarezza nel codice.
-
-## Principi chiave
-1. **Denominazione descrittiva**: Utilizzare nomi descrittivi che indichino chiaramente lo scopo o il comportamento delle variabili, metodi e classi.
-2. **Coerenza**: Mantenere schemi di denominazione coerenti in tutto il codice per ridurre il carico cognitivo.
-
-## Linee guida per l'implementazione
-### 1. Denominazione delle classi
-- Utilizzare PascalCase per i nomi delle classi, assicurandosi che siano sostantivi che descrivono l'entità o la funzionalità.
-  ```php
-  class UserProfile
-  {
-      // Definizione della classe
-  }
-  ```
-
-### 2. Denominazione dei metodi
-- Utilizzare camelCase per i nomi dei metodi, iniziando con un verbo che descrive l'azione eseguita.
-  ```php
-  public function calculateTotalPrice()
-  {
-      // Implementazione del metodo
-  }
-  ```
-
-### 3. Denominazione delle variabili
-- Utilizzare camelCase per i nomi delle variabili, rendendole descrittive dei dati che contengono.
-  ```php
-  $userFullName = 'John Doe';
-  ```
-
-### 4. Denominazione dei file
-- Fare in modo che i nomi dei file corrispondano ai nomi delle classi per le classi, utilizzando PascalCase. Per altri file, utilizzare kebab-case per descrivere il contenuto.
-  ```
-  UserProfile.php
-  user-profile-utils.php
-  ```
-
-## Problemi comuni e soluzioni
-- **Denominazione incoerente**: Evitare di mescolare stili di denominazione (ad esempio, snake_case con camelCase) per mantenere la leggibilità.
-- **Nomi vaghi**: Rinominare nomi vaghi come `$data` o `$temp` in qualcosa di più descrittivo come `$userData` o `$temporaryResult`.
-
-## Documentazione e aggiornamenti
-- Documentare eventuali deviazioni da queste convenzioni di denominazione nella cartella di documentazione del modulo pertinente.
-- Aggiornare questo documento se vengono introdotti nuovi schemi di denominazione o convenzioni.
-
-## Collegamenti alla documentazione correlata
-- [Qualità del codice](raccolta-verifiche.md#code-quality-426c465603)
-- [Tipi rigorosi PHP](raccolta-funzionalita.md#php-strict-types-bc759710df)
-- [Guida all'implementazione di PHPStan](phpstan-implementation-guide.md)
-- [Best practice per i provider di servizi](service-provider-best-practices.md)
-- [Best practice per Filament](raccolta-interfaccia.md#filament-best-practices-390db8a19d)
+Testo uguale o quasi a [Convenzioni di Nomenclatura in  nome progetto](#naming-conventions-uppercase-673a38ea26). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="naming-conventions-docs-fc8a84bef2"></a>
@@ -35286,93 +30099,7 @@ Questo documento descrive le convenzioni di denominazione da seguire all'interno
 
 Fonte `naming_conventions_docs.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Naming nella Documentazione"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni di naming nella documentazione xot"
-~~~
-
-</details>
-
-# Convenzioni di Naming nella Documentazione
-
-## Regola: Nome del Progetto nei Moduli
-
-### ⚠️ Regola Fondamentale
-Il nome specifico del progetto (es: "il progetto") NON DEVE MAI apparire nella documentazione dei singoli moduli.
-
-### Motivazione
-1. **Riusabilità dei Moduli**
-   - I moduli sono progettati per essere riutilizzabili in diversi progetti
-   - Il riferimento a un progetto specifico limita questa riusabilità
-   - La documentazione deve essere neutrale e generica
-
-2. **Manutenibilità**
-   - In caso di rebranding, non è necessario aggiornare la documentazione dei moduli
-   - Evita confusione quando il modulo viene utilizzato in progetti diversi
-   - Semplifica il processo di fork e riutilizzo
-
-3. **Separazione delle Responsabilità**
-   - I moduli descrivono funzionalità generiche
-   - Il contesto specifico del progetto va documentato nella root
-   - Mantiene pulita la separazione tra logica di business e implementazione
-
-### Dove Usare il Nome del Progetto
-✅ CORRETTO:
-- `/project_docs/` (cartella root del progetto)
-- `README.md` principale
-- File di configurazione specifici del progetto
-- Documentazione di deployment
-
-❌ ERRATO:
-- Documentazione dei moduli
-- File di traduzione dei moduli
-- Esempi di codice nei moduli
-- Test dei moduli
-
-### Esempi
-
-#### ✅ CORRETTO (in un modulo)
-```markdown
-# Modulo di Gestione Pazienti
-Questo modulo fornisce funzionalità per la gestione dei pazienti in una clinica odontoiatrica.
-```
-
-#### ❌ ERRATO (in un modulo)
-```markdown
-# Modulo Pazienti il progetto
-Questo modulo gestisce i pazienti nella piattaforma il progetto.
-```
-
-### Terminologia da Usare nei Moduli
-- "il sistema"
-- "l'applicazione"
-- "la piattaforma"
-- "il progetto"
-- "l'implementazione"
-
-### Checklist di Verifica
-Prima di committare modifiche alla documentazione di un modulo, verificare:
-- [ ] Nessun riferimento al nome specifico del progetto
-- [ ] Uso di terminologia generica
-- [ ] Descrizioni funzionali indipendenti dal contesto
-- [ ] Esempi neutrali
-
-## Note Importanti
-1. Questa regola si applica a TUTTI i file nella cartella `docs/` dei moduli
-2. Include anche esempi di codice e configurazioni
-3. Si applica a tutti i formati (MD, PHP, JSON, etc.)
-4. Vale anche per i commenti nel codice
-
-## Collegamenti
-- [Struttura Moduli](raccolta-funzionalita.md#module-structure-4b732588ac)
-- [Convenzioni Generali](raccolta-funzionalita.md#conventions-a4df3bb974)
-- [Best Practices Documentazione](raccolta-strumenti.md#documentation-guidelines-c45c3b3f7b)
+Testo uguale o quasi a [Convenzioni di Naming nella Documentazione](#naming-conventions-docs-0288e3a481). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="naming-conventions-uppercase-dc8e0f036d"></a>
@@ -35381,163 +30108,7 @@ Prima di committare modifiche alla documentazione di un modulo, verificare:
 
 Fonte `naming_conventions_uppercase.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Nomenclatura in <nome progetto>"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "convenzioni di nomenclatura in <nome progetto> xot"
-~~~
-
-</details>
-
-# Convenzioni di Nomenclatura in <nome progetto>
-
-Questo documento definisce le convenzioni ufficiali di nomenclatura da utilizzare in tutto il progetto <nome progetto>.
-
-## Convenzioni Generali
-
-### Formato Case
-
-- **PascalCase**: Prima lettera maiuscola, senza spazi o separatori (es. `UserProfile`)
-  - Usato per: Nomi di classi, interfacce, enumerazioni, nomi dei moduli
-
-- **camelCase**: Prima lettera minuscola, senza spazi o separatori (es. `getUserProfile`)
-  - Usato per: Metodi, funzioni, proprietà non statiche
-
-- **snake_case**: Tutte le lettere minuscole, parole separate da underscore (es. `user_profile`)
-  - Usato per: Variabili, costanti di classe (non globali), nomi di file delle viste, tabelle del database, colonne del database
-
-- **UPPER_SNAKE_CASE**: Tutte le lettere maiuscole, parole separate da underscore (es. `MAX_LOGIN_ATTEMPTS`)
-  - Usato per: Costanti globali, enums
-
-## Moduli
-
-### Nome del Modulo
-
-Il nome del modulo deve essere in formato **PascalCase** con la prima lettera maiuscola.
-
-- ✅ CORRETTO: `Blog`, `UserProfile`, `MobilitaVolontaria`
-- ❌ ERRATO: `blog`, `userProfile`, `mobilitavolontaria`, `Mobilita_Volontaria`
-
-### Namespace del Modulo
-
-I namespace dei moduli devono seguire il formato:
-
-```php
-namespace Modules\NomeModulo;
-```
-
-### Service Provider
-
-Il service provider principale di un modulo deve:
-
-1. Avere il nome che termina con `ServiceProvider`
-2. Estendere `XotBaseServiceProvider`
-3. Definire una proprietà `$name` con il nome del modulo in **PascalCase**
-
-```php
-class BlogServiceProvider extends XotBaseServiceProvider {
-    public string $name = 'Blog';
-    // ...
-}
-```
-
-## Database
-
-### Tabelle
-
-I nomi delle tabelle devono essere in **snake_case** e al plurale:
-
-- ✅ CORRETTO: `users`, `blog_posts`, `user_profiles`
-- ❌ ERRATO: `User`, `BlogPost`, `user_profile`
-
-### Colonne
-
-I nomi delle colonne devono essere in **snake_case**:
-
-- ✅ CORRETTO: `first_name`, `created_at`, `user_id`
-- ❌ ERRATO: `firstName`, `CreatedAt`, `UserID`
-
-### Chiavi Primarie
-
-Usare `id` come nome della chiave primaria.
-
-### Chiavi Esterne
-
-Usare `table_name_singular_id` come formato per le chiavi esterne:
-
-- ✅ CORRETTO: `user_id`, `blog_post_id`
-- ❌ ERRATO: `userID`, `blogPostId`, `user`
-
-## Filament
-
-### Nomi delle Risorse
-
-I nomi delle risorse Filament devono essere in **PascalCase** e terminare con `Resource`:
-
-- ✅ CORRETTO: `UserResource`, `BlogPostResource`
-- ❌ ERRATO: `Users`, `blogPost`, `Blog_Post_Resource`
-
-### Metodi per le azioni
-
-I metodi per le azioni delle tabelle devono essere **pubblici**:
-
-```php
-// ✅ CORRETTO
-public function getTableHeaderActions(): array
-{
-    // ...
-}
-
-// ❌ ERRATO
-protected function getTableHeaderActions(): array
-{
-    // ...
-}
-```
-
-## Traduzioni
-
-### Chiavi di Traduzione
-
-Le chiavi di traduzione devono essere in **snake_case**:
-
-```php
-// File di traduzione
-return [
-    'user_profile' => [
-        'title' => 'Profilo Utente',
-        'fields' => [
-            'first_name' => 'Nome',
-            'last_name' => 'Cognome',
-        ],
-    ],
-];
-```
-
-## Repository Git
-
-### Nomi dei Branch
-
-- **feature/nome-feature**: Per nuove funzionalità
-- **bugfix/descrizione-bug**: Per correzioni di bug
-- **hotfix/descrizione-hotfix**: Per correzioni urgenti
-- **release/versione**: Per preparare release
-
-### Commit Message
-
-Formato consigliato:
-```
-type(scope): descrizione breve
-
-Descrizione dettagliata se necessaria
-```
-
-Tipi: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+Testo uguale o quasi a [Convenzioni di Nomenclatura in  nome progetto](#naming-conventions-uppercase-673a38ea26). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="on-module-39c34ec30c"></a>
@@ -35545,22 +30116,6 @@ Tipi: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 ## Comandi per il singolo modulo
 
 Fonte `no-console/on-module.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Comandi per il singolo modulo
-description: Comandi per il singolo modulo
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, no-console]
-qmd: "comandi per il singolo modulo {#comandi-per-il-singolo-modulo} xot"
-~~~
-
-</details>
 
 # Comandi per il singolo modulo {#comandi-per-il-singolo-modulo}
 
@@ -35579,22 +30134,6 @@ e dopo cliccare sul tasto `exe`
 
 Fonte `no-console.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: No Console
-description: No Console Administrator
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "no console {#no-console} xot"
-~~~
-
-</details>
-
 # No Console {#no-console}
 
 Pannello per eseguire comandi che abitualmente si eseguono tramite console.
@@ -35602,13 +30141,14 @@ Pannello per eseguire comandi che abitualmente si eseguono tramite console.
 
 <a id="readme-b1b399617f"></a>
 
-## Note di codice — Xot
+## Note di codice
 
-Fonte `note-codice/README.md`
+Fonte `note-codice/README.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
 ~~~yaml
+qmd: "xot note codice readme md"
 title: "Note di codice — Xot"
 document_type: index
 category: documentation
@@ -35619,12 +30159,10 @@ updated_at: '2026-11-12'
 
 </details>
 
-# Note di codice
-
 Appunti che stavano dentro `app/`, spostati qui il 2026-11-12
-([module_quaeris_fila5#64](https://github.com/laraxot/module_quaeris_fila5/issues/64)).
+([module_<nome progetto>_fila5#64](https://github.com/laraxot/module_<nome progetto>_fila5/issues/64)).
 
-## Perche' si sono spostati
+#### Perche' si sono spostati
 
 In `app/` sta solo codice che gira. Questi file erano note utili — in gran
 parte raccolte di link di riferimento messe accanto alla classe che
@@ -35635,17 +30173,34 @@ Il nome di ogni file dice da quale cartella di `app/` viene, cosi' il legame
 col codice non si perde: `console-commands-links.md` stava in
 `app/Console/Commands/links.md`.
 
-## Non sono stati cancellati
+#### Non sono stati cancellati
 
 Perche' non erano spazzatura. Dentro ci sono link a documentazione e ad
 articoli che qualcuno ha raccolto lavorando su quelle classi. Tre file senza
 contenuto — due vuoti e un indice auto-generato di una cartella vuota — sono
 stati cancellati; questi no.
 
-## Se aggiungi una nota nuova
+#### Se aggiungi una nota nuova
 
 Va qui, non accanto alla classe. Se serve che chi legge il codice la trovi,
 basta un `@see` nel docblock.
+
+#### Aggiunta del 2026-12-01
+
+Altri file spostati qui da `app/` ([base_quaeris_fila5#286](https://github.com/laraxot/base_quaeris_fila5/issues/286)),
+quando il job `guard` ha girato per la prima volta e ne ha contati 49 in sette moduli.
+Quelli che erano coppie maiuscolo/minuscolo identiche sono stati ridotti a uno; i gemelli
+divergenti portano il suffisso `.variante-minuscola` e **sono mutilati** — vanno letti per
+intero prima di fidarsene.
+
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
+
+~~~~~~text
+# Note di codice
+([module_quaeris_fila5#64](https://github.com/laraxot/module_quaeris_fila5/issues/64)).
+~~~~~~
+
+</details>
 
 
 <a id="console-commands-links-4002a68fc2"></a>
@@ -35950,22 +30505,7 @@ $result = app(\Illuminate\Pipeline\Pipeline::class)
 
 ## Notifiche
 
-Fonte `notifications.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Notifiche"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Notifiche"
-~~~
-
-</details>
+Fonte `notifications.md` · stato unverified
 
 # Notifiche
 
@@ -36224,22 +30764,7 @@ class InvoicePaid extends Notification
 
 ## links
 
-Fonte `open-sources/links.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "links"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, open-sources]
-qmd: "links"
-~~~
-
-</details>
+Fonte `open-sources/links.md` · stato unverified
 
 https://github.com/pterodactyl/panel/tree/develop
 
@@ -36276,10 +30801,10 @@ https://github.com/jigar-dhulla/exchange-rate
 * [links.md](raccolta-funzionalita.md#links-c5214034cf)
 * [links.md](../../../Xot/docs/open_sources/links.md)
 * [links.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
-* [links.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
+* [links.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#links-53870392a0)
 * [links.md](../../../../Job/docs/wiki/reference/raccolta-funzionalita-parte-b.md#links-53870392a0)
 * [links.md](../../../Tenant/docs/it/links/links.md)
-* [links.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-d.md#links-53870392a0)
+* [links.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#links-53870392a0)
 * [links.md](../../../../Themes/One/docs/links.md)
 
 
@@ -36294,21 +30819,6 @@ https://github.com/jigar-dhulla/exchange-rate
 ## Runbook di produzione FixCity
 
 Fonte `ops/production-runbook.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Runbook di produzione FixCity"
-type: runbook
-created: 2026-11-10
-updated: 2026-11-12
-related:
-  - ../stories/ci-deploy-ops-hardening.story.md
-  - ../ci/ci-pipeline.md
-  - ../../../Fixcity/docs/audit/QUALITY_CI_OPS_AUDIT.md
-~~~
-
-</details>
 
 # Runbook di produzione FixCity
 
@@ -36568,22 +31078,7 @@ Prima di ripristinare, va valutato quali dati si perdono: tutto quello scritto d
 
 ## Analisi Ottimizzazioni Modulo Xot - DRY + KISS
 
-Fonte `optimization-analysis-dry-kiss.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Ottimizzazioni Modulo Xot - DRY + KISS"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Analisi Ottimizzazioni Modulo Xot - DRY + KISS"
-~~~
-
-</details>
+Fonte `optimization-analysis-dry-kiss.md` · stato unverified
 
 # Analisi Ottimizzazioni Modulo Xot - DRY + KISS
 
@@ -36865,19 +31360,6 @@ abstract class XotBaseMigration extends Migration
 ## Analisi di Ottimizzazione - Modulo Xot (Framework Base)
 
 Fonte `optimization-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi di Ottimizzazione - Modulo Xot (Framework Base)"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "analisi di ottimizzazione - modulo xot (framework base) xot"
-~~~
-
-</details>
 
 # Analisi di Ottimizzazione - Modulo Xot (Framework Base)
 
@@ -37716,22 +32198,7 @@ class XotPerformanceMonitor
 
 ## Xot Module - Code Optimization Opportunities (DRY + KISS)
 
-Fonte `optimization-opportunities.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot Module - Code Optimization Opportunities (DRY + KISS)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Xot Module - Code Optimization Opportunities (DRY + KISS)"
-~~~
-
-</details>
+Fonte `optimization-opportunities.md` · stato unverified
 
 # Xot Module - Code Optimization Opportunities (DRY + KISS)
 
@@ -37988,19 +32455,6 @@ class ModuleTestCase extends XotBaseTestCase
 ## Raccomandazioni di Ottimizzazione - Modulo Xot
 
 Fonte `optimization-recommendations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Raccomandazioni di Ottimizzazione - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "raccomandazioni di ottimizzazione - modulo xot xot"
-~~~
-
-</details>
 
 # Raccomandazioni di Ottimizzazione - Modulo Xot
 
@@ -38646,22 +33100,7 @@ php artisan xot:test-framework
 
 ## Opportunità di Ottimizzazione DRY + KISS
 
-Fonte `optimization_opportunities.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Opportunità di Ottimizzazione DRY + KISS"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Opportunità di Ottimizzazione DRY + KISS"
-~~~
-
-</details>
+Fonte `optimization_opportunities.md` · stato unverified
 
 # Opportunità di Ottimizzazione DRY + KISS
 
@@ -39041,339 +33480,23 @@ return array_merge(
 
 Fonte `optimization_recommendations.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Raccomandazioni di Ottimizzazione - Modulo Xot](#optimization-recommendations-da7f8ff3b4). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Raccomandazioni di Ottimizzazione - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "raccomandazioni di ottimizzazione - modulo xot xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Raccomandazioni di Ottimizzazione - Modulo Xot
+**1. PathHelper Hardcoded (CRITICO)**
 
-## 🎯 Stato Attuale e Problemi Critici
-
-### ❌ PROBLEMI CRITICI IDENTIFICATI
-
-#### 1. PathHelper Hardcoded (CRITICO)
-- **Path assoluti hardcoded** in `Helpers/PathHelper.php`
-- **Compromette riusabilità** del framework base
-- **Impatto**: Tutti i progetti devono modificare il file
-
-```php
-// ❌ PROBLEMA ATTUALE
+```text
 public static string $projectBasePath = '/var/www/html/saluteora';
 public static string $laravelBasePath = '/var/www/html/saluteora/laravel';
 ```
 
-#### 2. XotData Incompleto
-- **Metodi mancanti** per classi dinamiche comuni
-- **Namespace detection** non sempre accurato
-- **Documentazione** XotData insufficiente
+**Pre-Implementazione**
 
-#### 3. Documentazione Consolidata ma Generica
-- **Approccio DRY+KISS** corretto ma troppo generico
-- **Backup originale** non facilmente accessibile
-- **Guide specifiche** mancanti per sviluppatori
-
-## ✅ PUNTI DI FORZA IDENTIFICATI
-
-### Architettura Solida
-- **XotBase classes**: Eccellente pattern di estensione
-- **Service Provider**: Centralizzazione corretta
-- **Migration Base**: XotBaseMigration ben progettata
-- **Type Safety**: PHPStan Level 9 compliance
-
-### Consolidamento Documentazione
-- **Approccio DRY+KISS**: Eliminazione duplicazioni
-- **Guide consolidate**: 5 guide principali ben strutturate
-- **Backup preservato**: Documentazione originale salvata
-
-## 🔧 RACCOMANDAZIONI IMMEDIATE
-
-### 1. PathHelper Refactoring (CRITICO - 2 ore)
-
-#### Soluzione Dinamica
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\Xot\Helpers;
-
-/**
- * Helper dinamico per la gestione dei percorsi nei progetti Laraxot.
- *
- * Sostituisce i path hardcoded con configurazioni dinamiche.
- */
-class PathHelper
-{
-    /**
-     * Get project base path dinamically.
-     */
-    public static function getProjectBasePath(): string
-    {
-        return config('app.project_path', base_path('../../'));
-    }
-
-    /**
-     * Get Laravel base path dinamically.
-     */
-    public static function getLaravelBasePath(): string
-    {
-        return config('app.laravel_path', base_path());
-    }
-
-    /**
-     * Get modules base path dinamically.
-     */
-    public static function getModulesBasePath(): string
-    {
-        return config('app.modules_path', base_path('Modules'));
-    }
-
-    /**
-     * Check if path contains project modules.
-     */
-    public static function isProjectModulePath(string $path): bool
-    {
-        $projectName = config('app.project_name', 'project');
-        return Str::contains($path, "/{$projectName}/Modules/");
-    }
-
-    /**
-     * Get relative path from project base.
-     */
-    public static function getRelativePath(string $absolutePath): string
-    {
-        $basePath = self::getProjectBasePath();
-        return Str::after($absolutePath, $basePath);
-    }
-}
-```
-
-#### Configurazione Richiesta
-```php
-// config/app.php - Aggiungere
-'project_path' => env('PROJECT_PATH', base_path('../../')),
-'laravel_path' => env('LARAVEL_PATH', base_path()),
-'modules_path' => env('MODULES_PATH', base_path('Modules')),
-'project_name' => env('PROJECT_NAME', 'project'),
-```
-
-### 2. XotData Enhancement (IMPORTANTE - 3 ore)
-
-#### Metodi Mancanti da Aggiungere
-```php
-/**
- * Enhanced XotData with complete dynamic class resolution
- */
-class XotData extends Data
-{
-    // Metodi esistenti...
-
-    /**
-     * Get Patient class dinamically.
-     */
-    public function getPatientClass(): string
-    {
-        $namespace = $this->getProjectNamespace();
-        return "{$namespace}\\Models\\Patient";
-    }
-
-    /**
-     * Get Doctor class dinamically.
-     */
-    public function getDoctorClass(): string
-    {
-        $namespace = $this->getProjectNamespace();
-        return "{$namespace}\\Models\\Doctor";
-    }
-
-    /**
-     * Get Studio class dinamically.
-     */
-    public function getStudioClass(): string
-    {
-        $namespace = $this->getProjectNamespace();
-        return "{$namespace}\\Models\\Studio";
-    }
-
-    /**
-     * Get Admin class dinamically.
-     */
-    public function getAdminClass(): string
-    {
-        $namespace = $this->getProjectNamespace();
-        return "{$namespace}\\Models\\Admin";
-    }
-
-    /**
-     * Get project domain for emails.
-     */
-    public function getProjectDomain(): string
-    {
-        return config('app.domain', parse_url(config('app.url'), PHP_URL_HOST));
-    }
-
-    /**
-     * Get all dynamic model classes.
-     */
-    public function getModelClasses(): array
-    {
-        $namespace = $this->getProjectNamespace();
-        return [
-            'User' => $this->getUserClass(),
-            'Patient' => "{$namespace}\\Models\\Patient",
-            'Doctor' => "{$namespace}\\Models\\Doctor",
-            'Studio' => "{$namespace}\\Models\\Studio",
-            'Admin' => "{$namespace}\\Models\\Admin",
-        ];
-    }
-}
-```
-
-### 3. Base Classes Documentation (NORMALE - 2 ore)
-
-#### Guide Mancanti da Creare
-1. **XotBase Classes Guide**: Documentazione completa pattern estensione
-2. **XotData Usage Guide**: Guida completa utilizzo XotData
-3. **Migration Patterns**: Pattern avanzati per migrazioni
-4. **Service Provider Patterns**: Pattern per service provider modulari
-
-### 4. Framework Enhancements (OPZIONALE - 1 giorno)
-
-#### XotBaseModel Enhancement
-```php
-/**
- * Enhanced base model with common functionality
- */
-abstract class XotBaseModel extends Model
-{
-    use HasFactory, SoftDeletes, LogsActivity;
-
-    /**
-     * Get the project-specific User class.
-     */
-    protected function getUserClass(): string
-    {
-        return XotData::make()->getUserClass();
-    }
-
-    /**
-     * Dynamic relationship to User.
-     */
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo($this->getUserClass());
-    }
-
-    /**
-     * Dynamic relationship to created_by user.
-     */
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo($this->getUserClass(), 'created_by');
-    }
-}
-```
-
-## 📊 METRICHE DI SUCCESSO
-
-### PathHelper
-- [ ] **0 path hardcoded** in tutto il modulo
-- [ ] **Configurazioni dinamiche** funzionanti
-- [ ] **Backward compatibility** mantenuta
-- [ ] **Test** PathHelper passano
-
-### XotData
-- [ ] **Metodi completi** per tutte le classi comuni
-- [ ] **Documentazione** completa con esempi
-- [ ] **Type safety** con PHPStan Level 9
-- [ ] **Performance** < 1ms per risoluzione classe
-
-### Documentazione
-- [ ] **Guide specifiche** per ogni pattern
-- [ ] **Esempi pratici** per ogni funzionalità
-- [ ] **Collegamenti** tra guide correlate
-- [ ] **Backup** documentazione originale accessibile
-
-## 🚀 PIANO DI IMPLEMENTAZIONE
-
-### Sprint 1 (Mezza giornata) - CRITICO
-1. **PathHelper refactoring** completo
-2. **Configurazioni** app.php aggiornate
-3. **Test** PathHelper funzionanti
-
-### Sprint 2 (Mezza giornata) - IMPORTANTE
-1. **XotData enhancement** con metodi mancanti
-2. **Documentazione** XotData completa
-3. **Test** XotData aggiornati
-
-### Sprint 3 (1 giorno) - MIGLIORAMENTO
-1. **Guide specifiche** per pattern principali
-2. **Esempi pratici** per sviluppatori
-3. **Integration testing** con altri moduli
-
-## 🔍 CONTROLLI DI QUALITÀ
-
-### Pre-Implementazione
-```bash
-# Verifica path hardcoded
+```text
 grep -r "/var/www/html/saluteora" Modules/Xot/ --include="*.php"
-
-# Verifica XotData usage
-grep -r "XotData::make()" Modules/Xot/ --include="*.php"
 ```
-
-### Post-Implementazione
-```bash
-# PathHelper test
-php artisan test --filter="PathHelperTest"
-
-# XotData test
-php artisan test --filter="XotDataTest"
-
-# Integration test
-php artisan xot:test-framework
-```
-
-## 🎯 IMPATTO SU ALTRI MODULI
-
-### Benefici PathHelper Fix
-- **Tutti i moduli** potranno utilizzare path dinamici
-- **Deploy multi-ambiente** semplificato
-- **Riusabilità** framework migliorata
-
-### Benefici XotData Enhancement
-- **Test più robusti** in tutti i moduli
-- **Factory pattern** standardizzati
-- **Meno hardcoding** project-specific
-
-### Benefici Documentation
-- **Developer Experience** migliorata
-- **Onboarding** più veloce
-- **Manutenzione** semplificata
-
-## 🎯 PRIORITÀ ASSOLUTA
-
-1. **CRITICO**: PathHelper refactoring (blocca riusabilità framework)
-2. **IMPORTANTE**: XotData enhancement (migliora DX globale)
-3. **NORMALE**: Documentation enhancement (migliora manutenibilità)
-4. **OPZIONALE**: Framework enhancements (futuro)
-
-## Collegamenti
-
-- [Analisi Moduli Globale](../../../docs/modules_analysis_and_optimization.md)
-- [PathHelper Current](../Helpers/PathHelper.php)
-- [XotData Current](../Datas/XotData.php)
-
-*Ultimo aggiornamento: gennaio 2025*
 
 
 <a id="optimizations-ef4e8a1bde"></a>
@@ -39382,41 +33505,12 @@ php artisan xot:test-framework
 
 Fonte `optimizations.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "optimizations"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "optimizations xot"
-~~~
-
-</details>
-
-
-
 
 <a id="orbit-sushi-to-json-87eadda814"></a>
 
 ## SushiToJsons/Orbit
 
 Fonte `orbit-sushi-to-json.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: SushiToJsons/Orbit
-description: Salvataggio su File invece che in tabella
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "invece di usare orbit {#invece-di-usare-orbit} xot"
-~~~
-
-</details>
 
 # Invece di usare Orbit {#invece-di-usare-orbit}
 
@@ -39456,22 +33550,7 @@ public function getRows(): array
 
 ## Ottimizzazioni Approfondite Modulo Xot - DRY + KISS
 
-Fonte `ottimizzazioni-approfondite-modulo-xot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ottimizzazioni Approfondite Modulo Xot - DRY + KISS"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Ottimizzazioni Approfondite Modulo Xot - DRY + KISS"
-~~~
-
-</details>
+Fonte `ottimizzazioni-approfondite-modulo-xot.md` · stato unverified
 
 # Ottimizzazioni Approfondite Modulo Xot - DRY + KISS
 
@@ -39706,7 +33785,7 @@ grep -r "extends.*Resource" app/Filament/Resources/
 - [**PHPStan Guide**](../../docs/core/phpstan-guide.md)
 - [**Filament Best Practices**](../../docs/core/filament-best-practices.md)
 - [**Convenzioni Sistema**](../../docs/core/conventions.md)
-- [**Template Moduli**](../../templates)
+- [**Template Moduli**](../argomenti/modelli-e-inventari.md)
 
 ---
 
@@ -39723,42 +33802,12 @@ grep -r "extends.*Resource" app/Filament/Resources/
 
 Fonte `ottimizzazioni-correzioni.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ottimizzazioni correzioni"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "ottimizzazioni correzioni xot"
-~~~
-
-</details>
-
-
-
 
 <a id="ottimizzazioni-dry-kiss-bc9cb8fe60"></a>
 
 ## Ottimizzazioni DRY + KISS - Modulo Xot
 
-Fonte `ottimizzazioni-dry-kiss.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ottimizzazioni DRY + KISS - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Ottimizzazioni DRY + KISS - Modulo Xot"
-~~~
-
-</details>
+Fonte `ottimizzazioni-dry-kiss.md` · stato unverified
 
 # Ottimizzazioni DRY + KISS - Modulo Xot
 
@@ -39857,9 +33906,9 @@ mkdir -p docs/{architecture,development,filament,database,phpstan}
 
 # Spostamento files per categoria
 mv *migration* docs/database/
-mv *filament* docs/filament/
+mv *filament* docs/dominio/filament/
 mv *phpstan* docs/phpstan/
-mv *architecture* docs/architecture/
+mv *architecture* docs/wiki/architecture/
 ```
 
 ### 3. **Template Standardizzato per Documenti**
@@ -39972,22 +34021,7 @@ DOPO:
 
 ## Ottimizzazioni Modulo Xot - DRY + KISS
 
-Fonte `ottimizzazioni-modulo-xot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ottimizzazioni Modulo Xot - DRY + KISS"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Ottimizzazioni Modulo Xot - DRY + KISS"
-~~~
-
-</details>
+Fonte `ottimizzazioni-modulo-xot.md` · stato unverified
 
 # Ottimizzazioni Modulo Xot - DRY + KISS
 
@@ -40351,22 +34385,7 @@ docs/
 
 ## Ottimizzazioni Super DRY + KISS - Modulo Xot
 
-Fonte `ottimizzazioni-super-dry-kiss.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Ottimizzazioni Super DRY + KISS - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Ottimizzazioni Super DRY + KISS - Modulo Xot"
-~~~
-
-</details>
+Fonte `ottimizzazioni-super-dry-kiss.md` · stato unverified
 
 # Ottimizzazioni Super DRY + KISS - Modulo Xot
 
@@ -40681,33 +34700,30 @@ class ExampleService implements ServiceInterface
 Fonte `panel-provider.md`
 
 
-
-
 <a id="readme-37e0869f9f"></a>
 
-## File parcheggiati — Xot
+## File parcheggiati
 
-Fonte `parcheggio/README.md`
+Fonte `parcheggio/README.md` · stato active
 
 <details><summary>Metadati della fonte</summary>
 
 ~~~yaml
+qmd: "xot parcheggio readme md"
 title: "File parcheggiati — Xot"
 document_type: index
 category: documentation
 module: Xot
 status: active
-updated_at: '2026-11-12'
+updated_at: '2026-11-18'
 ~~~
 
 </details>
 
-# File parcheggiati
-
 File `.wip` spostati qui da `app/` il 2026-11-12
 ([module_quaeris_fila5#61](https://github.com/laraxot/module_quaeris_fila5/issues/61)).
 
-## Perche' non stavano in `app/`
+#### Perche' non stavano in `app/`
 
 In `app/` sta solo codice che gira. Un `.wip` accanto al file vivo e' ambiguo
 per chi legge: due versioni affiancate, e la piu' piccola sembra la "nuova".
@@ -40716,7 +34732,7 @@ E' esattamente il guasto di
 `XotBaseManageRelatedRecords.php.wip` con la classe ridotta a un guscio ha
 fatto credere per mesi che le azioni di riga fossero state tolte di proposito.
 
-## Perche' non sono stati cancellati
+#### Perche' non sono stati cancellati
 
 Perche' **non sono residui di un salvataggio**: ognuno contiene righe che nella
 versione viva non ci sono. Cancellarli butterebbe lavoro scritto da qualcuno.
@@ -40727,7 +34743,7 @@ versione viva non ci sono. Cancellarli butterebbe lavoro scritto da qualcuno.
 | `PerformanceMonitoringMiddleware.php.wip` | 56 | Rilevazione delle richieste lente con soglia |
 | `FilamentMemoryMonitorMiddleware.php.wip` | 3 | Differenze minime: il vivo e' piu' avanti |
 
-## Nota sul `SecurityMiddleware`
+#### Nota sul `SecurityMiddleware`
 
 Le 135 righe parcheggiate non sono bozze incomplete: sono due controlli
 (validazione degli input e irrobustimento CSRF) che oggi **non girano**. Non le
@@ -40740,10 +34756,54 @@ Il `FilamentMemoryMonitorMiddleware` e' legato a
 [#45](https://github.com/laraxot/module_quaeris_fila5/issues/45), il boot che
 consuma ~125MB: la versione viva c'e' gia' ed e' piu' avanti di questa.
 
-## Se riprendi uno di questi
+#### Se riprendi uno di questi
 
-Confronta col file vivo prima di copiare: `diff docs/parcheggio/<file> app/<percorso>/<file senza .wip>`.
+Confronta col file vivo prima di copiare: `diff docs/raw/parcheggio/<file> app/<percorso>/<file senza .wip>`.
 Quando il lavoro e' finito, cancella il `.wip` — non lasciarlo accanto al vivo.
+
+---
+
+#### Aggiunti il 2026-11-18 — estensioni finte sotto `app/`
+
+I file qui sopra sono `.wip`. Il 2026-11-18 ne sono arrivati altri con
+estensioni diverse — `.up`, `.test`, `.disabled`, `.boh`, `.to_migra` — trovati
+cercando **tutte** le estensioni finte sotto `app/`, non solo `.wip`: erano 64
+in dodici moduli. Un'estensione finta non tiene un file fuori dal codice, lo
+rende invisibile a chi cerca e vivo per chi lo trova.
+
+Per questi il percorso dentro `parcheggio/` e' quello d'origine, quindi si sa
+sempre da dove venivano.
+
+| File (percorso d'origine sotto `app/`) | Byte |
+|---|---|
+| `app/Console/Commands/DatabaseSchemaExporterCommand.to_migra` | 10832 |
+| `app/Console/Commands/GenerateDbDocumentationCommand.to_migra` | 11711 |
+
+`DatabaseSchemaExporterCommand` e `GenerateDbDocumentationCommand` stanno
+**identici anche in DbForge**: l'unica differenza fra le due copie e' la riga
+del namespace.
+
+```
+< namespace Modules\DbForge\Console\Commands;
+> namespace Modules\Xot\Console\Commands;
+```
+
+Il nome dice "da migrare": qualcuno stava spostandoli da un modulo all'altro e
+si e' fermato a meta', lasciando due copie parcheggiate e **nessuna viva**. Se
+si riprendono, la casa giusta e' DbForge — e' il modulo per gli strumenti sul
+database — e questa copia va cancellata, non tenuta come riserva.
+
+**Questi non sono stati esaminati riga per riga**, a differenza dei `.wip` qui
+sopra: sono stati spostati, non giudicati. Prima di copiarne uno nel codice
+vivo, confrontalo con quello che c'e' adesso.
+
+#### Aggiunta del 2026-12-01
+
+Altri file spostati qui da `app/` ([base_quaeris_fila5#286](https://github.com/laraxot/base_quaeris_fila5/issues/286)),
+quando il job `guard` ha girato per la prima volta e ne ha contati 49 in sette moduli.
+Quelli che erano coppie maiuscolo/minuscolo identiche sono stati ridotti a uno; i gemelli
+divergenti portano il suffisso `.variante-minuscola` e **sono mutilati** — vanno letti per
+intero prima di fidarsene.
 
 
 <a id="php-strict-types-bc759710df"></a>
@@ -40751,19 +34811,6 @@ Quando il lavoro e' finito, cancella il `.wip` — non lasciarlo accanto al vivo
 ## PHP Strict Types in Laravel Modules
 
 Fonte `php-strict-types.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PHP Strict Types in Laravel Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "php strict types in laravel modules xot"
-~~~
-
-</details>
 
 # PHP Strict Types in Laravel Modules
 
@@ -40787,7 +34834,7 @@ This document provides guidelines for using strict typing in PHP within a Larave
   ?>
   ```
 - `mixed` solo ultima spiaggia: JSON / metadata / config bag vendor / firma vendor (Filament `formatStateUsing`, `ValidationRule::validate`). Preferire union, shape `array{…}`, `Assert::isInstanceOf`. Niente `@var mixed` per zittire PHPStan.
-- Collegato: [coverage Theme Zero](../../../Themes/Zero/docs/php-quality-gates-rule.md), campagna [strict-types-mixed-campaign](../../../../../../docs/chat/strict-types-mixed-campaign.md).
+- Collegato: [coverage Theme Zero](../../../Themes/Zero/docs/php-quality-gates-rule.md), campagna [strict-types-mixed-campaign](../../../../../../docs/rendicontazione/chat/strict-types-mixed-campaign.md).
 
 ### 2. Function and Method Signatures
 - Use type hints for parameters and return types in all function and method declarations.
@@ -40838,7 +34885,7 @@ coerciti dal template. `XotBaseComponent` non si converte: solo la vista.
 - `resources/views/filament/wizard/submit-button.blade.php`
 - `resources/views/pdf/spatie-test.blade.php`
 
-Campagna: [strict-types-mixed-campaign](../../../../../../docs/chat/strict-types-mixed-campaign.md).
+Campagna: [strict-types-mixed-campaign](../../../../../../docs/rendicontazione/chat/strict-types-mixed-campaign.md).
 
 
 <a id="php-strict-types-5ad6ad22d7"></a>
@@ -40847,96 +34894,21 @@ Campagna: [strict-types-mixed-campaign](../../../../../../docs/chat/strict-types
 
 Fonte `php_strict_types.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [PHP Strict Types in Laravel Modules](#php-strict-types-bc759710df). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "PHP Strict Types in Laravel Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "php strict types in laravel modules xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# PHP Strict Types in Laravel Modules
+**1. Declare Strict Types**
 
-## Overview
-This document provides guidelines for using strict typing in PHP within a Laravel module, ensuring type safety and reducing runtime errors.
-
-## Key Principles
-1. **Type Safety**: Strict typing enforces type checks at runtime, preventing unexpected type coercion.
-2. **Code Reliability**: Explicit type declarations improve code reliability and readability.
-
-## Implementation Guidelines
-### 1. Declare Strict Types
 - Always declare strict types at the top of every PHP file to enable strict type checking.
-  ```php
-  declare(strict_types=1);
-  ```
-
-### 2. Function and Method Signatures
-- Use type hints for parameters and return types in all function and method declarations.
-  ```php
-  public function processData(string $input, int $count): array
-  {
-      // Process data
-      return [];
-  }
-  ```
-
-### 3. Nullable Types
-- Use nullable types when a parameter or return value can be null.
-  ```php
-  public function findItem(?int $id): ?Item
-  {
-      // Find item or return null
-      return null;
-  }
-  ```
-
-## Common Issues and Fixes
-- **Missing Strict Declaration**: Ensure `declare(strict_types=1);` is at the top of every PHP file to avoid loose typing.
-- **Type Mismatch Errors**: Correct type mismatches by updating type hints or handling nullable cases appropriately.
-
-## Testing and Verification
-- Use static analysis tools like PHPStan to verify strict type adherence across the codebase.
-- Test edge cases with different data types to ensure strict typing behaves as expected.
-
-## Documentation and Updates
-- Document any exceptions to strict typing rules in the relevant module's documentation folder.
-- Update this document if new strict typing features or practices are introduced in PHP.
-
-## Links to Related Documentation
-- [Code Quality](raccolta-verifiche.md#code-quality-426c465603)
-- [PHPStan Implementation Guide](phpstan-implementation-guide.md)
-- [Naming Conventions](raccolta-funzionalita.md#naming-conventions-1ba644c058)
-- [Service Provider Best Practices](service-provider-best-practices.md)
-- [Filament Best Practices](raccolta-interfaccia.md#filament-best-practices-390db8a19d)
 
 
 <a id="project-completion-gaps-864d728f9e"></a>
 
 ## Lacune di completamento: Xot
 
-Fonte `project-completion-gaps.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Lacune di completamento: Xot"
-type: audit
-status: open
-created: 2026-10-28
-updated: 2026-10-28
-tags: [project-readiness, documentation, module]
-qmd: "Xot module lacune completamento progetto backlog documentazione qualità gate test integrazione"
-related:
-  - "./project-completion-readiness.md"
-~~~
-
-</details>
+Fonte `project-completion-gaps.md` · stato open
 
 # Lacune di completamento: Xot
 
@@ -41019,25 +34991,7 @@ Prima di lavorare su questi elementi, verificare lo stato canonico nello sprint 
 
 ## Readiness e lacune per completare PTVX
 
-Fonte `project-completion-readiness.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Readiness e lacune per completare PTVX"
-type: audit
-status: open
-created: 2026-10-28
-updated: 2026-10-28
-tags: [project-readiness, audit, bmad]
-qmd: "PTVX progetto completamento readiness lacune moduli temi story gate test deploy integrazione"
-related:
-  - ./project-completion-gaps.md
-  - ./bmad/stories/docs-modules-themes-continuous-reorg.story.md
-  - ./bmad/stories/project-completion-readiness.story.md
-~~~
-
-</details>
+Fonte `project-completion-readiness.md` · stato open
 
 # Readiness e lacune per completare PTVX
 
@@ -41186,20 +35140,6 @@ Il numero di story aperte comprende anche `ready`, `review`, `backlog`, `draft` 
 
 Fonte `project-completion-status.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Progetto: cosa manca per completarlo"
-type: status
-module: Xot
-updated: 2026-10-28
-repository: "https://github.com/provtv/base_ptv_fila5_mono"
-github_issue: "https://github.com/provtv/base_ptv_fila5_mono/issues"
-github_discussion: "https://github.com/provtv/base_ptv_fila5_mono/discussions"
-~~~
-
-</details>
-
 # Progetto: cosa manca per completarlo
 
 Fotografia misurata il 2026-10-28 su 18 moduli e 3 temi (sola lettura). Il dettaglio sta in
@@ -41258,19 +35198,6 @@ Story aperte totali: 727. Migrazioni pendenti: 0 (`module:migrate-status`). Mark
 ## XotBaseServiceProvider
 
 Fonte `providers/xotbaseserviceprovider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBaseServiceProvider"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, providers]
-qmd: "xotbaseserviceprovider xot"
-~~~
-
-</details>
 
 # XotBaseServiceProvider
 
@@ -41455,21 +35382,6 @@ try {
 
 Fonte `psr4-autoloading-fixes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "psr4 autoloading fixes"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "psr4 autoloading fixes xot"
-~~~
-
-</details>
-
-
-
 
 <a id="purpose-8379d77865"></a>
 
@@ -41578,256 +35490,63 @@ Il documento originale non e' piu' nel working tree: la traccia sta in
 
 ## Gestione Code
 
-Fonte `queue-management.md`
+Fonte `queue-management.md` · stato unverified
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Code e Job](#queues-jobs-2b1eb2922a), [Notifiche](#notifications-d6b9620a29). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
-~~~yaml
-title: "Gestione Code"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Gestione Code"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Gestione Code
+**Gestione Code**
 
-## Configurazione Base
 
-### Queue
-```php
-// config/queue.php
-return [
-    'default' => env('QUEUE_CONNECTION', 'redis'),
-    'connections' => [
-        'redis' => [
-            'driver' => 'redis',
-            'connection' => 'default',
-            'queue' => env('REDIS_QUEUE', 'default'),
-            'retry_after' => 90,
-            'block_for' => null,
-        ],
-        'database' => [
-            'driver' => 'database',
-            'table' => 'jobs',
-            'queue' => 'default',
-            'retry_after' => 90,
-            'after_commit' => false,
-        ],
-    ],
-    'failed' => [
-        'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
-        'database' => env('DB_CONNECTION', 'mysql'),
-        'table' => 'failed_jobs',
-    ],
-];
-```
+**Code Base**
 
-### Supervisor
-```ini
-[program:laravel-worker]
-process_name=%(program_name)s_%(process_num)02d
-command=php /path/to/artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
-autostart=true
-autorestart=true
-stopasgroup=true
-killasgroup=true
-user=forge
-numprocs=8
-redirect_stderr=true
-stdout_logfile=/path/to/worker.log
-stopwaitsecs=3600
-```
 
-## Code Base
+**1. Struttura**
 
-### Job Semplice
-```php
-namespace App\Jobs;
-
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
-
-class ProcessPodcast implements ShouldQueue
-{
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-
-    protected $podcast;
-
-    public function __construct($podcast)
-    {
-        $this->podcast = $podcast;
-    }
-
-    public function handle()
-    {
-        // Processa il podcast
-    }
-}
-```
-
-### Job con Retry
-```php
-namespace App\Jobs;
-
-class ProcessPodcast implements ShouldQueue
-{
-    public $tries = 3;
-    public $maxExceptions = 3;
-    public $timeout = 120;
-    public $backoff = [60, 180, 360];
-
-    public function handle()
-    {
-        // Processa il podcast
-    }
-}
-```
-
-## Best Practices
-
-### 1. Struttura
 - Separare i job per dominio
-- Utilizzare nomi descrittivi
 - Implementare interfacce appropriate
-- Documentare i job
 
-### 2. Performance
+**2. Performance**
+
 - Ottimizzare i payload
-- Implementare il rate limiting
 - Gestire le priorità
-- Monitorare le code
 
-### 3. Sicurezza
-- Validare i dati
-- Sanitizzare l'output
-- Proteggere i dati sensibili
-- Implementare il logging
+**Dispatch di Job**
 
-### 4. Manutenzione
-- Monitorare le code
-- Gestire i fallimenti
-- Implementare alerting
-- Documentare i job
-
-## Esempi di Utilizzo
-
-### Dispatch di Job
-```php
+```text
 // Dispatch immediato
-ProcessPodcast::dispatch($podcast);
-
-// Dispatch su coda specifica
-ProcessPodcast::dispatch($podcast)->onQueue('podcasts');
-
-// Dispatch con delay
-ProcessPodcast::dispatch($podcast)->delay(now()->addMinutes(10));
-
-// Dispatch con priorità
-ProcessPodcast::dispatch($podcast)->onQueue('high');
 ```
 
-### Batch di Job
-```php
-use Illuminate\Bus\Batch;
-use Illuminate\Support\Facades\Bus;
+**Batch di Job**
 
-$batch = Bus::batch([
-    new ProcessPodcast(Podcast::find(1)),
-    new ProcessPodcast(Podcast::find(2)),
-])->then(function (Batch $batch) {
-    // Tutti i job sono stati completati
-})->catch(function (Batch $batch, Throwable $e) {
+```text
     // Primo job fallito
-})->finally(function (Batch $batch) {
-    // Batch completato
-})->dispatch();
 ```
 
-## Strumenti Utili
+**Comandi Artisan**
 
-### Comandi Artisan
-```bash
-# Avviare il worker
-php artisan queue:work
-
-# Monitorare le code
-php artisan queue:monitor
-
+```text
 # Gestire i job falliti
-php artisan queue:failed
-php artisan queue:retry all
 php artisan queue:forget {id}
 ```
 
-### Monitoraggio
-```php
-use Illuminate\Support\Facades\Queue;
+**Monitoraggio**
 
+```text
 Queue::before(function (JobProcessing $event) {
     // Prima dell'elaborazione
-});
-
 Queue::after(function (JobProcessed $event) {
     // Dopo l'elaborazione
-});
 ```
 
-## Gestione degli Errori
+**Notifiche**
 
-### Job Falliti
-```php
-namespace App\Jobs;
-
-use Illuminate\Support\Facades\Log;
-
-class ProcessPodcast implements ShouldQueue
-{
-    public function failed(\Throwable $exception)
-    {
-        Log::error('Job fallito', [
-            'job' => get_class($this),
-            'exception' => $exception->getMessage(),
-            'trace' => $exception->getTraceAsString()
-        ]);
-    }
-}
-```
-
-### Notifiche
-```php
-namespace App\Notifications;
-
-use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Notification;
-
+```text
 class JobFailed extends Notification
-{
-    use Queueable;
-
-    public function via($notifiable)
-    {
-        return ['mail'];
-    }
-
-    public function toMail($notifiable)
-    {
-        return (new MailMessage)
-            ->error()
-            ->subject('Job Fallito')
-            ->line('Un job è fallito.')
             ->line('Job: ' . $this->job)
             ->line('Errore: ' . $this->exception);
-    }
-}
 ```
 
 
@@ -41835,22 +35554,7 @@ class JobFailed extends Notification
 
 ## Code e Job
 
-Fonte `queues-jobs.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code e Job"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Code e Job"
-~~~
-
-</details>
+Fonte `queues-jobs.md` · stato unverified
 
 # Code e Job
 
@@ -42100,22 +35804,7 @@ class JobFailedNotification extends Notification
 
 ## badges
 
-Fonte `readme/badges.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "badges"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, readme]
-qmd: "badges"
-~~~
-
-</details>
+Fonte `readme/badges.md` · stato unverified
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/laraxot/module_ai_fila3.svg?style=flat-square)](https://packagist.org/packages/laraxot/module_ai_fila3)
 [![GitHub Tests Action Status](https://img.shields.io/github/workflow/status/laraxot/module_ai_fila3/run-tests?label=tests)](https://github.com/laraxot/module_ai_fila3/actions?query=workflow%3Arun-tests+branch%3Amain)
@@ -42128,19 +35817,6 @@ qmd: "badges"
 ## Refactor Radicale DRY + KISS - Riepilogo Completo
 
 Fonte `refactor-dry-kiss-summary.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Refactor Radicale DRY + KISS - Riepilogo Completo"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "refactor radicale dry + kiss - riepilogo completo xot"
-~~~
-
-</details>
 
 # Refactor Radicale DRY + KISS - Riepilogo Completo
 
@@ -42398,22 +36074,7 @@ Il documento originale non e' piu' nel working tree: la traccia sta in
 
 ## Regole per i Percorsi Relativi nella Documentazione
 
-Fonte `relative-paths-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole per i Percorsi Relativi nella Documentazione"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole per i Percorsi Relativi nella Documentazione"
-~~~
-
-</details>
+Fonte `relative-paths-rules.md` · stato unverified
 
 # Regole per i Percorsi Relativi nella Documentazione
 
@@ -42511,22 +36172,7 @@ L'uso di percorsi relativi garantisce che la documentazione funzioni correttamen
 
 ## Gestione dei Repository
 
-Fonte `repositories.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione dei Repository"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Gestione dei Repository"
-~~~
-
-</details>
+Fonte `repositories.md` · stato unverified
 
 # Gestione dei Repository
 
@@ -42675,22 +36321,6 @@ https://github.com/antonioribeiro/tracker
 ## resource
 
 Fonte `resource.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "resource"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "resource"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # XotBaseResource
 
@@ -43327,22 +36957,7 @@ public function getTableBulkActions(): array
 
 ## Route
 
-Fonte `routes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Route"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Route"
-~~~
-
-</details>
+Fonte `routes.md` · stato unverified
 
 # Route
 
@@ -43536,22 +37151,7 @@ Route::pattern('slug', '[a-z0-9-]+');
 
 ## NWIDART MODULAR STRUCTURE - CRITICAL RULE
 
-Fonte `rules/NWIDART_MODULAR_STRUCTURE_RULE.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "NWIDART MODULAR STRUCTURE - CRITICAL RULE"
-type: note
-status: unverified
-created: 2026-10-20
-updated: 2026-10-20
-module: Xot
-tags: [xot, rules]
-qmd: "NWIDART MODULAR STRUCTURE - CRITICAL RULE"
-~~~
-
-</details>
+Fonte `rules/NWIDART_MODULAR_STRUCTURE_RULE.md` · stato unverified
 
 # NWIDART MODULAR STRUCTURE - CRITICAL RULE
 
@@ -43601,22 +37201,7 @@ tests.
 
 ## Gestione Token CSRF nei Widget XotBase
 
-Fonte `rules/csrf-token-management.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione Token CSRF nei Widget XotBase"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, rules]
-qmd: "Gestione Token CSRF nei Widget XotBase"
-~~~
-
-</details>
+Fonte `rules/csrf-token-management.md` · stato unverified
 
 # Gestione Token CSRF nei Widget XotBase
 
@@ -43896,19 +37481,6 @@ class CompanySection extends XotBaseSection
 
 Fonte `rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "rules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "rules xot"
-~~~
-
-</details>
-
 ## Regole di naming per le azioni
 
 - Le azioni che operano su una chiave specifica devono utilizzare la forma `By<Key>` (es. `UpdateRestiPondByValutatoreIdAction`).
@@ -43954,7 +37526,7 @@ qmd: "rules xot"
 
 ### Collegamenti
 - [Performance: pattern e anti-pattern Action Filament](../../Performance/docs/organizzativa-migration-errors.md)
-- [Indice e collegamenti root](#links-53870392a0)
+- [Indice e collegamenti root](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0)
 
 ## Regole sulle colonne delle tabelle Filament
 - Le colonne delle tabelle Filament devono corrispondere esattamente a quelle del modello e della migrazione.
@@ -43971,22 +37543,6 @@ qmd: "rules xot"
 
 Fonte `service/panel.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: PanelService
-description: Handle panels with PanelService
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, service]
-qmd: "panelservice xot"
-~~~
-
-</details>
-
 # PanelService
 
 
@@ -43996,22 +37552,6 @@ qmd: "panelservice xot"
 
 Fonte `service/profile.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: ProfileService
-description: Handle profiles with ProfileService
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, service]
-qmd: "profileservice xot"
-~~~
-
-</details>
-
 # ProfileService
 
 
@@ -44019,22 +37559,7 @@ qmd: "profileservice xot"
 
 ## XotBaseServiceProvider: Architettura, Ruolo e Best Practice
 
-Fonte `service-provider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBaseServiceProvider: Architettura, Ruolo e Best Practice"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "XotBaseServiceProvider: Architettura, Ruolo e Best Practice"
-~~~
-
-</details>
+Fonte `service-provider.md` · stato unverified
 
 # XotBaseServiceProvider: Architettura, Ruolo e Best Practice
 
@@ -44132,22 +37657,7 @@ class CustomModuleServiceProvider extends XotBaseServiceProvider
 
 ## Service Provider
 
-Fonte `service-providers.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Service Provider"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Service Provider"
-~~~
-
-</details>
+Fonte `service-providers.md` · stato unverified
 
 # Service Provider
 
@@ -44414,21 +37924,6 @@ class ValidationServiceProvider extends ServiceProvider
 
 Fonte `staging-url-gestori-e-cookie-di-sessione.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Staging: URL Dedicato Ai Gestori E Cookie Di Sessione Non Condiviso"
-type: note
-tags: [staging, sicurezza, sessione, m09]
-created: 2026-12-20
-updated: 2026-12-20
-qmd: "Staging URL Dedicato Gestori Cookie Sessione"
-issues: [396]
-discussions: []
-~~~
-
-</details>
-
 # Staging: URL dedicato ai gestori e cookie di sessione non condiviso
 
 Issue: quaeris-tv/base_quaeris_fila5#396 (M09, Norme Tecniche artt. 6, 8.1 i).
@@ -44504,152 +37999,22 @@ amministra l'hosting in `STAGING_PRODUCTION_APP_HOSTS`, mai inventato qui.
 
 <a id="readme-5aa908a6af"></a>
 
-## Xot - README.md
+## Standard di Codice
 
-Fonte `standards/README.md`
+Fonte `standards/README.md` · stato active
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Xot - readme.md](#readme-c3185c252e). Originale: `git cat-file -p f1981bc38ae0cff6f409605bbb7a808923a5971f`.
 
-~~~yaml
-title: "Xot - README.md"
-module: Xot
-bmad: true
-status: active
-~~~
+<details><summary>Righe della copia precedente che non stanno altrove</summary>
 
-</details>
-
-# Standard di Codice
-
-Questa cartella contiene gli standard di codice e le convenzioni utilizzate nel progetto.
-
-## File Contenuti
-
-- [coding-standards.md](raccolta-funzionalita.md#coding-standards-e2b269cefc) - Standard di codice generali
+~~~~~~text
 - [namespace-rules.md](raccolta-funzionalita.md#namespace-rules-4c9a9ca45b) - Regole sui namespace
 - [naming-conventions.md](raccolta-funzionalita.md#naming-conventions-963520893a) - Convenzioni di nome
 - `phpstan-rules.md` e `testing-standards.md` erano elencati qui ma non esistono (verificato 2026-10-14 con `ls`); lo stato PHPStan vive in [../bmad/phpstan-status.md](raccolta-storie-e-requisiti.md#phpstan-status-286a84a06c); `../phpstan/` contiene solo report per livello (evidence).
-
-## Note
-
-Questi standard si applicano a tutti i moduli del progetto e devono essere seguiti per mantenere la coerenza del codice.
-
-## Collegamenti tra versioni di README.md
-
 > Nota 2026-10-14 (docs-audit): Il blocco 'Collegamenti tra versioni di README.md' punta in larga parte a percorsi di altri progetti (docs/moduli, patient, dental, isee) e la sezione STI cita il modulo Patient, che non esiste in questo progetto (`laravel/Modules/` non contiene alcun modulo Patient). L'elenco dei file e stato corretto il 2026-10-14. Contenuto non riscritto, verificare prima di usarlo.
+~~~~~~
 
-* [README.md](docs/laravel-app/phpstan/readme.md)
-* [README.md](docs/laravel-app/readme.md)
-* [README.md](docs/moduli/struttura/readme.md)
-* [README.md](docs/moduli/readme.md)
-* [README.md](docs/moduli/manutenzione/readme.md)
-* [README.md](docs/moduli/core/readme.md)
-* [README.md](docs/moduli/installati/readme.md)
-* [README.md](docs/moduli/comandi/readme.md)
-* [README.md](docs/phpstan/readme.md)
-* [README.md](docs/readme.md)
-* [README.md](docs/module-links/readme.md)
-* [README.md](docs/troubleshooting/git-conflicts/readme.md)
-* [README.md](docs/tecnico/laraxot/readme.md)
-* [README.md](docs/modules/readme.md)
-* [README.md](raccolta-funzionalita.md#readme-6ac8e9ef48)
-* [README.md](docs/amministrazione/backup/readme.md)
-* [README.md](docs/amministrazione/monitoraggio/readme.md)
-* [README.md](docs/amministrazione/deployment/readme.md)
-* [README.md](docs/translations/readme.md)
-* [README.md](docs/roadmap/readme.md)
-* [README.md](docs/ide/cursor/readme.md)
-* [README.md](docs/implementazione/api/readme.md)
-* [README.md](docs/implementazione/testing/readme.md)
-* [README.md](docs/implementazione/pazienti/readme.md)
-* [README.md](docs/implementazione/ui/readme.md)
-* [README.md](docs/implementazione/dental/readme.md)
-* [README.md](docs/implementazione/core/readme.md)
-* [README.md](docs/implementazione/reporting/readme.md)
-* [README.md](docs/implementazione/isee/readme.md)
-* [README.md](docs/it/readme.md)
-* [README.md](laravel/vendor/mockery/mockery/docs/readme.md)
-* [README.md](../../../../Chart/docs/README.md)
-* [README.md](../../../reporting/docs/readme.md)
-* [README.md](../../../gdpr/docs/phpstan/readme.md)
-* [README.md](../../../../Gdpr/docs/README.md)
-* [README.md](../../../Notify/docs/phpstan/README.md)
-* [README.md](../../../../Notify/docs/README.md)
-* [README.md](raccolta-interfaccia.md#readme-440067d35e)
-* [README.md](../../../xot/docs/phpstan/readme.md)
-* [README.md](raccolta-funzionalita.md#readme-3f39ca44a1)
-* [README.md](../../README.md)
-* [README.md](../../../xot/docs/standards/readme.md)
-* [README.md](raccolta-funzionalita.md#readme-6ac8e9ef48)
-* [README.md](raccolta-funzionalita.md#readme-c273290ecd)
-* [README.md](../../../dental/docs/readme.md)
-* [README.md](../../../user/docs/phpstan/readme.md)
-* [README.md](../../../../User/docs/README.md)
-* [README.md](../../../../User/docs/README.md)
-* [README.md](../../../ui/docs/phpstan/readme.md)
-* [README.md](../../../../UI/docs/README.md)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-5aa908a6af)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-g.md#readme-fa4c481899)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
-* [README.md](../../../lang/docs/phpstan/readme.md)
-* [README.md](../../../../Lang/docs/README.md)
-* [README.md](../../../job/docs/phpstan/readme.md)
-* [README.md](../../../../Job/docs/README.md)
-* [README.md](../../../media/docs/phpstan/readme.md)
-* [README.md](../../../../Media/docs/README.md)
-* [README.md](../../../tenant/docs/phpstan/readme.md)
-* [README.md](../../../../Tenant/docs/README.md)
-* [README.md](../../../activity/docs/phpstan/readme.md)
-* [README.md](../../../../Activity/docs/README.md)
-* [README.md](../../../patient/docs/readme.md)
-* [README.md](../../../patient/docs/standards/readme.md)
-* [README.md](../../../patient/docs/value-objects/readme.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-6d9504a376)
-* [README.md](../../../../Cms/docs/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-f.md#readme-5aa908a6af)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-81696727e7)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-036d95de51)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
-* [README.md](../../../../themes/two/docs/readme.md)
-* [README.md](../../../../themes/one/docs/readme.md)
-
-# Standard Xot: Ereditarietà dei Modelli
-
-## Gestione campi e Single Table Inheritance (STI)
-
-> **Nota importante:**
-> Con Single Table Inheritance (STI), **tutti i campi usati dai modelli specializzati devono essere presenti nella tabella base** (`users`).
-> Se aggiungi un campo (es. `certifications`), aggiorna la migration della tabella `users` e documenta la modifica.
-> Esempio di errore tipico: `Unknown column 'certifications' in 'field list'`.
-
-## Collegamenti
-- [Modello Doctor (Patient)](../../../patient/docs/models/doctor.md)
-- [Gestione campi e migrazioni con STI (README Patient)](../../../patient/docs/readme.md)
-- [DoctorResource: Step Informazioni Personali (Patient)](../../../patient/docs/filament/resources/doctor-resource.md)
-- [Struttura progetto e STI (Patient)](../../../patient/docs/architecture/struttura-progetto.md)
-- [Migrazioni e database (Patient)](../../../patient/docs/database/migrations.md)
-
-## Regola generale
-
-- I modelli specializzati (es. Doctor, Patient, ecc.) **devono** estendere il modello User del proprio modulo, **mai** Model o BaseModel direttamente.
-- Devono usare sempre il trait `\Parental\HasParent` per il corretto funzionamento dello STI (Single Table Inheritance) con tighten/parental.
-- Tutta la logica comune va nel modello User, mentre i modelli specializzati contengono solo le specificità.
-
-**Esempio corretto:**
-```php
-namespace Modules\Patient\Models;
-
-use Parental\HasParent;
-
-class Doctor extends User
-{
-    use HasParent;
-    // ...
-}
-```
-
-## Moduli che applicano questa regola
-// Aggiungere qui altri moduli se necessario
+</details>
 
 
 <a id="coding-standards-e2b269cefc"></a>
@@ -45464,21 +38829,6 @@ status: active
 
 Fonte `standards/psr4-compliance.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "psr4 compliance"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, standards]
-qmd: "psr4 compliance xot"
-~~~
-
-</details>
-
-
-
 
 <a id="readme-c3185c252e"></a>
 
@@ -45562,8 +38912,8 @@ Questi standard si applicano a tutti i moduli del progetto e devono essere segui
 * [README.md](../../../../User/docs/README.md)
 * [README.md](../../../UI/docs/phpstan/README.md)
 * [README.md](../../../../UI/docs/README.md)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-5aa908a6af)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-g.md#readme-fa4c481899)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#readme-5aa908a6af)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-fa4c481899)
 * [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../Lang/docs/phpstan/README.md)
 * [README.md](../../../../Lang/docs/README.md)
@@ -45580,9 +38930,9 @@ Questi standard si applicano a tutti i moduli del progetto e devono essere segui
 * [README.md](../../../Patient/docs/value-objects/README.md)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-6d9504a376)
 * [README.md](../../../../Cms/docs/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-f.md#readme-5aa908a6af)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-81696727e7)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-036d95de51)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#readme-5aa908a6af)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-81696727e7)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-036d95de51)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../../../Themes/Two/docs/README.md)
 * [README.md](../../../../Themes/One/docs/README.md)
@@ -45630,22 +38980,7 @@ class Doctor extends User
 
 ## starter kit
 
-Fonte `starter-kit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "starter kit"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "starter kit"
-~~~
-
-</details>
+Fonte `starter-kit.md` · stato unverified
 
 https://github.com/siubie/kaido-kit
 
@@ -45654,22 +38989,7 @@ https://github.com/siubie/kaido-kit
 
 ## Regole Generali sulle State Machine
 
-Fonte `state-machine.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole Generali sulle State Machine"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole Generali sulle State Machine"
-~~~
-
-</details>
+Fonte `state-machine.md` · stato unverified
 
 # Regole Generali sulle State Machine
 
@@ -45693,22 +39013,6 @@ qmd: "Regole Generali sulle State Machine"
 
 Fonte `staudenmeir/laravel-adjacency-list.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: staudenmeir/laravel-adjacency-list
-description: staudenmeir/laravel-adjacency-list package
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, staudenmeir]
-qmd: "staudenmeir/laravel-adjacency-list {#staudenmeir/laravel-adjacency-list} xot"
-~~~
-
-</details>
-
 # staudenmeir/laravel-adjacency-list {#staudenmeir/laravel-adjacency-list}
 
 Pacchetto utilizzato per la gestione delle relazioni padre/figlio
@@ -45721,19 +39025,6 @@ https://github.com/staudenmeir/laravel-adjacency-list
 ## Analisi della Discrepanza tra Namespace e Struttura Directory nei Moduli Laraxot
 
 Fonte `structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi della Discrepanza tra Namespace e Struttura Directory nei Moduli Laraxot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "analisi della discrepanza tra namespace e struttura directory nei moduli laraxot xot"
-~~~
-
-</details>
 
 ### Versione HEAD
 
@@ -46515,7 +39806,7 @@ docs/actions/panel
 docs/actions/query
 docs/actions/view
 docs/activity
-docs/architecture
+docs/wiki/architecture
 docs/assets
 docs/assets/images
 docs/assets/img
@@ -46536,7 +39827,7 @@ docs/exceptions
 docs/exceptions/formatters
 docs/exceptions/handlers
 docs/features
-docs/filament
+docs/dominio/filament
 docs/filament/actions
 docs/filament/pages
 docs/filament/resources
@@ -46547,7 +39838,7 @@ docs/guides
 docs/install
 docs/integrations
 docs/lang
-docs/laragon
+docs/integrazioni/laragon
 docs/laraxot
 docs/links
 docs/model
@@ -46559,9 +39850,9 @@ docs/open_sources
 docs/packages
 docs/performance
 docs/phpstan
-docs/providers
+docs/wiki/providers
 docs/readme
-docs/rules
+docs/adr/rules
 docs/service
 docs/services
 docs/staudenmeir
@@ -46850,19 +40141,6 @@ Quando cambiano modello economico, contenuti, policy partner, privacy o accessib
 
 Fonte `svg-icon-standards.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "SVG Icon Standards for Laraxot Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "svg icon standards for laraxot modules xot"
-~~~
-
-</details>
-
 # SVG Icon Standards for Laraxot Modules
 
 ## 🎯 Design Principles
@@ -47089,22 +40367,7 @@ Before committing any SVG icon, verify:
 
 ## Il Tao del Codice
 
-Fonte `tao/code-tao.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Il Tao del Codice"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, tao]
-qmd: "Il Tao del Codice"
-~~~
-
-</details>
+Fonte `tao/code-tao.md` · stato unverified
 
 # Il Tao del Codice
 
@@ -47275,22 +40538,7 @@ Ogni volta che scrivi un getter, chiediti:
 
 ## Template Classi Base - Modulo Xot
 
-Fonte `templates/base-classes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Template Classi Base - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, templates]
-qmd: "Template Classi Base - Modulo Xot"
-~~~
-
-</details>
+Fonte `templates/base-classes.md` · stato unverified
 
 # Template Classi Base - Modulo Xot
 
@@ -47620,19 +40868,6 @@ class Create{ModelName}Action
 
 Fonte `trait-method-signature-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Trait Method Signature Rules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "trait method signature rules xot"
-~~~
-
-</details>
-
 # Trait Method Signature Rules
 
 ## 🚨 Critical Rule: Static vs Non-Static Methods
@@ -47779,19 +41014,6 @@ If you encounter this error:
 
 Fonte `traits/RelationX.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "RelationX Trait"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, traits]
-qmd: "relationx trait xot"
-~~~
-
-</details>
-
 # RelationX Trait
 
 ## Scopo Business
@@ -47866,22 +41088,7 @@ Questo trait è utilizzato nei modelli base di tutti i moduli per standardizzare
 
 ## Trait HasTeams
 
-Fonte `traits/has-teams.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Trait HasTeams"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, traits]
-qmd: "Trait HasTeams"
-~~~
-
-</details>
+Fonte `traits/has-teams.md` · stato unverified
 
 # Trait HasTeams
 
@@ -47955,22 +41162,7 @@ class User extends Authenticatable
 
 ## Trait HasTenants
 
-Fonte `traits/has-tenants.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Trait HasTenants"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, traits]
-qmd: "Trait HasTenants"
-~~~
-
-</details>
+Fonte `traits/has-tenants.md` · stato unverified
 
 # Trait HasTenants
 
@@ -48033,19 +41225,6 @@ class User extends Authenticatable
 ## Regole per i file di traduzione in Laraxot PTVX
 
 Fonte `translation-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole per i file di traduzione in Laraxot PTVX"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "regole per i file di traduzione in laraxot ptvx xot"
-~~~
-
-</details>
 
 # Regole per i file di traduzione in Laraxot PTVX
 
@@ -48202,42 +41381,12 @@ return [
 
 Fonte `translation-standardization-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "translation standardization rules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "translation standardization rules xot"
-~~~
-
-</details>
-
-
-
 
 <a id="translation-standards-dce886a952"></a>
 
 ## Standard di Traduzione - Documentazione Root
 
-Fonte `translation-standards.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Standard di Traduzione - Documentazione Root"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Standard di Traduzione - Documentazione Root"
-~~~
-
-</details>
+Fonte `translation-standards.md` · stato unverified
 
 # Standard di Traduzione - Documentazione Root
 
@@ -48522,19 +41671,6 @@ return [
 
 Fonte `translation-structure-expanded.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Struttura Traduzioni Espansa - Modulo Xot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "struttura traduzioni espansa - modulo xot xot"
-~~~
-
-</details>
-
 # Struttura Traduzioni Espansa - Modulo Xot
 
 ## Scopo
@@ -48745,40 +41881,12 @@ Il file attuale contiene principalmente etichette generali per l'interfaccia amm
 
 Fonte `translation-system-standardization.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "translation system standardization"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "translation system standardization xot"
-~~~
-
-</details>
-
-
-
 
 <a id="translation-system-6bb113d2e4"></a>
 
 ## Sistema di Traduzione
 
 Fonte `translation-system.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Sistema di Traduzione"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "sistema di traduzione xot"
-~~~
-
-</details>
 
 # Sistema di Traduzione
 
@@ -49014,267 +42122,14 @@ php artisan view:clear
 
 Fonte `translation_system.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Sistema di Traduzione"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "sistema di traduzione xot"
-~~~
-
-</details>
-
-# Sistema di Traduzione
-
-## Regola Fondamentale: NO ->label()
-
-La regola più importante del sistema di traduzione è:
-
-**MAI utilizzare il metodo `->label()` nei componenti Filament.**
-
-### Perché Non Usare ->label()?
-
-1. **Bypass del Sistema di Traduzione**
-   - `->label()` bypassa il sistema di traduzione automatico
-   - Rende impossibile la gestione centralizzata delle traduzioni
-   - Crea inconsistenze nell'interfaccia utente
-
-2. **Violazione del Single Responsibility Principle**
-   - Le etichette dovrebbero essere gestite dal sistema di traduzione
-   - I componenti dovrebbero occuparsi solo della struttura
-   - La traduzione è una responsabilità separata
-
-3. **Problemi di Manutenibilità**
-   - Etichette hardcoded sono difficili da modificare
-   - Impossibile cambiare lingua dinamicamente
-   - Duplicazione di testo in più punti
-
-## Come Funziona il Sistema di Traduzione
-
-### 1. LangServiceProvider
-
-Il `LangServiceProvider` gestisce automaticamente le traduzioni:
-
-```php
-namespace Modules\Lang\Providers;
-
-class LangServiceProvider extends ServiceProvider
-{
-    public function boot()
-    {
-        // Intercetta la creazione dei componenti Filament
-        // Applica automaticamente le traduzioni
-        // Gestisce il fallback delle lingue
-    }
-}
-```
-
-### 2. Struttura dei File di Traduzione
-
-```php
-// Modules/ModuleName/lang/it/resource.php
-return [
-    'fields' => [
-        'name' => [
-            'label' => 'Nome',
-            'placeholder' => 'Inserisci il nome',
-            'helper_text' => 'Nome completo',
-        ],
-    ],
-];
-```
-
-### 3. Convenzioni di Naming
-
-Le chiavi di traduzione vengono generate automaticamente seguendo questa struttura:
-- `module_name::resource_name.fields.field_name.label`
-- `module_name::resource_name.fields.field_name.placeholder`
-- `module_name::resource_name.fields.field_name.helper_text`
-
-## Implementazione Corretta
-
-### ❌ ERRATO: Uso di ->label()
-
-```php
-// NON FARE QUESTO
-TextColumn::make('name')
-    ->label('Nome')
-    ->searchable();
-
-Select::make('status')
-    ->label('Stato')
-    ->options([...]);
-```
-
-### ✅ CORRETTO: Senza ->label()
-
-```php
-// FARE QUESTO
-TextColumn::make('name')
-    ->searchable();
-
-Select::make('status')
-    ->options([...]);
-```
-
-## File di Traduzione
-
-### 1. Struttura Base
-
-```php
-// Modules/User/lang/it/users.php
-return [
-    'fields' => [
-        'name' => [
-            'label' => 'Nome',
-            'placeholder' => 'Inserisci il nome',
-            'helper_text' => 'Nome completo dell\'utente',
-        ],
-        'email' => [
-            'label' => 'Email',
-            'placeholder' => 'Inserisci l\'email',
-            'helper_text' => 'Indirizzo email valido',
-        ],
-    ],
-    'actions' => [
-        'create' => [
-            'label' => 'Nuovo',
-            'tooltip' => 'Crea nuovo record',
-        ],
-    ],
-    'messages' => [
-        'success' => [
-            'created' => 'Record creato con successo',
-        ],
-    ],
-];
-```
-
-### 2. Organizzazione dei File
-
-```
-Modules/
-  ModuleName/
-    lang/
-      it/
-        resource.php
-        forms.php
-        messages.php
-      en/
-        resource.php
-        forms.php
-        messages.php
-```
-
-## Migrazione da ->label()
-
-### 1. Identificare i File da Correggere
-
-```bash
-# Trova tutti i file PHP che usano ->label()
-grep -r "->label(" . --include="*.php"
-```
-
-### 2. Creare i File di Traduzione
-
-```php
-// Prima di rimuovere ->label(), creare il file di traduzione
-return [
-    'fields' => [
-        'field_name' => [
-            'label' => 'Etichetta Precedente',
-        ],
-    ],
-];
-```
-
-### 3. Rimuovere ->label()
-
-```php
-// Prima
-TextColumn::make('name')
-    ->label('Nome')
-    ->searchable();
-
-// Dopo
-TextColumn::make('name')
-    ->searchable();
-```
-
-## Best Practices
-
-1. **Mai Usare ->label()**
-   - Nessuna eccezione a questa regola
-   - Usare sempre i file di traduzione
-
-2. **Struttura Coerente**
-   - Mantenere la stessa struttura in tutti i moduli
-   - Seguire le convenzioni di naming
-
-3. **File di Traduzione Completi**
-   - Includere tutte le stringhe necessarie
-   - Aggiungere traduzioni per tutte le lingue supportate
-
-4. **Documentazione**
-   - Commentare i file di traduzione
-   - Mantenere un README aggiornato
-
-## Troubleshooting
-
-### 1. Etichetta Non Appare
-
-**Problema**: L'etichetta non viene visualizzata
-
-**Soluzione**:
-1. Verificare il path del file di traduzione
-2. Controllare la struttura delle chiavi
-3. Pulire la cache delle traduzioni
-
-```bash
-php artisan cache:clear
-php artisan view:clear
-```
-
-### 2. Etichetta Sbagliata
-
-**Problema**: Viene mostrata l'etichetta sbagliata
-
-**Soluzione**:
-1. Verificare la chiave di traduzione generata
-2. Controllare il fallback della lingua
-3. Verificare la priorità delle traduzioni
-
-## Riferimenti
-
-- [Documentazione Laravel Translations](https://laravel.com/project_docs/localization)
-- [Filament Form Components](https://filamentphp.com/project_docs/forms)
-- [Best Practices Filament](../project_docs/filament-best-practices.md)
-- [Schema Conventions](../project_docs/schema-conventions.md)
+Testo uguale o quasi a [Sistema di Traduzione](#translation-system-6bb113d2e4), [Laravel XOT Architecture Documentation](#laraxot-6ac5e92050). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="translation-rules-d7e26d4b71"></a>
 
 ## Regole per i file di traduzione in Laraxot PTVX
 
-Fonte `translations/translation-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole per i file di traduzione in Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, translations]
-qmd: "Regole per i file di traduzione in Laraxot PTVX"
-~~~
-
-</details>
+Fonte `translations/translation-rules.md` · stato unverified
 
 # Regole per i file di traduzione in Laraxot PTVX
 
@@ -49317,8 +42172,8 @@ cd /var/www/html/ptvx/laravel && php artisan cache:clear && php artisan config:c
 ## Collegamenti alla documentazione dettagliata
 
 - [Regole generali per i file di traduzione](/laravel/Modules/Xot/docs/translation-rules.md)
-- [Struttura delle traduzioni nel modulo Lang](/laravel/Modules/Lang/docs/struttura_traduzioni.md)
-- [Errori comuni nei file di traduzione](/laravel/Modules/Lang/docs/errori_comuni_traduzione.md)
+- [Struttura delle traduzioni nel modulo Lang](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#struttura-traduzioni-f944f066e3)
+- [Errori comuni nei file di traduzione](../../../../Lang/docs/wiki/reference/raccolta-diagnostica.md#errori-comuni-traduzione-ec1d317150)
 - [Percorsi standard per i file di traduzione](/.cursor/rules/translation_paths_rules.mdc)
 
 ## Note su errori comuni
@@ -49334,7 +42189,7 @@ Un altro errore frequente è l'utilizzo della sintassi vecchia degli array (`arr
 
 ## Standard di Traduzione - Documentazione Root
 
-Fonte `translations/translation-standards.md`
+Fonte `translations/translation-standards.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -49352,303 +42207,14 @@ superseded_by: ../translation-standards.md
 
 </details>
 
-# Standard di Traduzione - Documentazione Root
-
-## Panoramica
-
-Questo documento definisce gli standard globali per la gestione delle traduzioni in Laraxot/PTVX.
-
-## Principi Fondamentali
-
-### 1. Struttura Espansa Obbligatoria
-- **TUTTI** i file di traduzione devono utilizzare la struttura espansa
-- **MAI** utilizzare struttura semplice (`'field' => 'Label'`)
-- **SEMPRE** utilizzare struttura espansa (`'field' => ['label' => 'Label']`)
-
-### 2. Posizionamento Standard
-```
-Modules/{ModuleName}/lang/{locale}/
-```
-
-### 3. Naming Convention
-- **File**: lowercase con underscore (es. `nome_risorsa.php`)
-- **Chiavi**: snake_case (es. `nome_campo`)
-- **Namespace**: lowercase del modulo (es. `progressioni::`)
-
-## Struttura Standard
-
-### Campi (Fields)
-```php
-'fields' => [
-    'nome_campo' => [
-        'label' => 'Etichetta Campo',
-        'placeholder' => 'Testo placeholder',
-        'help' => 'Testo di aiuto',
-    ],
-],
-```
-
-### Azioni (Actions)
-```php
-'actions' => [
-    'nome_azione' => [
-        'label' => 'Etichetta Azione',
-        'success' => 'Messaggio di successo',
-        'error' => 'Messaggio di errore',
-        'confirmation' => 'Messaggio di conferma',
-        'fields' => [
-            'campo_azione' => [
-                'label' => 'Etichetta Campo Azione',
-                'placeholder' => 'Placeholder campo azione',
-                'help' => 'Aiuto campo azione',
-            ],
-        ],
-    ],
-],
-```
-
-### Navigazione (Navigation)
-```php
-'navigation' => [
-    'name' => 'Nome Singolare',
-    'plural' => 'Nome Plurale',
-    'group' => [
-        'name' => 'Nome Gruppo',
-        'description' => 'Descrizione del gruppo',
-    ],
-    'sort' => 10,
-    'icon' => 'heroicon-o-icon-name',
-    'label' => 'Etichetta Navigazione',
-],
-```
-
-### Tab e Schede
-```php
-'tabs' => [
-    'index' => [
-        'label' => 'Lista',
-        'description' => 'Visualizza tutti gli elementi',
-    ],
-    'create' => [
-        'label' => 'Aggiungi',
-        'description' => 'Crea un nuovo elemento',
-    ],
-    'edit' => [
-        'label' => 'Modifica',
-        'description' => 'Modifica l\'elemento selezionato',
-    ],
-],
-```
-
-### Messaggi
-```php
-'messages' => [
-    'created' => 'Elemento creato con successo',
-    'updated' => 'Elemento aggiornato con successo',
-    'deleted' => 'Elemento eliminato con successo',
-    'import_success' => 'Importazione completata con successo',
-    'export_success' => 'Esportazione completata con successo',
-],
-```
-
-## Sintassi Moderna
-
-### Dichiarazione Strict Types
-```php
-<?php
-
-declare(strict_types=1);
-
-/**
- * Traduzioni per [descrizione]
- *
- * @package Modules\{ModuleName}\Resources
- */
-
-return [
-    // Traduzioni...
-];
-```
-
-### Sintassi Array Breve
-```php
-// ✅ CORRETTO
-return [
-    'field' => [
-        'label' => 'Etichetta',
-    ],
-];
-
-// ❌ ERRATO
-return array(
-    'field' => array(
-        'label' => 'Etichetta',
-    ),
-);
-```
-
-## Moduli Standardizzati
-
-### ✅ Modulo Progressioni (Completato)
-- **File standardizzati**: 15 file principali
-- **Problemi risolti**: Riferimenti circolari, sintassi obsoleta
-- **Miglioramenti**: Struttura espansa completa, traduzioni specifiche
-- **Documentazione**: [Progressioni Translation System](../../laravel/Modules/Progressioni/docs/translation-system.md)
-
-#### File Completati
-1. `progressioni.php` - Traduzioni principali
-2. `schede.php` - Gestione schede di valutazione
-3. `valutatore.php` - Gestione valutatori
-4. `criteri_valutazione.php` - Criteri di valutazione
-5. `stipendio_tabellare.php` - Stipendi tabellari
-6. `ced_diff.php` - Differenze CED
-7. `max_cateco_posfun_anno.php` - Massimi categoria/posizione funzionale
-8. `coeff.php` - Coefficienti
-9. `scheda_criteri.php` - Schede criteri
-10. `criteri_option.php` - Opzioni criteri
-11. `categoria_propro.php` - Categorie ProPro
-12. `stabi_dirigente.php` - Dirigenti di stabilimento
-13. `pesi.php` - Pesi
-14. `criteri_precedenza.php` - Criteri di precedenza
-15. `my_log.php` - Log personali
-
-### 🔄 Altri Moduli (Da Standardizzare)
-- **Performance**: Parzialmente standardizzato
-- **User**: Parzialmente standardizzato
-- **Altri moduli**: Da analizzare e standardizzare
-
-## Problemi Comuni e Soluzioni
-
-### 1. Riferimenti Circolari
-```php
-// ❌ ERRATO
-'label' => 'ced diff.navigation',
-
-// ✅ CORRETTO
-'label' => 'Differenze CED',
-```
-
-### 2. Struttura Semplice
-```php
-// ❌ ERRATO
-'name' => 'Nome',
-
-// ✅ CORRETTO
-'name' => [
-    'label' => 'Nome',
-    'placeholder' => 'Inserisci il nome',
-    'help' => 'Nome identificativo',
-],
-```
-
-### 3. Sintassi Obsoleta
-```php
-// ❌ ERRATO
-return array(
-    'field' => array(
-        'label' => 'Etichetta',
-    ),
-);
-
-// ✅ CORRETTO
-return [
-    'field' => [
-        'label' => 'Etichetta',
-    ],
-];
-```
-
-## Checklist Standardizzazione
-
-### ✅ Analisi e Documentazione
-- [x] Analisi struttura attuale del modulo
-- [x] Identificazione problemi e inconsistenze
-- [x] Documentazione convenzioni e standard
-- [x] Creazione piano di migrazione
-
-### ✅ Implementazione Standard
-- [x] Conversione struttura semplice a espansa
-- [x] Rimozione riferimenti circolari
-- [x] Aggiornamento sintassi moderna
-- [x] Aggiunta PHPDoc e commenti
-
-### ✅ Miglioramenti Qualità
-- [x] Traduzioni specifiche per dominio
-- [x] Placeholder e help text contestuali
-- [x] Messaggi di successo/errore appropriati
-- [x] Coerenza terminologica
-
-### 🔄 Completamento
-- [ ] Standardizzazione file rimanenti
-- [ ] Test funzionali delle traduzioni
-- [ ] Verifica PHPStan per tutti i file
-- [ ] Aggiornamento documentazione finale
-
-## Best Practice
-
-### 1. Organizzazione
-- Suddividere le traduzioni in file separati per contesto
-- Mantenere una struttura coerente tra i diversi moduli
-- Utilizzare nomi di chiavi coerenti per concetti simili
-
-### 2. Completezza
-- Includere sempre label, placeholder e help text per ogni campo
-- Includere messaggi per tutti gli stati (success, error, empty, ecc.)
-- Documentare opzioni per campi select e similari
-
-### 3. Manutenzione
-- Aggiornare le traduzioni quando si modificano le funzionalità
-- Rimuovere le traduzioni non più utilizzate
-- Verificare regolarmente la coerenza tra le traduzioni
-
-### 4. Tipizzazione
-- Utilizzare `declare(strict_types=1);` in tutti i file
-- Aggiungere PHPDoc completo per ogni file
-- Utilizzare sintassi moderna degli array
-
-## Collegamenti
-
-- [Progressioni Translation System](../../laravel/Modules/Progressioni/docs/translation-system.md)
-- [Xot Best Practices](../../laravel/Modules/Xot/docs/translations-best-practices.md)
-- [Laraxot Conventions](laraxot-conventions.md)
-
-## Note Tecniche
-
-### Problemi Risolti nel Modulo Progressioni
-1. **Riferimenti Circolari**: Eliminati tutti i riferimenti che causavano loop
-2. **Sintassi Obsoleta**: Convertita da `array()` a `[]`
-3. **Struttura Inconsistente**: Standardizzata in tutti i file
-4. **Traduzioni Generiche**: Sostituite con traduzioni specifiche
-
-### Best Practice Applicate
-1. **Tipizzazione Stretta**: `declare(strict_types=1);` in tutti i file
-2. **Documentazione**: PHPDoc completo per ogni file
-3. **Organizzazione**: Struttura gerarchica coerente
-4. **Naming**: Convenzioni standardizzate
-
-*Ultimo aggiornamento: Giugno 2025*
+Testo uguale o quasi a [Standard di Traduzione - Documentazione Root](#translation-standards-dce886a952). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="translations-ca1a1e3aea"></a>
 
 ## Gestione delle Traduzioni
 
-Fonte `translations/translations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione delle Traduzioni"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, translations]
-qmd: "Gestione delle Traduzioni"
-~~~
-
-</details>
+Fonte `translations/translations.md` · stato unverified
 
 # Gestione delle Traduzioni
 
@@ -50117,19 +42683,6 @@ I permessi principali includono:
 
 Fonte `translations.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Traduzioni"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "traduzioni xot"
-~~~
-
-</details>
-
 ### Versione HEAD
 
 # Traduzioni
@@ -50530,22 +43083,7 @@ Action::make('delete')
 
 ## lamp
 
-Fonte `ubuntu/lamp.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "lamp"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, ubuntu]
-qmd: "lamp"
-~~~
-
-</details>
+Fonte `ubuntu/lamp.md` · stato unverified
 
 ext-sqlite3
 ext-zip
@@ -50563,22 +43101,7 @@ sudo apt install php8.2 php8.2-cli php8.2-{bz2,curl,mbstring,intl}
 
 ## zsh
 
-Fonte `ubuntu/zsh.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "zsh"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, ubuntu]
-qmd: "zsh"
-~~~
-
-</details>
+Fonte `ubuntu/zsh.md` · stato unverified
 
 ~~~ bash
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
@@ -50614,42 +43137,12 @@ usefull links:
 
 Fonte `useful-links.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "useful links"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "useful links xot"
-~~~
-
-</details>
-
-
-
 
 <a id="validation-28249010c9"></a>
 
 ## Validazione
 
-Fonte `validation.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Validazione"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Validazione"
-~~~
-
-</details>
+Fonte `validation.md` · stato unverified
 
 # Validazione
 
@@ -50881,19 +43374,6 @@ Validator::make($request->all(), [
 
 Fonte `xot-base-classes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Xot Base Classes in Laravel Modules"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xot base classes in laravel modules xot"
-~~~
-
-</details>
-
 # Xot Base Classes in Laravel Modules
 
 ## Overview
@@ -50963,19 +43443,6 @@ The Xot base classes provide a centralized way to customize and extend functiona
 ## Aggiornamento File di Traduzione xot_base.php
 
 Fonte `xot-base-translation-update.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Aggiornamento File di Traduzione xot_base.php"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "aggiornamento file di traduzione xot_base.php xot"
-~~~
-
-</details>
 
 # Aggiornamento File di Traduzione xot_base.php
 
@@ -51076,22 +43543,7 @@ return [
 
 ## Modulo Xot
 
-Fonte `xot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Modulo Xot"
-~~~
-
-</details>
+Fonte `xot.md` · stato unverified
 
 # Modulo Xot
 
@@ -51130,42 +43582,12 @@ Modulo core che fornisce funzionalità di base e utility per l'intero sistema.
 
 Fonte `xotbase-page-business-logic.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xotbase page business logic"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xotbase page business logic xot"
-~~~
-
-</details>
-
-
-
 
 <a id="xotbasepage-implementation-75ed81bf68"></a>
 
 ## xotbasepage: implementazione e best practices
 
-Fonte `xotbasepage-implementation.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xotbasepage: implementazione e best practices"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "xotbasepage: implementazione e best practices"
-~~~
-
-</details>
+Fonte `xotbasepage-implementation.md` · stato unverified
 
 # xotbasepage: implementazione e best practices
 
@@ -51355,45 +43777,12 @@ class DashboardSettingsPolicy
 
 Fonte `xotbasepanelprovider_refactoring.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xotbasepanelprovider refactoring"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "xotbasepanelprovider refactoring"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="xotbaseresource-violations-85010a697e"></a>
 
 ## VIOLAZIONI CRITICHE XotBaseResource - Regole Globali Laraxot PTVX
 
-Fonte `xotbaseresource-violations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "VIOLAZIONI CRITICHE XotBaseResource - Regole Globali Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "VIOLAZIONI CRITICHE XotBaseResource - Regole Globali Laraxot PTVX"
-~~~
-
-</details>
+Fonte `xotbaseresource-violations.md` · stato unverified
 
 # VIOLAZIONI CRITICHE XotBaseResource - Regole Globali Laraxot PTVX
 
@@ -51713,22 +44102,6 @@ return [
 
 Fonte `xotbaseresource.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xotbaseresource"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "xotbaseresource"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # XotBaseResource
 
 ## Panoramica
@@ -51819,8 +44192,8 @@ class NotificationResource extends XotBaseResource
 ## Collegamenti Bidirezionali
 
 ### Collegamenti nella Root
-- [Architettura Filament](../../../docs/architecture/filament.md)
-- [Gestione Risorse](../../../docs/architecture/resources.md)
+- [Architettura Filament](../../adr/architecture/filament.md)
+- [Gestione Risorse](../../adr/architecture/resources.md)
 - [Regole XotBaseResource](../../../docs/regole/xotbaseresource-rules.md)
 
 ### Collegamenti ai Moduli
@@ -51841,19 +44214,6 @@ class NotificationResource extends XotBaseResource
 ## XotBaseServiceProvider
 
 Fonte `xotbaseserviceprovider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBaseServiceProvider"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xotbaseserviceprovider xot"
-~~~
-
-</details>
 
 # XotBaseServiceProvider
 
@@ -51955,8 +44315,8 @@ class NotifyServiceProvider extends XotBaseServiceProvider
 ## Collegamenti Bidirezionali
 
 ### Collegamenti nella Root
-- [Architettura dei Provider](../../../docs/architecture/providers.md)
-- [Struttura dei Moduli](../../../docs/architecture/modules.md)
+- [Architettura dei Provider](../../adr/architecture/providers.md)
+- [Struttura dei Moduli](../../adr/architecture/modules.md)
 
 ### Collegamenti ai Moduli
 - [Notify ServiceProvider](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#service-provider-02ed2ff8e0)

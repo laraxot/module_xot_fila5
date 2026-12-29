@@ -35,6 +35,9 @@ function runHarnessGuard(string $tool, array $input): array
 }
 
 it('blocks what the project rules forbid', function (string $rule, string $tool, array $input): void {
+    if (! is_file(dirname(__DIR__, 6).'/.harness/bin/guard')) {
+        $this->markTestSkipped('.harness non installato in questo checkout (artefatto locale, non tracciato)');
+    }
     [$exit, $stderr] = runHarnessGuard($tool, $input);
 
     Assert::assertSame(2, $exit, "atteso blocco [{$rule}]");
@@ -63,6 +66,9 @@ it('blocks what the project rules forbid', function (string $rule, string $tool,
 ]);
 
 it('lets ordinary work through', function (string $tool, array $input): void {
+    if (! is_file(dirname(__DIR__, 6).'/.harness/bin/guard')) {
+        $this->markTestSkipped('.harness non installato in questo checkout (artefatto locale, non tracciato)');
+    }
     [$exit] = runHarnessGuard($tool, $input);
 
     Assert::assertSame(0, $exit);

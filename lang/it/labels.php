@@ -155,13 +155,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -169,13 +169,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Labels',
+            'label' => 'Crea labels',
         ],
         'edit' => [
-            'label' => 'Modifica Labels',
+            'label' => 'Modifica labels',
         ],
         'delete' => [
-            'label' => 'Elimina Labels',
+            'label' => 'Elimina labels',
         ],
     ],
 ];

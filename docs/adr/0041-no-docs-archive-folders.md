@@ -9,7 +9,7 @@ decision-makers: [Xot]
 qmd: "ADR 0041 no docs archivio archive _archive backup historical ripristino da storia git"
 related:
   - ./0005-owner-local-documentation.md
-  - ./0040-bmad-stories-numbered-filenames.md
+  - ../wiki/argomenti/decisioni-adr.md
   - ../../../../../bashscripts/ai/wiki/memories/docs-second-brain.md
 ---
 

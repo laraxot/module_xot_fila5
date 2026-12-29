@@ -27,7 +27,7 @@ use Modules\Xot\Actions\Backup\RestoreBackupDumpAction;
  *   di scrivere, e dopo il ripristino ogni tabella attesa dal dump deve esistere nel bersaglio,
  *   altrimenti il comando esce con errore anche se `mysql` e' uscito bene.
  * Il ripristino reale in produzione non passa da qui: e' una decisione del responsabile, passi in
- * `docs/audit/runbook-dr.md`.
+ * `docs/qualita/audit/runbook-dr.md`.
  */
 final class BackupRestoreTestCommand extends Command
 {

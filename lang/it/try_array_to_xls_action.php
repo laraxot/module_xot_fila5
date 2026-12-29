@@ -26,13 +26,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -40,13 +40,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Try Array To Xls Action',
+            'label' => 'Crea try array to XLS action',
         ],
         'edit' => [
-            'label' => 'Modifica Try Array To Xls Action',
+            'label' => 'Modifica try array to XLS action',
         ],
         'delete' => [
-            'label' => 'Elimina Try Array To Xls Action',
+            'label' => 'Elimina try array to XLS action',
         ],
     ],
 ];

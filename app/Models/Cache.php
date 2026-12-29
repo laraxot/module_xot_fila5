@@ -31,6 +31,9 @@ use Modules\Xot\Database\Factories\CacheFactory;
  */
 class Cache extends BaseModel
 {
+    /** La tabella e' quella di Laravel: niente created_at/updated_at. */
+    public $timestamps = false;
+
     protected $table = 'cache';
 
     protected $primaryKey = 'key';

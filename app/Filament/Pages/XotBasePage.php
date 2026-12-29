@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\File\SvgExistsAction;
 use Modules\Xot\Actions\View\GetViewByClassAction;
+use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 use Modules\Xot\Filament\Traits\TransTrait;
 
 use function Safe\class_parents;
@@ -166,11 +167,13 @@ abstract class XotBasePage extends Page implements HasForms
      */
     public static function getNavigationIcon(): \BackedEnum|string|null
     {
-        $default = 'heroicon-o-question-mark-circle';
+        $default = PanelModuleAdapter::fallbackIconForClass(static::class);
 
         $icon = static::transFunc(__FUNCTION__);
 
-        if (app(SvgExistsAction::class)->execute($icon)) {
+        // Mai il punto interrogativo, anche se dichiarato nelle lang:
+        // stessa regola di NavigationLabelTrait (#1315 lotto icone).
+        if (! str_contains($icon, 'question-mark') && app(SvgExistsAction::class)->execute($icon)) {
             return $icon;
         }
 

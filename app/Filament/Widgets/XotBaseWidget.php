@@ -12,6 +12,7 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Concerns\RestrictsFileUploadsToSchemaComponents;
 use Filament\Schemas\Schema;
+use Filament\Widgets\Widget;
 use Filament\Widgets\Widget as FilamentWidget;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
@@ -64,7 +65,7 @@ abstract class XotBaseWidget extends FilamentWidget implements HasActions, HasFo
      * widget senza vista propria va in errore («must not be accessed before initialization») e il pannello da' 500.
      * Le sottoclassi invece NON la dichiarano: `resolveView()` la ricava dalla classe (ADR Xot 0050).
      *
-     * @see \Filament\Widgets\Widget::$view
+     * @see Widget::$view
      */
     protected string $view = 'xot::filament.widgets.base';
 

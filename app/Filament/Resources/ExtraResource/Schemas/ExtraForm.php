@@ -17,13 +17,9 @@ class ExtraForm extends XotBaseResourceForm
     public function getFormSchema(): array
     {
         return [
-            'id' => TextInput::make('id')->required()->maxLength(36),
-            'post_type' => TextInput::make('post_type')->required()->maxLength(255),
-            'post_id' => TextInput::make('post_id')->required()->numeric(),
-            'value' => KeyValue::make('value')
-                ->keyLabel('Chiave')
-                ->valueLabel('Valore')
-                ->reorderable()
+            'model_type' => TextInput::make('model_type')->required()->maxLength(255),
+            'model_id' => TextInput::make('model_id')->required()->maxLength(36),
+            'extra_attributes' => KeyValue::make('extra_attributes')
                 ->columnSpanFull(),
         ];
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Collection;
 use Modules\Xot\Tests\TestCase;
 
 uses(TestCase::class);
@@ -29,9 +30,9 @@ uses(TestCase::class);
  */
 
 /**
- * @return \Illuminate\Support\Collection<int, string>
+ * @return Collection<int, string>
  */
-function righeSchedulate(): \Illuminate\Support\Collection
+function righeSchedulate(): Collection
 {
     return collect(app(Schedule::class)->events())
         ->map(fn (Event $event): string => (string) $event->command);

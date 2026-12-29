@@ -5,11 +5,20 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Spatie\Health\Enums\Status;
 use Spatie\Health\ResultStores\ResultStore;
 
 class HealthOverviewWidget extends XotBaseStatsOverviewWidget
 {
+    /** Stessa porta della HealthPage ospite: solo super-admin (#1315). */
+    public static function canView(): bool
+    {
+        return static::canAccess();
+    }
+
+    use SuperAdminOnlyTrait;
+
     public function iconColor(string $status): string
     {
         return match ($status) {

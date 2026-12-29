@@ -7,7 +7,7 @@ declare(strict_types=1);
 @section('content')
     WIP
     {{--
-    <form method="POST" action="{!! \Request::fullUrl() !!}">
+    <form method="POST" action="{{ url()->full() }}">
         @csrf
         @method('POST')
 

@@ -31,6 +31,15 @@ use Modules\Xot\Database\Factories\CacheLockFactory;
  */
 class CacheLock extends BaseModel
 {
+    /** La tabella e' quella di Laravel: niente created_at/updated_at, chiave testuale. */
+    public $timestamps = false;
+
+    public $incrementing = false;
+
+    protected $primaryKey = 'key';
+
+    protected $keyType = 'string';
+
     /** @var list<string> */
     protected $fillable = [
         'key',

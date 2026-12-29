@@ -23,6 +23,11 @@ salvo dove il testo dice il contrario.
 **Quando leggerli**: prima di chiamare una di queste Action da un modulo, di cambiarne il comportamento, o di
 scrivere un'Action simile (che invece di imitare il codice dovrebbe riusarle).
 
+## File per dominio
+
+- [Contratti: arr](arr.md): 3 contratti
+- [Contratti: operazioni generali](operazioni-generali.md): 2 contratti
+
 ## Classi base
 
 - [Contratto delle classi XotBase](xotbase-classes.md) — cosa garantiscono a chi le estende, cosa pretendono in
@@ -37,7 +42,7 @@ Ogni file ha frontmatter `type: contract` e `action: "<FQCN>"` e le sei sezioni 
 
 Ogni invariante ha un ID stabile nel formato `<OWNER>-<OPERAZIONE>-INV-<N>`; il test usa `->group('<OWNER>-<OPERAZIONE>-INV-<N>')`, così la conferma mirata è `vendor/bin/pest --group=<ID>`. Il template operativo contiene la tabella minima di mapping fra regola, group e test.
 
-Regole e riferimenti: [standard di authoring](contract-authoring-standard.md), [regola Action Behavioral Contract](../rules/action-behavioral-contract.md), [ADR 0012 — governance dei contratti](../adr/0012-behavioral-contract-governance.md), [ADR 0011 — riferimento `@contract` nel docblock](../adr/0011-contract-docblock-reference.md).
+Regole e riferimenti: [standard di authoring](contract-authoring-standard.md), [regola Action Behavioral Contract](../adr/rules/action-behavioral-contract.md), [ADR 0012 — governance dei contratti](../adr/0012-behavioral-contract-governance.md), [ADR 0011 — riferimento `@contract` nel docblock](../adr/0011-contract-docblock-reference.md).
 
 Verifica, da `laravel/`:
 
@@ -72,7 +77,7 @@ Le invarianti dimostrate sono quelle con un `->group('<ID>')` in un test: 8 già
 
 ## Indice dei contratti
 
-Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonne: invarianti totali / dimostrate.
+Le Action sono riunite in un file per dominio, `type: contract-group`, con una sezione per Action: nei metadati della sezione c'è `action: <FQCN>` e i sei titoli sono di terzo livello. Un contratto può anche restare da solo, raggruppati per area del namespace `Modules\Xot\…`. Colonne: invarianti totali / dimostrate.
 
 ### Actions (20)
 
@@ -80,7 +85,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 |---|---|---|
 | `array-action.md` | 3 / 0 | Contenitore di due helper statici su array e intervalli, più un `execute()` vuoto. |
 | `config-action.md` | 1 / 0 | Singleton senza comportamento. |
-| [execute-artisan-command-action.md](execute-artisan-command-action.md) | 3 / 2 | Esegue `php artisan <cmd>` solo per comandi identici a una voce della lista chiusa dei consentiti. |
+| [execute-artisan-command-action.md](operazioni-generali.md#execute-artisan-command-action-81ede7c86a) | 3 / 2 | Esegue `php artisan <cmd>` solo per comandi identici a una voce della lista chiusa dei consentiti. |
 | `execute-composer-dump-autoload-action.md` | 3 / 0 | Esegue `composer dump-autoload` e nient'altro, per rigenerare l'autoloader senza accesso SSH. |
 | `generate-pdf-action.md` | 4 / 0 | Genera un PDF da HTML con Html2Pdf, in una delle tre modalità di uscita. |
 | `get-model-by-model-type-action.md` | 3 / 1 | Restituisce un modello dal suo tipo morph e, se dato, dal suo id. |
@@ -113,9 +118,9 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 | `array-to-raw-js-action.md` | 4 / 2 | Converte un array PHP in un letterale JavaScript (oggetto) incapsulato in `RawJs`, pronto per attributi HTML tipo `x-data="..."`. |
 | `ensure-keys-action.md` | 4 / 0 | Allinea ogni riga di un dataset alle chiavi attese dallo schema: le chiavi mancanti diventano `null`, quelle presenti sono conservate. |
 | `range-intersect-action.md` | 5 / 3 | Calcola l'intersezione tra due intervalli interi `[a0, b0]` e `[a1, b1]` con una catena di rami. |
-| [save-array-action.md](save-array-action.md) | 3 / 3 | Punto di ingresso unico per salvare un array su file PHP (default) o JSON, sovrascrivendo; usato da Lang, Tenant e Xot. |
-| [save-json-array-action.md](save-json-array-action.md) | 2 / 1 | Scrive un array come JSON formattato (pretty-print) su file, creando la cartella se manca. |
-| [save-php-array-action.md](save-php-array-action.md) | 3 / 3 | Salva un array come file PHP `return [...]` con `strict_types`, una chiave per riga, senza array annidati inline, rileggibile con `require`. |
+| [save-array-action.md](arr.md#save-array-action-2cdd123b14) | 3 / 3 | Punto di ingresso unico per salvare un array su file PHP (default) o JSON, sovrascrivendo; usato da Lang, Tenant e Xot. |
+| [save-json-array-action.md](arr.md#save-json-array-action-ea1c5d814b) | 2 / 1 | Scrive un array come JSON formattato (pretty-print) su file, creando la cartella se manca. |
+| [save-php-array-action.md](arr.md#save-php-array-action-56bbcab980) | 3 / 3 | Salva un array come file PHP `return [...]` con `strict_types`, una chiave per riga, senza array annidati inline, rileggibile con `require`. |
 
 ### Actions/Artisan (7)
 
@@ -313,7 +318,7 @@ Un file per Action, raggruppati per area del namespace `Modules\Xot\…`. Colonn
 
 | Contratto | INV | Scopo |
 |---|---|---|
-| [send-mail-by-record-action.md](send-mail-by-record-action.md) | 4 / 1 | Invia via SMTP all'email del record una mail con oggetto e corpo letti dal record, allega il PDF del modello e registra l'invio nel log `sendMail`. |
+| [send-mail-by-record-action.md](operazioni-generali.md#send-mail-by-record-action-d7fd957488) | 4 / 1 | Invia via SMTP all'email del record una mail con oggetto e corpo letti dal record, allega il PDF del modello e registra l'invio nel log `sendMail`. |
 | `send-mail-by-records-action.md` | 2 / 0 | Invia la mail a ciascun record di una collezione, delegando a `SendMailByRecordAction`. |
 
 ### Actions/Model (19)
@@ -567,8 +572,8 @@ Non sono Action: descrivono confini del framework. Hanno `type: framework-contra
 - [contract-authoring-standard.md](contract-authoring-standard.md) — standard di authoring dei contratti, valido per ogni modulo e tema.
 - behavioral-contract-template.md (ID, group Pest e comando di conferma), 0000-template.md (inglese: owner, input, output, invarianti, effetti, errori, non-goals), [_template.md](_template.md) (`type: contract` con `action: <FQCN>` e le sei sezioni italiane) — modelli; gli ID segnaposto (`<OWNER>-<OPERATION>-INV-1`, `MODULE-INV-1`) non sono invarianti reali.
 - [index.md](index.md) — inventario dei contratti Xot (elenco alfabetico per titolo, classe e ID delle invarianti).
-- [Story: file route in ogni modulo](../digests/stories-log.md) — `routes/web.php` e `routes/api.php` devono esistere in tutti i moduli, anche con il solo `<?php`, senza `require` (l'[ADR degli entrypoint vuoti](../adr/0036-route-entrypoints-canonical-empty.md) è superato).
-- [Regola Action Behavioral Contract](../rules/action-behavioral-contract.md) — quando il contratto è obbligatorio.
+- [Story: file route in ogni modulo](../wiki/digests/stories-log.md) — `routes/web.php` e `routes/api.php` devono esistere in tutti i moduli, anche con il solo `<?php`, senza `require` (l'[ADR degli entrypoint vuoti](../adr/0036-route-entrypoints-canonical-empty.md) è superato).
+- [Regola Action Behavioral Contract](../adr/rules/action-behavioral-contract.md) — quando il contratto è obbligatorio.
 
 ## Backlog contract
 
@@ -580,7 +585,7 @@ Action di `app/Actions` ancora senza `@contract` (il 2026-11-26, `rg -L "@contra
 Nessuna Action che scrive dati o chiama un servizio esterno è rimasta senza contratto (lo script `audit_docs.py` non ne segnala più). Il rischio più alto che i contratti segnalano come **Limite noto**, non corretto in questa passata:
 
 - `export-xls-by-collection.md`: `ExportTreeXlsAction` ed `ExportXlsTableAction` esportano campi di record senza un'autorizzazione esplicita nel proprio file (a differenza di `ExportXlsAction`).
-- [execute-artisan-command-action.md](execute-artisan-command-action.md): `migrate` è nella lista dei comandi consentiti; da confrontare con la regola sui dati sacri.
+- [execute-artisan-command-action.md](operazioni-generali.md#execute-artisan-command-action-81ede7c86a): `migrate` è nella lista dei comandi consentiti; da confrontare con la regola sui dati sacri.
 
 ## Backlog test
 
@@ -756,3 +761,5 @@ Riferimenti: [decisione harness del progetto](https://github.com/festionali/base
 - **Verifica**: `php .harness/bin/verify` dalla root controlla solo la struttura; la prova funzionale (Pest dell'owner, browser E2E) è separata. Senza group Pest o con suite non eseguita lo stato è **NON DIMOSTRATO**, mai PASS presunto.
 - **ECC**: un indice con marker di merge è invalido; citare una suite non significa averla eseguita (`pass`, `fail`, `non eseguito`).
 - **Second Brain**: QMD/Graphify e `.harness/memory/{facts,lessons}.md` sono puntatori a evidenza datata, non copie dei contratti.
+
+- [Bootstrap provider registry contract](bootstrap-provider-registry.md)

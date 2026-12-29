@@ -10,27 +10,31 @@ return [
         ],
         'layout' => [
             'icon' => 'layout',
-            'label' => 'layout',
+            'label' => 'Layout',
         ],
         'delete' => [
             'icon' => 'delete',
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
         'view' => [
             'icon' => 'view',
-            'label' => 'view',
+            'label' => 'Visualizza',
         ],
         'edit' => [
             'icon' => 'edit',
-            'label' => 'edit',
+            'label' => 'Modifica',
         ],
     ],
     'fields' => [
         'key' => [
-            'label' => 'key',
+            'label' => 'Chiave',
         ],
         'expiration' => [
-            'label' => 'expiration',
+            'label' => 'Scadenza',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessuna voce cache',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
     ],
 ];

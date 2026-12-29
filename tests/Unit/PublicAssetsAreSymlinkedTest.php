@@ -16,8 +16,9 @@ use function Safe\readlink;
  *   public_html/themes/<Tema>                -> ../../laravel/Themes/<Tema>/public
  *
  * Una sola copia, versionata con il codice che la usa e che viaggia con il modulo tra i progetti; nessun
- * `npm run copy` o `vendor:publish` da ricordare. `public_html/assets/.gitignore` elenca `<modulo>/`: la barra
- * finale vale solo per le cartelle, quindi il symlink resta tracciato e una copia vera viene ignorata.
+ * `npm run copy` o `vendor:publish` da ricordare. I link li crea l'installazione (`xot:module-link`)
+ * e non si committano: `public_html/assets/.gitignore` elenca `<modulo>/` (cartella reale) e `/<modulo>`
+ * (symlink). Un link non ancora creato fa saltare il test, come in ThemePublicSymlinkTest (story 6221).
  *
  * Test sui file del repository: non avvia l'applicazione né il database.
  */
@@ -48,6 +49,9 @@ it('links every module public folder from public_html/assets', function (string 
     $link = publicAssetsRepoRoot().'/public_html/assets/'.$name;
     if (! is_dir(publicAssetsRepoRoot().'/public_html')) {
         $this->markTestSkipped('progetto senza public_html');
+    }
+    if (! file_exists($link) && ! is_link($link)) {
+        $this->markTestSkipped('Link non ancora creato: php artisan xot:module-link');
     }
 
     expect(is_link($link))->toBeTrue("public_html/assets/{$name} deve essere un symlink, non una copia")
@@ -115,6 +119,9 @@ it('links every built theme from public_html/themes and ignores real copies', fu
         $this->markTestSkipped('progetto senza public_html');
     }
     $link = publicAssetsRepoRoot().'/public_html/themes/'.$theme;
+    if (! file_exists($link) && ! is_link($link)) {
+        $this->markTestSkipped('Link non ancora creato: php artisan xot:theme-link');
+    }
     $lines = array_map(trim(...), explode("\n", file_get_contents(publicAssetsRepoRoot().'/public_html/themes/.gitignore')));
 
     expect(is_link($link))->toBeTrue("public_html/themes/{$theme} deve essere un symlink, non una copia")

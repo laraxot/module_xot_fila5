@@ -1,0 +1,24 @@
+/*
+ * Utility Tailwind usate dalle viste dei pannelli (Modules/<Modulo>/resources/views/filament). Il CSS di Filament contiene
+ * solo le proprie classi: senza questo foglio sfondi, spaziature, focus e colori scuri delle nostre viste non esistono.
+ * Compilato in public/css/back-office-utilities.css da bin/build-back-office-css.sh, da rilanciare quando una
+ * vista usa una classe nuova: lo ricorda Xot/tests/Unit/Filament/BackOfficeUtilitiesAreCompiledTest.php.
+ */
+@import 'tailwindcss/theme' layer(theme) theme(inline);
+@import 'tailwindcss/utilities' source(none);
+@reference '../../../../vendor/filament/support/resources/css/index.css';
+
+/* Il tema scuro e' la classe `.dark` di Filament (scelta dall'utente), non la preferenza del sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../../*/resources/views/filament/**/*.blade.php';
+/* Colonne calcolate nelle viste (`grid-cols-{{ $n }}`): il nome intero non compare nel sorgente. */
+@source inline('{,sm:,md:,lg:,xl:,2xl:}grid-cols-{1..12}');
+
+/* Pulsanti pieni in tema scuro: Filament usa la tinta 600 col testo bianco, 3,5:1 sul verde (minimo WCAG 4,5:1). */
+.dark .fi-btn.dark\:fi-bg-color-600 {
+    --dark-bg: var(--color-700);
+    --dark-text: #fff;
+    --dark-hover-bg: var(--color-800);
+    --dark-hover-text: #fff;
+}

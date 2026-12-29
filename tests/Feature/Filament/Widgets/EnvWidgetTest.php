@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Feature\Filament\Widgets;
 
 use Filament\Facades\Filament;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
@@ -15,6 +16,7 @@ use Modules\Xot\Datas\EnvData;
 use Modules\Xot\Filament\Widgets\EnvWidget;
 use Modules\Xot\Tests\TestCase;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Webmozart\Assert\Assert;
 
 uses(TestCase::class);
 
@@ -47,6 +49,8 @@ function envWidgetLoginAs(bool $isSuperAdmin): void
 }
 
 beforeEach(function (): void {
+    // Il widget si apre solo in ambiente locale (audit di rilascio).
+    app()->detectEnvironment(static fn (): string => 'local');
     // Un file di ambiente **usa e getta**, non quello della macchina.
     //
     // Qui c'era `base_path('.env')`: questi test scrivevano sul file vero e lo
@@ -198,11 +202,11 @@ it('does not drop a field that is selected but missing from the GROUPS map', fun
 });
 
 it('refuses to write the env file for a user who is not super-admin', function (): void {
-    envWidgetLoginAs(false);
-
     $widget = new EnvWidget;
     $widget->mount();
     $widget->data['telegram_bot_token'] = 'pest-test-'.uniqid('', true);
+    // Il ruolo si ricontrolla al salvataggio, non solo all'apertura.
+    envWidgetLoginAs(false);
 
     expect(fn () => $widget->submit())->toThrow(HttpException::class);
     expect(File::get($this->envPath))->toBe($this->originalEnvContent);
@@ -229,7 +233,7 @@ it('resolves field labels and section headings from the translation file, not fr
     app()->setLocale('it');
 
     expect(trans('xot::env.fields.mail_mailer.label'))->toBe('Driver mail');
-    expect(trans('xot::env.fields.netfun_token.label'))->toBe('Netfun token');
+    expect(trans('xot::env.fields.netfun_token.label'))->toBe('Token Netfun');
     expect(trans('xot::env.sections.Mail.heading'))->toBe('Mail');
 });
 
@@ -252,6 +256,42 @@ it('clears the config cache after writing, otherwise a cached config keeps the o
     $widget->submit();
 
     $artisan->shouldHaveReceived('call')->with('config:clear')->once();
+});
+
+/*
+ * Manuale Xot, difetti noti punto 2 (corsia D retry manuals 2026-12-28):
+ * i campi segreti del form Ambiente erano testo in chiaro. Devono restare
+ * campi password mascherati, rivelabili solo su richiesta esplicita.
+ *
+ * @see Modules/Xot/docs/manuals/manuale-utente.md
+ */
+it('masks every secret field of the env form as a revealable password', function (): void {
+    $widget = new EnvWidget;
+
+    $fields = [];
+    foreach ($widget->getFormSchema() as $component) {
+        // Fuori da una pagina la sezione non ha contenitore: getChildComponents() lo
+        // richiede, i campi dichiarati con ->schema([...]) si leggono senza.
+        $children = $component instanceof Section ? $component->getDefaultChildComponents() : [$component];
+        Assert::isArray($children);
+        foreach ($children as $field) {
+            // Solo i campi di testo possono essere password: select e toggle non c'entrano.
+            if ($field instanceof TextInput) {
+                $fields[$field->getName()] = $field;
+            }
+        }
+    }
+
+    foreach (['google_maps_api_key', 'telegram_bot_token', 'netfun_token', 'mail_password'] as $secret) {
+        expect($fields)->toHaveKey($secret)
+            ->and($fields[$secret]->isPassword())->toBeTrue()
+            ->and($fields[$secret]->isPasswordRevealable())->toBeTrue();
+    }
+
+    // I campi non segreti restano leggibili: mascherare tutto renderebbe
+    // il form inutilizzabile e nasconderebbe errori di configurazione.
+    expect($fields['app_url']->isPassword())->toBeFalse()
+        ->and($fields['mail_host']->isPassword())->toBeFalse();
 });
 
 it('writes an empty value when a select or a text field is cleared', function (): void {

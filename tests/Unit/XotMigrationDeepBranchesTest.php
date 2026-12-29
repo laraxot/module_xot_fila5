@@ -57,7 +57,9 @@ describe('Xot migration deep branches', function (): void {
                 $this->model->setConnection('sqlite');
             }
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         Assert::assertTrue($migration->isIntegerColumn('id'));

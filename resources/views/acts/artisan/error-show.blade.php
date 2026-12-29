@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 ?>
-@extends('pub_theme::layouts.app')
+@extends('pub_theme::components.layouts.main')
 @section('title', __('xot::error_log.sections.title.title'))
 @section('content')
 <div class="text-center">

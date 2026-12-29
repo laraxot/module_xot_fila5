@@ -7,11 +7,11 @@ return [
         'name' => 'Ambiente',
         'plural' => 'Ambiente',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Konfiguration',
             'description' => 'Gestione delle variabili d\'ambiente e configurazione del sistema',
         ],
         'label' => 'Umgebung',
-        'sort' => '12',
+        'sort' => 10,
         'icon' => 'xot-env',
     ],
     'fields' => [
@@ -170,7 +170,7 @@ return [
             'heading' => 'Allgemein',
         ],
         'SMS' => [
-            'label' => 'SMS',
+            'label' => 'SMS-Versand',
             'heading' => 'SMS',
         ],
         'Mail' => [

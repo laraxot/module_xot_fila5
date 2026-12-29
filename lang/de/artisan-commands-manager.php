@@ -5,9 +5,9 @@ declare(strict_types=1);
 return [
     'navigation' => [
         'icon' => 'heroicon-o-command-line',
-        'group' => 'Sistema',
-        'label' => 'Comandi Artisan',
-        'sort' => '10',
+        'group' => ['name' => 'System'],
+        'label' => 'Artisan-Befehle',
+        'sort' => 80,
     ],
     'commands' => [
         'migrate' => [
@@ -51,6 +51,7 @@ return [
         'running_command' => [
             'message' => 'Laufender Befehl: :command',
         ],
+        'confirm' => 'Der Befehl „:command“ wird auf dem Server ausgeführt. Fortfahren?',
     ],
     'hints' => [
         'running' => 'Der Befehl wird ausgeführt. Die Ausgabe erscheint in Echtzeit.',
@@ -59,5 +60,6 @@ return [
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
-    'select_command' => 'Wählen Sie im Header einen Befehl aus, um zu beginnen.',
+    'select_command' => 'Wählen Sie oben einen Befehl aus: Die Ausgabe erscheint hier.',
+    'groups' => ['cache' => 'Cache und Optimierung', 'maintenance' => 'Wartung'],
 ];

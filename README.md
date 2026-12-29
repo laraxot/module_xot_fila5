@@ -47,5 +47,5 @@ Per ogni modifica mantenere `declare(strict_types=1);` e aggiornare la documenta
 
 - [Indice tecnico](docs/00-index.md) e [wiki](docs/wiki/)
 - [Manuali](docs/manuals/)
-- [Decisioni BMAD](docs/bmad/) e [storie](docs/stories/)
+- [Decisioni](../../../docs/architettura/adr/) e [storie](../../../docs/progetto/stories/)
 - [Regole condivise](../../../docs/wiki/) e [progetto](../../../README.md)

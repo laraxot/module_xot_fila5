@@ -154,3 +154,49 @@ it('getModelClass() non tratta getRelationship() come se potesse restituire una 
     Assert::assertStringNotContainsString('is_string(', $body);
     Assert::assertStringContainsString('getRelationship()', $body);
 });
+
+it('risolve la Resource del model sottoclasse di progetto tramite il modulo antenato', function (): void {
+    // Regressione tenants/users: il model della relazione users e' la classe
+    // User del modulo principale (config auth), la Resource vive nel modulo
+    // User. Cercare solo nel modulo del model dava null e la pagina moriva in
+    // Assert in getRelatedResourceClass().
+    $page = new class
+    {
+        public function getModelClass(): string
+        {
+            return \Modules\Quaeris\Models\User::class;
+        }
+    };
+
+    $resolved = app(\Modules\Xot\Actions\Filament\GetRelatedResourceClassAction::class)->execute($page);
+
+    Assert::assertSame(\Modules\User\Filament\Resources\UserResource::class, $resolved);
+});
+
+it('risolve per nome esatto nel modulo del model, come prima', function (): void {
+    $page = new class
+    {
+        public function getModelClass(): string
+        {
+            return \Modules\Notify\Models\MailTemplate::class;
+        }
+    };
+
+    $resolved = app(\Modules\Xot\Actions\Filament\GetRelatedResourceClassAction::class)->execute($page);
+
+    Assert::assertSame(\Modules\Notify\Filament\Resources\MailTemplateResource::class, $resolved);
+});
+
+it('torna null senza inventare una Resource per un model sconosciuto', function (): void {
+    $page = new class
+    {
+        public function getModelClass(): string
+        {
+            return 'Modules\\Quaeris\\Models\\ModelloSenzaResource';
+        }
+    };
+
+    $resolved = app(\Modules\Xot\Actions\Filament\GetRelatedResourceClassAction::class)->execute($page);
+
+    Assert::assertNull($resolved);
+});

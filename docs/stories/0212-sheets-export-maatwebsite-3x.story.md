@@ -1,4 +1,5 @@
 ---
+created: 2026-12-16
 document_type: story
 updated: 2026-12-16
 title: "Export Excel a piu' fogli: Interface Maatwebsite\\Excel\\Concerns\\Export not found con maatwebsite/excel 3.x"

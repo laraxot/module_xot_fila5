@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Pages;
 
 use Filament\Panel;
+use Filament\Widgets\Widget;
+use Filament\Widgets\WidgetConfiguration;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Modules\Xot\Filament\Widgets\ModulesOverviewWidget;
 use Nwidart\Modules\Laravel\Module;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -19,12 +22,19 @@ use Webmozart\Assert\Assert;
  */
 class MainDashboard extends XotBaseDashboard
 {
-
     // protected static string $routePath = 'main';
 
-    protected static ?string $title = 'Main Dashboard';
-
     protected static ?int $navigationSort = 1;
+
+    public function getTitle(): string
+    {
+        return __('xot::main_dashboard.title');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('xot::main_dashboard.navigation.label');
+    }
 
     /**
      * Use the canonical slug so Filament resolves the home link to this page
@@ -41,6 +51,12 @@ class MainDashboard extends XotBaseDashboard
     {
         $user = Auth::user();
         Assert::notNull($user, '['.__LINE__.']['.class_basename($this).']');
+        // Il super-admin apre ogni pannello (`BaseUser::canAccessPanel()`) anche senza ruoli di modulo: resta qui, con
+        // l'elenco dei moduli, invece di finire sulla home pubblica appena entrato.
+        if ($user->hasRole('super-admin')) {
+            return;
+        }
+
         // Usa roles() come metodo invece della magic property per type safety
         $modules = $user->getModules();
 
@@ -68,7 +84,8 @@ class MainDashboard extends XotBaseDashboard
 
     public function getSubheading(): ?string
     {
-        if (Auth::user()?->getModules() !== []) {
+        $user = Auth::user();
+        if ($user === null || $user->hasRole('super-admin') || $user->getModules() !== []) {
             return null;
         }
 
@@ -93,11 +110,15 @@ class MainDashboard extends XotBaseDashboard
     /**
      * Ottiene i widget da visualizzare nella dashboard.
      *
-     * @return array<string, mixed>
+     * @return array<array-key, class-string<Widget>|WidgetConfiguration>
      */
     public function getWidgets(): array
     {
-        return [];
+        // Con piu' moduli la dashboard principale mostra i moduli veri
+        // dell'utente (#1315 lotto A): prima zero widget, pagina vuota.
+        return [
+            ModulesOverviewWidget::class,
+        ];
     }
 
     /**

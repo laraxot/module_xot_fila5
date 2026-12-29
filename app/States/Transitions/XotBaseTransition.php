@@ -114,7 +114,7 @@ abstract class XotBaseTransition
         } catch (\TypeError|InvalidArgumentException $e) {
             $message = 'channel :['.$recipient->getChannel().'] error: ['.$e->getMessage().']';
             FilamentNotification::make()
-                ->title('Error')
+                ->title(__('xot::hardcoded_ui.error'))
                 ->danger()
                 ->body($message)
                 ->send();

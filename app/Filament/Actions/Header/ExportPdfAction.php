@@ -11,6 +11,7 @@ use Filament\Resources\Pages\ListRecords;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Actions\Pdf\DownloadPdfByViewAction;
 use Modules\Xot\Actions\View\GetViewByModelClassAction;
@@ -51,6 +52,7 @@ class ExportPdfAction extends XotBaseAction
                 return (string) __('xot::export_pdf.tooltip');
             })
             ->action(static function (ListRecords $livewire) {
+                app(EnsureRecentIdentityConfirmationAction::class)->execute();
                 $modelClass = $livewire->getResource()::getModel();
                 /** @var class-string<Model> $modelClass */
                 Gate::authorize('graduatoriaPdf', new $modelClass);

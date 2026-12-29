@@ -42,13 +42,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -56,13 +56,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Yes No Enum',
+            'label' => 'Crea yes no enum',
         ],
         'edit' => [
-            'label' => 'Modifica Yes No Enum',
+            'label' => 'Modifica yes no enum',
         ],
         'delete' => [
-            'label' => 'Elimina Yes No Enum',
+            'label' => 'Elimina yes no enum',
         ],
     ],
 ];

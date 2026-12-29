@@ -18,13 +18,13 @@ use function Safe\preg_match;
  * @see Modules/Xot/docs/adr/0000-template.md
  */
 
-it('ogni ADR in Modules e Themes ha prefisso numerico NNNN-', function (): void {
+it('ogni ADR in root, Modules e Themes ha prefisso numerico NNNN-', function (): void {
     $moduleRoots = [
         dirname(__DIR__, 4),
         dirname(__DIR__, 5).'/Themes',
     ];
     $extraAdrDirs = [
-        dirname(__DIR__, 6).'/docs/adr',
+        dirname(__DIR__, 6).'/docs/architettura/adr',
     ];
 
     $allowed = [
@@ -75,11 +75,11 @@ it('ogni ADR in Modules e Themes ha prefisso numerico NNNN-', function (): void 
             if (in_array($name, $allowed, true)) {
                 continue;
             }
-            if (preg_match('/^\d+-/', $name) !== 1) {
+            if (preg_match('/^\d{4}-/', $name) !== 1) {
                 if (isAdrSupersededStub(file_get_contents($path))) {
                     continue;
                 }
-                $offenders[] = 'docs/adr/'.$name;
+                $offenders[] = 'docs/architettura/adr/'.$name;
             }
         }
     }
@@ -88,7 +88,7 @@ it('ogni ADR in Modules e Themes ha prefisso numerico NNNN-', function (): void 
 });
 
 /**
- * ADR (non README/indici/template) di ogni cartella docs/adr di moduli e temi, raggruppati per cartella.
+ * ADR (non README/indici/template) di root, moduli e temi, raggruppati per cartella.
  *
  * @return array<string, list<string>> percorso relativo della cartella => nomi dei file
  */
@@ -113,8 +113,32 @@ function adrFilesByDirectory(): array
         }
     }
 
+    $rootAdrDir = dirname(__DIR__, 6).'/docs/architettura/adr';
+    if (is_dir($rootAdrDir)) {
+        foreach (glob($rootAdrDir.'/*.md') as $path) {
+            $name = basename($path);
+            if (! in_array($name, $skip, true)) {
+                $byDirectory['docs/architettura/adr'][] = $name;
+            }
+        }
+    }
+
     return $byDirectory;
 }
+
+it('la root ha un indice, un template e ADR indicizzati', function (): void {
+    $rootAdrDir = dirname(__DIR__, 6).'/docs/architettura/adr';
+    expect(is_dir($rootAdrDir))->toBeTrue()
+        ->and(is_file($rootAdrDir.'/README.md'))->toBeTrue()
+        ->and(is_file($rootAdrDir.'/0000-template.md'))->toBeTrue();
+
+    $names = adrFilesByDirectory()['docs/architettura/adr'] ?? [];
+    expect($names)->not->toBeEmpty();
+    $index = file_get_contents($rootAdrDir.'/README.md');
+    foreach ($names as $name) {
+        expect($index)->toContain('('.$name.')');
+    }
+});
 
 it('non riusa mai un numero di ADR nella stessa cartella', function (): void {
     $offenders = [];

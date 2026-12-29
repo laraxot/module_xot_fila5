@@ -42,13 +42,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -56,13 +56,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Gender Enum',
+            'label' => 'Crea gender enum',
         ],
         'edit' => [
-            'label' => 'Modifica Gender Enum',
+            'label' => 'Modifica gender enum',
         ],
         'delete' => [
-            'label' => 'Elimina Gender Enum',
+            'label' => 'Elimina gender enum',
         ],
     ],
 ];

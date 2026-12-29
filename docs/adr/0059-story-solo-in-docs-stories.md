@@ -1,7 +1,8 @@
 ---
+created: 2026-12-16
 title: "Le story vivono solo in `docs/stories/`; `docs/bmad/stories/` non si usa più"
 document_type: decision
-updated: 2026-12-16
+updated: 2026-12-28
 status: "accepted"
 date: 2026-12-16
 decision-makers: [Marco]
@@ -14,7 +15,7 @@ qmd: "ADR 0059 story solo docs/stories niente docs/bmad/stories cartella unica m
 
 ## Context and Problem Statement
 
-Gli ADR [0040](0040-bmad-stories-numbered-filenames.md) e [0055](0055-story-sempre-numerate-nnnn.md)
+Gli ADR [0040](../wiki/argomenti/decisioni-adr.md#0040-bmad-stories-numbered-filenames-bf5c919e59) e [0055](../wiki/argomenti/decisioni-adr.md#0055-story-sempre-numerate-nnnn-58cf6f6c39)
 ammettevano due cartelle di story per ogni owner: `docs/bmad/stories/` (indicata come canonica
 da 0040 e da CLAUDE.md) e `docs/stories/` (dove AGENTS.md e gli agenti scrivevano davvero). Il
 2026-12-16 c'erano 571 story nella prima e 556 nella seconda, con le stesse sequenze `NNNN`
@@ -44,7 +45,8 @@ ID unico per owner e rende la regola verificabile.
 Regole:
 
 1. Le story di modulo o tema vivono in `laravel/Modules/<Mod>/docs/stories/` o
-   `laravel/Themes/<T>/docs/stories/`; quelle cross-module in `docs/stories/` alla root;
+   `laravel/Themes/<T>/docs/stories/`; quelle cross-module in `docs/progetto/stories/` alla root
+   (fino al 2026-12-28 `docs/stories/`, vedi «Aggiornamento»);
    quelle di bashscripts in `bashscripts/docs/stories/`. `docs/bmad/stories/` non si crea più.
 2. Nome `NNNN-slug.story.md` (ADR 0055), sequenza per cartella, corpo MADR (ADR 0039).
    Template unico: `laravel/Modules/Xot/docs/stories/0000-template.story.md`.
@@ -72,8 +74,19 @@ Regole:
 * `find laravel/Modules/*/docs laravel/Themes/*/docs docs bashscripts/docs -path '*/bmad/stories/*'`
   vuoto dopo la chiusura della story Xot 0244.
 
+## Aggiornamento 2026-12-28: la casa in radice
+
+Marco, 2026-12-28: ogni cartella `docs/` ha al massimo 10 sottocartelle dirette
+([#1290](https://github.com/quaeris-tv/base_quaeris_fila5/issues/1290)). In radice erano 70, quindi
+`docs/stories/` è scesa di un livello in `docs/progetto/stories/`. Moduli e temi hanno posto e
+tengono `docs/stories/`: lo stesso giorno un primo riordino le aveva messe in `docs/bmad/stories/`,
+cioè nella cartella che questa decisione vieta, e sono state riportate indietro.
+
+Le guardie (`.github/check-quaeris-story-numbers.php`, `.github/check-coherence.php`) conoscono le
+due case e rifiutano ogni altra.
+
 ## More Information
 
-* Supera in parte: [0040](0040-bmad-stories-numbered-filenames.md),
-  [0055](0055-story-sempre-numerate-nnnn.md).
+* Supera in parte: [0040](../wiki/argomenti/decisioni-adr.md#0040-bmad-stories-numbered-filenames-bf5c919e59),
+  [0055](../wiki/argomenti/decisioni-adr.md#0055-story-sempre-numerate-nnnn-58cf6f6c39).
 * Story: `laravel/Modules/Xot/docs/stories/` (migrazione story in docs/stories).

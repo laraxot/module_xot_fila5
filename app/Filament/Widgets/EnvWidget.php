@@ -89,7 +89,7 @@ class EnvWidget extends XotBaseSchemaWidget
         Artisan::call('config:clear');
 
         Notification::make()
-            ->title('Saved successfully')
+            ->title(__('xot::hardcoded_ui.saved_successfully'))
             ->success()
             ->send();
 
@@ -131,6 +131,12 @@ class EnvWidget extends XotBaseSchemaWidget
         return $options;
     }
 
+    /** Un segreto sta coperto finche' chi puo' vederlo non chiede di leggerlo: lo schermo si condivide e si fotografa. */
+    private static function secretInput(string $name): TextInput
+    {
+        return TextInput::make($name)->password()->revealable()->autocomplete('new-password');
+    }
+
     /**
      * @return array<Component>
      */
@@ -146,8 +152,8 @@ class EnvWidget extends XotBaseSchemaWidget
         $all = [
             'app_url' => TextInput::make('app_url')->required(),
             'debugbar_enabled' => Toggle::make('debugbar_enabled'),
-            'google_maps_api_key' => TextInput::make('google_maps_api_key'),
-            'telegram_bot_token' => TextInput::make('telegram_bot_token'),
+            'google_maps_api_key' => self::secretInput('google_maps_api_key'),
+            'telegram_bot_token' => self::secretInput('telegram_bot_token'),
             'sms_driver' => Select::make('sms_driver')
                 ->options([
                     'smsfactor' => 'SMSFactor',
@@ -158,7 +164,7 @@ class EnvWidget extends XotBaseSchemaWidget
                     'gammu' => 'Gammu',
                     'agiletelecom' => 'Agile Telecom',
                 ]),
-            'netfun_token' => TextInput::make('netfun_token'),
+            'netfun_token' => self::secretInput('netfun_token'),
             'mail_mailer' => Select::make('mail_mailer')
                 ->options(self::mailerOptions()),
             'mail_host' => TextInput::make('mail_host'),
@@ -170,7 +176,7 @@ class EnvWidget extends XotBaseSchemaWidget
                     'ssl' => 'SSL',
                 ]),
             'mail_username' => TextInput::make('mail_username'),
-            'mail_password' => TextInput::make('mail_password'),
+            'mail_password' => self::secretInput('mail_password'),
             'mail_from_address' => TextInput::make('mail_from_address'),
             'mail_from_name' => TextInput::make('mail_from_name'),
         ];

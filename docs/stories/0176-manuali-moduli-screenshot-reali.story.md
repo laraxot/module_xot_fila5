@@ -1,4 +1,6 @@
 ---
+created: 2026-11-30
+updated: 2026-12-28
 title: "STORY — manuali di moduli e temi con screenshot reali e verificabili"
 type: story
 status: in-progress            # proposed | in-progress | review | done | cancelled

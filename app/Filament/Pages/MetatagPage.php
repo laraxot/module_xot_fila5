@@ -42,7 +42,6 @@ class MetatagPage extends XotBasePage
 
     public array $data = [];
 
-
     public function mount(): void
     {
         $config = config('metatag');

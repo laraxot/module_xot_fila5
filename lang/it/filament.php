@@ -8,7 +8,7 @@ return [
             'navigation_label' => 'Gestione Artisan',
             'navigation_group' => 'Sistema',
             'navigation_icon' => 'xot::terminal',
-            'title' => 'Gestione Comandi Artisan',
+            'title' => 'Gestione comandi Artisan',
             'commands' => [
                 'migrate' => [
                     'label' => 'Migrate Database',
@@ -76,13 +76,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',

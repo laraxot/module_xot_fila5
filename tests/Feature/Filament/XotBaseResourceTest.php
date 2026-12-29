@@ -59,6 +59,16 @@ test('xot base resource reads navigation sort from translations', function (): v
     Assert::assertSame(59, NavigationProbeResource::getNavigationSort());
 });
 
+test('senza un ordine tradotto la voce resta in fondo, sempre nello stesso posto', function (): void {
+    app('translator')->addLines([
+        'navigation_probe.navigation.sort' => 0,
+    ], app()->getLocale(), 'xot');
+
+    $sorts = array_map(static fn (): ?int => NavigationProbeResource::getNavigationSort(), range(1, 5));
+
+    Assert::assertSame([100], array_values(array_unique($sorts)));
+});
+
 test('xot base resource can be instantiated', function (): void {
     Assert::assertSame('Xot', NavigationProbeResource::getModuleName());
 });

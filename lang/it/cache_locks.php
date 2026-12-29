@@ -36,4 +36,8 @@ return [
             'label' => 'Scadenza',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun blocco cache',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
 ];

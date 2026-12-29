@@ -1,129 +1,157 @@
 {
+  "module": "Xot",
   "shots": [
     {
-      "name": "login",
+      "name": "xot-admin-login",
       "path": "/xot/admin/login",
+      "caption": "Pagina di accesso al pannello",
       "auth": false,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:11:21.176Z",
+        "at": "2026-12-28T10:41:06.657Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/login",
-        "bytes": 9882,
-        "sha256": "6ed4cc1c1dcfed010d2a7b34da72d6e55045bf1671d37a044704ba39ca5080c5"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 32632,
+        "sha256": "9b4215a7dc038e6fe47f39f3b6a9367f2222098d755699cefe4767ed6ec1ecc9"
       }
     },
     {
-      "name": "modules",
+      "name": "xot-admin-dashboard",
+      "path": "/xot/admin",
+      "caption": "Dashboard del pannello Xot",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 800,
+      "captured": {
+        "at": "2026-12-28T10:41:11.367Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 103858,
+        "sha256": "f59ed2d21d62b96d526bf0c521fc61825fbe2e2d7f79372a9d19572ee6b4b547"
+      }
+    },
+    {
+      "name": "xot-admin-modules",
       "path": "/xot/admin/modules",
+      "caption": "Elenco dei moduli",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:11:54.537Z",
+        "at": "2026-12-28T10:46:11.164Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/modules",
-        "bytes": 33110,
-        "sha256": "5ece4c094820173bc43c438997fe7b098d3790b81274d2cd4d78a1f3de2eec45"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 136066,
+        "sha256": "82a1ed6085d79cc4391efba717ca8efea817735b8e05ba308747297dd232077e"
       }
     },
     {
-      "name": "logs",
+      "name": "xot-admin-logs",
       "path": "/xot/admin/logs",
+      "caption": "Elenco dei file di log",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:12:02.686Z",
+        "at": "2026-12-28T10:41:16.166Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/logs",
-        "bytes": 27394,
-        "sha256": "1d807ec63fc9b3a4d452875589f5b406a5034815a1ef3f4ca02c2b535d7f9613"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 65786,
+        "sha256": "ca348f40389e7682efbb23369e4a8267c31308e25902fe0576355f927cc329dd"
       }
     },
     {
-      "name": "caches",
+      "name": "xot-admin-caches",
       "path": "/xot/admin/caches",
+      "caption": "Elenco delle voci di cache",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:12:10.181Z",
+        "at": "2026-12-28T10:41:18.502Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/caches",
-        "bytes": 27412,
-        "sha256": "a66e3fd25d6e5104cf933a4cfbbec4b593297896bdb583b31dfee90ee0788ef0"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 71040,
+        "sha256": "8ce493bc70e1b6f07e6d47ca2744c93a790b522ca6dcf0b973607a106a905672"
       }
     },
     {
-      "name": "cache-locks",
-      "path": "/xot/admin/cache-locks",
-      "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-11-25T22:15:09.535Z",
-        "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/cache-locks",
-        "bytes": 23948,
-        "sha256": "0cbc9ecef91c48c07e909b060def320a194217e3204d3918922304fc248451b1"
-      }
-    },
-    {
-      "name": "sessions",
+      "name": "xot-admin-sessions",
       "path": "/xot/admin/sessions",
+      "caption": "Elenco delle sessioni",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:15:14.748Z",
+        "at": "2026-12-28T10:41:20.889Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/sessions",
-        "bytes": 23410,
-        "sha256": "e0ddc305272481da687ce66904c9a89b63c4d536168028ba9357e664f90cb206"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 69244,
+        "sha256": "4e923a60821bcfa73fe9ceb783599ab84b1e584ee0a28cafce558852f17d9d22"
       }
     },
     {
-      "name": "health-page",
+      "name": "xot-admin-health-page",
       "path": "/xot/admin/health-page",
+      "caption": "Stato dell'applicazione",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 2000,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:15:21.293Z",
+        "at": "2026-12-28T10:41:23.499Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/health-page",
-        "bytes": 22316,
-        "sha256": "f760281437777c0ed8b7f1788eb1541abdb134d741b4b21e1a53ad73f2fa0673"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 75128,
+        "sha256": "a50af2b94cb49bd1665030ffe722f44dda50786413f2d7658df4fe288c7f1a19"
       }
     },
     {
-      "name": "setting",
-      "path": "/xot/admin/setting",
-      "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-11-25T22:15:27.215Z",
-        "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/setting",
-        "bytes": 35584,
-        "sha256": "abc47c464d42245bd793675003165a9753d4a1e1de110a833d245f00e4bdb50b"
-      }
-    },
-    {
-      "name": "artisan-commands-manager",
+      "name": "xot-admin-artisan-commands-manager",
       "path": "/xot/admin/artisan-commands-manager",
+      "caption": "Gestore dei comandi Artisan",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-11-25T22:13:07.903Z",
+        "at": "2026-12-28T10:41:25.755Z",
         "status": 200,
-        "url": "http://laravelpizza.local/xot/admin/artisan-commands-manager",
-        "bytes": 33468,
-        "sha256": "68bbbd8ebb49319f2cbf26ee0a50e43a0d60bd16dd7d2e6199fe158b329222ed"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 67098,
+        "sha256": "a7c6437451f9cccb0602975cd5a2b2e08525c49ab5a4eca6fcadf1708e120c92"
+      }
+    },
+    {
+      "name": "xot-admin-setting",
+      "path": "/xot/admin/setting",
+      "caption": "Impostazioni generali",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 800,
+      "captured": {
+        "at": "2026-12-28T10:41:28.064Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 93886,
+        "sha256": "28ee9a8e34b722ad1a626334d9c6705468ed6a3afac9591e91dee507a449e452"
       }
     }
   ]

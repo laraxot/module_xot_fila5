@@ -33,9 +33,9 @@ uses(TestCase::class);
  * @var array<string, int>
  */
 const DOCS_CHAT_MARKDOWN_CEILING = [
-    'docs/chat' => 14,
+    'docs/rendicontazione/chat' => 14,
     'laravel/Modules/Comment/docs/chat' => 1,
-    'laravel/Modules/Geo/docs/chat' => 68,
+    'laravel/Modules/Geo/docs/dominio/chat' => 0,
     'laravel/Modules/Rating/docs/chat' => 4,
 ];
 
@@ -48,11 +48,11 @@ function docsChatMarkdownCounts(): array
     $repoRoot = dirname($laravelRoot);
 
     /** @var list<string> $moduleDirs */
-    $moduleDirs = glob($laravelRoot.'/Modules/*/docs/chat', GLOB_ONLYDIR);
+    $moduleDirs = glob($laravelRoot.'/Modules/*/docs/{chat,*/chat}', GLOB_ONLYDIR | GLOB_BRACE);
     /** @var list<string> $themeDirs */
-    $themeDirs = glob($laravelRoot.'/Themes/*/docs/chat', GLOB_ONLYDIR);
+    $themeDirs = glob($laravelRoot.'/Themes/*/docs/{chat,*/chat}', GLOB_ONLYDIR | GLOB_BRACE);
 
-    $dirs = array_merge([$repoRoot.'/docs/chat'], $moduleDirs, $themeDirs);
+    $dirs = array_merge([$repoRoot.'/docs/rendicontazione/chat'], $moduleDirs, $themeDirs);
     $counts = [];
 
     foreach ($dirs as $dir) {

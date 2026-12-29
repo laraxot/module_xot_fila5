@@ -7,10 +7,14 @@ namespace Modules\Xot\Filament\Resources;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
+use Modules\Xot\Filament\Resources\SessionResource\Pages\ListSessions;
+use Modules\Xot\Filament\Traits\RequiresExistingTableTrait;
 use Modules\Xot\Models\Session;
 
 class SessionResource extends XotBaseResource
 {
+    use RequiresExistingTableTrait;
+
     protected static ?string $model = Session::class;
 
     /**
@@ -24,5 +28,13 @@ class SessionResource extends XotBaseResource
     public static function getEloquentQuery(): Builder
     {
         return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), userIdColumns: ['user_id']);
+    }
+
+    #[\Override]
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListSessions::route('/'),
+        ];
     }
 }

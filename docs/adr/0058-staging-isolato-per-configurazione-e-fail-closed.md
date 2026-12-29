@@ -1,4 +1,6 @@
 ---
+created: 2026-12-15
+updated: 2026-12-28
 title: "Lo staging si dichiara isolato per configurazione, e senza l'elenco della produzione non si apre"
 status: "accepted"
 date: 2026-12-15

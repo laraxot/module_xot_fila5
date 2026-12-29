@@ -10,9 +10,10 @@ use function Safe\file_get_contents;
 use function Safe\glob;
 use function Safe\preg_match;
 use function Safe\preg_match_all;
+use function Safe\preg_split;
 
 /*
- * Regola: Modules/Xot/docs/rules/action-behavioral-contract.md. Source-level (nessuna app).
+ * Regola: Modules/Xot/docs/adr/rules/action-behavioral-contract.md. Source-level (nessuna app).
  * I contratti stanno in docs/contracts/ di ogni modulo e tema; il docblock dell'Action
  * contiene il riferimento machine-readable `@contract`.
  */
@@ -38,10 +39,10 @@ function laravelRootForContracts(): string
 }
 
 /** @return list<string> problemi del file di contratto; [] se e' completo e collegato all'Action */
-function behavioralContractProblems(string $contractPath): array
+function behavioralContractProblems(string $contractPath, ?string $source = null): array
 {
     $root = laravelRootForContracts();
-    $source = file_get_contents($contractPath);
+    $source ??= file_get_contents($contractPath);
     $problems = [];
 
     $headings = [];
@@ -68,6 +69,43 @@ function behavioralContractProblems(string $contractPath): array
     }
 
     return [...$problems, ...invariantProblems($source, dirname($contractPath, 3))];
+}
+
+/** Il tipo sta nella frontmatter iniziale: nel corpo la stessa riga puo' comparire come testo citato. */
+function contractDocumentType(string $source): string
+{
+    $frontmatter = [];
+    $type = [];
+    if (preg_match('/\A---\n(.*?)\n---\n/s', $source, $frontmatter) !== 1
+        || preg_match('/^type:\s*"?([\w-]+)"?\s*$/m', (string) ($frontmatter[1] ?? ''), $type) !== 1) {
+        return '';
+    }
+
+    return (string) ($type[1] ?? '');
+}
+
+/**
+ * Le sezioni di un `contract-group`, coi titoli riportati al livello del contratto singolo: cosi' valgono le stesse
+ * verifiche, compresa la presenza di `action:` o `interface:`. Fuori solo le sezioni ritirate (`status: superseded`);
+ * un titolo ripetuto non copre la sezione precedente.
+ *
+ * @return array<string, string> titolo della sezione => contratto
+ */
+function contractGroupSections(string $source): array
+{
+    $sections = [];
+    foreach (array_slice(preg_split('/^## /m', $source), 1) as $section) {
+        if (! is_string($section) || preg_match('/^status: superseded$/m', $section) === 1) {
+            continue;
+        }
+        $title = trim(explode("\n", $section, 2)[0]);
+        if (isset($sections[$title])) {
+            $title .= ' ('.(count($sections) + 1).')';
+        }
+        $sections[$title] = str_replace("\n### ", "\n## ", $section);
+    }
+
+    return $sections;
 }
 
 /**
@@ -149,12 +187,19 @@ it('keeps every behavioral contract complete and linked from its Action', functi
     $root = laravelRootForContracts();
     $problems = [];
     foreach ([...glob($root.'/Modules/*/docs/contracts/*.md'), ...glob($root.'/Themes/*/docs/contracts/*.md')] as $path) {
-        if (! is_string($path) || in_array(basename($path), ['README.md', '_template.md'], true)
-            || ! str_contains(file_get_contents($path), "\ntype: contract\n")) {
+        if (! is_string($path) || in_array(basename($path), ['README.md', '_template.md'], true)) {
             continue;
         }
-        foreach (behavioralContractProblems($path) as $problem) {
-            $problems[] = substr($path, strlen($root) + 1).': '.$problem;
+        $source = file_get_contents($path);
+        $contracts = match (contractDocumentType($source)) {
+            'contract' => ['' => $source],
+            'contract-group' => contractGroupSections($source),
+            default => [],
+        };
+        foreach ($contracts as $title => $contract) {
+            foreach (behavioralContractProblems($path, $contract) as $problem) {
+                $problems[] = substr($path, strlen($root) + 1).($title === '' ? '' : ' «'.$title.'»').': '.$problem;
+            }
         }
     }
 

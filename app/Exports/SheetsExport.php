@@ -28,7 +28,9 @@ final class SheetsExport implements Export, WithMultipleSheets
     /**
      * @param  list<TitledCollectionExport>  $sheets
      */
-    public function __construct(private readonly array $sheets) {}
+    public function __construct(private readonly array $sheets)
+    {
+    }
 
     /**
      * @return list<TitledCollectionExport>

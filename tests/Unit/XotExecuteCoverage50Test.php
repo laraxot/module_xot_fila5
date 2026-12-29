@@ -279,7 +279,9 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         Assert::assertSame(CacheModel::class, $migration->getModelClass());
@@ -403,7 +405,9 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         try {
@@ -526,7 +530,9 @@ describe('Xot execute coverage floor 50', function (): void {
         {
             protected ?string $model_class = CacheModel::class;
 
-            public function up(): void {}
+            public function up(): void
+            {
+            }
         };
 
         try {
@@ -581,7 +587,8 @@ describe('Xot execute coverage floor 50', function (): void {
         } catch (\Throwable) {
         }
         try {
-            $migration->tableUpdate(static function (Blueprint $table): void {});
+            $migration->tableUpdate(static function (Blueprint $table): void {
+            });
         } catch (\Throwable) {
         }
     });
@@ -841,7 +848,8 @@ describe('Xot execute coverage floor 50', function (): void {
         $decorator->renderer(static function (\Throwable $e, Request $request): Response {
             return response('handled', 200);
         });
-        $decorator->consoleRenderer(static function (\Throwable $e, OutputInterface $output): void {});
+        $decorator->consoleRenderer(static function (\Throwable $e, OutputInterface $output): void {
+        });
         $decorator->report(new \RuntimeException('cov'));
         Assert::assertTrue($reported);
         Assert::assertSame(200, $decorator->render(Request::create('/'), new \RuntimeException('r'))->getStatusCode());
@@ -887,7 +895,9 @@ describe('Xot execute coverage floor 50', function (): void {
         } catch (\Throwable) {
         }
 
-        $chart = new class extends XotBaseChartWidget {};
+        $chart = new class extends XotBaseChartWidget
+        {
+        };
         $cref = new \ReflectionClass($chart);
         foreach (['getHeading', 'getData', 'getType', 'getOptionsArray', 'getHeight'] as $method) {
             if (! $cref->hasMethod($method)) {

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-10
 updated: 2026-12-16
 status: "accepted"
 date: 2026-12-09
@@ -142,7 +143,7 @@ solo se la classe usa `render()`.
 
 **Conferma.** Oltre al cricchetto sopra, `Modules/Xot/tests/Unit/Filament/ViewIsResolvedByClassGuardTest.php`: nessuna foglia
 con `$view` uguale alla ricavata, ogni `$view` dichiarata esiste; `ResolvesViewByClassTest.php` per la precedenza e per
-l'elenco delle astratte che usano il trait. Story: [0217-view-ricavata-dalla-classe](../digests/stories-aperte.md).
+l'elenco delle astratte che usano il trait. Story: [0217-view-ricavata-dalla-classe](../wiki/digests/stories-aperte.md).
 
 
 ## Addendum 2026-12-09 (Trade) — XotBasePage risale la gerarchia, zero `$view` in Trade
@@ -208,7 +209,7 @@ genitore `Modules\*` che non sia `XotBase*` (la vista di una XotBase e' il ripie
 Lo usano `XotBasePage::getView()`, `XotBaseWidget` / `XotBaseInfolistWidget::resolveView()` e il trait `GetViewByClass`
 (colonne, entry, campi, dashboard). `XotBasePage` tiene prima di `GENERIC_VIEW` anche il ripiego piatto
 `{modulo}::filament.pages.{classe-kebab}` introdotto dall'addendum Trade (Trade: `portfolio-page`). Due regole di nome per le
-pagine sono un debito: [story 0218](../digests/stories-aperte.md).
+pagine sono un debito: [story 0218](../wiki/digests/stories-aperte.md).
 
 **Come si elimina una `$view` (decisione).**
 
@@ -253,6 +254,6 @@ Scansione fatta su tutti i moduli: nessun altro caso (le altre righe sparite app
 
 `GetViewByClassAction::execute()` toglie dal nome della classe il suffisso della cartella (`checkPrev`: `GeoMapWidget` in `Widgets` diventa `geo-map`). Dieci widget con la vista chiamata col suffisso (`geo-map-widget.blade.php`: Employee x6, Geo, TechPlanner, UI x2) non la trovavano e cadevano in silenzio su `xot::filament.widgets.base`: senza `$view` dichiarata, la vista propria non veniva mai usata (misurato con `executeInHierarchy` su tutti i `XotBaseWidget` concreti: 46 risolti, 10 no).
 
-Decisione: dopo i due candidati senza suffisso (`pub_theme::` e `{modulo}::`) l'azione prova **gli stessi due con il suffisso**. Viene dopo, quindi non scavalca mai un nome senza suffisso che esiste; cambia l'esito solo per le classi che prima lanciavano. Nessuna `$view` da dichiarare e nessun file Blade da rinominare. Prova: `Modules/Xot/tests/Unit/Actions/View/GetViewByClassActionTest.php` (quattro widget reali, la precedenza, l'elenco dei candidati nell'errore); dopo il fix i widget con vista propria ignorata sono 0. Story: [0224](../digests/stories-aperte.md).
+Decisione: dopo i due candidati senza suffisso (`pub_theme::` e `{modulo}::`) l'azione prova **gli stessi due con il suffisso**. Viene dopo, quindi non scavalca mai un nome senza suffisso che esiste; cambia l'esito solo per le classi che prima lanciavano. Nessuna `$view` da dichiarare e nessun file Blade da rinominare. Prova: `Modules/Xot/tests/Unit/Actions/View/GetViewByClassActionTest.php` (quattro widget reali, la precedenza, l'elenco dei candidati nell'errore); dopo il fix i widget con vista propria ignorata sono 0. Story: [0224](../wiki/digests/stories-aperte.md).
 
 Effetto da conoscere: quei dieci widget ora mostrano la loro vista vera (prima mostravano la generica). Le dieci viste compilano; il rendering con dati reali non e' provato da un test che giri qui.

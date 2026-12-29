@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Providers\Filament;
 
-use Filament\Actions\Action;
-use Filament\Auth\Pages\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
@@ -19,11 +18,17 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Modules\User\Filament\Pages\Auth\ConfirmIdentity;
+use Modules\User\Filament\Pages\Auth\EditProfile;
+use Modules\User\Filament\Pages\Auth\PasswordExpired;
 use Modules\User\Filament\Pages\MyProfilePage;
+use Modules\User\Http\Middleware\PasswordExpiryMiddleware;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Actions\Security\GetCspNonceAction;
+use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
@@ -49,8 +54,24 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             // avatar predefinito generato in locale: il provider di Filament carica ui-avatars.com a ogni pagina (DCP-139)
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarFullyCollapsibleOnDesktop()
+            ->collapsibleNavigationGroups()
+            ->darkMode()
             ->spa()
-            ->profile(null, true);
+            ->unsavedChangesAlerts()
+            // Ricerca globale spenta in modo esplicito, come nei pannelli modulo:
+            // nessuna resource dichiara attributi ricercabili tenant-scoped (#361),
+            // accenderla ora cercherebbe sui soli titoli di default.
+            ->globalSearch(false)
+            // Stessa campanella dei pannelli modulo: una notifica database
+            // (es. export pronto) si vede anche restando su /admin.
+            ->databaseNotifications()
+            ->databaseNotificationsPollingInterval('60s')
+            ->registration(null)
+            // Profilo unico canonico, come i pannelli modulo (XotBasePanelProvider):
+            // /admin/profile (filament.admin.auth.profile). Con profile(null) il
+            // middleware MFA privilegiati non aveva URL profilo (getProfileUrl null)
+            // e rimandava al login; MyProfilePage resta solo redirect dai vecchi link.
+            ->profile(EditProfile::class, isSimple: false);
 
         // Stessa modalita' MFA del dominio dei pannelli modulo: qui c'e' il profilo, da cui la si attiva se facoltativa.
         // @see Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
@@ -81,7 +102,10 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
 
         $panel = $panel->pages([
             MainDashboard::class,
+            // Solo compatibilita': /admin/my-profile-page reindirizza a /admin/profile.
             MyProfilePage::class,
+            PasswordExpired::class,
+            ConfirmIdentity::class,
         ]);
 
         if (is_dir($widgetsPath)) {
@@ -118,6 +142,7 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 SetPanelLocaleFromUserMiddleware::class,
                 // Chi ha l'MFA attiva entra solo dopo il codice, da qualunque login arrivi (ADR Xot 0049).
                 EnsureMultiFactorChallengePassedMiddleware::class,
+                PasswordExpiryMiddleware::class,
             ], isPersistent: true)
             // Fix "This page has expired" (Livewire) sulla pagina di login del
             // panel admin principale: vedi spiegazione e riproduzione in
@@ -126,16 +151,22 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             // estende, e' un provider separato per il panel 'admin' root).
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => <<<'HTML'
-                    <script>
+                static function (): string {
+                    // Nonce obbligatorio (ADR 0001): senza, la CSP applicata blocca lo script.
+                    $nonce = e(app(GetCspNonceAction::class)->execute());
+
+                    return <<<HTML
+                    <script nonce="{$nonce}">
                         window.addEventListener('pageshow', function (event) {
                             if (event.persisted) {
                                 window.location.reload();
                             }
                         });
                     </script>
-                    HTML,
-                scopes: Login::class,
+                    HTML;
+                },
+                // La stessa classe passata a ->login(): Filament non guarda le classi padre.
+                scopes: PanelLogin::class,
             )
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
@@ -156,22 +187,19 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
             // ...
         ];
          */
+        // Gruppi del menu moduli in ordine governato (#1315 lotto A):
+        // operativita', contenuti e dati, sistema. Prima un solo gruppo
+        // inglese "Modules" con ordine casuale.
+        $panel->navigationGroups(array_map(
+            static fn (string $group): NavigationGroup => NavigationGroup::make()
+                ->label(PanelModuleAdapter::groupLabel($group)),
+            PanelModuleAdapter::NAVIGATION_GROUPS,
+        ));
         $panel->navigationItems($navs);
 
-        // L'URL si risolve al render: al boot del provider le rotte non ci sono ancora e `getUrl()` fallirebbe.
-        // Con l'MFA facoltativa e' da questa pagina che l'utente la attiva (ADR Xot 0047).
-        // Il link «#» era un debug tenancy: toglieva la pagina da cui si attiva il secondo fattore.
-        $panelId = $panel->getId();
-
-        $profileLabelRaw = __('user::default.profile.my_profile');
-        $profileLabel = is_string($profileLabelRaw) ? $profileLabelRaw : null;
-
-        $panel->userMenuItems([
-            Action::make('profile')
-                ->label($profileLabel)
-                ->url(static fn (): string => MyProfilePage::getUrl(panel: $panelId))
-                ->icon('heroicon-o-user'),
-        ]);
+        // Nessuna voce profilo manuale nel menu utente: con ->profile(EditProfile)
+        // la aggiunge Filament (come nei pannelli modulo); una Action 'profile'
+        // qui la duplicherebbe/sostituirebbe con l'URL della vecchia pagina.
 
         return $panel;
     }

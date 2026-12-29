@@ -39,4 +39,8 @@ return [
             'label' => 'User agent',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessuna sessione',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
+    ],
 ];

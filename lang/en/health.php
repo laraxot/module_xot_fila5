@@ -19,17 +19,20 @@ return [
         ],
     ],
     'navigation' => [
-        'label' => 'Missing Navigation Label',
+        'label' => 'Application health',
         'plural_label' => 'Missing Navigation Plural Label',
-        'group' => 'Missing Group',
+        'group' => ['name' => 'System'],
         'icon' => 'heroicon-o-puzzle-piece',
-        'sort' => 100,
+        'sort' => 10,
     ],
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'page' => [
         'last_check' => [
             'label' => 'Last check',
-        ],
+        ], 'never_run' => ['heading' => 'No check has run yet', 'description' => 'Press “Refresh” to run the checks and see the results here.'],
     ],
+    'title' => 'Application health',
+    'heading' => 'Application health',
+    'actions' => ['refresh' => ['tooltip' => 'Runs every check again']],
 ];

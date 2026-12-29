@@ -42,13 +42,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -56,13 +56,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Pdf Engine Enum',
+            'label' => 'Crea PDF engine enum',
         ],
         'edit' => [
-            'label' => 'Modifica Pdf Engine Enum',
+            'label' => 'Modifica PDF engine enum',
         ],
         'delete' => [
-            'label' => 'Elimina Pdf Engine Enum',
+            'label' => 'Elimina PDF engine enum',
         ],
     ],
     'test' => 'pdf engine enum',

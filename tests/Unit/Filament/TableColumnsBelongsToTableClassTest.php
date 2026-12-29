@@ -31,8 +31,6 @@ uses(TestCase::class)->group('no-db');
  * Gemella di `FormSchemaBelongsToFormClassTest` per il lato tabella. Esiste perche'
  * la regola e' gia' regredita: la rimozione di `HasXotTable` da `XotBaseListRecords`
  * ha reso morti 90 hook di pagina in un istante e nessuno se n'e' accorto per giorni.
- *
- * @see docs/wiki/rules/xot-table-method-names.md
  */
 
 /**

@@ -13,15 +13,6 @@ use function Safe\json_decode;
 uses(TestCase::class);
 
 /*
- * Linea di base dichiarata (2026-12-02): comandi non registrati da nessuna parte. Si tolgono da qui
- * quando si registrano (o si cancellano); un comando nuovo non entra. I sei di Xot sono usciti con
- * ADR Xot 0048: erano solo fuori dalla cache. Il modulo Geo non e' installato in tutti i progetti.
- */
-const COMANDI_NON_REGISTRATI_NOTI = [
-    'Modules\\Geo\\Console\\Commands\\SushiCommand',
-];
-
-/*
  * Ogni comando dei moduli attivi esiste per Artisan.
  *
  * Alcuni moduli registrano i comandi da `app/Console/Commands/_components.json`, una cache
@@ -48,7 +39,7 @@ test('ogni comando dei moduli attivi e\' registrato in Artisan', function (): vo
             if ((new ReflectionClass($class))->isAbstract()) {
                 continue;
             }
-            if (! isset($registered[$class]) && ! in_array($class, COMANDI_NON_REGISTRATI_NOTI, true)) {
+            if (! isset($registered[$class])) {
                 $missing[] = $class;
             }
         }

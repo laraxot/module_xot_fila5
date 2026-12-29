@@ -33,8 +33,9 @@ class FixFilesystemPermissions extends Command
      */
     public function handle(): int
     {
-        $diskName = $this->option('disk');
-        $recursive = $this->option('recursive');
+        $diskOption = $this->option('disk');
+        $diskName = is_string($diskOption) && $diskOption !== '' ? $diskOption : 'public';
+        $recursive = $this->option('recursive') === true;
 
         $this->info("🔧 Verifica permessi per il disk: {$diskName}");
 

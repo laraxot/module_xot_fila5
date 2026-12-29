@@ -12,9 +12,9 @@ use function Safe\preg_match;
 /**
  * Scrive un array su file PHP o JSON (sovrascrive).
  *
- * @see docs/contracts/save-array-action.md
+ * @see docs/contracts/arr.md
  *
- * @contract docs/contracts/save-array-action.md
+ * @contract docs/contracts/arr.md
  */
 class SaveArrayAction
 {
@@ -55,7 +55,9 @@ class SaveArrayAction
             || preg_match('#(?:^|/)config(?:/|$)#', $normalized) === 1) {
             // Consenti solo path esplicitamente sotto sys_get_temp_dir o storage/framework/testing.
             $tmp = str_replace('\\', '/', sys_get_temp_dir());
-            if (str_starts_with($normalized, $tmp)) {
+            // La config dell'installazione stessa resta vietata anche quando l'intero progetto sta sotto la cartella temporanea.
+            $ownConfig = str_replace('\\', '/', config_path()).'/';
+            if (str_starts_with($normalized, $tmp) && ! str_starts_with($normalized, $ownConfig)) {
                 return;
             }
             if (str_contains($normalized, '/storage/framework/testing/')) {

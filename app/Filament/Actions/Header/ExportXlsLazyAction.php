@@ -10,6 +10,7 @@ namespace Modules\Xot\Filament\Actions\Header;
 use Exception;
 use Filament\Resources\Pages\ListRecords;
 use Illuminate\Support\LazyCollection;
+use Modules\User\Actions\Auth\EnsureRecentIdentityConfirmationAction;
 use Modules\Xot\Actions\Export\ExportXlsByLazyCollection;
 use Modules\Xot\Actions\Export\ExportXlsByQuery;
 use Modules\Xot\Actions\Export\ExportXlsStreamByLazyCollection;
@@ -37,6 +38,7 @@ class ExportXlsLazyAction extends XotBaseAction
             ->successNotificationTitle((string) __('xot::export_xls.actions.export_xls.success'))
             ->requiresConfirmation()
             ->action(static function (ListRecords $livewire) {
+                app(EnsureRecentIdentityConfirmationAction::class)->execute();
                 $filename =
                     class_basename($livewire).
                     '-'.

@@ -115,7 +115,13 @@ test('backup non cifrato, non immutabile o fuori regione UE approvata', function
     );
 
     expect($result['ok'])->toBeFalse()
-        ->and($result['problems'])->toHaveCount(3);
+        ->and($result['problems'])->toBe([
+            'Backup backup-2027-06-13 fuori dalle regioni UE approvate o senza regione dichiarata.',
+            'Backup backup-2027-06-14 non risulta immutabile.',
+            'Backup backup-2027-06-15 non risulta cifrato.',
+            // L'unico backup dell'ultimo giorno e' quello non cifrato: scartato quello, le copie valide sono zero.
+            'Ultimo giorno con backup: 0 domini di guasto distinti, attesi 1.',
+        ]);
 });
 
 test('regioni approvate non configurate e ultimo backup vecchio: fail-closed', function (): void {

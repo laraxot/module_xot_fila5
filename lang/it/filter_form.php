@@ -26,13 +26,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Filter Form',
+            'label' => 'Crea filter form',
         ],
         'edit' => [
-            'label' => 'Modifica Filter Form',
+            'label' => 'Modifica filter form',
         ],
         'delete' => [
-            'label' => 'Elimina Filter Form',
+            'label' => 'Elimina filter form',
         ],
         'save' => [
             'icon' => 'save',

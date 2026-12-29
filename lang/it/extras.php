@@ -26,19 +26,23 @@ return [
     ],
     'fields' => [
         'model_type' => [
-            'label' => 'model_type',
+            'label' => 'Tipo di record',
         ],
         'model_id' => [
-            'label' => 'model_id',
+            'label' => 'ID del record',
         ],
         'extra_attributes' => [
-            'label' => 'extra_attributes',
+            'label' => 'Attributi aggiuntivi',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
         ],
+    ],
+    'table' => [
+        'empty_heading' => 'Nessun dato extra',
+        'empty_description' => 'Non ci sono elementi da mostrare: rimuovi i filtri attivi.',
     ],
 ];

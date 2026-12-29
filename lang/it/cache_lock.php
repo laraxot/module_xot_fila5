@@ -7,11 +7,11 @@ return [
         'name' => 'Blocco cache',
         'plural' => 'cache locks',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
-        'label' => 'Lock Cache',
+        'label' => 'Blocchi della cache',
         'icon' => 'heroicon-o-shield-exclamation',
-        'sort' => 95,
+        'sort' => 60,
     ],
     'pages' => [
         'health_check_results' => [
@@ -28,7 +28,7 @@ return [
             ],
         ],
     ],
-    'label' => 'Cache Lock',
+    'label' => 'Blocco della cache',
     'plural_label' => 'Cache Lock (Plurale)',
     'fields' => [
         'id' => [
@@ -38,13 +38,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -52,15 +52,15 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Cache Lock',
+            'label' => 'Crea cache lock',
             'icon' => 'create',
         ],
         'edit' => [
-            'label' => 'Modifica Cache Lock',
+            'label' => 'Modifica cache lock',
             'icon' => 'edit',
         ],
         'delete' => [
-            'label' => 'Elimina Cache Lock',
+            'label' => 'Elimina cache lock',
             'icon' => 'delete',
         ],
         'createAnother' => [
@@ -73,13 +73,13 @@ return [
             'icon' => 'view',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
     ],
 ];

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Links;
 
+use Filament\Resources\Resource;
 use Livewire\Livewire;
 use Safe\Exceptions\UrlException;
 
@@ -85,6 +86,17 @@ final class RecordAnchor
         return $previousPath === $indexPath || str_starts_with($previousPath, rtrim($indexPath, '/').'/') ? $previousUrl : null;
     }
 
+    /**
+     * Indirizzo dell'elenco, o null se la resource non ha la pagina `index`: una resource annidata (i grafici sotto un
+     * questionario) si raggiunge solo dal padre, e `getUrl('index')` lancerebbe `RouteNotFoundException` (#1315).
+     *
+     * @param  class-string  $resource
+     */
+    public static function indexUrl(string $resource): ?string
+    {
+        return is_subclass_of($resource, Resource::class) && $resource::hasPage('index') ? $resource::getUrl('index') : null;
+    }
+
     private static function pathOf(string $url): ?string
     {
         try {
@@ -101,8 +113,6 @@ final class RecordAnchor
      * (pagina, filtri) con l'ancora del record. Ordine: `return_to` esplicito → pagina precedente se e' l'elenco →
      * `return_to` portato dalla pagina precedente della stessa resource (view/edit) → elenco + ancora.
      * Ogni candidato passa da {@see resolveReturnTo()} (solo URL interni).
-     *
-     * @see Modules/Ptv/docs/adr/0010-indietro-torna-alla-riga-dell-elenco.md
      */
     public static function returnUrl(?string $returnTo, ?string $previousUrl, string $indexUrl, int|string $key): string
     {

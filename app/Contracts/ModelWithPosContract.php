@@ -50,4 +50,7 @@ use Spatie\ModelStatus\Status;
  *
  * @mixin Model
  */
-interface ModelWithPosContract {}
+interface ModelWithPosContract
+{
+    // ...
+}

@@ -14,9 +14,9 @@ use Webmozart\Assert\Assert;
 /**
  * Invia al record il suo PDF via SMTP e registra l'invio nei suoi log.
  *
- * @see docs/contracts/send-mail-by-record-action.md
+ * @see docs/contracts/operazioni-generali.md
  *
- * @contract docs/contracts/send-mail-by-record-action.md
+ * @contract docs/contracts/operazioni-generali.md
  */
 class SendMailByRecordAction
 {

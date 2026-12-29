@@ -9,6 +9,9 @@ use Modules\Xot\Actions\Health\GetHealthChecksAction;
 use Modules\Xot\Tests\TestCase;
 use Spatie\Health\Checks\Check;
 use Spatie\Health\Checks\Checks\DatabaseCheck;
+use Spatie\Health\Checks\Checks\DatabaseConnectionCountCheck;
+use Spatie\Health\Checks\Checks\DatabaseSizeCheck;
+use Spatie\Health\Checks\Checks\DatabaseTableSizeCheck;
 use Spatie\Health\Checks\Checks\FlareErrorOccurrenceCountCheck;
 use Spatie\Health\Checks\Checks\HorizonCheck;
 use Spatie\Health\Checks\Checks\QueueCheck;
@@ -115,4 +118,31 @@ test('il controllo di Flare non c\'e\' senza progetto e token, e c\'e\' con tutt
 
     config(['health.flare.api_token' => 'token-di-prova', 'health.flare.project_id' => '123']);
     expect(healthRegisteredCheckClasses())->toContain(FlareErrorOccurrenceCountCheck::class);
+});
+
+test('su SQLite non registra controlli dimensioni/connessioni che Spatie non supporta', function (): void {
+    config([
+        'database.default' => 'sqlite',
+        'database.connections.sqlite.driver' => 'sqlite',
+    ]);
+
+    $classes = healthRegisteredCheckClasses();
+
+    expect($classes)->toContain(DatabaseCheck::class)
+        ->and($classes)->not->toContain(DatabaseSizeCheck::class)
+        ->and($classes)->not->toContain(DatabaseTableSizeCheck::class)
+        ->and($classes)->not->toContain(DatabaseConnectionCountCheck::class);
+});
+
+test('su MySQL registra controlli dimensioni e connessioni database', function (): void {
+    config([
+        'database.default' => 'mysql',
+        'database.connections.mysql.driver' => 'mysql',
+    ]);
+
+    $classes = healthRegisteredCheckClasses();
+
+    expect($classes)->toContain(DatabaseSizeCheck::class)
+        ->and($classes)->toContain(DatabaseTableSizeCheck::class)
+        ->and($classes)->toContain(DatabaseConnectionCountCheck::class);
 });

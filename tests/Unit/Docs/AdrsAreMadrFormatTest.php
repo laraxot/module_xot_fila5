@@ -48,6 +48,20 @@ function madrNumberedAdrs(): array
         }
     }
 
+    $rootAdrDir = dirname($laravelRoot).'/docs/architettura/adr';
+    if (is_dir($rootAdrDir)) {
+        $finder = Finder::create()
+            ->files()
+            ->in($rootAdrDir)
+            ->depth('== 0')
+            ->name('/^\d{4}-.+\.md$/')
+            ->notName('0000-template.md');
+
+        foreach ($finder as $file) {
+            $adrs['../docs/architettura/adr/'.$file->getRelativePathname()] = $file->getContents();
+        }
+    }
+
     ksort($adrs);
 
     return $adrs;
@@ -95,7 +109,7 @@ function madrHasItalianLegacySections(string $contents): bool
         && preg_match('/^## (Decisione|Esito)\b/m', $contents) === 1;
 }
 
-it('trova gli ADR numerati di moduli e temi', function (): void {
+it('trova gli ADR numerati di moduli, temi e root', function (): void {
     expect(madrNumberedAdrs())->not->toBeEmpty();
 });
 
@@ -156,4 +170,28 @@ it('ogni ADR apre con un frontmatter YAML chiuso', function (): void {
     }
 
     expect($offenders)->toBe([]);
+});
+
+it('gli ADR di progetto seguono MADR breve e frontmatter Quaeris', function (): void {
+    $checked = 0;
+    $offenders = [];
+    foreach (madrNumberedAdrs() as $path => $contents) {
+        if (! str_starts_with($path, '../docs/architettura/adr/')) {
+            continue;
+        }
+        $checked++;
+        foreach (['title', 'type', 'status', 'date', 'created', 'updated', 'decision-makers', 'consulted', 'informed', 'qmd'] as $key) {
+            if (madrFrontmatterValue($contents, $key) === null || madrFrontmatterValue($contents, $key) === '') {
+                $offenders[] = $path.' missing '.$key;
+            }
+        }
+        foreach (['## Decision Drivers', '### Consequences', '### Confirmation', '## More Information'] as $heading) {
+            if (preg_match('/^'.preg_quote($heading, '/').'\\s*$/m', $contents) !== 1) {
+                $offenders[] = $path.' missing '.$heading;
+            }
+        }
+    }
+
+    expect($checked)->toBeGreaterThan(0)
+        ->and($offenders)->toBe([]);
 });

@@ -15,8 +15,6 @@ uses(TestCase::class);
  * `laravel/Modules/` contiene solo moduli: ogni cartella ha un `module.json`.
  * Una cartella senza (`test`, `docs`, `x`, `Config`...) e' scritta a runtime da un test o da un tool:
  * il 2026-08-24 sette di queste finirono in git.
- *
- * @see docs/chat/moduli-fantasma-scritti-dai-test.md
  */
 /**
  * @return list<string>

@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Config\GetTenantConfigArrayAction;
 use Modules\Tenant\Actions\Config\SaveTenantConfigAction;
 use Modules\Xot\Actions\Config\GetModuleConfigDataAction;
+use Modules\Xot\Actions\Data\DropNullsForRequiredPropertiesAction;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Spatie\LaravelData\Data;
@@ -105,7 +106,7 @@ abstract class BaseSettingPage extends XotBasePage
         $dataClass = static::getConfigDataClass();
 
         /** @var array<string, mixed> $data */
-        $data = $dataClass::from($state)->toArray();
+        $data = $dataClass::from(app(DropNullsForRequiredPropertiesAction::class)->execute($dataClass, $state))->toArray();
         app(SaveTenantConfigAction::class)->execute(static::getConfigName(), $data);
 
         // Ricarica dal file: il form mostra quello che e' stato davvero scritto (normalizzato e

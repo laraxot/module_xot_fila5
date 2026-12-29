@@ -29,6 +29,7 @@ abstract class XotBaseViewRecord extends FilamentViewRecord
                 // compariva grezza sulla pagina. `xot::buttons.back` e' tradotta in it/en/de.
                 ->label(__('xot::buttons.back'))
                 ->icon('heroicon-o-arrow-left')
+                ->color('gray')
                 ->url(function (): string {
                     $record = $this->getRecord();
                     $returnTo = request()->query(RecordAnchor::RETURN_TO_PARAMETER);

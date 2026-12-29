@@ -18,13 +18,15 @@ use Filament\Support\Components\Component;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Filament\GetResourceClassNameByModelClassAction;
 use Modules\Xot\Actions\GetTransKeyAction;
-use Modules\Xot\Actions\ModelClass\CountAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
@@ -39,6 +41,8 @@ use function Safe\glob;
 abstract class XotBaseResource extends FilamentResource
 {
     use NavigationLabelTrait;
+
+    private const int NAVIGATION_BADGE_SECONDS = 300;
 
     protected static ?string $model = null;
 
@@ -149,7 +153,7 @@ abstract class XotBaseResource extends FilamentResource
      *
      * ATTENZIONE: NON rendere `getFormSchema()` astratto senza prima migrare i
      * ~100 consumer che ancora implementano solo `getFormSchemaOld()` (grep
-     * `getFormSchemaOld` su `Modules/*`) — vedi docs/chat/STOP-*-getformschema-*.md.
+     * `getFormSchemaOld` su `Modules/*`) — vedi docs/rendicontazione/chat/STOP-*-getformschema-*.md.
      *
      * NON final: ~55 Resource in Modules/* sovrascrivono questo metodo durante
      * la migrazione. Con `final` ogni override fallisce al bootstrap
@@ -324,15 +328,26 @@ abstract class XotBaseResource extends FilamentResource
     {
         try {
             // Pannello con tenancy (es. ristoratore): si contano solo i record del tenant corrente,
-            // con la query della risorsa. La stima di information_schema conta le righe di tutti i
-            // tenant: numero sbagliato e dato di altri tenant esposto.
-            $count = Filament::getTenant() !== null
-                ? static::getEloquentQuery()->count()
-                : app(CountAction::class)->execute(static::getModel());
+            // con la query della risorsa.
+            // Senza tenancy: stessa query, quindi lo stesso perimetro della lista, tenuta per pochi minuti. Prima il
+            // numero veniva contato una volta sola nella vita dell'installazione e non cambiava piu' (#1315).
+            $tenant = Filament::getTenant();
+            $badgeKey = 'navigation-badge:'
+                .SafeStringCastAction::cast(Filament::getCurrentPanel()?->getId()).':'
+                .SafeStringCastAction::cast($tenant?->getKey()).':'
+                .SafeStringCastAction::cast(auth()->id()).':'
+                .static::class;
+            $count = Cache::remember(
+                $badgeKey,
+                self::NAVIGATION_BADGE_SECONDS,
+                static fn (): int => static::getEloquentQuery()->count(),
+            );
 
-            return number_format($count, 0).'';
+            return (string) Number::format($count, locale: app()->getLocale());
         } catch (\Throwable $e) {
-            report($e);
+            if (Cache::add('navigation-badge-error:'.hash('sha256', static::class), true, 3600)) {
+                report($e);
+            }
 
             return '--';
         }

@@ -485,15 +485,16 @@ class DatabaseRestoreCommand extends Command
      */
     private function openDump(string $path)
     {
+        $stream = null;
         try {
-            return VerifyBackupDumpAction::isGzip($path)
+            $stream = VerifyBackupDumpAction::isGzip($path)
                 ? fopen('compress.zlib://'.$path, 'rb')
                 : fopen($path, 'rb');
         } catch (\Throwable $throwable) {
             $this->error($throwable->getMessage());
-
-            return null;
         }
+
+        return $stream;
     }
 
     /**

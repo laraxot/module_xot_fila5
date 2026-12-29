@@ -10,6 +10,8 @@ use Filament\Support\Facades\FilamentAsset;
 use Modules\Xot\Actions\File\AssetAction;
 use Modules\Xot\Filament\Pages\MainDashboard;
 
+use function Safe\filemtime;
+
 class AdminPanelProvider extends XotBasePanelProvider
 {
     protected string $module = 'Xot';
@@ -33,28 +35,26 @@ class AdminPanelProvider extends XotBasePanelProvider
         // escono dallo schermo invece di scendere su una riga successiva.
         // Il CSS appartiene al modulo Xot: pubblicarlo tramite AssetAction
         // rende disponibile il file prima che Filament emetta l'URL.
-        $headerActionsCss = app(AssetAction::class)->execute('xot::css/header-actions-wrap.css');
-        // Story UI mobile-ux-pass: bersaglio di tocco >= 44 px per le azioni di riga sotto 640 px.
         // Gli asset Filament sono globali: valgono per tutti i pannelli, non solo per quello Xot.
-        $mobileTouchCss = app(AssetAction::class)->execute('xot::css/mobile-touch-targets.css');
-        // Riga di elenco raggiunta da un ritorno con ancora (#record-N): offset sotto la barra sticky + evidenziazione.
-        $recordAnchorCss = app(AssetAction::class)->execute('xot::css/record-anchor-highlight.css');
+        $sheets = [
+            'header-actions-wrap',
+            // Story UI mobile-ux-pass: bersaglio di tocco >= 44 px per le azioni di riga sotto 640 px.
+            'mobile-touch-targets',
+            // Riga di elenco raggiunta da un ritorno con ancora (#record-N): offset sotto la barra sticky + evidenziazione.
+            'record-anchor-highlight',
+            // Utility Tailwind delle nostre viste, che il CSS di Filament non contiene (#1315).
+            'back-office-utilities',
+            // Contrasto e bersagli che il CSS di Filament lascia sotto WCAG 2.2 AA (#1315).
+            'accessibility',
+        ];
 
         FilamentAsset::register(
-            [
-                Css::make(
-                    'xot-header-actions-wrap',
-                    asset($headerActionsCss),
-                ),
-                Css::make(
-                    'xot-mobile-touch-targets',
-                    asset($mobileTouchCss),
-                ),
-                Css::make(
-                    'xot-record-anchor-highlight',
-                    asset($recordAnchorCss),
-                ),
-            ],
+            array_map(static function (string $sheet): Css {
+                $url = asset(app(AssetAction::class)->execute("xot::css/{$sheet}.css"));
+
+                // La versione cambia col file: dopo un rilascio il browser non resta sul foglio vecchio.
+                return Css::make("xot-{$sheet}", $url.'?v='.filemtime(module_path('Xot', "public/css/{$sheet}.css")));
+            }, $sheets),
             'xot::admin',
         );
 

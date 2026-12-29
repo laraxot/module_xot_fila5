@@ -31,7 +31,8 @@ final readonly class BackupArchiveData
         public array $databaseDumps,
         public int $fileCount,
         public array $problems,
-    ) {}
+    ) {
+    }
 
     public function isRestorable(): bool
     {

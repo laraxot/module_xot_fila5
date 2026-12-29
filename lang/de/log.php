@@ -7,11 +7,11 @@ return [
         'name' => 'Log',
         'plural' => 'Logs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Gestione e monitoraggio dei log di sistema',
         ],
-        'label' => 'Protokoll',
-        'sort' => '15',
+        'label' => 'Logs',
+        'sort' => 30,
         'icon' => 'xot-log',
     ],
     'fields' => [

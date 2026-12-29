@@ -35,13 +35,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -49,13 +49,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Xls Action',
+            'label' => 'Crea XLS action',
         ],
         'edit' => [
-            'label' => 'Modifica Xls Action',
+            'label' => 'Modifica XLS action',
         ],
         'delete' => [
-            'label' => 'Elimina Xls Action',
+            'label' => 'Elimina XLS action',
         ],
     ],
 ];

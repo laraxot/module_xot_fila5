@@ -1,0 +1,59 @@
+/*
+ * WCAG 2.2 AA nei pannelli: tre punti che il CSS di Filament 5.12 lascia sotto soglia, misurati con axe sul verde
+ * istituzionale #007A52 e sui grigi zinc (#1315). Da ricontrollare quando si aggiorna Filament.
+ */
+
+/* 1.4.3: nel tema scuro il testo bianco sul verde 600 si ferma a 3,5:1. Le tonalita' 700 e 800 superano 4,5:1. */
+.dark .fi-btn.fi-color-primary:not(.fi-outlined) {
+    --dark-bg: var(--color-700);
+    --dark-hover-bg: var(--color-800);
+}
+
+/* 1.4.3: l'etichetta dentro il campo («Ordina per») sul grigio scuro si ferma a 4,38:1. */
+.dark .fi-input-wrp .fi-input-wrp-label {
+    color: var(--gray-300);
+}
+
+/* 2.5.8: la croce che svuota una tendina misura 16 px. L'area diventa 24 px, il disegno resta di 16 px. */
+.fi-select-input .fi-select-input-value-remove-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline-end: -0.25rem;
+    mask-size: 1rem 1rem;
+}
+
+/* 2.4.7: Filament toglie il contorno e la maschera taglierebbe comunque il nostro: col fuoco la croce cresce e si colora. */
+.fi-select-input .fi-select-input-value-remove-btn:focus-visible {
+    color: var(--primary-600);
+    mask-size: 1.5rem 1.5rem;
+}
+
+.dark .fi-select-input .fi-select-input-value-remove-btn:focus-visible {
+    color: var(--primary-400);
+}
+
+/*
+ * 1.4.3: le nostre viste dichiarano spesso solo il colore del tema chiaro; sul fondo scuro il rosso 600 si ferma a 2,75:1.
+ * Vale solo per chi non dichiara gia' un `dark:text-*` e non sta su un riquadro che resta bianco.
+ */
+.dark .text-danger-600:not([class*="dark:text-"], .bg-white, .bg-white *) {
+    color: var(--danger-400);
+}
+
+.dark .text-warning-600:not([class*="dark:text-"], .bg-white, .bg-white *) {
+    color: var(--warning-400);
+}
+
+.dark .text-success-600:not([class*="dark:text-"], .bg-white, .bg-white *) {
+    color: var(--success-400);
+}
+
+.dark .text-gray-500:not([class*="dark:text-"], .bg-white, .bg-white *),
+.dark .text-gray-600:not([class*="dark:text-"], .bg-white, .bg-white *) {
+    color: var(--gray-400);
+}
+
+.dark .text-gray-700:not([class*="dark:text-"], .bg-white, .bg-white *),
+.dark .text-gray-900:not([class*="dark:text-"], .bg-white, .bg-white *) {
+    color: var(--gray-200);
+}

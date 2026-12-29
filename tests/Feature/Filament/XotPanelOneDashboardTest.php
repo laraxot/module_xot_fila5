@@ -13,7 +13,7 @@ use Webmozart\Assert\Assert;
 uses(TestCase::class);
 
 /*
- * #1284, story 6167 (Modules/Quaeris/docs/stories/6167-dashboard-doppia-pannelli-xot-chart-1284.story.md).
+ * #1284, story 6167 (Modules/Quaeris/docs/wiki/argomenti/storie-aperte-4633-6173.md#6167-dashboard-doppia-pannelli-xot-chart-1284-c53817b0d5).
  * Il pannello `xot::admin` registra `MainDashboard` (slug forzato `dashboard`, rotta `/`) e scopriva anche
  * `Xot\Filament\Pages\Dashboard`, che ha la stessa rotta `/` e lo stesso nome di rotta: due voci di menu
  * («Dashboard», «Main Dashboard») sulla stessa pagina. Dati sintetici: solo la configurazione del pannello.

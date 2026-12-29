@@ -5,10 +5,10 @@ declare(strict_types=1);
 return [
     'fields' => [
         'password' => [
-            'label' => 'password',
+            'label' => 'Password',
         ],
         'code' => [
-            'label' => 'code',
+            'label' => 'Codice',
         ],
         'recoveryCode' => [
             'label' => 'recoveryCode',
@@ -16,10 +16,10 @@ return [
     ],
     'actions' => [
         'showPassword' => [
-            'label' => 'showPassword',
+            'label' => 'Mostra password',
         ],
         'hidePassword' => [
-            'label' => 'hidePassword',
+            'label' => 'Nascondi password',
         ],
         'setUpAppAuthentication' => [
             'label' => 'setUpAppAuthentication',

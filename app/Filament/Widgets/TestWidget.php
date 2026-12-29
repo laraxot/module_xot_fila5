@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Widgets;
 
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
+
 /**
  * Widget di test per verificare la registrazione Livewire.
  */
 class TestWidget extends XotBaseWidget
 {
+    use SuperAdminOnlyTrait;
+
     protected int|string|array $columnSpan = 'full';
 
     /**
@@ -16,6 +20,6 @@ class TestWidget extends XotBaseWidget
      */
     public static function canView(): bool
     {
-        return true;
+        return app()->isLocal() && static::canAccess();
     }
 }

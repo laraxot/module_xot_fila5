@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Providers;
 
 use Composer\Autoload\ClassLoader;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\Exports\Jobs\CreateXlsxFile;
 use Filament\Actions\Imports\Importer;
@@ -16,10 +17,12 @@ use Filament\Infolists\Components\Entry;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
+use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Table;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Events\MigrationsEnded;
 use Illuminate\Support\Carbon;
@@ -34,15 +37,7 @@ use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
 use Modules\Xot\Actions\Health\GetHealthChecksAction;
 use Modules\Xot\Actions\PaDesignColorsAction;
-use Modules\Xot\Console\Commands\BuildTestSqliteCommand;
-use Modules\Xot\Console\Commands\CheckAccessorTwinsCommand;
-use Modules\Xot\Console\Commands\DatabaseBackUpCommand;
-use Modules\Xot\Console\Commands\DatabaseRestoreCommand;
-use Modules\Xot\Console\Commands\FixFilesystemPermissions;
-use Modules\Xot\Console\Commands\GenerateFilamentResources;
-use Modules\Xot\Console\Commands\ModuleLinkCommand;
-use Modules\Xot\Console\Commands\SymlinkPublishCommand;
-use Modules\Xot\Console\Commands\ThemeLinkCommand;
+use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Exports\FormulaSafeValueBinder;
 use Modules\Xot\Exports\FormulaSafeWriter;
@@ -115,7 +110,6 @@ class XotServiceProvider extends XotBaseServiceProvider
 
         // $this->registerExceptionHandlersRepository();
         // $this->extendExceptionHandler();
-        $this->registerCommands();
         $this->registerExportJobs();
         $this->registerFactoryNameResolver();
     }
@@ -213,9 +207,30 @@ class XotServiceProvider extends XotBaseServiceProvider
         );
         TimePicker::configureUsing(fn (TimePicker $component) => $component->timezone($timezone));
         TextColumn::configureUsing(fn (TextColumn $column) => $column->timezone($timezone));
+        // Cella vuota dentro una riga cliccabile: Filament la rende come link o pulsante senza testo, muto per i lettori di
+        // schermo (WCAG 2.4.4 e 4.1.2). Il trattino dice «vuoto» a tutti; chi dichiara un placeholder proprio lo tiene.
+        Column::configureUsing(fn (Column $column) => $column->placeholder('—'));
+        // Il grigio di Filament per il segnaposto (gray-400) su bianco sta sotto il contrasto 4,5:1 (WCAG 1.4.3).
+        FilamentView::registerRenderHook(PanelsRenderHook::HEAD_END, static fn (): string => '<style nonce="'.e(app(GetCspNonceAction::class)->execute()).'">.fi-ta-cell .fi-ta-placeholder{color:var(--gray-600)}.dark .fi-ta-cell .fi-ta-placeholder{color:var(--gray-400)}</style>');
         // Colonne e voci con ->date()/->dateTime() senza formato: stesso formato dei campi data, non
         // quello di Filament (`M j, Y`), che in italiano dava «dic 19, 2026» (#114).
-        Table::configureUsing(fn (Table $table) => $table->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
+        // Densita e continuita operatore (design top 2026-12-26): righe alternate per seguire
+        // l'occhio su tabelle larghe, stato tabella (ordinamento, ricerca, filtri, righe per
+        // pagina) ricordato in sessione quando si torna all'elenco da una scheda. Ogni
+        // risorsa puo spegnere il singolo default dopo Table::make().
+        Table::configureUsing(fn (Table $table) => $table
+            ->defaultDateDisplayFormat($date_format)
+            ->defaultDateTimeDisplayFormat($date_format.' H:i')
+            ->striped()
+            ->persistSortInSession()
+            ->persistSearchInSession()
+            ->persistColumnSearchesInSession()
+            ->persistFiltersInSession()
+            ->persistRecordsPerPageInSession()
+            // Reimpostare i filtri non cancella dati: link neutro, il rosso pieno resta a «Elimina».
+            ->filtersResetAction(static fn (Action $action): Action => $action->link()->color('gray'))
+            // Pulsante con testo, non solo l'imbuto: e' il comando piu' usato di un elenco.
+            ->filtersTriggerAction(static fn (Action $action): Action => $action->button()->color('gray')));
         Schema::configureUsing(fn (Schema $schema) => $schema->defaultDateDisplayFormat($date_format)->defaultDateTimeDisplayFormat($date_format.' H:i'));
     }
 
@@ -301,28 +316,6 @@ class XotServiceProvider extends XotBaseServiceProvider
             }
 
             include_once $realPath;
-        }
-    }
-
-    /**
-     * Register console commands.
-     */
-    public function registerCommands(): void
-    {
-        if ($this->app->runningInConsole()) {
-            $this->commands([
-                GenerateFilamentResources::class,
-                CheckAccessorTwinsCommand::class,
-                BuildTestSqliteCommand::class,
-                DatabaseBackUpCommand::class,
-                DatabaseRestoreCommand::class,
-                ThemeLinkCommand::class,
-                ModuleLinkCommand::class,
-                SymlinkPublishCommand::class,
-                // Erano in laravel/app/Console (fuori dai moduli): stessi comandi, ora nel modulo
-                FixFilesystemPermissions::class,
-                // \Modules\Xot\Console\Commands\OptimizeFilamentMemoryCommand::class,
-            ]);
         }
     }
 

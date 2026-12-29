@@ -7,9 +7,11 @@ namespace Modules\Xot\Filament\Resources\LogResource\Tables;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Illuminate\Support\Number;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Models\Log;
+use Override;
 
 class LogsTable extends XotBaseResourceTable
 {
@@ -50,12 +52,21 @@ class LogsTable extends XotBaseResourceTable
     public function getTableActions(): array
     {
         return [
-            'view' => ViewAction::make(),
+            'view' => ViewAction::make()->iconButton(),
         ];
     }
 
     public function getTableBulkActions(): array
     {
         return [];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('xot::logs.table.empty_heading'))
+            ->emptyStateDescription(__('xot::logs.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

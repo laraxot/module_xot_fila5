@@ -24,6 +24,12 @@ use Throwable;
  */
 class XotExportCsv extends ExportCsv
 {
+    /**
+     * Secondi per blocco di righe (#1343): il vendor limita i tentativi con `retryUntil()` (24 ore, dall'exporter)
+     * ma non dichiara un timeout. Connessione `database`, `retry_after` 90.
+     */
+    public int $timeout = 60;
+
     #[\Override]
     public function handle(): void
     {

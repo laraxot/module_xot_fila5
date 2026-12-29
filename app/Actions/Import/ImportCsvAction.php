@@ -64,7 +64,7 @@ class ImportCsvAction
 
         // Send success notification
         Notification::make()
-            ->title('Import successful')
+            ->title(__('xot::hardcoded_ui.import_successful'))
             ->success()
             ->body("{$nRows} records imported successfully.")
             ->persistent()

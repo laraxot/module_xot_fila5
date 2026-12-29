@@ -19,12 +19,14 @@ final class GetRobotsTxtAction
     {
         $lines = [
             'User-agent: *',
-            'Disallow: /admin/',
+            'Disallow: /admin',
             'Disallow: /api/',
         ];
 
-        foreach (['area-personale', 'auth', 'coming-soon', 'dashboard', 'notifications', 'preview-content', 'profile'] as $segment) {
-            $lines[] = 'Disallow: /*/'.$segment.'/';
+        // Senza barra finale: `/*/dashboard/` non copre `/it/dashboard`. `auth` non c'e': login e recupero password
+        // portano `noindex`, e il crawler lo legge solo se puo' aprire la pagina (#1297).
+        foreach (['area-personale', 'coming-soon', 'dashboard', 'notifications', 'preview-content', 'profile'] as $segment) {
+            $lines[] = 'Disallow: /*/'.$segment;
         }
 
         $lines[] = 'Allow: /';

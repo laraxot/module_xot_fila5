@@ -1,0 +1,80 @@
+<!--
+  PROTOTIPO di Modules/{{Modulo}}/docs/manuals/index.md (o Themes/{{Modulo}}/...). Story 6273 e 4796, #1337.
+  Come si usa: copiare in docs/manuals/index.md, sostituire {{Modulo}}, {{modulo}} e ogni {{...}}, togliere questo commento.
+  È l'unico ingresso del modulo: niente README.md, user.md, admin.md o superadmin.md accanto.
+
+  Prima di scrivere, leggere nel codice:
+  - le voci del menu: `lang/it/<risorsa>.php`, chiave navigation.label (il nome che vede la persona);
+  - chi entra: `canAccessPanel()` in Modules/User/app/Models/BaseUser.php;
+  - chi può cosa: la policy base del modulo E quella di ogni risorsa. Molte derogano: negano anche al super-admin;
+  - le pagine: `canAccess()`, SuperAdminOnlyTrait, `app()->isLocal()`. Una classe esistente può essere negata a tutti.
+  Se una cosa non si ricava dal codice, non si scrive o si mette fra i limiti.
+
+  Guardie: bin/check-manuals-links.py (link, indice generale, PDF citato), bin/check-manuals-provenance.py (immagini con
+  data e rotta, riga "sha256 fonte: <hex>" del PDF), bin/docs-cap-guard.py (al massimo 100 .md in docs/).
+-->
+---
+title: "Manuale {{Modulo}}"
+type: manuals-index
+status: active
+module: {{Modulo}}
+audience: utente, amministratore, super-admin, agente AI
+created: {{AAAA-MM-GG}}
+updated: {{AAAA-MM-GG}}
+issues: [{{numero}}]
+qmd: "manuale {{modulo}} indice ingresso pannello ruoli menu problemi"
+---
+
+# Manuale {{Modulo}}
+
+{{Una o due frasi: cosa fa il modulo, dette a chi non è tecnico.}}
+
+## In breve
+
+- **Dove**: pannello `/{{modulo}}/admin`, accesso da `/{{modulo}}/admin/login`
+- **Per chi**: {{chi lo usa}}
+- **Non fa**: {{cosa ci si aspetterebbe e invece sta altrove}}
+
+## Cosa vuoi fare?
+
+| Voglio… | Vai a |
+|---|---|
+| {{compito, con parole della persona}} | [{{pagina}}](manuale-utente.md) |
+
+## Chi può fare cosa
+
+| Chi sei | Cosa puoi fare |
+|---|---|
+| Utente dell'applicazione | {{...}} |
+| `{{modulo}}::admin` | {{cosa, e cosa NON può fare}} |
+| `super-admin` | {{cosa, e le deroghe che valgono anche per lui}} |
+
+## Voci del pannello
+
+| Voce del menu | A cosa serve | Codice |
+|---|---|---|
+| {{etichetta italiana del menu}} | {{...}} | [{{Classe}}](../../app/Filament/Resources/{{Classe}}.php) |
+
+## Se qualcosa non va
+
+| Cosa vedi | Perché | Cosa fare |
+|---|---|---|
+| {{sintomo}} | {{causa}} | {{azione}} |
+
+## Limiti e stato delle prove
+
+- {{Cosa manca, non è provato o è solo storico. Con la data.}}
+
+## Dove guardare nel codice
+
+Percorsi dalla radice del repository, utili anche agli agenti AI.
+
+- `laravel/Modules/{{Modulo}}/{{percorso}}`: {{cosa ci si trova}}
+
+## PDF derivato
+
+{{Solo se c'è manuale-utente.pdf: la riga con "sha256 fonte: <hex>" la scrive bin/build-manuals-pdf.py. Altrimenti togliere la sezione.}}
+
+---
+
+[Tutti i manuali](../../../../../docs/manuals/index.md) · [Regole dei file Markdown](../../../../../docs/agenti-e-operazioni/rules/convenzione-file-md-rule.md)

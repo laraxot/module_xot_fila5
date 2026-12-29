@@ -7,11 +7,11 @@ return [
         'name' => 'Moduli',
         'plural' => 'Moduli',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'Module and extension management',
         ],
-        'label' => 'Module',
-        'sort' => '17',
+        'label' => 'Modules',
+        'sort' => 20,
         'icon' => 'xot-module',
     ],
     'fields' => [
@@ -189,6 +189,6 @@ return [
             'migrations_pending' => 'Ci sono migrazioni in sospeso',
         ],
     ],
-    'label' => 'Missing Label',
+    'label' => 'Module',
     'plural_label' => 'Missing Plural label',
 ];

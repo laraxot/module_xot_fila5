@@ -11,9 +11,6 @@ use Modules\Xot\Filament\Links\RecordAnchor;
  * Pagina "di lavoro su un record" (compila, assenze…): "Indietro" torna alla riga dell'elenco come l'utente
  * l'ha lasciato (pagina, filtri, `#record-N`). Uso: `$this->mountReturnUrl()` nel `mount()`, nella view
  * `:href="$this->returnUrl"`. Regole: {@see RecordAnchor::returnUrl()}, ADR Ptv 0010.
- *
- * @see Modules/Ptv/docs/adr/0010-indietro-torna-alla-riga-dell-elenco.md
- * @see Modules/Ptv/docs/adr/0013-pagine-compilazione-dry-kiss-clean-code.md
  */
 trait ReturnsToListRow
 {

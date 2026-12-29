@@ -78,8 +78,8 @@ function bmadBasenameExtraDirectories(): array
     }
 
     foreach ([
-        $repoRoot.'/docs/bmad',
-        $repoRoot.'/docs/stories',
+        $repoRoot.'/docs/progetto/bmad',
+        $repoRoot.'/docs/progetto/stories',
         $repoRoot.'/bashscripts/docs/stories',
     ] as $extra) {
         if (is_dir($extra)) {

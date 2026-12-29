@@ -10,11 +10,11 @@ return [
         'name' => 'Registro',
         'plural' => 'logs',
         'group' => [
-            'name' => 'Admin',
+            'name' => 'Sistema',
         ],
         'label' => 'Log',
         'icon' => 'heroicon-o-clipboard-document-list',
-        'sort' => 61,
+        'sort' => 30,
     ],
     'fields' => [
         'name' => [
@@ -54,7 +54,7 @@ return [
             'description' => '',
         ],
         'select_all' => [
-            'name' => 'Seleziona Tutti',
+            'name' => 'Seleziona tutti',
             'message' => '',
             'label' => '',
             'tooltip' => '',
@@ -62,7 +62,7 @@ return [
             'description' => '',
         ],
         'value' => [
-            'label' => 'value',
+            'label' => 'Valore',
         ],
     ],
     'actions' => [
@@ -95,10 +95,10 @@ return [
             'icon' => 'view',
         ],
         'applyFilters' => [
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
         ],
     ],
     'label' => 'Log',

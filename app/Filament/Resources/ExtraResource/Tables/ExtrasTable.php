@@ -8,9 +8,11 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 use Modules\Xot\Models\Extra;
+use Override;
 
 class ExtrasTable extends XotBaseResourceTable
 {
@@ -32,7 +34,7 @@ class ExtrasTable extends XotBaseResourceTable
                 ->searchable()
                 ->sortable(),
             'model_id' => TextColumn::make('model_id')->searchable()->sortable(),
-            'extra_attributes' => TextColumn::make('extra_attributes')->label('Extra')->limit(50)->wrap()->toggleable(isToggledHiddenByDefault: true),
+            'extra_attributes' => TextColumn::make('extra_attributes')->label(__('xot::hardcoded_ui.extra'))->limit(50)->wrap()->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->sortable()->toggleable(isToggledHiddenByDefault: true),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->placeholder('—')->sortable(),
             'created_at' => TextColumn::make('created_at')->dateTime()->placeholder('—')->sortable()->toggleable(isToggledHiddenByDefault: true),
@@ -56,5 +58,14 @@ class ExtrasTable extends XotBaseResourceTable
         return [
             'delete' => DeleteBulkAction::make(),
         ];
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('xot::extras.table.empty_heading'))
+            ->emptyStateDescription(__('xot::extras.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 }

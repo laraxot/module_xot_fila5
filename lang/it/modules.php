@@ -42,4 +42,16 @@ return [
             'label' => 'Percorso',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun modulo',
+        'empty_description' => 'Non ci sono moduli da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'status' => [
+            'label' => 'Attivo',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-cube',
+    ],
 ];

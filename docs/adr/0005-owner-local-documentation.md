@@ -3,9 +3,9 @@ title: "Le decisioni vivono nella documentazione dell'owner"
 type: decision
 status: accepted
 created: 2026-11-23
-updated: 2026-11-26
+updated: 2026-12-24
 decision-makers: [team Laraxot]
-issues: []
+issues: [1307]
 qmd: "0005 owner local decisioni vivono nella"
 ---
 
@@ -57,3 +57,7 @@ solo quando sono dimostrate dal codice e dai test.
   se un README non elenca un file della propria cartella; verifica anche che ogni pacchetto abbia almeno un ADR
   sostanziale (`Modules/Xot/tests/Unit/Docs/PackagesHaveContractsAndAdrTest.php`).
 - Il fatto che una decisione stia nel pacchetto giusto, e non in una cartella globale, lo controlla la revisione.
+
+## More Information — superamento parziale (24/12/2026)
+
+L'accesso alle decisioni di **progetto trasversali** è ora in [docs/adr della root](../../../../../docs/architettura/adr/README.md), secondo [ADR root 0002](../../../../../docs/architettura/adr/0002-adr-trasversali-nella-root.md). Questo supera solo il precedente divieto di ADR nella root e non il principio di ownership: gli ADR, behavioral contract e story di ciascun modulo/tema restano presso il pacchetto. Nessuna copia o migrazione massiva, nessuna deroga al budget Markdown. Il corpo storico di questo ADR e le sue conferme restano invariati.

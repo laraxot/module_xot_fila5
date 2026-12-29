@@ -349,12 +349,16 @@ if (! function_exists('followingRedirects')) {
 
 if (! function_exists('xotSeedModelOnce')) {
     /**
-     * Idempotent entity seeder — PHPStan-safe factory chain via GetFactoryAction.
+     * Crea un record finto con la factory del modello: ogni chiamata ne aggiunge uno, quindi mai in produzione.
      *
      * @param  class-string<Model>  $modelClass
      */
     function xotSeedModelOnce(string $modelClass): void
     {
+        if (app()->isProduction()) {
+            return;
+        }
+
         (new GetFactoryAction)
             ->execute($modelClass)
             ->createOne();

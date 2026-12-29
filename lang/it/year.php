@@ -25,13 +25,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Year',
+            'label' => 'Crea year',
         ],
         'edit' => [
-            'label' => 'Modifica Year',
+            'label' => 'Modifica year',
         ],
         'delete' => [
-            'label' => 'Elimina Year',
+            'label' => 'Elimina year',
         ],
     ],
 ];

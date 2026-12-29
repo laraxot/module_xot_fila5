@@ -1,4 +1,5 @@
 ---
+created: 2026-11-30
 updated: 2026-12-16
 title: "<!-- short problem + chosen outcome -->"
 type: story

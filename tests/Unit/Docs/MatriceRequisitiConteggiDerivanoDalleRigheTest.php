@@ -36,7 +36,7 @@ function matricePath(): string
 {
     // `Safe\realpath` lancia se il percorso non esiste, quindi un file spostato qui diventa un
     // errore e non una regola silenziosamente verde. Resta il controllo che sia un file.
-    $path = realpath(__DIR__.'/../../../../../../docs/contracts/002-matrice-requisiti-gara.md');
+    $path = realpath(__DIR__.'/../../../../../../docs/architettura/contracts/002-matrice-requisiti-gara.md');
 
     expect(is_file($path))->toBeTrue('La matrice dei requisiti non si trova: questa regola non sta verificando niente.');
 

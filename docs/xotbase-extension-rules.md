@@ -48,7 +48,7 @@ Il namespace e' `Modules\Xot\...` senza il segmento `app` (nwidart mappa `app/` 
 
 - `extends Filament\...` in un modulo (salvo i casi elencati nel debito di `tests/Arch/debt.php`, che puo' solo scendere).
 - Estendere `Model`/`Pivot` Eloquent direttamente: si parte da `XotBaseModel` (vedi [models.md](models.md)) e per le many-to-many si usa
-  `belongsToManyX` ([traits/relation-x.md](traits/relation-x.md)).
+  `belongsToManyX` ([traits/relation-x.md](dominio/traits/relation-x.md)).
 - Duplicare nei moduli metodi gia' presenti nelle basi (traduzioni, `registerViews`, ...): vedi
   [serviceprovider-minimal-structure.md](serviceprovider-minimal-structure.md).
 

@@ -7,11 +7,11 @@ return [
         'name' => 'Cache',
         'plural' => 'Cache',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'System',
             'description' => 'System cache management',
         ],
         'label' => 'Cache',
-        'sort' => '29',
+        'sort' => 50,
         'icon' => 'xot-cache',
     ],
     'fields' => [
@@ -128,6 +128,10 @@ return [
             'success' => 'Cache warmed up successfully',
             'error' => 'Error while warming up the cache',
         ],
+        'route:list' => ['label' => 'List routes', 'icon' => 'heroicon-o-list-bullet'],
+        'icons:cache' => ['label' => 'Cache icons', 'icon' => 'heroicon-o-photo'],
+        'filament:cache-components' => ['label' => 'Cache Filament components', 'icon' => 'heroicon-o-bolt'],
+        'filament:clear-cached-components' => ['label' => 'Clear cached Filament components', 'icon' => 'heroicon-o-trash'],
     ],
     'messages' => [
         'validation' => [
@@ -167,6 +171,7 @@ return [
             ],
         ],
     ],
-    'label' => 'Missing Label',
+    'label' => 'Cache entry',
     'plural_label' => 'Missing Plural label',
+    'groups' => ['commands' => 'Commands'],
 ];

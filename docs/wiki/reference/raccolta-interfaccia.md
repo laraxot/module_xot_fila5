@@ -3,7 +3,8 @@ title: "Xot · Interfaccia"
 type: reference
 qmd: "Xot Interfaccia indice delle fonti consolidate"
 tags: [wiki, reference, laraxot]
-updated: 2026-12-23
+created: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Xot · Interfaccia
@@ -146,19 +147,6 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 Fonte `-integration/-performance.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "_performance"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "_performance xot"
-~~~
-
-</details>
-
 # _performance
 
 <!-- Contenuto migrato da _docs/_performance.txt -->
@@ -175,19 +163,6 @@ https://medium.com/@mianhaseeb41/4-tips-to-improve-laravel-performance-caff9ff46
 
 Fonte `-integration/blade-errors.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "blade_errors"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "blade_errors xot"
-~~~
-
-</details>
-
 # blade_errors
 
 <!-- Contenuto migrato da _docs/blade_errors.txt -->
@@ -202,19 +177,6 @@ https://stagerightlabs.com/blog/simplify-validation-messaging-with-blade-directi
 
 Fonte `-integration/form-request.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "form_request"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "form_request xot"
-~~~
-
-</details>
-
 # form_request
 
 <!-- Contenuto migrato da _docs/form_request.txt -->
@@ -227,19 +189,6 @@ https://dev.to/psylogico/different-ways-to-use-laravel-form-requests-5bmb
 ## form
 
 Fonte `-integration/form.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "form"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "form xot"
-~~~
-
-</details>
 
 # form
 
@@ -258,19 +207,6 @@ https://github.com/laravolt/semantic-form
 
 Fonte `-integration/livewire-components.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "livewire_components"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "livewire_components xot"
-~~~
-
-</details>
-
 # livewire_components
 
 <!-- Contenuto migrato da _docs/livewire_components.txt -->
@@ -286,19 +222,6 @@ https://github.com/bitfumes/laravel-livewire-full-course/blob/master/app/Http/Li
 ## livewire
 
 Fonte `-integration/livewire.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "livewire"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "livewire xot"
-~~~
-
-</details>
 
 # livewire
 
@@ -367,19 +290,6 @@ https://hdtuto.com/article/livewire-crud-laravel-7-example
 
 Fonte `-integration/paginate.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "paginate"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "paginate xot"
-~~~
-
-</details>
-
 # paginate
 
 <!-- Contenuto migrato da _docs/paginate.txt -->
@@ -394,19 +304,6 @@ $posts->appends(request()->input())->links()
 ## sortable_livewire
 
 Fonte `-integration/sortable-livewire.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "sortable_livewire"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "sortable_livewire xot"
-~~~
-
-</details>
 
 # sortable_livewire
 
@@ -427,19 +324,6 @@ https://github.com/livewire/sortable
 
 Fonte `-integration/theme-livewire.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "theme_livewire"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "theme_livewire xot"
-~~~
-
-</details>
-
 # theme_livewire
 
 <!-- Contenuto migrato da _docs/theme_livewire.txt -->
@@ -454,19 +338,6 @@ https://github.com/christophrumpel/larastreamers/tree/main/resources/views
 
 Fonte `-integration/thinking-about.blade.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "thinking_about.blade"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "thinking_about.blade xot"
-~~~
-
-</details>
-
 # thinking_about.blade
 
 <!-- Contenuto migrato da _docs/thinking_about.blade.txt -->
@@ -480,19 +351,6 @@ https://github.com/jeanfprado/laradefault/blob/master/app/Repositories/UserRepos
 ## view_models
 
 Fonte `-integration/view-models.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "view_models"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, -integration]
-qmd: "view_models xot"
-~~~
-
-</details>
 
 # view_models
 
@@ -529,22 +387,7 @@ https://gitee.com/gordensong/view-model
 
 ## Common Filament Trait Conflicts - Xot Module
 
-Fonte `COMMON_FILAMENT_TRAIT_CONFLICTS.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Common Filament Trait Conflicts - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Common Filament Trait Conflicts - Xot Module"
-~~~
-
-</details>
+Fonte `COMMON_FILAMENT_TRAIT_CONFLICTS.md` · stato unverified
 
 # Common Filament Trait Conflicts - Xot Module
 
@@ -1071,22 +914,7 @@ class MyPage extends XotBaseViewRecord
 
 ## Filament 4 + Laraxot Rules - Xot Module
 
-Fonte `FILAMENT_4_LARAXOT_RULES.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament 4 + Laraxot Rules - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Filament 4 + Laraxot Rules - Xot Module"
-~~~
-
-</details>
+Fonte `FILAMENT_4_LARAXOT_RULES.md` · stato unverified
 
 # Filament 4 + Laraxot Rules - Xot Module
 
@@ -1371,22 +1199,7 @@ Queste regole garantiscono coerenza con l'architettura Laraxot e compatibilità 
 
 ## Performance Guidelines - Xot Module
 
-Fonte `PERFORMANCE_GUIDELINES.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Performance Guidelines - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Performance Guidelines - Xot Module"
-~~~
-
-</details>
+Fonte `PERFORMANCE_GUIDELINES.md` · stato unverified
 
 # Performance Guidelines - Xot Module
 
@@ -1835,22 +1648,7 @@ This document provides comprehensive performance guidelines for maintaining opti
 
 ## Widget Implementation Rules - Xot Module
 
-Fonte `WIDGET_IMPLEMENTATION_RULES.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Widget Implementation Rules - Xot Module"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Widget Implementation Rules - Xot Module"
-~~~
-
-</details>
+Fonte `WIDGET_IMPLEMENTATION_RULES.md` · stato unverified
 
 # Widget Implementation Rules - Xot Module
 
@@ -2278,45 +2076,12 @@ Queste regole garantiscono implementazione corretta dei widget seguendo l'archit
 
 Fonte `_integration/-performance.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: " performance"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: " performance"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="blade-errors-1e5392b6d6"></a>
 
 ## blade errors
 
 Fonte `_integration/blade-errors.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "blade errors"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "blade errors xot"
-~~~
-
-</details>
-
-
 
 
 <a id="form-request-76b462c694"></a>
@@ -2325,42 +2090,12 @@ qmd: "blade errors xot"
 
 Fonte `_integration/form-request.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "form request"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "form request xot"
-~~~
-
-</details>
-
-
-
 
 <a id="livewire-components-cb72edbc1f"></a>
 
 ## livewire components
 
 Fonte `_integration/livewire-components.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "livewire components"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "livewire components xot"
-~~~
-
-</details>
-
-
 
 
 <a id="sortable-livewire-15a276e3f4"></a>
@@ -2369,42 +2104,12 @@ qmd: "livewire components xot"
 
 Fonte `_integration/sortable-livewire.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "sortable livewire"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "sortable livewire xot"
-~~~
-
-</details>
-
-
-
 
 <a id="theme-livewire-fac6125f55"></a>
 
 ## theme livewire
 
 Fonte `_integration/theme-livewire.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "theme livewire"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "theme livewire xot"
-~~~
-
-</details>
-
-
 
 
 <a id="thinking-about-blade-337d25dc78"></a>
@@ -2413,42 +2118,12 @@ qmd: "theme livewire xot"
 
 Fonte `_integration/thinking-about.blade.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "thinking about.blade"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "thinking about.blade xot"
-~~~
-
-</details>
-
-
-
 
 <a id="view-models-6a813861e8"></a>
 
 ## view models
 
 Fonte `_integration/view-models.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "view models"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, _integration]
-qmd: "view models xot"
-~~~
-
-</details>
-
-
 
 
 <a id="exportxlsbyview-conflict-d48138ea24"></a>
@@ -2525,22 +2200,7 @@ Questa modifica migliora la documentazione del codice e facilita l'analisi stati
 
 ## GetViewByClassAction
 
-Fonte `actions/get-view-by-class-action.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "GetViewByClassAction"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, actions]
-qmd: "GetViewByClassAction"
-~~~
-
-</details>
+Fonte `actions/get-view-by-class-action.md` · stato unverified
 
 # GetViewByClassAction
 
@@ -2695,17 +2355,6 @@ status: active
 
 Fonte `architecture/canonical-blade-view-path.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Percorso canonico delle viste Blade Xot"
-type: standard
-module: Xot
-qmd: "canonical blade view path xot resources/views legacy app/Resources/views"
-~~~
-
-</details>
-
 # Percorso canonico delle viste Blade Xot
 
 Il percorso canonico delle viste di un modulo è:
@@ -2740,50 +2389,18 @@ Evita `assertIsString()` su valori già tipizzati `string` (PHPStan
 Fonte `architecture/xot-architecture-overview.md`
 
 
-
-
 <a id="architecture-overview-1b6611b0b5"></a>
 
 ## architecture overview
 
 Fonte `architecture-overview.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "architecture overview"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "architecture overview xot"
-~~~
-
-</details>
-
-
-
 
 <a id="filament-version-86969f79d8"></a>
 
 ## Filament Version Declaration: {ModuleOrThemeName}
 
-Fonte `bashscripts/docs/filament-version.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament Version Declaration: {ModuleOrThemeName}"
-type: note
-status: unverified
-created: 2026-05-26
-updated: 2026-05-26
-module: Xot
-tags: [xot, bashscripts]
-qmd: "Filament Version Declaration: {ModuleOrThemeName}"
-~~~
-
-</details>
+Fonte `bashscripts/docs/filament-version.md` · stato unverified
 
 # Filament Version Declaration: {ModuleOrThemeName}
 
@@ -2808,7 +2425,7 @@ All resources, forms, tables, infolists, widgets and actions must follow the v5 
 
 ## Filament Version Declaration: {ModuleOrThemeName}
 
-Fonte `bashscripts/docs/source/docs/filament-version.md`
+Fonte `bashscripts/docs/source/docs/filament-version.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2826,45 +2443,14 @@ superseded_by: ../../filament-version.md
 
 </details>
 
-# Filament Version Declaration: {ModuleOrThemeName}
-
-**Current Version**: Filament v5 (Livewire v4 + Schemas)
-
-This module/theme is developed against **Filament v5**.
-
-All resources, forms, tables, infolists, widgets and actions must follow the v5 + XotBase patterns documented in:
-
-- `docs/wiki/rules/filament-rules-summary.md`
-- `docs/wiki/memories/filament-version-policy.md`
-- `laravel/Modules/Xot/docs/filament-5-laraxot-rules.md`
-
-**Legacy v4 documents** in this folder (if any) are historical only and must not be used as current reference.
-
-**Last verified**: 2026-05-21
-
-**Firmato:** Cursor Agent (Composer): template propagato ai package `docs/`
+Testo uguale o quasi a [Filament Version Declaration: {ModuleOrThemeName}](#filament-version-86969f79d8). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
 
 <a id="componenti-personalizzati-237b0749eb"></a>
 
 ## Componenti Filament Personalizzati in Laraxot
 
-Fonte `componenti-personalizzati.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Componenti Filament Personalizzati in Laraxot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Componenti Filament Personalizzati in Laraxot"
-~~~
-
-</details>
+Fonte `componenti-personalizzati.md` · stato unverified
 
 # Componenti Filament Personalizzati in Laraxot
 
@@ -3105,22 +2691,7 @@ protected function getFormDefaults(): array
 
 ## Convenzioni di Codifica del Modulo Performance
 
-Fonte `conventions/performance-module.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni di Codifica del Modulo Performance"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, conventions]
-qmd: "Convenzioni di Codifica del Modulo Performance"
-~~~
-
-</details>
+Fonte `conventions/performance-module.md` · stato unverified
 
 # Convenzioni di Codifica del Modulo Performance
 
@@ -3339,22 +2910,7 @@ try {
 
 ## Filament Forms
 
-Fonte `development/filament-forms.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament Forms"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Filament Forms"
-~~~
-
-</details>
+Fonte `development/filament-forms.md` · stato unverified
 
 # Filament Forms
 
@@ -3645,22 +3201,7 @@ public static function getFormSchema(): array
 
 ## Form Schema Checker
 
-Fonte `development/form-schema-checker.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Form Schema Checker"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Form Schema Checker"
-~~~
-
-</details>
+Fonte `development/form-schema-checker.md` · stato unverified
 
 # Form Schema Checker
 
@@ -3710,22 +3251,7 @@ Lo script produce:
 
 ## Modulo Performance
 
-Fonte `development/performance-module.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Modulo Performance"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, development]
-qmd: "Modulo Performance"
-~~~
-
-</details>
+Fonte `development/performance-module.md` · stato unverified
 
 # Modulo Performance
 
@@ -3876,19 +3402,6 @@ enum WorkerType: string
 
 Fonte `filament/README.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament"
-type: index
-status: draft
-updated: 2026-10-20
-tags: [docs, xot, filament]
-qmd: "filament xot"
-~~~
-
-</details>
-
 # Filament
 
 Questa cartella contiene la documentazione relativa all'implementazione di Filament nel progetto.
@@ -3957,8 +3470,8 @@ Questa documentazione si applica a tutti i moduli che utilizzano Filament per il
 * [README.md](../../../../User/docs/README.md)
 * [README.md](../../../UI/docs/phpstan/README.md)
 * [README.md](../../../../UI/docs/README.md)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-5aa908a6af)
-* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-g.md#readme-fa4c481899)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#readme-5aa908a6af)
+* [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-fa4c481899)
 * [README.md](../../../../UI/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../Lang/docs/phpstan/README.md)
 * [README.md](../../../../Lang/docs/README.md)
@@ -3975,9 +3488,9 @@ Questa documentazione si applica a tutti i moduli che utilizzano Filament per il
 * [README.md](../../../Patient/docs/value-objects/README.md)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-6d9504a376)
 * [README.md](../../../../Cms/docs/README.md)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-f.md#readme-5aa908a6af)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-81696727e7)
-* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#readme-036d95de51)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#readme-5aa908a6af)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-81696727e7)
+* [README.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#readme-036d95de51)
 * [README.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#readme-84e458b4ef)
 * [README.md](../../../../../Themes/Two/docs/README.md)
 * [README.md](../../../../Themes/One/docs/README.md)
@@ -4209,22 +3722,7 @@ class PdfController extends Controller
 
 ## Best Practices Filament - Modulo Xot
 
-Fonte `filament/best-practices.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Best Practices Filament - Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Best Practices Filament - Modulo Xot"
-~~~
-
-</details>
+Fonte `filament/best-practices.md` · stato unverified
 
 # Best Practices Filament - Modulo Xot
 
@@ -4506,19 +4004,6 @@ return [
 
 Fonte `filament/critical-resource-model-alignment.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "critical resource model alignment"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "critical resource model alignment xot"
-~~~
-
-</details>
-
 - [Modules/Progressioni/project_docs/plan.md](../../Progressioni/project_docs/plan.md) - Piano di verifica sistematica
 - [Modules/Xot/project_docs/filament/resources/architecture/forbidden-methods.md](raccolta-interfaccia.md#forbidden-methods-ee4366ff08) - Metodi vietati in XotBaseResource
 - [Modules/Xot/project_docs/filament_best_practices.md](raccolta-interfaccia.md#filament-best-practices-47b80cb004) - Best practices Filament
@@ -4539,22 +4024,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/critical-
 
 ## Analisi Violazioni Critiche XotBaseResource
 
-Fonte `filament/critical-violations-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi Violazioni Critiche XotBaseResource"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Analisi Violazioni Critiche XotBaseResource"
-~~~
-
-</details>
+Fonte `filament/critical-violations-analysis.md` · stato unverified
 
 # Analisi Violazioni Critiche XotBaseResource
 
@@ -4713,231 +4183,70 @@ class NotificationLogResource extends XotBaseResource
 
 Fonte `filament/dashboard-pages.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Pagine Dashboard Filament - Documentazione Root](#filament-dashboard-pages-213ff5b10b), [best practices](raccolta-strumenti.md#best-practices-85c42c903f). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
-~~~yaml
-title: "Pagine Dashboard Filament - Best Practices"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "pagine dashboard filament - best practices xot"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Pagine Dashboard Filament - Best Practices
+**Pagine Dashboard Filament - Best Practices**
 
-## Panoramica
+
+**Panoramica**
 
 Tutti i moduli che utilizzano Filament devono avere una pagina Dashboard. Questo documento definisce le best practices per l'implementazione delle pagine Dashboard in Laraxot/PTVX.
 
-## Principi Fondamentali
+**1. Presenza Obbligatoria**
 
-### 1. **Presenza Obbligatoria**
 - **TUTTI** i moduli con `AdminPanelProvider` devono avere `app/Filament/Pages/Dashboard.php`
 - La pagina Dashboard è il punto di ingresso principale per ogni modulo
 - Garantisce coerenza e navigabilità nell'interfaccia amministrativa
 
-### 2. **Struttura Standard**
-```php
-<?php
+**2. Struttura Standard**
 
-declare(strict_types=1);
 
-namespace Modules\{ModuleName}\Filament\Pages;
+**✅ Moduli con Dashboard Completa**
 
-use Filament\Pages\Page;
 
-class Dashboard extends Page
-{
-    protected static ?string $navigationIcon = 'heroicon-o-home';
-    protected static string $view = '{modulename}::filament.pages.dashboard';
-}
-```
+**❌ Moduli che Necessitano Dashboard**
 
-## Analisi Completa dei Moduli
 
-### ✅ Moduli con Dashboard Completa
-I seguenti moduli hanno sia `AdminPanelProvider` che `Dashboard.php`:
-- Activity
-- Badge
-- Gdpr
-- Incentivi
-- IndennitaCondizioniLavoro
-- IndennitaResponsabilita
-- Job
-- Lang
-- Media
-- Notify
-- Pdnd
-- Performance
-- Progressioni
-- Ptv
-- Rating
-- Setting
-- Sigma
-- Tenant
-- UI
-- User
+**Procedura di Creazione**
 
-### ❌ Moduli che Necessitano Dashboard
-I seguenti moduli hanno `AdminPanelProvider` ma **mancano** del file `Dashboard.php`:
 
-- **CertFisc** - Certificazioni Fiscali
-- **ContoAnnuale** - Conto Annuale
-- **Europa** - Gestione Europa
-- **Inail** - Gestione INAIL
-- **Legge104** - Gestione Legge 104
-- **Legge109** - Gestione Legge 109
-- **Mensa** - Gestione Mensa
-- **MobilitaVolontaria** - Mobilità Volontaria
-- **Prenotazioni** - Sistema Prenotazioni
-- **PresenzeAssenze** - Gestione Presenze e Assenze
-- **Questionari** - Sistema Questionari
-- **Sindacati** - Gestione Sindacati
-- **Xot** - Modulo Core (può non necessitare dashboard)
+**1. Struttura Directory**
 
-## Procedura di Creazione
-
-### 1. Struttura Directory
 Assicurarsi che esista la directory:
-```bash
+```text
 mkdir -p Modules/{ModuleName}/app/Filament/Pages
 ```
 
-### 2. File Dashboard.php
+**2. File Dashboard.php**
+
 Creare il file con la seguente struttura:
 
-```php
-<?php
+**3. View Associata**
 
-declare(strict_types=1);
-
-namespace Modules\{ModuleName}\Filament\Pages;
-
-use Filament\Pages\Page;
-
-class Dashboard extends Page
-{
-    protected static ?string $navigationIcon = 'heroicon-o-home';
-    protected static string $view = '{modulename}::filament.pages.dashboard';
-}
-```
-
-### 3. View Associata
 Creare la view corrispondente:
-```bash
+```text
 mkdir -p Modules/{ModuleName}/resources/views/filament/pages
 ```
-
-```blade
+```text
 {{-- Modules/{ModuleName}/resources/views/filament/pages/dashboard.blade.php --}}
-<x-filament::page>
-    <div class="space-y-6">
-        <h2 class="text-2xl font-bold">
-            {{ __('{modulename}::dashboard.title') }}
-        </h2>
-
-        <p class="text-gray-600">
-            {{ __('{modulename}::dashboard.description') }}
-        </p>
-
-        {{-- Contenuto specifico del modulo --}}
-    </div>
-</x-filament::page>
 ```
 
-## Checklist di Qualità
+**Checklist di Qualità**
 
-### ✅ Controlli Obbligatori
-- [ ] Modulo ha `AdminPanelProvider` in `module.json`
-- [ ] File `app/Filament/Pages/Dashboard.php` esiste
-- [ ] Namespace corretto: `Modules\{ModuleName}\Filament\Pages`
-- [ ] `declare(strict_types=1);` presente
+
+**✅ Controlli Obbligatori**
+
 - [ ] Estende `Filament\Pages\Page`
-- [ ] Icona di navigazione definita
-- [ ] Vista associata definita
-
-### ✅ Controlli di Qualità
-- [ ] Passa PHPStan livello 9+
-- [ ] Segue convenzioni PSR-12
-- [ ] Documentazione PHPDoc completa
-- [ ] Traduzioni presenti nei file di lingua
-- [ ] View utilizza `<x-filament::page>` wrapper
-
-## Script di Verifica e Creazione
-
-### Verifica Moduli Mancanti
-```bash
-
-# Identifica moduli con AdminPanelProvider ma senza Dashboard
-comm -23 \
-  <(find laravel/Modules -name "AdminPanelProvider.php" | sed 's|.*/Modules/||' | sed 's|/.*||' | sort) \
-  <(find laravel/Modules -name "Dashboard.php" -path "*/app/Filament/Pages/*" | sed 's|.*/Modules/||' | sed 's|/.*||' | sort)
-```
-
-### Creazione Automatica
-```bash
-
-# Script per creare Dashboard mancanti
-for module in CertFisc ContoAnnuale Europa Inail Legge104 Legge109 Mensa MobilitaVolontaria Prenotazioni PresenzeAssenze Questionari Sindacati; do
-  mkdir -p "laravel/Modules/$module/app/Filament/Pages"
-  # Creare Dashboard.php per ogni modulo
-done
-```
-
-## Best Practices
-
-### 1. **Naming Convention**
-- Nome classe: `Dashboard`
-- Namespace: `Modules\{ModuleName}\Filament\Pages`
-- View: `{modulename}::filament.pages.dashboard`
-
-### 2. **Icone di Navigazione**
-- Utilizzare icone Heroicons standard
-- Mantenere coerenza tra moduli simili
-- Evitare icone troppo specifiche
-
-### 3. **Contenuto Dashboard**
-- Informazioni di riepilogo del modulo
-- Statistiche principali
-- Link rapidi alle funzionalità
-- Widget rilevanti
-
-### 4. **Traduzioni**
-- Utilizzare sempre file di traduzione
-- Struttura: `{modulename}::dashboard.*`
-- Supporto multilingua
-
-## Eccezioni
-
-### Modulo Xot
-Il modulo Xot è il modulo core e potrebbe non necessitare di una dashboard tradizionale, poiché fornisce funzionalità base per gli altri moduli.
-
-## Documentazione Correlata
-
-- [XotBasePanelProvider](./xotbasepanelprovider.md) - Configurazione panel provider
-- [Filament Integration](./filament_integration.md) - Integrazione generale Filament
-- [Best Practices](raccolta-interfaccia.md#best-practices-4671da4b37) - Best practices generali
-- [Best Practices](raccolta-interfaccia.md#best-practices-4671da4b37) - Best practices generali
-
-## Collegamenti
-
-- [Documentazione Root](../../../project_docs/filament-dashboard-pages.md)
-- [Filament Documentation](https://filamentphp.com/docs)
-- [Heroicons](https://heroicons.com/)
-
----
-
-**Ultimo aggiornamento**: Giugno 2025
 
 
 <a id="filament-actions-0c164f323f"></a>
 
 ## Azioni Filament
 
-Fonte `filament/filament-actions.md`
+Fonte `filament/filament-actions.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -4955,113 +4264,7 @@ superseded_by: ../filament-actions.md
 
 </details>
 
-# Azioni Filament
-
-## Best Practices per le Azioni
-
-### Struttura Base
-Le azioni Filament devono seguire questa struttura base:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\ModuleName\Filament\Actions\Table;
-
-use Filament\Tables\Actions\Action;
-use Illuminate\Database\Eloquent\Model;
-
-class CustomAction extends Action
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->translateLabel()
-            ->tooltip('Descrizione azione')
-            ->icon('heroicon-o-icon-name')
-            ->action(fn (Model $record) => app(ActionClass::class)
-                ->execute(model: $record));
-    }
-}
-```
-
-### Convenzioni di Nomenclatura
-- Le azioni di tabella devono essere in `Filament\Actions\Table`
-- Il nome della classe deve terminare con `Action`
-- Il nome del file deve corrispondere al nome della classe
-
-### Azioni PDF
-Le azioni PDF devono:
-1. Estendere `Action`
-2. Utilizzare `PdfByModelAction` per la generazione
-3. Specificare un'icona appropriata
-4. Includere un tooltip descrittivo
-5. Aprire il PDF in una nuova tab
-
-### Esempio di Azione PDF
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\ModuleName\Filament\Actions\Table;
-
-use Filament\Tables\Actions\Action;
-use Illuminate\Database\Eloquent\Model;
-use Modules\Xot\Actions\Export\PdfByModelAction;
-
-class MakePdfAction extends Action
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->translateLabel()
-            ->tooltip('Genera PDF')
-            ->icon('heroicon-o-document-arrow-down')
-            ->openUrlInNewTab()
-            ->action(fn (Model $record) => app(PdfByModelAction::class)
-                ->execute(model: $record));
-    }
-}
-```
-
-### Integrazione con le Risorse
-Per utilizzare un'azione in una risorsa:
-
-```php
-public static function table(Table $table): Table
-{
-    return $table
-        ->actions([
-            MakePdfAction::make(),
-            // altre azioni...
-        ]);
-}
-```
-
-### Traduzioni
-Le traduzioni per le azioni devono essere definite nel file di traduzione del modulo:
-
-```php
-'actions' => [
-    'make_pdf' => [
-        'label' => 'Genera PDF',
-        'tooltip' => 'Genera il documento in formato PDF',
-    ],
-],
-```
-
-### Best Practices
-1. Utilizzare sempre `declare(strict_types=1)`
-2. Seguire le convenzioni di nomenclatura
-3. Documentare il codice
-4. Utilizzare le traduzioni
-5. Mantenere le azioni semplici e focalizzate
-6. Utilizzare azioni in coda per operazioni pesanti
-7. Fornire feedback appropriati all'utente
+Testo uguale o quasi a [Azioni Filament](#filament-actions-0228e205b2). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
 
 <a id="filament-best-practices-3ad92a1929"></a>
@@ -5070,1066 +4273,30 @@ Le traduzioni per le azioni devono essere definite nel file di traduzione del mo
 
 Fonte `filament/filament-best-practices.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Best Practices per Risorse Filament in Laraxot](#filament-best-practices-390db8a19d). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
-~~~yaml
+Righe presenti solo qui:
+
+
+**✅ DO - Utilizzare getFormSchema()**
+
+```text
 title: "filament best practices"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
 qmd: "filament best practices"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Filament Best Practices (Moduli Riutilizzabili)
-
-## Descrizione
-Best practice generiche per l'utilizzo di Filament in moduli Laravel riutilizzabili. Nessun riferimento a nomi di progetto o brand.
-
-## Regole principali
-- NON estendere mai direttamente le classi di Filament: creare sempre wrapper personalizzati
-- Utilizzare traits per funzionalità riutilizzabili
-- Seguire il pattern di composizione invece dell'ereditarietà
-- Mantenere la compatibilità con gli aggiornamenti di Filament
-- Centralizzare le configurazioni comuni nelle classi base
-- Non inserire proprietà statiche custom nei resource (es. $navigationIcon, $navigationGroup, $translationPrefix)
-- Non usare ->label() direttamente nei form: usare sempre i file di traduzione
-
-## Esempi
-```php
-// ❌ Anti-pattern
-class MyResource extends \Filament\Resources\Resource {}
-
-class UserResource extends XotBaseResource
-{
-    // ...
-}
 ```
 
-#### ❌ DON'T - Non estendere mai direttamente la classe base di Filament
+**ReportResource.php - IMPLEMENTAZIONE CORRETTA**
 
-```php
-// NON FARE MAI QUESTO
-use Filament\Resources\Resource;
-
-class UserResource extends Resource
-{
-    // ...
-}
-```
-
-### 2. Definizione Form Schema
-
-#### ✅ DO - Utilizzare getFormSchema()
-
-Tutte le risorse Filament devono implementare il metodo `getFormSchema()` che restituisce un array di componenti:
-
-```php
-public function getFormSchema(): array
----
-title: "filament best practices"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices"
-issues: []
-discussions: []
-public function getFormSchema(): array
-{
-    return [
-        TextInput::make('nome')->required(),
-        TextInput::make('cognome')->required(),
-        DatePicker::make('data_nascita'),
-        // altri componenti...
-    ];
-}
-```
-
-#### ❌ DON'T - Non utilizzare il metodo form()
-
-```php
-// NON FARE MAI QUESTO
-public static function form(Form $form): Form
-{
-    return $form->schema([
-        // componenti...
-    ]);
-}
-```
-
-### 3. Traduzioni e Label
-
-#### ✅ DO - Utilizzare i file di traduzione
-
-Non specificare le label direttamente nei componenti. Invece, definire le traduzioni nei file di lingua:
-
-```php
-// Componente senza label esplicita
-TextInput::make('nome')->required()
-```
-
-Con corrispondenza nel file di traduzione:
-
-```php
-// resources/lang/it/nome-resource.php
-return [
-    'fields' => [
-        'nome' => [
-            'label' => 'Nome Utente',
-            'tooltip' => 'Nome completo dell\'utente',
-            'placeholder' => 'Inserisci il nome'
-        ],
-    ],
-];
-```
-
-#### ❌ DON'T - Non utilizzare il metodo label() direttamente
-
-```php
-// NON FARE MAI QUESTO
-TextInput::make('nome')
-    ->label('Nome Utente')
-    ->required()
-```
-
-## Struttura Completa di una Risorsa
-
-```php
-<?php
-
-namespace Modules\Brain\Filament\Resources;
-
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Toggle;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\BooleanColumn;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Actions\Action;
-use Illuminate\Database\Eloquent\Builder;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Modules\Brain\Models\Socio;
-
-class SocioResource extends XotBaseResource
-{
-    protected static ?string $model = Socio::class;
-
-    protected static ?string $navigationIcon = 'heroicon-o-user';
-
-    protected static ?int $navigationSort = 1;
-
-    // Form Schema - CORRETTO ✅
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            TextInput::make('cognome')
-                ->required()
-                ->maxLength(255),
-
-            TextInput::make('nome')
-                ->required()
-                ->maxLength(255),
-
-            DatePicker::make('data_nascita'),
-
-            TextInput::make('email')
-                ->email()
-                ->required(),
-
-            Select::make('id_stato_socio')
-                ->relationship('statoSocio', 'descrizione'),
-
-            Toggle::make('is_attivo'),
-        ];
-    }
-
-    // Table - CORRETTO ✅
-    public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('cognome')
-                    ->sortable()
-                    ->searchable(),
-
-                TextColumn::make('nome')
-                    ->sortable()
-                    ->searchable(),
-
-                TextColumn::make('sezione.descrizione'),
-
-                TextColumn::make('statoSocio.descrizione'),
-
-                BooleanColumn::make('is_attivo'),
-            ])
-            ->filters([
-                SelectFilter::make('id_stato_socio')
-                    ->relationship('statoSocio', 'descrizione'),
-
-                SelectFilter::make('id_sezione')
-                    ->relationship('sezione', 'descrizione'),
-            ])
-            ->actions([
-                Action::make('view'),
-                Action::make('edit'),
-                Action::make('delete'),
-            ]);
-    }
-
-    // Query Scope - CORRETTO ✅
-    public static function getEloquentQuery(): Builder
-    {
-        return parent::getEloquentQuery()
-            ->with(['sezione', 'statoSocio']);
-    }
-}
-```
-
-## Struttura delle Traduzioni
-
-### File di Traduzione Completo
-
-```php
-// resources/lang/it/socio-resource.php
-return [
-    'label' => 'Socio',
-    'plural_label' => 'Soci',
-    'navigation_group' => 'Anagrafiche',
-    'navigation_icon' => 'heroicon-o-user',
-    'navigation_sort' => 1,
-    'description' => 'Gestione completa dei soci',
-
-    'fields' => [
-        'id_socio' => [
-            'label' => 'ID Socio',
-            'tooltip' => 'Identificativo univoco del socio'
-        ],
-        'cognome' => [
-            'label' => 'Cognome',
-            'tooltip' => 'Cognome del socio',
-            'placeholder' => 'Inserisci il cognome'
-        ],
-        'nome' => [
-            'label' => 'Nome',
-            'tooltip' => 'Nome del socio',
-            'placeholder' => 'Inserisci il nome'
-        ],
-        'email' => [
-            'label' => 'Email',
-            'tooltip' => 'Indirizzo email principale del socio',
-            'placeholder' => 'esempio@dominio.it'
-        ],
-        'data_nascita' => [
-            'label' => 'Data di nascita',
-            'tooltip' => 'Data di nascita del socio'
-        ],
-        'id_stato_socio' => [
-            'label' => 'Stato Socio',
-            'tooltip' => 'Stato attuale del socio'
-        ],
-        'id_sezione' => [
-            'label' => 'Sezione',
-            'tooltip' => 'Sezione di appartenenza del socio'
-        ],
-        'is_attivo' => [
-            'label' => 'Attivo',
-            'tooltip' => 'Indica se il socio è attualmente attivo'
-        ]
-    ],
-
-    'actions' => [
-        'create' => [
-            'label' => 'Nuovo Socio',
-            'icon' => 'heroicon-o-plus',
-            'color' => 'primary',
-            'tooltip' => 'Crea un nuovo profilo socio'
-        ],
-        'edit' => [
-            'label' => 'Modifica',
-            'icon' => 'heroicon-o-pencil',
-            'color' => 'primary',
-            'tooltip' => 'Modifica i dati del socio'
-        ],
-        'view' => [
-            'label' => 'Visualizza',
-            'icon' => 'heroicon-o-eye',
-            'color' => 'secondary',
-            'tooltip' => 'Visualizza i dettagli del socio'
-        ],
-        'delete' => [
-            'label' => 'Elimina',
-            'icon' => 'heroicon-o-trash',
-            'color' => 'danger',
-            'tooltip' => 'Rimuovi questo socio dal sistema'
-        ]
-    ],
-
-    'sections' => [
-        'personal_data' => [
-            'label' => 'Dati Personali',
-            'tooltip' => 'Informazioni anagrafiche di base'
-        ],
-        'contact_info' => [
-            'label' => 'Contatti',
-            'tooltip' => 'Informazioni di contatto del socio'
-        ],
-        'membership' => [
-            'label' => 'Iscrizione',
-            'tooltip' => 'Dettagli relativi all\'iscrizione'
-        ]
-    ],
-
-    'messages' => [
-        'created' => 'Socio creato con successo',
-        'updated' => 'Socio aggiornato con successo',
-        'deleted' => 'Socio eliminato con successo'
-    ],
-
-    'table' => [
-        'empty_text' => 'Nessun socio trovato',
-        'search_prompt' => 'Cerca soci...'
-    ]
-];
-```
-
-## Organizzazione dei Form
-
-### Raggruppamento Logico
-
-Utilizzare componenti come `Section`, `Tabs` e `Fieldset` per organizzare logicamente i campi:
-
-```php
-public function getFormSchema(): array
----
-public function getFormSchema(): array
-{
-    return [
-        Forms\Components\Tabs::make('Tabs')
-            ->tabs([
-                Forms\Components\Tabs\Tab::make(trans('socio-resource.sections.personal_data.label'))
-                    ->icon('heroicon-o-user')
-                    ->schema([
-                        TextInput::make('cognome')->required(),
-                        TextInput::make('nome')->required(),
-                        DatePicker::make('data_nascita'),
-                    ]),
-
-                Forms\Components\Tabs\Tab::make(trans('socio-resource.sections.contact_info.label'))
-                    ->icon('heroicon-o-mail')
-                    ->schema([
-                        TextInput::make('email')->email(),
-                        TextInput::make('telefono'),
-                        TextInput::make('cellulare'),
-                    ]),
-            ]),
-    ];
-}
-```
-
-### Colonne Responsive
-
-Utilizzare Grid e Columns per layout responsivi:
-
-```php
-Forms\Components\Section::make(trans('socio-resource.sections.personal_data.label'))
-    ->schema([
-        Forms\Components\Grid::make()
-            ->schema([
-                TextInput::make('cognome')
-                    ->required()
-                    ->columnSpan(1),
-
-                TextInput::make('nome')
-                    ->required()
-                    ->columnSpan(1),
-            ])
-            ->columns(2),
-
-        DatePicker::make('data_nascita')
-            ->columnSpan('full'),
-    ])
-```
-
-## Validazione
-
-### Regole di Validazione
-
-Applicare regole di validazione direttamente sui componenti:
-
-```php
-TextInput::make('email')
-    ->email()
-    ->required()
-    ->unique(table: 'socio', column: 'email', ignorable: fn ($record) => $record)
-    ->regex('/^.+@.+\..+$/')
-    ->maxLength(255)
-```
-
-### Validazione Personalizzata
-
-Per validazioni più complesse, utilizzare i metodi rules() o rule():
-
-```php
-DatePicker::make('data_nascita')
-    ->rules([
-        'required',
-        'date',
-        'before:today'
-    ])
-
-TextInput::make('codice_fiscale')
-    ->rule(fn() => function (string $attribute, $value, \Closure $fail) {
-        if (!Str::isValidCF($value)) {
-            $fail("Il codice fiscale non è valido.");
-        }
-    })
-```
-
-## Relazioni
-
-### Relazioni Base
-
-```php
-Select::make('id_sezione')
-    ->relationship('sezione', 'descrizione')
-    ->searchable()
-    ->preload()
-```
-
-### Relazioni Multiple
-
-```php
-CheckboxList::make('convenzioni')
-    ->relationship('convenzioni', 'descrizione')
-    ->columns(2)
-    ->searchable()
-```
-
-## Filtri e Azioni Personalizzate
-
-### Filtri Avanzati
-
-```php
-SelectFilter::make('sezione')
-    ->relationship('sezione', 'descrizione')
-    ->multiple()
-    ->preload()
-
-Filter::make('iscritto_da')
-    ->form([
-        Forms\Components\DatePicker::make('created_from'),
-        Forms\Components\DatePicker::make('created_until'),
-    ])
-    ->query(function (Builder $query, array $data): Builder {
-        return $query
-            ->when(
-                $data['created_from'],
-                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
-            )
-            ->when(
-                $data['created_until'],
-                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
-            );
-    })
-```
-
-### Azioni Personalizzate
-
-```php
-Action::make('invia_email')
-    ->requiresConfirmation()
-    ->form([
-        Forms\Components\TextInput::make('subject')
-            ->required(),
-        Forms\Components\Textarea::make('message')
-            ->required(),
-    ])
-    ->action(function (Socio $record, array $data): void {
-        // Implementazione dell'invio email
-    })
-```
-
-## Uso delle funzioni Safe\*
-
-Le funzioni `Safe\*` sono una libreria che fornisce versioni 'sicure' delle funzioni native di PHP, che lanciano eccezioni invece di restituire `false` in caso di errore. Questo approccio è particolarmente utile in contesti dove la gestione degli errori è cruciale.
-
-### Quando usare Safe\*
-- Quando si vuole gestire esplicitamente gli errori
-- Quando si vuole evitare controlli multipli su `false`
-- Quando si vuole migliorare la leggibilità del codice
-
-### Esempio di utilizzo
-```php
-use function Safe\file_get_contents;
-
-try {
-    $content = file_get_contents('file.txt');
-} catch (\Safe\Exceptions\FilesystemException $e) {
-    // Gestione dell'errore
-}
-```
-
-### Alternative
-Se non si vuole usare `Safe\*`, si possono usare le funzioni native di PHP con controlli espliciti:
-```php
-$content = file_get_contents('file.txt');
-if ($content === false) {
-    // Gestione dell'errore
-}
-```
-
-## Ottimizzazione delle Prestazioni
-
-### Eager Loading
-
-Utilizzare sempre l'eager loading per le relazioni utilizzate nelle tabelle:
-
-```php
-public static function getEloquentQuery(): Builder
-{
-    return parent::getEloquentQuery()
-        ->with([
-            'sezione',
-            'statoSocio',
-            'convenzioni',
-        ]);
-}
-```
-
-### Paginazione e Lazy Loading
-
-Configurare la paginazione appropriata:
-
-```php
-public static function table(Table $table): Table
-{
-    return $table
-        // ...
-        ->defaultPaginationPageOption(25)
-        ->paginated([10, 25, 50, 100]);
-}
-```
-
-## Troubleshooting
-- Se compare un errore di override di proprietà statiche, rimuovere la proprietà dal resource e centralizzare nella base
-- Se le traduzioni non vengono applicate, controllare la struttura dei file lang e l'assenza di ->label() hardcoded
-
-## Collegamenti
-- [Filament Docs](https://filamentphp.com/docs)
-- [Best practices moduli riutilizzabili](../module-documentation-neutrality.md)
-- [Ereditarietà modelli](../model-inheritance-best-practices.md)
-
-### Problema: Form non visualizzato correttamente
-
-**Soluzione:** Assicurarsi di utilizzare `getFormSchema()` invece di `form()` e controllare che tutti i componenti siano configurati correttamente.
-
-### Problema: Label non tradotte
-
-**Soluzione:** Verificare che:
-1. Non si stia utilizzando `->label()` direttamente sui componenti
-2. I file di traduzione siano nella posizione corretta e seguano la struttura espansa
-3. Le chiavi dei campi nel form corrispondano esattamente alle chiavi dei campi nel file di traduzione
-
-### Problema: Relazioni non caricate correttamente
-
-**Soluzione:** Verificare che:
-1. I nomi delle relazioni e delle colonne siano corretti
-2. Le relazioni siano definite correttamente nel modello
-3. Sia utilizzato l'eager loading appropriato in `getEloquentQuery()`
-
-## Esempi Pratici
-
-### Risorsa Base
-
-```php
-<?php
-
-namespace Modules\Brain\Filament\Resources;
-
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\TextColumn;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Modules\Brain\Models\Socio;
-
-class SocioResource extends XotBaseResource
-{
-    protected static ?string $model = Socio::class;
-
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            TextInput::make('nome')->required(),
-            TextInput::make('cognome')->required(),
-        ];
-    }
-
-    public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('nome'),
-                TextColumn::make('cognome'),
-            ]);
-    }
-}
-```
-
-### Risorsa Avanzata
-
-Consulta l'esempio completo all'inizio di questo documento per una implementazione avanzata.
-
-## Riferimenti
-
-- [Documentazione Filament](https://filamentphp.com/docs)
-- [Documentazione XotBaseResource](base_orisbroker_fila3/laravel/Modules/Xot/project_docs/resource.md)
-- [Best Practices Laraxot](base_orisbroker_fila3/laravel/Modules/Xot/project_docs/best-practices.md)
-- [Documentazione XotBaseResource](base_orisbroker_fila5/laravel/modules/xot/project_docs/resource.md)
-- [Best Practices Laraxot](base_orisbroker_fila5/laravel/modules/xot/project_docs/best-practices.md)
-
-## Regole per Widget Filament: Path View e Localizzazione
-
-- Tutti i widget Filament devono avere la view in `modulo::filament.widgets.nome-widget`.
-- Non usare mai `modulo::widgets.nome-widget` o altri path non standard.
-- Non usare mai ->label(), ->placeholder(), __() o trans() nei form component (TextInput, Select, ecc).
-- La localizzazione è centralizzata tramite LangServiceProvider e i file di lingua del modulo.
-- Le chiavi dei campi devono corrispondere a quelle dei file di lingua.
-
-### Esempio corretto
-```php
-protected static string $view = '<nome progetto>::filament.widgets.find-doctor-and-appointment';
-TextInput::make('location')->required()
-```
-
-### Esempio errato
-```php
-protected static string $view = '<nome progetto>::widgets.find-doctor-and-appointment';
-TextInput::make('location')->label(__('modulo::campo.label'))
-```
-
-**Motivazione:** coerenza, manutenzione, override, policy di qualità.
-
-> Aggiornare sempre anche i file .mdc in .windsurf/rules e .cursor/rules
-
-**Vedi anche:** [filament-best-practices.mdc](../../../.windsurf/rules/filament-best-practices.mdc)
-
-## Regole di Ereditarietà: Trait e Interfacce
-
-- Non replicare mai trait, interfacce o logica già presenti nella classe base che si estende (es. XotBaseWidget).
-- Studiare sempre la classe base prima di estendere.
-- Se serve estendere il comportamento, usare override o metodi custom, non duplicare trait/interfacce.
-
-### Esempio errato
-```php
-class FindDoctorAndAppointmentWidget extends XotBaseWidget implements HasForms
-{
-    use InteractsWithForms; // ERRORE: già presente in XotBaseWidget
-}
-```
-
-### Esempio corretto
-```php
-class FindDoctorAndAppointmentWidget extends XotBaseWidget
-{
-    // NIENTE implements HasForms, NIENTE use InteractsWithForms
-}
-```
-
-**Motivazione:** DRY, KISS, manutenzione, coerenza, evitare conflitti e ridondanza.
-
-> Aggiornare sempre anche i file .mdc in .windsurf/rules e .cursor/rules
-
-**Vedi anche:** [filament-best-practices.mdc](../../../.windsurf/rules/filament-best-practices.mdc)
-
-## Policy DRY su Disponibilità e Prenotazione
-
-La disponibilità e la prenotazione sono sempre rappresentate da record Appointment con type=status specifici (es. type=availability, status=available). Non vanno mai create tabelle custom per la disponibilità. Tutte le logiche di calendario, slot, prenotazione e approvazione sono centralizzate su Appointment.
-
-### Esempio di query DRY
-```php
-Appointment::where('doctor_id', $doctorId)
-    ->where('type', AppointmentTypeEnum::AVAILABILITY)
-    ->where('status', AppointmentStatusEnum::AVAILABLE)
-    ->get();
-```
-
-### Motivazione filosofica, politica, zen
-- Un solo punto di verità: nessuna duplicazione, nessun lock-in
-- DRY, KISS, serenità del codice
-- Refactoring sicuro, massima estendibilità
-# Best Practices per Risorse Filament in Laraxot
-
-Questo documento riassume le migliori pratiche per la creazione e gestione delle risorse Filament all'interno dell'ecosistema Laraxot. Seguire queste linee guida garantirà compatibilità e coerenza in tutto il progetto.
-
-## Estensione delle Classi Base
-
-### Risorse
-
-1. **SEMPRE** estendere `Modules\Xot\Filament\Resources\XotBaseResource`:
-   ```php
-   // CORRETTO ✅
-   class ClienteResource extends XotBaseResource
-
-   // ERRATO ❌
-   class ClienteResource extends Resource
-   ```
-
-2. **SEMPRE** implementare `getFormSchema()`:
-   ```php
-   public function getFormSchema(): array
-   {
-       return [
-           TextInput::make('nome')->required(),
-           TextInput::make('email')->email()->required(),
-       ];
-   }
-   ```
-
-3. **MAI** definire `navigationIcon` se si estende `XotBaseResource`:
-   ```php
-   // ❌ ERRATO
-   class ReportResource extends XotBaseResource
-   {
-       protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack'; // GESTITO AUTOMATICAMENTE
-   }
-
-   // ✅ CORRETTO
-   class ReportResource extends XotBaseResource
-   {
-       // Navigation icon gestita automaticamente da XotBaseResource
-   }
-   ```
-
-4. **MAI** usare `->label()` nei form components:
-   ```php
-   // ❌ ERRATO
-   TextInput::make('name')->label('Nome')
-
-   // ✅ CORRETTO
-   TextInput::make('name') // Label gestita da LangServiceProvider
-   ```
-
-### Pagine
-
-1. **SEMPRE** estendere le classi base di Xot:
-   ```php
-   // CORRETTO ✅
-   class ListClienti extends XotBaseListRecords
-   class CreateCliente extends XotBaseCreateRecord
-   class EditCliente extends XotBaseEditRecord
-   class ViewCliente extends XotBaseViewRecord
-
-   // ERRATO ❌
-   class ListClienti extends ListRecords
-   class CreateCliente extends CreateRecord
-   class EditCliente extends EditRecord
-   class ViewCliente extends ViewRecord
-   ```
-
-## Regole per XotBaseListRecords
-
-### Metodo Obbligatorio: getTableColumns()
-
-**⚠️ IMPORTANTE**: Tutte le classi che estendono `XotBaseListRecords` DEVONO implementare il metodo `getTableColumns()`:
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Resources\ReportResource\Pages;
-
-use Modules\<nome progetto>\Filament\Resources\ReportResource;
-use Modules\Xot\Filament\Resources\Pages\XotBaseListRecords;
-use Filament\Actions;
-use Filament\Tables;
-
-/**
- * Pagina di elenco per i report.
- *
- * ✅ IMPLEMENTAZIONE CORRETTA: Estende XotBaseListRecords
- * ✅ SEGUE IL PATTERN LARAXOT: Non estende ListRecords di Filament direttamente
- * ✅ IMPLEMENTA getTableColumns(): Metodo obbligatorio per XotBaseListRecords
- * ✅ DOCUMENTAZIONE AGGIORNATA: PHPDoc completo e chiaro
- * ✅ CAMPI REALI: Solo campi che esistono nel modello Report
- * ✅ NO LABEL: Non uso ->label() perché gestito da LangServiceProvider
- */
-class ListReports extends XotBaseListRecords
-{
-    protected static string $resource = ReportResource::class;
-
-    /**
-     * Get the table columns.
-     *
-     * @return array<string, \Filament\Tables\Columns\Column>
-     */
-    public function getTableColumns(): array
-    {
-        return [
-            'id' => Tables\Columns\TextColumn::make('id')
-                ->searchable()
-                ->sortable(),
-            'patient_id' => Tables\Columns\TextColumn::make('patient_id')
-                ->searchable()
-                ->sortable(),
-            'has_mouth_or_teeth_pain' => Tables\Columns\IconColumn::make('has_mouth_or_teeth_pain')
-                ->boolean()
-                ->sortable(),
-            // Altri campi reali del modello Report...
-        ];
-    }
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            Actions\CreateAction::make(), // ✅ NO ->label() hardcoded
-        ];
-    }
-}
-```
-
-### Regole per getTableColumns()
-
-1. **Visibilità**: SEMPRE `public`
-2. **Tipo di ritorno**: SEMPRE `array<string, \Filament\Tables\Columns\Column>`
-3. **Struttura**: Array associativo con chiavi stringa
-4. **Campi Reali**: MAI inventare campi, usare solo quelli del modello
-5. **Traduzioni**: MAI usare `->label()`, gestite da LangServiceProvider
-6. **Tipizzazione**: Includere PHPDoc completo
-
-### Esempio di Implementazione Corretta
-
-```php
-/**
- * Get the table columns.
- *
- * @return array<string, \Filament\Tables\Columns\Column>
- */
-public function getTableColumns(): array
-{
-    return [
-        'id' => Tables\Columns\TextColumn::make('id')
-            ->searchable()
-            ->sortable(),
-        'name' => Tables\Columns\TextColumn::make('name')
-            ->searchable()
-            ->sortable(),
-        'email' => Tables\Columns\TextColumn::make('email')
-            ->searchable()
-            ->sortable(),
-        'status' => Tables\Columns\BadgeColumn::make('status')
-            ->colors([
-                'primary' => 'active',
-                'danger' => 'inactive',
-            ]),
-        'created_at' => Tables\Columns\TextColumn::make('created_at')
-            ->dateTime('d/m/Y H:i')
-            ->sortable(),
-    ];
-}
-```
-
-## Regole per XotBaseEditRecord
-
-### Implementazione Corretta
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Resources\AppointmentResource\Pages;
-
-use Modules\<nome progetto>\Filament\Resources\AppointmentResource;
-use Modules\Xot\Filament\Resources\Pages\XotBaseEditRecord;
-use Filament\Actions;
-
-/**
- * Pagina di modifica per gli appuntamenti.
- *
- * ✅ IMPLEMENTAZIONE CORRETTA: Estende XotBaseEditRecord
- * ✅ SEGUE IL PATTERN LARAXOT: Non estende EditRecord di Filament direttamente
- * ✅ DOCUMENTAZIONE AGGIORNATA: PHPDoc completo e chiaro
- * ✅ NO FORM: Il metodo form() è già implementato in XotBaseEditRecord
- * ✅ UTILIZZA getFormSchema(): Dalla risorsa AppointmentResource
- */
-class EditAppointment extends XotBaseEditRecord
-{
-    protected static string $resource = AppointmentResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            Actions\DeleteAction::make(), // ✅ NO ->label() hardcoded
-        ];
-    }
-}
-```
-
-## Regole per XotBaseCreateRecord
-
-### Implementazione Corretta
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Resources\AppointmentResource\Pages;
-
-use Modules\<nome progetto>\Filament\Resources\AppointmentResource;
-use Modules\Xot\Filament\Resources\Pages\XotBaseCreateRecord;
-
-/**
- * Pagina di creazione per gli appuntamenti.
- *
- * ✅ IMPLEMENTAZIONE CORRETTA: Estende XotBaseCreateRecord
- * ✅ SEGUE IL PATTERN LARAXOT: Non estende CreateRecord di Filament direttamente
- * ✅ DOCUMENTAZIONE AGGIORNATA: PHPDoc completo e chiaro
- * ✅ NO FORM: Il metodo form() è già implementato in XotBaseCreateRecord
- * ✅ UTILIZZA getFormSchema(): Dalla risorsa AppointmentResource
- */
-class CreateAppointment extends XotBaseCreateRecord
-{
-    protected static string $resource = AppointmentResource::class;
-}
-```
-
-## Esempi di Implementazione Corretta
-
-### ReportResource.php - IMPLEMENTAZIONE CORRETTA
-
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\<nome progetto>\Filament\Resources;
-
-use Modules\<nome progetto>\Filament\Resources\ReportResource\Pages;
+```text
 use Modules\<nome progetto>\Models\Report;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Filament\Forms;
-
-/**
- * Risorsa Filament per i report.
- *
- * ✅ IMPLEMENTAZIONE CORRETTA: Estende XotBaseResource
- * ✅ SEGUE IL PATTERN LARAXOT: Non estende Resource di Filament direttamente
- * ✅ IMPLEMENTA getFormSchema(): Metodo obbligatorio per XotBaseResource
- * ✅ DOCUMENTAZIONE AGGIORNATA: PHPDoc completo e chiaro
- * ✅ NO NAVIGATION ICON: Non definito perché gestito da XotBaseResource
- * ✅ NO FORM/TABLE: Metodi gestiti automaticamente da XotBaseResource
- * ✅ NO LABEL HARDCODED: Tutte le label gestite da LangServiceProvider
- */
-class ReportResource extends XotBaseResource
-{
-    protected static ?string $model = Report::class;
-
-    /**
-     * Get the form schema.
-     *
-     * @return array<int, \Filament\Forms\Components\Component>
-     */
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            // ✅ NO ->label(): Tutte le label gestite da LangServiceProvider
-            Forms\Components\Select::make('patient_id')
-                ->relationship('patient', 'name')
-                ->required(),
-
-            Forms\Components\Toggle::make('has_mouth_or_teeth_pain'),
-            Forms\Components\Toggle::make('smokes'),
-            // Altri campi reali del modello Report...
-        ];
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => Pages\ListReports::route('/'),
-            'create' => Pages\CreateReport::route('/create'),
-            'edit' => Pages\EditReport::route('/{record}/edit'),
-        ];
-    }
-}
 ```
-
-## Checklist di Conformità
-
-Prima di considerare completa una risorsa Filament, verificare:
-
-### ✅ Estensione Base
-- [ ] Estende `XotBaseResource` invece di `Resource`
-- [ ] Estende `XotBaseListRecords` invece di `ListRecords`
-- [ ] Estende `XotBaseEditRecord` invece di `EditRecord`
-- [ ] Estende `XotBaseCreateRecord` invece di `CreateRecord`
-
-### ✅ Traduzioni
-- [ ] NESSUN `->label()` hardcoded nei form components
-- [ ] NESSUN `->placeholder()` hardcoded
-- [ ] NESSUN `->helperText()` hardcoded
-- [ ] Tutte le traduzioni nei file di lingua del modulo
-
-### ✅ Campi Reali
-- [ ] Tutti i campi della tabella esistono nel modello
-- [ ] Tutti i campi del form esistono nel modello
-- [ ] Campi presi dalla migrazione, non inventati
-- [ ] Verificato con `$fillable` del modello
-
-### ✅ Metodi Obbligatori
-- [ ] `getFormSchema()` implementato in XotBaseResource
-- [ ] `getTableColumns()` implementato in XotBaseListRecords
-- [ ] Nessun override di metodi già gestiti da XotBaseResource
-
-### ✅ Documentazione
-- [ ] PHPDoc completo per tutte le classi e metodi
-- [ ] Commenti che spiegano le scelte implementative
-- [ ] Documentazione aggiornata nel modulo e nella root
-
-## Violazioni Gravi da Evitare
-
-1. **Estendere classi Filament direttamente**
-2. **Usare `->label()` nei form components**
-3. **Inventare campi che non esistono nel modello**
-4. **Definire `navigationIcon` se si estende `XotBaseResource`**
-5. **Non implementare metodi obbligatori come `getFormSchema()`**
-
-## File Corretti
-
-### ✅ ReportResource
-- `ReportResource.php` - Estende `XotBaseResource`
-- `ListReports.php` - Estende `XotBaseListRecords`
-- `CreateReport.php` - Estende `XotBaseCreateRecord`
-- `EditReport.php` - Estende `XotBaseEditRecord`
-
-### ✅ AppointmentResource
-- `AppointmentResource.php` - Estende `XotBaseResource`
-- `ListAppointments.php` - Estende `XotBaseListRecords`
-- `CreateAppointment.php` - Estende `XotBaseCreateRecord`
-- `EditAppointment.php` - Estende `XotBaseEditRecord`
-
-*Ultimo aggiornamento: gennaio 2025 - Correzioni per campi reali e rimozione label hardcoded*
 
 
 <a id="filament-dashboard-pages-148971dfe2"></a>
 
 ## Pagine Dashboard Filament - Documentazione Root
 
-Fonte `filament/filament-dashboard-pages.md`
+Fonte `filament/filament-dashboard-pages.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -6147,274 +4314,7 @@ superseded_by: ../filament-dashboard-pages.md
 
 </details>
 
-# Pagine Dashboard Filament - Documentazione Root
-
-## Panoramica
-
-Questo documento definisce le regole e best practices per l'implementazione delle pagine Dashboard in tutti i moduli Filament di Laraxot/PTVX.
-
-## Regola Fondamentale
-
-**TUTTI i moduli che hanno `AdminPanelProvider` nel `module.json` DEVONO avere il file `app/Filament/Pages/Dashboard.php`.**
-
-## Motivazione
-
-1. **Coerenza**: Garantisce un'interfaccia amministrativa uniforme
-2. **Navigabilità**: Fornisce un punto di ingresso chiaro per ogni modulo
-3. **Manutenibilità**: Standardizza la struttura dei moduli Filament
-4. **User Experience**: Migliora l'esperienza utente con dashboard dedicate
-
-## Analisi Completa dei Moduli
-
-### ✅ Moduli con Dashboard Completa (21 moduli)
-I seguenti moduli hanno sia `AdminPanelProvider` che `Dashboard.php`:
-- Activity
-- Badge
-- Gdpr
-- Incentivi
-- IndennitaCondizioniLavoro
-- IndennitaResponsabilita
-- Job
-- Lang
-- Media
-- Notify
-- Pdnd
-- Performance
-- Progressioni
-- Ptv
-- Rating
-- Setting
-- Sigma
-- Tenant
-- UI
-- User
-
-### ❌ Moduli che Necessitano Dashboard (13 moduli)
-I seguenti moduli hanno `AdminPanelProvider` ma **mancano** del file `Dashboard.php`:
-
-- **CertFisc** - Certificazioni Fiscali
-- **ContoAnnuale** - Conto Annuale
-- **Europa** - Gestione Europa
-- **Inail** - Gestione INAIL
-- **Legge104** - Gestione Legge 104
-- **Legge109** - Gestione Legge 109
-- **Mensa** - Gestione Mensa
-- **MobilitaVolontaria** - Mobilità Volontaria
-- **Prenotazioni** - Sistema Prenotazioni
-- **PresenzeAssenze** - Gestione Presenze e Assenze
-- **Questionari** - Sistema Questionari
-- **Sindacati** - Gestione Sindacati
-- **Xot** - Modulo Core (può non necessitare dashboard)
-
-## Struttura Standard
-
-### Template Base
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\{ModuleName}\Filament\Pages;
-
-use Filament\Pages\Page;
-
-class Dashboard extends Page
-{
-    protected static ?string $navigationIcon = 'heroicon-o-home';
-    protected static string $view = '{modulename}::filament.pages.dashboard';
-}
-```
-
-### Template con Widget
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\{ModuleName}\Filament\Pages;
-
-use Filament\Pages\Dashboard as BaseDashboard;
-use Modules\{ModuleName}\Filament\Widgets;
-
-class Dashboard extends BaseDashboard
-{
-    protected static ?string $navigationIcon = 'heroicon-o-home';
-
-    public function getWidgets(): array
-    {
-        return [
-            Widgets\StatsOverviewWidget::class,
-            Widgets\LatestRecordsWidget::class,
-        ];
-    }
-}
-```
-
-## Procedura di Implementazione
-
-### 1. Verifica Prerequisiti
-```bash
-# Verificare che il modulo abbia AdminPanelProvider
-grep -q "AdminPanelProvider" laravel/Modules/{ModuleName}/module.json
-```
-
-### 2. Creazione Directory
-```bash
-mkdir -p laravel/Modules/{ModuleName}/app/Filament/Pages
-```
-
-### 3. Creazione File Dashboard.php
-```bash
-# Creare il file con la struttura standard
-touch laravel/Modules/{ModuleName}/app/Filament/Pages/Dashboard.php
-```
-
-### 4. Creazione View
-```bash
-mkdir -p laravel/Modules/{ModuleName}/resources/views/filament/pages
-touch laravel/Modules/{ModuleName}/resources/views/filament/pages/dashboard.blade.php
-```
-
-## Checklist di Verifica
-
-### ✅ Controlli Obbligatori
-- [ ] Modulo ha `AdminPanelProvider` in `module.json`
-- [ ] File `app/Filament/Pages/Dashboard.php` esiste
-- [ ] Namespace corretto: `Modules\{ModuleName}\Filament\Pages`
-- [ ] `declare(strict_types=1);` presente
-- [ ] Estende classe appropriata (Page, Dashboard, o XotBasePage)
-- [ ] Icona di navigazione definita
-- [ ] Vista associata definita
-
-### ✅ Controlli di Qualità
-- [ ] Passa PHPStan livello 9+
-- [ ] Segue convenzioni PSR-12
-- [ ] Documentazione PHPDoc completa
-- [ ] Traduzioni presenti nei file di lingua
-- [ ] View utilizza `<x-filament::page>` wrapper
-
-## Script di Verifica e Creazione
-
-### Verifica Moduli Mancanti
-```bash
-# Identifica moduli con AdminPanelProvider ma senza Dashboard
-comm -23 \
-  <(find laravel/Modules -name "AdminPanelProvider.php" | sed 's|.*/Modules/||' | sed 's|/.*||' | sort) \
-  <(find laravel/Modules -name "Dashboard.php" -path "*/app/Filament/Pages/*" | sed 's|.*/Modules/||' | sed 's|/.*||' | sort)
-```
-
-### Creazione Automatica
-```bash
-# Script per creare Dashboard mancanti
-for module in CertFisc ContoAnnuale Europa Inail Legge104 Legge109 Mensa MobilitaVolontaria Prenotazioni PresenzeAssenze Questionari Sindacati; do
-  mkdir -p "laravel/Modules/$module/app/Filament/Pages"
-  # Creare Dashboard.php per ogni modulo
-done
-```
-
-## Best Practices
-
-### 1. **Naming Convention**
-- Nome classe: `Dashboard`
-- Namespace: `Modules\{ModuleName}\Filament\Pages`
-- View: `{modulename}::filament.pages.dashboard`
-
-### 2. **Icone di Navigazione**
-- Utilizzare icone Heroicons standard
-- Mantenere coerenza tra moduli simili
-- Evitare icone troppo specifiche
-
-### 3. **Contenuto Dashboard**
-- Informazioni di riepilogo del modulo
-- Statistiche principali
-- Link rapidi alle funzionalità
-- Widget rilevanti
-
-### 4. **Traduzioni**
-- Utilizzare sempre file di traduzione
-- Struttura: `{modulename}::dashboard.*`
-- Supporto multilingua
-
-## Gestione delle Traduzioni
-
-### File di Traduzione
-```php
-// Modules/{ModuleName}/lang/it/dashboard.php
-return [
-    'title' => 'Dashboard',
-    'description' => 'Panoramica del modulo',
-    'welcome' => 'Benvenuto nel pannello di controllo',
-];
-```
-
-### Utilizzo nelle View
-```blade
-{{-- resources/views/filament/pages/dashboard.blade.php --}}
-<x-filament::page>
-    <div class="space-y-6">
-        <h2 class="text-2xl font-bold">
-            {{ __('{modulename}::dashboard.title') }}
-        </h2>
-
-        <p class="text-gray-600">
-            {{ __('{modulename}::dashboard.description') }}
-        </p>
-
-        {{-- Contenuto specifico del modulo --}}
-    </div>
-</x-filament::page>
-```
-
-## Eccezioni
-
-### Modulo Xot
-Il modulo Xot è il modulo core e potrebbe non necessitare di una dashboard tradizionale, poiché fornisce funzionalità base per gli altri moduli.
-
-## Testing
-
-### Test di Base
-```php
-<?php
-
-declare(strict_types=1);
-
-namespace Modules\{ModuleName}\Tests\Feature\Filament\Pages;
-
-use Tests\TestCase;
-use Modules\{ModuleName}\Filament\Pages\Dashboard;
-
-class DashboardTest extends TestCase
-{
-    /** @test */
-    public function it_can_access_dashboard(): void
-    {
-        $user = User::factory()->create();
-        $user->assignRole('{modulename}::admin');
-
-        $this->actingAs($user)
-            ->get(route('filament.pages.dashboard'))
-            ->assertOk();
-    }
-}
-```
-
-## Documentazione Correlata
-
-- [XotBasePanelProvider](../laravel/Modules/Xot/docs/filament/xotbasepanelprovider.md) - Configurazione panel provider
-- [Filament Integration](../laravel/Modules/Xot/docs/filament/filament_integration.md) - Integrazione generale Filament
-- [Best Practices](../laravel/Modules/Xot/docs/BEST-PRACTICES.md) - Best practices generali
-
-## Collegamenti
-
-- [Documentazione Modulo Xot](../laravel/Modules/Xot/docs/filament/dashboard-pages.md)
-- [Filament Documentation](https://filamentphp.com/docs)
-- [Heroicons](https://heroicons.com/)
-
----
-
-**Ultimo aggiornamento**: Giugno 2025
-**Stato**: Analisi completa completata, implementazione in corso
-**Moduli da implementare**: 13 moduli identificati
+Testo uguale o quasi a [Pagine Dashboard Filament - Documentazione Root](#filament-dashboard-pages-213ff5b10b). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
 
 <a id="filament-guide-cc69a03b2a"></a>
@@ -6464,22 +4364,7 @@ superseded_by: ../filament-guide.md
 
 ## Linee Guida per l'Ereditarietà da Classi Filament
 
-Fonte `filament/filament-inheritance-guidelines.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Linee Guida per l'Ereditarietà da Classi Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Linee Guida per l'Ereditarietà da Classi Filament"
-~~~
-
-</details>
+Fonte `filament/filament-inheritance-guidelines.md` · stato unverified
 
 # Linee Guida per l'Ereditarietà da Classi Filament
 
@@ -6584,22 +4469,7 @@ public function getNavigationLabel(): string // Non static!
 
 ## Regole Critiche per Filament Resources - Laraxot PTVX
 
-Fonte `filament/filament-resource-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole Critiche per Filament Resources - Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Regole Critiche per Filament Resources - Laraxot PTVX"
-~~~
-
-</details>
+Fonte `filament/filament-resource-rules.md` · stato unverified
 
 # Regole Critiche per Filament Resources - Laraxot PTVX
 
@@ -6900,22 +4770,7 @@ class IntegparamResource extends XotBaseResource
 
 ## Regola Globale: Metodo getTableColumns per Filament Table
 
-Fonte `filament/filament-table-columns.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regola Globale: Metodo getTableColumns per Filament Table"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Regola Globale: Metodo getTableColumns per Filament Table"
-~~~
-
-</details>
+Fonte `filament/filament-table-columns.md` · stato unverified
 
 # Regola Globale: Metodo getTableColumns per Filament Table
 
@@ -6954,19 +4809,6 @@ Questa pagina raccoglie la regola e i collegamenti per l’adozione del metodo `
 ## Filament 5.x Migration Guide
 
 Fonte `filament/filament4-migration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament 5.x Migration Guide"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "filament 5.x migration guide xot"
-~~~
-
-</details>
 
 # Filament 5.x Migration Guide
 
@@ -7131,26 +4973,7 @@ Chart.register(ChartDataLabels);
 
 ## gettablecolumns deprecation note
 
-Fonte `filament/gettablecolumns-deprecation-note.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "gettablecolumns deprecation note"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "gettablecolumns deprecation note"
-issues: []
-discussions: []
-module: Xot
-topic: method-deprecation-documentation
-canonical: ../../docs/filament/xotbase-manage-related-records.md
-status: stub
-~~~
-
-</details>
+Fonte `filament/gettablecolumns-deprecation-note.md` · stato stub
 
 # Documento BMAD: `getTableColumns()`: NON deprecato, documentazione sostituto
 
@@ -7199,22 +5022,7 @@ Il messaggio `Override the table() method to configure the table.` proviene dall
 
 ## CRITICAL FIX: Loop Infinito in getStepByName() - XotBaseResource
 
-Fonte `filament/infinite-loop-get-step-by-name-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "CRITICAL FIX: Loop Infinito in getStepByName() - XotBaseResource"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "CRITICAL FIX: Loop Infinito in getStepByName() - XotBaseResource"
-~~~
-
-</details>
+Fonte `filament/infinite-loop-get-step-by-name-fix.md` · stato unverified
 
 # CRITICAL FIX: Loop Infinito in getStepByName() - XotBaseResource
 
@@ -7359,22 +5167,7 @@ Questo fix dimostra l'importanza di:
 
 ## Linee Guida per l'Implementazione di getInfolistSchema
 
-Fonte `filament/infolist-schema-guidelines.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Linee Guida per l'Implementazione di getInfolistSchema"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Linee Guida per l'Implementazione di getInfolistSchema"
-~~~
-
-</details>
+Fonte `filament/infolist-schema-guidelines.md` · stato unverified
 
 # Linee Guida per l'Implementazione di getInfolistSchema
 
@@ -7610,22 +5403,6 @@ Infatti, il servizio `AutoLabelAction` intercetta la creazione dei componenti e 
 
 Fonte `filament/installation.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Installazione Filament
-description: Installazione Filament
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "installazione filament {#installazione-filament} xot"
-~~~
-
-</details>
-
 # Installazione Filament {#installazione-filament}
 
 - composer require filament/filament
@@ -7701,19 +5478,6 @@ qmd: "installazione filament {#installazione-filament} xot"
 ## Fix Redirect Loop - MainDashboard
 
 Fonte `filament/maindashboard-redirect-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Fix Redirect Loop - MainDashboard"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "fix redirect loop - maindashboard xot"
-~~~
-
-</details>
 
 # Fix Redirect Loop - MainDashboard
 
@@ -7899,22 +5663,6 @@ performance::admin
 
 Fonte `filament/modules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Moduli Filament
-description: Moduli Filament
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "moduli filament {#moduli-filament} xot"
-~~~
-
-</details>
-
 # Moduli Filament {#moduli-filament}
 
 Url di riferimento https://github.com/savannabits/filament-modules
@@ -7955,7 +5703,7 @@ class AdminPanelProvider extends XotBasePanelProvider
 
 ## Collegamenti tra versioni di modules.md
 * [modules.md](docs/tecnico/laraxot/modules.md)
-* [modules.md](docs/architecture/modules.md)
+* [modules.md](../../../../../../docs/architettura/architecture/modules.md)
 * [modules.md](raccolta-interfaccia.md#modules-0cf79f52c5)
 * [modules.md](raccolta-strumenti.md#modules-9d5e8978fd)
 
@@ -7970,22 +5718,7 @@ class AdminPanelProvider extends XotBasePanelProvider
 
 ## Organizzazione dei Namespace Filament nel Modulo Xot
 
-Fonte `filament/namespace-organization.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Organizzazione dei Namespace Filament nel Modulo Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Organizzazione dei Namespace Filament nel Modulo Xot"
-~~~
-
-</details>
+Fonte `filament/namespace-organization.md` · stato unverified
 
 # Organizzazione dei Namespace Filament nel Modulo Xot
 
@@ -8062,22 +5795,6 @@ Questo errore indica che un metodo è stato erroneamente definito come statico q
 ## Nested Resource
 
 Fonte `filament/nested-resource.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Nested Resource
-description: Nested Resource
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "nested resource {#nested-resource} xot"
-~~~
-
-</details>
 
 # Nested Resource {#nested-resource}
 
@@ -8258,22 +5975,7 @@ https://filamentphp.com/docs/2.x/admin/resources/getting-started#customizing-the
 
 ## DIVIETO ASSOLUTO DI USARE - label(), - placeholder() e - helperText()
 
-Fonte `filament/no-labels.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "DIVIETO ASSOLUTO DI USARE ->label(), ->placeholder() e ->helperText()"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "DIVIETO ASSOLUTO DI USARE ->label(), ->placeholder() e ->helperText()"
-~~~
-
-</details>
+Fonte `filament/no-labels.md` · stato unverified
 
 # DIVIETO ASSOLUTO DI USARE ->label(), ->placeholder() e ->helperText()
 
@@ -8391,22 +6093,7 @@ Se trovi codice che viola questa regola:
 
 ## DIVIETO ASSOLUTO DI IMPLEMENTARE table()
 
-Fonte `filament/no-table-override.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "DIVIETO ASSOLUTO DI IMPLEMENTARE table()"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "DIVIETO ASSOLUTO DI IMPLEMENTARE table()"
-~~~
-
-</details>
+Fonte `filament/no-table-override.md` · stato unverified
 
 # DIVIETO ASSOLUTO DI IMPLEMENTARE table()
 
@@ -8549,22 +6236,7 @@ Se trovi un `RelationManager` che implementa il metodo `table()`:
 
 ## XotBasePage
 
-Fonte `filament/pages/xot-base-page.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBasePage"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "XotBasePage"
-~~~
-
-</details>
+Fonte `filament/pages/xot-base-page.md` · stato unverified
 
 # XotBasePage
 
@@ -8669,7 +6341,7 @@ Verifica se l'utente ha l'accesso alla pagina.
 
 ## Link Correlati
 
-- [Documentazione Filament](../../../docs/filament/index.md)
+- [Documentazione Filament](../../dominio/filament/index.md)
 - [Best Practices](raccolta-strumenti.md#best-practices-85c42c903f)
 - [Guida Traduzioni](raccolta-funzionalita.md#translations-103e91a802)
 
@@ -8678,22 +6350,7 @@ Verifica se l'utente ha l'accesso alla pagina.
 
 ## XotBasePage - Classe Base per le Pagine Filament
 
-Fonte `filament/pages/xotbasepage.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBasePage - Classe Base per le Pagine Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "XotBasePage - Classe Base per le Pagine Filament"
-~~~
-
-</details>
+Fonte `filament/pages/xotbasepage.md` · stato unverified
 
 # XotBasePage - Classe Base per le Pagine Filament
 
@@ -8876,22 +6533,7 @@ La classe è progettata per essere compatibile con Filament v3+ e garantisce il 
 
 ## pulse
 
-Fonte `filament/pulse.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pulse"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "pulse"
-~~~
-
-</details>
+Fonte `filament/pulse.md` · stato unverified
 
 https://bitbucket.org/modcreative/wayble-pulse/src/main/filament/Widgets/Charts/SignalHitsByCategory.php
 
@@ -8902,42 +6544,12 @@ https://bitbucket.org/modcreative/wayble-pulse/src/main/filament/Widgets/Charts/
 
 Fonte `filament/relation-manager-guidelines.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "relation manager guidelines"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "relation manager guidelines xot"
-~~~
-
-</details>
-
-
-
 
 <a id="relation-managers-edbdd95e45"></a>
 
 ## XotBaseRelationManager per Laraxot PTVX
 
-Fonte `filament/relation-managers.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBaseRelationManager per Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "XotBaseRelationManager per Laraxot PTVX"
-~~~
-
-</details>
+Fonte `filament/relation-managers.md` · stato unverified
 
 # XotBaseRelationManager per Laraxot PTVX
 
@@ -9146,22 +6758,6 @@ Per garantire la compatibilità con PHPStan livello 9, assicurarsi di:
 
 Fonte `filament/resource.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Creazione di una Resource
-description: Creazione di una Resource
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "creazione di una resource {#creazione-resource} xot"
-~~~
-
-</details>
-
 # Creazione di una Resource {#creazione-resource}
 
 
@@ -9213,22 +6809,6 @@ class UserResource extends \Modules\Xot\Filament\Resources\XotBaseResource
 ## forbidden methods
 
 Fonte `filament/resources/architecture/forbidden-methods.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "forbidden methods"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "forbidden methods"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Metodi da NON implementare in classi che estendono XotBaseResource
 
@@ -9331,42 +6911,12 @@ Se questi metodi sono trovati in una classe esistente:
 
 Fonte `filament/resources/xot-base-resource.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xot base resource"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "xot base resource xot"
-~~~
-
-</details>
-
-
-
 
 <a id="theme-31d3df5a6f"></a>
 
 ## theme
 
-Fonte `filament/theme.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "theme"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "theme"
-~~~
-
-</details>
+Fonte `filament/theme.md` · stato unverified
 
 https://fly.io/laravel-bytes/filamentphp-adding-some-style/
 ### Versione HEAD
@@ -9389,22 +6939,6 @@ https://fly.io/laravel-bytes/filamentphp-adding-some-style/
 
 Fonte `filament/vendor.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: Ripristinare cartella vendor
-description: Ripristinare cartella vendor
-extends: _layouts.documentation
-section: content
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "ripristinare la cartella vendor xot"
-~~~
-
-</details>
-
 # Ripristinare la cartella vendor
 
 Per ripristinare la cartella laravel\resources\views\vendor dove si trovano tutti i file di filament eseguire:
@@ -9421,22 +6955,7 @@ NB: La cartella non la sovrascrive perciò bisogna prima spostarla
 
 ## Polling nei Widget Filament
 
-Fonte `filament/widgets/filament-widgets-polling.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Polling nei Widget Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Polling nei Widget Filament"
-~~~
-
-</details>
+Fonte `filament/widgets/filament-widgets-polling.md` · stato unverified
 
 # Polling nei Widget Filament
 
@@ -9585,22 +7104,7 @@ Questa funzionalità è compatibile con:
 
 ## Filament Widgets
 
-Fonte `filament/widgets/index.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament Widgets"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Filament Widgets"
-~~~
-
-</details>
+Fonte `filament/widgets/index.md` · stato unverified
 
 # Filament Widgets
 
@@ -9649,22 +7153,7 @@ class DashboardStatsWidget extends XotBaseWidget
 
 ## XotBaseWidget
 
-Fonte `filament/widgets/xotbasewidget.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBaseWidget"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "XotBaseWidget"
-~~~
-
-</details>
+Fonte `filament/widgets/xotbasewidget.md` · stato unverified
 
 # XotBaseWidget
 
@@ -9707,22 +7196,7 @@ class MyCustomWidget extends XotBaseWidget
 
 ## Architettura Filament-Xot
 
-Fonte `filament/xot-filament-architecture.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Architettura Filament-Xot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "Architettura Filament-Xot"
-~~~
-
-</details>
+Fonte `filament/xot-filament-architecture.md` · stato unverified
 
 # Architettura Filament-Xot
 
@@ -9778,22 +7252,7 @@ class MyPage extends XotBasePage
 
 ## HasXotTable Trait per Filament in Laraxot PTVX
 
-Fonte `filament/xot-table.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "HasXotTable Trait per Filament in Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, filament]
-qmd: "HasXotTable Trait per Filament in Laraxot PTVX"
-~~~
-
-</details>
+Fonte `filament/xot-table.md` · stato unverified
 
 # HasXotTable Trait per Filament in Laraxot PTVX
 
@@ -10040,23 +7499,7 @@ class DatiRelationManager extends XotBaseRelationManager
 
 ## xotbase stats overview widget examples
 
-Fonte `filament/xotbase-stats-overview-widget-examples.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: xotbase-stats-overview-widget-examples
-canonical: ../../../../Themes/docs/shared-components/xotbase-stats-overview-widget-examples.md
-title: "xotbase stats overview widget examples"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "xotbase stats overview widget examples xot"
-~~~
-
-</details>
+Fonte `filament/xotbase-stats-overview-widget-examples.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/xotbase-stats-overview-widget-examples.md
 
@@ -10065,23 +7508,7 @@ See canonical documentation: ../../../../Themes/docs/shared-components/xotbase-s
 
 ## xotbase stats overview widget improvements
 
-Fonte `filament/xotbase-stats-overview-widget-improvements.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: xotbase-stats-overview-widget-improvements
-canonical: ../../../../Themes/docs/shared-components/xotbase-stats-overview-widget-improvements.md
-title: "xotbase stats overview widget improvements"
-type: note
-status: stub
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "xotbase stats overview widget improvements xot"
-~~~
-
-</details>
+Fonte `filament/xotbase-stats-overview-widget-improvements.md` · stato stub
 
 See canonical documentation: ../../../../Themes/docs/shared-components/xotbase-stats-overview-widget-improvements.md
 
@@ -10091,19 +7518,6 @@ See canonical documentation: ../../../../Themes/docs/shared-components/xotbase-s
 ## XotBaseStatsOverviewWidget
 
 Fonte `filament/xotbase-stats-overview-widget.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotBaseStatsOverviewWidget"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot, filament]
-qmd: "xotbasestatsoverviewwidget xot"
-~~~
-
-</details>
 
 # XotBaseStatsOverviewWidget
 
@@ -10656,22 +8070,7 @@ protected static ?string $pollingInterval = '2m'; // Per dati che cambiano spess
 
 ## Guida alla Migrazione Filament 4
 
-Fonte `filament-4-migration-guide.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Guida alla Migrazione Filament 4"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Guida alla Migrazione Filament 4"
-~~~
-
-</details>
+Fonte `filament-4-migration-guide.md` · stato unverified
 
 # Guida alla Migrazione Filament 4
 
@@ -10835,22 +8234,7 @@ public function form(\Filament\Schemas\Schema $form): \Filament\Schemas\Schema
 
 ## Azioni Filament
 
-Fonte `filament-actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Azioni Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Azioni Filament"
-~~~
-
-</details>
+Fonte `filament-actions.md` · stato unverified
 
 # Azioni Filament
 
@@ -10966,22 +8350,6 @@ Le traduzioni per le azioni devono essere definite nel file di traduzione del mo
 ## filament best practices uppercase
 
 Fonte `filament-best-practices-uppercase.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament best practices uppercase"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices uppercase"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Best Practices per Filament Resources in Laraxot
 
@@ -12281,19 +9649,6 @@ Consulta l'esempio completo all'inizio di questo documento per una implementazio
 
 Fonte `filament-best-practices.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Best Practices per Risorse Filament in Laraxot"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "best practices per risorse filament in laraxot xot"
-~~~
-
-</details>
-
 # Best Practices per Risorse Filament in Laraxot
 
 Questo documento riassume le migliori pratiche per la creazione e gestione delle risorse Filament all'interno dell'ecosistema Laraxot. Seguire queste linee guida garantirà compatibilità e coerenza in tutto il progetto.
@@ -13314,42 +10669,12 @@ Appointment::where('doctor_id', $doctorId)
 
 Fonte `filament-component-type-safety.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament component type safety"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "filament component type safety xot"
-~~~
-
-</details>
-
-
-
 
 <a id="filament-components-2eb98a4284"></a>
 
 ## Componenti Filament - Guida di Riferimento
 
-Fonte `filament-components.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Componenti Filament - Guida di Riferimento"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Componenti Filament - Guida di Riferimento"
-~~~
-
-</details>
+Fonte `filament-components.md` · stato unverified
 
 # Componenti Filament - Guida di Riferimento
 
@@ -13464,19 +10789,6 @@ DatePicker::make('field_name')
 ## Analisi e Implementazione Colonna Composita 'Contatti' - TechPlanner
 
 Fonte `filament-composite-contacts-column-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Analisi e Implementazione Colonna Composita 'Contatti' - TechPlanner"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "analisi e implementazione colonna composita 'contatti' - techplanner xot"
-~~~
-
-</details>
 
 # Analisi e Implementazione Colonna Composita "Contatti" - TechPlanner
 
@@ -13725,19 +11037,6 @@ Questa implementazione stabilisce un precedente per:
 ## Log delle Correzioni Filament
 
 Fonte `filament-corrections-log.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Log delle Correzioni Filament"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "log delle correzioni filament xot"
-~~~
-
-</details>
 
 # Log delle Correzioni Filament
 
@@ -14002,22 +11301,7 @@ grep -r "use HasTranslations" Modules/*/app/Models/
 
 ## Pagine Dashboard Filament - Documentazione Root
 
-Fonte `filament-dashboard-pages.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Pagine Dashboard Filament - Documentazione Root"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Pagine Dashboard Filament - Documentazione Root"
-~~~
-
-</details>
+Fonte `filament-dashboard-pages.md` · stato unverified
 
 # Pagine Dashboard Filament - Documentazione Root
 
@@ -14293,22 +11577,7 @@ class DashboardTest extends TestCase
 
 ## pattern di estensione filament
 
-Fonte `filament-extension-pattern.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "pattern di estensione filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "pattern di estensione filament"
-~~~
-
-</details>
+Fonte `filament-extension-pattern.md` · stato unverified
 
 # pattern di estensione filament
 
@@ -14395,22 +11664,7 @@ protected function getInfolistSchema(): array
 
 ## Convenzioni per Form Schema in Filament
 
-Fonte `filament-form-schema-conventions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Convenzioni per Form Schema in Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Convenzioni per Form Schema in Filament"
-~~~
-
-</details>
+Fonte `filament-form-schema-conventions.md` · stato unverified
 
 # Convenzioni per Form Schema in Filament
 
@@ -14555,22 +11809,7 @@ class MyResource extends XotBaseResource
 
 ## Guida a Filament
 
-Fonte `filament-guide.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Guida a Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Guida a Filament"
-~~~
-
-</details>
+Fonte `filament-guide.md` · stato unverified
 
 # Guida a Filament
 
@@ -14597,22 +11836,7 @@ qmd: "Guida a Filament"
 
 ## Linee Guida per RelationManager e Tabelle Personalizzate Xot in Filament
 
-Fonte `filament-relationmanager-e-tabelle-xot.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Linee Guida per RelationManager e Tabelle Personalizzate Xot in Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Linee Guida per RelationManager e Tabelle Personalizzate Xot in Filament"
-~~~
-
-</details>
+Fonte `filament-relationmanager-e-tabelle-xot.md` · stato unverified
 
 # Linee Guida per RelationManager e Tabelle Personalizzate Xot in Filament
 
@@ -14795,22 +12019,6 @@ class MioRelatedRelationManager extends XotBaseRelationManager
 ## filament resource rules
 
 Fonte `filament-resource-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament resource rules"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament resource rules"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Regole per le Risorse Filament in
 
@@ -15029,22 +12237,7 @@ class DoctorResource extends XotBaseResource
 
 ## Regola Generale: Metodo getTableColumns per Filament Table (Xot)
 
-Fonte `filament-table-columns.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regola Generale: Metodo getTableColumns per Filament Table (Xot)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regola Generale: Metodo getTableColumns per Filament Table (Xot)"
-~~~
-
-</details>
+Fonte `filament-table-columns.md` · stato unverified
 
 # Regola Generale: Metodo getTableColumns per Filament Table (Xot)
 
@@ -15100,22 +12293,7 @@ public function getTableColumns(): array
 
 ## Regole Widget Filament (XotBase)
 
-Fonte `filament-widget-regole.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Regole Widget Filament (XotBase)"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Regole Widget Filament (XotBase)"
-~~~
-
-</details>
+Fonte `filament-widget-regole.md` · stato unverified
 
 # Regole Widget Filament (XotBase)
 
@@ -15157,22 +12335,6 @@ Vedi anche: [find-dentist-functionality.md](../../saluteora/docs/find-dentist-fu
 ## filament xotbase resource corrections
 
 Fonte `filament-xotbase-resource-corrections.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament xotbase resource corrections"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament xotbase resource corrections"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Correzioni Implementate - Regola Critica XotBaseResource
 
@@ -15390,22 +12552,6 @@ discussions: []
 ## filament
 
 Fonte `filament.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Filament - Best Practices Centralizzate
 
@@ -15902,48 +13048,12 @@ class ExampleResource extends XotBaseResource
 
 Fonte `filament_4x_compatibility.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament 4x compatibility"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament 4x compatibility"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="filament-best-practices-47b80cb004"></a>
 
 ## filament best practices
 
 Fonte `filament_best_practices.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament best practices"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="filament-best-practices-uppercase-35f6c2bc6e"></a>
@@ -15952,692 +13062,14 @@ status: draft
 
 Fonte `filament_best_practices_uppercase.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament best practices uppercase"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices uppercase"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Best Practices per Filament Resources in Laraxot
-
-Questo documento definisce le linee guida ufficiali e le best practices per l'implementazione delle risorse Filament all'interno del framework Laraxot.
-
-## Regole Fondamentali
-
-### 1. Utilizzo delle Classi Base Corrette
-
-#### ✅ DO - Estendere XotBaseResource
-
-È **obbligatorio** che tutte le risorse Filament estendano `XotBaseResource` invece della classe standard di Filament:
-
-```php
-use Modules\Xot\Filament\Resources\XotBaseResource;
-
-class UserResource extends XotBaseResource
-{
-    // ...
-}
-```
-
-#### ❌ DON'T - Non estendere mai direttamente la classe base di Filament
-
-```php
-// NON FARE MAI QUESTO
-use Filament\Resources\Resource;
-
-class UserResource extends Resource
-{
-    // ...
-}
-```
-
-### 2. Definizione Form Schema
-
-#### ✅ DO - Utilizzare getFormSchema()
-
-Tutte le risorse Filament devono implementare il metodo `getFormSchema()` che restituisce un array di componenti:
-
-```php
-public function getFormSchema(): array
----
-title: "filament best practices uppercase"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices uppercase"
-issues: []
-discussions: []
-public function getFormSchema(): array
-{
-    return [
-        TextInput::make('nome')->required(),
-        TextInput::make('cognome')->required(),
-        DatePicker::make('data_nascita'),
-        // altri componenti...
-    ];
-}
-```
-
-#### ❌ DON'T - Non utilizzare il metodo form()
-
-```php
-// NON FARE MAI QUESTO
-public static function form(Form $form): Form
-{
-    return $form->schema([
-        // componenti...
-    ]);
-}
-```
-
-### 3. Proprietà e Metodi da NON Definire
-
-#### ✅ DO - Omettere proprietà e metodi gestiti dalla classe base
-
-Quando si estende `XotBaseResource`, NON definire le seguenti proprietà e metodi:
-
-1. **NON definire** `protected static ?string $navigationIcon`
-   - Questa proprietà è gestita automaticamente da `XotBaseResource`
-
-2. **NON definire** `protected static ?string $navigationGroup`
-   - Questa proprietà è gestita automaticamente da `XotBaseResource`
-
-3. **NON definire** `protected static ?int $navigationSort`
-   - Questa proprietà è gestita automaticamente da `XotBaseResource`
-
-4. **NON definire** `public static function getTableColumns()`
-   - Utilizzare invece `getListTableColumns()` definito in `XotBaseResource`
-
-5. **NON definire** `public static function getRelations()`
-   - Se restituisce un array vuoto, non definirlo affatto
-
-6. **NON definire** `public static function getPages()`
-   - Se restituisce solo le route standard (index, create, edit), non definirlo affatto
-
-#### ❌ DON'T - Non ridefinire proprietà e metodi gestiti dalla classe base
-
-```php
-// NON FARE MAI QUESTO
-class DoctorResource extends XotBaseResource
-{
-    protected static ?string $navigationIcon = 'heroicon-o-user'; // ERRORE
-
-    protected static ?string $navigationGroup = 'Pazienti'; // ERRORE
-
-    protected static ?int $navigationSort = 3; // ERRORE
-
-    public static function getRelations(): array
-    {
-        return []; // ERRORE: se vuoto, non definire
-    }
-
-    public static function getPages(): array
-    {
-        return [
-            'index' => Pages\ListDoctors::route('/'),
-            'create' => Pages\CreateDoctor::route('/create'),
-            'edit' => Pages\EditDoctor::route('/{record}/edit'),
-        ]; // ERRORE: se standard, non definire
-    }
-}
-```
-
-### 4. Traduzioni e Label
-
-#### ✅ DO - Utilizzare i file di traduzione
-
-Non specificare le label direttamente nei componenti. Invece, definire le traduzioni nei file di lingua:
-
-```php
-// Componente senza label esplicita
-TextInput::make('nome')->required()
-```
-
-Con corrispondenza nel file di traduzione:
-
-```php
-// resources/lang/it/nome-resource.php
-return [
-    'fields' => [
-        'nome' => [
-            'label' => 'Nome Utente',
-            'tooltip' => 'Nome completo dell\'utente',
-            'placeholder' => 'Inserisci il nome'
-        ],
-    ],
-];
-```
-
-#### ❌ DON'T - Non utilizzare il metodo label() direttamente
-
-```php
-// NON FARE MAI QUESTO
-TextInput::make('nome')
-    ->label('Nome Utente')
-    ->required()
-```
-
-## Struttura Completa di una Risorsa
-
-```php
-<?php
-
-namespace Modules\Brain\Filament\Resources;
-
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Toggle;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\BooleanColumn;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Actions\Action;
-use Illuminate\Database\Eloquent\Builder;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Modules\Brain\Models\Socio;
-
-class SocioResource extends XotBaseResource
-{
-    protected static ?string $model = Socio::class;
-
-    // NON definire $navigationIcon quando si estende XotBaseResource
-    // NON definire $navigationSort quando si estende XotBaseResource
-
-    // Form Schema - CORRETTO ✅
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            TextInput::make('cognome')
-                ->required()
-                ->maxLength(255),
-
-            TextInput::make('nome')
-                ->required()
-                ->maxLength(255),
-
-            DatePicker::make('data_nascita'),
-
-            TextInput::make('email')
-                ->email()
-                ->required(),
-
-            Select::make('id_stato_socio')
-                ->relationship('statoSocio', 'descrizione'),
-
-            Toggle::make('is_attivo'),
-        ];
-    }
-
-    // Table - CORRETTO ✅
-    public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('cognome')
-                    ->sortable()
-                    ->searchable(),
-
-                TextColumn::make('nome')
-                    ->sortable()
-                    ->searchable(),
-
-                TextColumn::make('sezione.descrizione'),
-
-                TextColumn::make('statoSocio.descrizione'),
-
-                BooleanColumn::make('is_attivo'),
-            ])
-            ->filters([
-                SelectFilter::make('id_stato_socio')
-                    ->relationship('statoSocio', 'descrizione'),
-
-                SelectFilter::make('id_sezione')
-                    ->relationship('sezione', 'descrizione'),
-            ])
-            ->actions([
-                Action::make('view'),
-                Action::make('edit'),
-                Action::make('delete'),
-            ]);
-    }
-
-    // Query Scope - CORRETTO ✅
-    public static function getEloquentQuery(): Builder
-    {
-        return parent::getEloquentQuery()
-            ->with(['sezione', 'statoSocio']);
-    }
-}
-```
-
-## Struttura delle Traduzioni
-
-### File di Traduzione Completo
-
-```php
-// resources/lang/it/socio-resource.php
-return [
-    'label' => 'Socio',
-    'plural_label' => 'Soci',
-    'navigation_group' => 'Anagrafiche',
-    'navigation_icon' => 'heroicon-o-user',
-    'navigation_sort' => 1,
-    'description' => 'Gestione completa dei soci',
-
-    'fields' => [
-        'id_socio' => [
-            'label' => 'ID Socio',
-            'tooltip' => 'Identificativo univoco del socio'
-        ],
-        'cognome' => [
-            'label' => 'Cognome',
-            'tooltip' => 'Cognome del socio',
-            'placeholder' => 'Inserisci il cognome'
-        ],
-        'nome' => [
-            'label' => 'Nome',
-            'tooltip' => 'Nome del socio',
-            'placeholder' => 'Inserisci il nome'
-        ],
-        'email' => [
-            'label' => 'Email',
-            'tooltip' => 'Indirizzo email principale del socio',
-            'placeholder' => 'esempio@dominio.it'
-        ],
-        'data_nascita' => [
-            'label' => 'Data di nascita',
-            'tooltip' => 'Data di nascita del socio'
-        ],
-        'id_stato_socio' => [
-            'label' => 'Stato Socio',
-            'tooltip' => 'Stato attuale del socio'
-        ],
-        'id_sezione' => [
-            'label' => 'Sezione',
-            'tooltip' => 'Sezione di appartenenza del socio'
-        ],
-        'is_attivo' => [
-            'label' => 'Attivo',
-            'tooltip' => 'Indica se il socio è attualmente attivo'
-        ]
-    ],
-
-    'actions' => [
-        'create' => [
-            'label' => 'Nuovo Socio',
-            'icon' => 'heroicon-o-plus',
-            'color' => 'primary',
-            'tooltip' => 'Crea un nuovo profilo socio'
-        ],
-        'edit' => [
-            'label' => 'Modifica',
-            'icon' => 'heroicon-o-pencil',
-            'color' => 'primary',
-            'tooltip' => 'Modifica i dati del socio'
-        ],
-        'view' => [
-            'label' => 'Visualizza',
-            'icon' => 'heroicon-o-eye',
-            'color' => 'secondary',
-            'tooltip' => 'Visualizza i dettagli del socio'
-        ],
-        'delete' => [
-            'label' => 'Elimina',
-            'icon' => 'heroicon-o-trash',
-            'color' => 'danger',
-            'tooltip' => 'Rimuovi questo socio dal sistema'
-        ]
-    ],
-
-    'sections' => [
-        'personal_data' => [
-            'label' => 'Dati Personali',
-            'tooltip' => 'Informazioni anagrafiche di base'
-        ],
-        'contact_info' => [
-            'label' => 'Contatti',
-            'tooltip' => 'Informazioni di contatto del socio'
-        ],
-        'membership' => [
-            'label' => 'Iscrizione',
-            'tooltip' => 'Dettagli relativi all\'iscrizione'
-        ]
-    ],
-
-    'messages' => [
-        'created' => 'Socio creato con successo',
-        'updated' => 'Socio aggiornato con successo',
-        'deleted' => 'Socio eliminato con successo'
-    ],
-
-    'table' => [
-        'empty_text' => 'Nessun socio trovato',
-        'search_prompt' => 'Cerca soci...'
-    ]
-];
-```
-
-## Organizzazione dei Form
-
-### Raggruppamento Logico
-
-Utilizzare componenti come `Section`, `Tabs` e `Fieldset` per organizzare logicamente i campi:
-
-```php
-public function getFormSchema(): array
----
-public function getFormSchema(): array
-{
-    return [
-        Forms\Components\Tabs::make('Tabs')
-            ->tabs([
-                Forms\Components\Tabs\Tab::make(trans('socio-resource.sections.personal_data.label'))
-                    ->icon('heroicon-o-user')
-                    ->schema([
-                        TextInput::make('cognome')->required(),
-                        TextInput::make('nome')->required(),
-                        DatePicker::make('data_nascita'),
-                    ]),
-
-                Forms\Components\Tabs\Tab::make(trans('socio-resource.sections.contact_info.label'))
-                    ->icon('heroicon-o-mail')
-                    ->schema([
-                        TextInput::make('email')->email(),
-                        TextInput::make('telefono'),
-                        TextInput::make('cellulare'),
-                    ]),
-            ]),
-    ];
-}
-```
-
-### Colonne Responsive
-
-Utilizzare Grid e Columns per layout responsivi:
-
-```php
-Forms\Components\Section::make(trans('socio-resource.sections.personal_data.label'))
-    ->schema([
-        Forms\Components\Grid::make()
-            ->schema([
-                TextInput::make('cognome')
-                    ->required()
-                    ->columnSpan(1),
-
-                TextInput::make('nome')
-                    ->required()
-                    ->columnSpan(1),
-            ])
-            ->columns(2),
-
-        DatePicker::make('data_nascita')
-            ->columnSpan('full'),
-    ])
-```
-
-## Validazione
-
-### Regole di Validazione
-
-Applicare regole di validazione direttamente sui componenti:
-
-```php
-TextInput::make('email')
-    ->email()
-    ->required()
-    ->unique(table: 'socio', column: 'email', ignorable: fn ($record) => $record)
-    ->regex('/^.+@.+\..+$/')
-    ->maxLength(255)
-```
-
-### Validazione Personalizzata
-
-Per validazioni più complesse, utilizzare i metodi rules() o rule():
-
-```php
-DatePicker::make('data_nascita')
-    ->rules([
-        'required',
-        'date',
-        'before:today'
-    ])
-
-TextInput::make('codice_fiscale')
-    ->rule(fn() => function (string $attribute, $value, \Closure $fail) {
-        if (!Str::isValidCF($value)) {
-            $fail("Il codice fiscale non è valido.");
-        }
-    })
-```
-
-## Relazioni
-
-### Relazioni Base
-
-```php
-Select::make('id_sezione')
-    ->relationship('sezione', 'descrizione')
-    ->searchable()
-    ->preload()
-```
-
-### Relazioni Multiple
-
-```php
-CheckboxList::make('convenzioni')
-    ->relationship('convenzioni', 'descrizione')
-    ->columns(2)
-    ->searchable()
-```
-
-## Filtri e Azioni Personalizzate
-
-### Filtri Avanzati
-
-```php
-SelectFilter::make('sezione')
-    ->relationship('sezione', 'descrizione')
-    ->multiple()
-    ->preload()
-
-Filter::make('iscritto_da')
-    ->form([
-        Forms\Components\DatePicker::make('created_from'),
-        Forms\Components\DatePicker::make('created_until'),
-    ])
-    ->query(function (Builder $query, array $data): Builder {
-        return $query
-            ->when(
-                $data['created_from'],
-                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
-            )
-            ->when(
-                $data['created_until'],
-                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
-            );
-    })
-```
-
-### Azioni Personalizzate
-
-```php
-Action::make('invia_email')
-    ->requiresConfirmation()
-    ->form([
-        Forms\Components\TextInput::make('subject')
-            ->required(),
-        Forms\Components\Textarea::make('message')
-            ->required(),
-    ])
-    ->action(function (Socio $record, array $data): void {
-        // Implementazione dell'invio email
-    })
-```
-
-## Uso delle funzioni Safe\*
-
-Le funzioni `Safe\*` sono una libreria che fornisce versioni 'sicure' delle funzioni native di PHP, che lanciano eccezioni invece di restituire `false` in caso di errore. Questo approccio è particolarmente utile in contesti dove la gestione degli errori è cruciale.
-
-### Quando usare Safe\*
-- Quando si vuole gestire esplicitamente gli errori
-- Quando si vuole evitare controlli multipli su `false`
-- Quando si vuole migliorare la leggibilità del codice
-
-### Esempio di utilizzo
-```php
-use function Safe\file_get_contents;
-
-try {
-    $content = file_get_contents('file.txt');
-} catch (\Safe\Exceptions\FilesystemException $e) {
-    // Gestione dell'errore
-}
-```
-
-### Alternative
-Se non si vuole usare `Safe\*`, si possono usare le funzioni native di PHP con controlli espliciti:
-```php
-$content = file_get_contents('file.txt');
-if ($content === false) {
-    // Gestione dell'errore
-}
-```
-
-## Ottimizzazione delle Prestazioni
-
-### Eager Loading
-
-Utilizzare sempre l'eager loading per le relazioni utilizzate nelle tabelle:
-
-```php
-public static function getEloquentQuery(): Builder
-{
-    return parent::getEloquentQuery()
-        ->with([
-            'sezione',
-            'statoSocio',
-            'convenzioni',
-        ]);
-}
-```
-
-### Paginazione e Lazy Loading
-
-Configurare la paginazione appropriata:
-
-```php
-public static function table(Table $table): Table
-{
-    return $table
-        // ...
-        ->defaultPaginationPageOption(25)
-        ->paginated([10, 25, 50, 100]);
-}
-```
-
-## Troubleshooting
-
-### Problema: Form non visualizzato correttamente
-
-**Soluzione:** Assicurarsi di utilizzare `getFormSchema()` invece di `form()` e controllare che tutti i componenti siano configurati correttamente.
-
-### Problema: Label non tradotte
-
-**Soluzione:** Verificare che:
-1. Non si stia utilizzando `->label()` direttamente sui componenti
-2. I file di traduzione siano nella posizione corretta e seguano la struttura espansa
-3. Le chiavi dei campi nel form corrispondano esattamente alle chiavi dei campi nel file di traduzione
-
-### Problema: Relazioni non caricate correttamente
-
-**Soluzione:** Verificare che:
-1. I nomi delle relazioni e delle colonne siano corretti
-2. Le relazioni siano definite correttamente nel modello
-3. Sia utilizzato l'eager loading appropriato in `getEloquentQuery()`
-
-## Esempi Pratici
-
-### Risorsa Base
-
-```php
-<?php
-
-namespace Modules\Brain\Filament\Resources;
-
-use Filament\Forms\Components\TextInput;
-use Filament\Tables\Columns\TextColumn;
-use Modules\Xot\Filament\Resources\XotBaseResource;
-use Modules\Brain\Models\Socio;
-
-class SocioResource extends XotBaseResource
-{
-    protected static ?string $model = Socio::class;
-
-    public function getFormSchema(): array
----
-    public function getFormSchema(): array
-    {
-        return [
-            TextInput::make('nome')->required(),
-            TextInput::make('cognome')->required(),
-        ];
-    }
-
-    public static function table(\Filament\Tables\Table $table): \Filament\Tables\Table
-    {
-        return $table
-            ->columns([
-                TextColumn::make('nome'),
-                TextColumn::make('cognome'),
-            ]);
-    }
-}
-```
-
-### Risorsa Avanzata
-
-Consulta l'esempio completo all'inizio di questo documento per una implementazione avanzata.
-
-## Riferimenti
-
-- [Documentazione Filament](https://filamentphp.com/docs)
-- [Documentazione XotBaseResource](/var/www/html/exa/base_orisbroker_fila3/laravel/Modules/Xot/project_docs/resource.md)
-- [Best Practices Laraxot](/var/www/html/exa/base_orisbroker_fila3/laravel/Modules/Xot/project_docs/best-practices.md)
+Testo uguale o quasi a [filament best practices uppercase](#filament-best-practices-uppercase-3c37c0f82c). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
 
 <a id="fileupload-components-a32161a943"></a>
 
 ## FileUpload Components in XotBaseResource
 
-Fonte `fileupload-components.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "FileUpload Components in XotBaseResource"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "FileUpload Components in XotBaseResource"
-~~~
-
-</details>
+Fonte `fileupload-components.md` · stato unverified
 
 # FileUpload Components in XotBaseResource
 
@@ -16995,231 +13427,65 @@ class CleanupTemporaryFilesJob extends Job
 
 ## Integrazione Folio, Volt e Filament
 
-Fonte `folio-volt-filament-integration.md`
+Fonte `folio-volt-filament-integration.md` · stato unverified
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Architettura Folio + Volt + Filament in il progetto](raccolta-architettura.md#folio-volt-architecture-015379399c), [Laravel XOT Architecture Documentation](raccolta-funzionalita.md#laraxot-6ac5e92050). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
-~~~yaml
-title: "Integrazione Folio, Volt e Filament"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Integrazione Folio, Volt e Filament"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Integrazione Folio, Volt e Filament
+**Integrazione Folio, Volt e Filament**
 
 > **NOTA**: Questo documento è stato unificato con la documentazione sull'architettura Folio + Volt + Filament. Consulta il documento aggiornato nel link sottostante.
 
-## Collegamenti
+**Collegamenti**
 
 - [Documentazione completa sull'architettura Folio + Volt + Filament](./FOLIO_VOLT_ARCHITECTURE.md)
-- [README](../../../README.md) - Panoramica del modulo Xot
-- [Struttura dei moduli](./MODULE_STRUCTURE.md) - Convenzioni di struttura dei moduli
-- [Convenzioni di naming](../../../docs/convenzioni-naming-campi.md) - Convenzioni per i nomi dei campi
 
-### Moduli Collegati
-- [UI](../../../../UI/docs/README.md) - Componenti di interfaccia
-- [Cms](../../../../Cms/docs/README.md) - Gestione contenuti
-- [Lang](../../../../Lang/docs/README.md) - Traduzioni
+**Pagine Folio con Filament**
 
-## Struttura
-
-### Pagine Folio con Filament
-```
+```text
 resources/views/pages/
 ├── admin/
 │   ├── dashboard.blade.php
 │   └── settings.blade.php
-└── filament/
-    ├── resources/
-    │   └── index.blade.php
-    └── widgets/
         └── stats.blade.php
 ```
 
-### Componenti Volt con Filament
-```
-resources/views/components/
-├── filament/
-│   ├── resources/
+**Componenti Volt con Filament**
+
+```text
 │   │   └── form.php
-│   └── widgets/
-│       └── stats-card.php
 └── admin/
     └── settings-form.php
 ```
 
-## Esempi
+**Pagina Folio con Filament**
 
-### Pagina Folio con Filament
-```php
-<?php
-
-use function Livewire\Volt\{state, mount};
-use Filament\Resources\Resource;
-
-state([
+```text
     'resource' => null,
-]);
-
-mount(function() {
     $this->resource = Resource::make('users');
-});
-
-?>
-
-<div>
     <x-filament::resources.index :resource="$resource" />
-</div>
 ```
 
-### Componente Volt con Filament
-```php
-<?php
+**Componente Volt con Filament**
 
-use function Livewire\Volt\{state, mount};
-use Filament\Forms\Form;
-
-state([
+```text
     'form' => null,
-]);
-
-mount(function() {
     $this->form = Form::make()
-        ->schema([
-            // Schema del form
-        ]);
-});
-
 $submit = function() {
-    $this->form->validate();
     // Logica di submit
-};
-
-?>
-
 <form wire:submit="submit">
     {{ $this->form }}
     <button type="submit">Salva</button>
-</form>
 ```
-
-## Best Practices
-
-### Organizzazione
-1. Separare logica e presentazione
-2. Utilizzare componenti riutilizzabili
-3. Mantenere la coerenza
-4. Documentare le dipendenze
-
-### Performance
-1. Minimizzare gli stati
-2. Utilizzare lazy loading
-3. Ottimizzare re-render
-4. Caching quando appropriato
-
-### Sicurezza
-1. Validare input
-2. Sanitizzare output
-3. Proteggere dati sensibili
-4. Gestire errori
-
-## Collegamenti Moduli
-
-### Modulo UI
-- [Componenti Volt](../../../../UI/docs/wiki/reference/raccolta-interfaccia-parte-a.md#volt-adfdbeae25)
-- [Layout](../UI/docs/layouts.md)
-- [Temi](../UI/docs/themes.md)
-- [Best Practices](../../../../UI/docs/wiki/reference/raccolta-conoscenza.md#best-practices-85c42c903f)
-
-### Modulo Cms
-- [Frontend](../Cms/docs/frontend.md)
-- [Temi](../Cms/docs/themes.md)
-- [Contenuti](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-b.md#content-c59e650e3b)
-- [Convenzioni Filament](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#convenzioni-namespace-filament-24fe25af78)
-
-### Modulo Lang
-- [Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-g.md#translations-103e91a802)
-- [Localizzazione](../Lang/docs/localization.md)
-- [API Traduzioni](../Lang/docs/api.md)
-
-### Modulo User
-- [Autenticazione](../User/docs/auth.md)
-- [Permessi](../../../../User/docs/wiki/reference/raccolta-strumenti.md#permissions-59c6881f3f)
-- [Profilo](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#profile-a71a09bf4c)
-
-### Modulo Patient
-- [Gestione Pazienti](../Patient/docs/patients.md)
-- [Cartelle Cliniche](../Patient/docs/records.md)
-- [Appuntamenti](../Patient/docs/appointments.md)
-
-### Modulo Dental
-- [Trattamenti](../Dental/docs/treatments.md)
-- [Pianificazione](../Dental/docs/planning.md)
-- [Documenti](../Dental/docs/documents.md)
-
-### Modulo Tenant
-- [Multi-tenant](../Tenant/docs/multi-tenant.md)
-- [Configurazione](../../Tenant/docs/configuration.md)
-- [Migrazione](../Tenant/docs/migration.md)
-
-### Modulo Media
-- [Gestione File](../Media/docs/files.md)
-- [Upload](../Media/docs/upload.md)
-- [Storage](../Media/docs/storage.md)
-
-### Modulo Notify
-- [Notifiche](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#notifications-d6b9620a29)
-- [Email](../Notify/docs/email.md)
-- [SMS](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#sms-667a13b85e)
-
-### Modulo Reporting
-- [Report](../Reporting/docs/reports.md)
-- [Esportazione](../Reporting/docs/export.md)
-- [Analytics](../Reporting/docs/analytics.md)
-
-### Modulo Gdpr
-- [Privacy](../Gdpr/docs/privacy.md)
-- [Consensi](../../../../Gdpr/docs/wiki/reference/raccolta-funzionalita-parte-a.md#consents-4dfe1a24ec)
-- [Sicurezza](../../../../Gdpr/docs/wiki/reference/raccolta-sicurezza.md#security-013c61324b)
-
-### Modulo Job
-- [Jobs](../Job/docs/jobs.md)
-- [Queue](../Job/docs/queue.md)
-- [Scheduling](../Job/docs/scheduling.md)
-
-### Modulo Chart
-- [Grafici](../Chart/docs/charts.md)
-- [Dashboard](../Chart/docs/dashboard.md)
-- [Visualizzazione](../Chart/docs/visualization.md)
 
 
 <a id="forms-and-validation-5d0d24e289"></a>
 
 ## Form e Validazione nel Progetto il progetto
 
-Fonte `forms-and-validation.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Form e Validazione nel Progetto il progetto"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Form e Validazione nel Progetto il progetto"
-~~~
-
-</details>
+Fonte `forms-and-validation.md` · stato unverified
 
 # Form e Validazione nel Progetto il progetto
 
@@ -17402,22 +13668,7 @@ Per migrare form esistenti:
 
 ## Risoluzione Conflitto in components.json
 
-Fonte `git/components-json-conflict.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Conflitto in components.json"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, git]
-qmd: "Risoluzione Conflitto in components.json"
-~~~
-
-</details>
+Fonte `git/components-json-conflict.md` · stato unverified
 
 # Risoluzione Conflitto in _components.json
 
@@ -17490,22 +13741,7 @@ La soluzione proposta adotta il formato più leggibile e manutenibile della vers
 
 ## Panoramica del Progetto  nome progetto
 
-Fonte `introduction/overview.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Panoramica del Progetto <nome progetto>"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, introduction]
-qmd: "Panoramica del Progetto <nome progetto>"
-~~~
-
-</details>
+Fonte `introduction/overview.md` · stato unverified
 
 # Panoramica del Progetto <nome progetto>
 
@@ -17644,22 +13880,7 @@ Per contribuire al progetto:
 
 ## Filament Integration in Laraxot
 
-Fonte `laraxot/filament-integration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Filament Integration in Laraxot"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, laraxot]
-qmd: "Filament Integration in Laraxot"
-~~~
-
-</details>
+Fonte `laraxot/filament-integration.md` · stato unverified
 
 # Filament Integration in Laraxot
 
@@ -17731,7 +13952,7 @@ public static function getFormSchema(): array
 ## Collegamenti tra versioni di filament-integration.md
 * [filament-integration.md](raccolta-interfaccia.md#filament-integration-386ac67919)
 * [filament-integration.md](../../../Cms/docs/roadmap/features/filament-integration.md)
-* [filament-integration.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-b.md#filament-integration-565a2b0d77)
+* [filament-integration.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#filament-integration-565a2b0d77)
 
 
 ### Versione Incoming
@@ -17746,42 +13967,12 @@ public static function getFormSchema(): array
 
 Fonte `migrazione-filament.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "migrazione filament"
-type: note
-status: draft
-updated: 2026-10-22
-tags: [docs, xot]
-qmd: "migrazione filament xot"
-~~~
-
-</details>
-
-
-
 
 <a id="performance-8351bbc3db"></a>
 
 ## Modulo Performance
 
-Fonte `modules/performance.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Modulo Performance"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, modules]
-qmd: "Modulo Performance"
-~~~
-
-</details>
+Fonte `modules/performance.md` · stato unverified
 
 # Modulo Performance
 
@@ -17830,24 +14021,6 @@ Il modulo implementa diverse risorse Filament per la gestione delle performance:
 ## modules overview widget
 
 Fonte `modules_overview_widget.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "modules overview widget"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "modules overview widget"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="view-models-links-ed924dd019"></a>
@@ -17910,22 +14083,7 @@ framework, quality gate, riuso moduli) dipende da Xot come ossatura.
 
 ## Documentazione del Metodo registerBladeIcons
 
-Fonte `registerbladeicons.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Documentazione del Metodo registerBladeIcons"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Documentazione del Metodo registerBladeIcons"
-~~~
-
-</details>
+Fonte `registerbladeicons.md` · stato unverified
 
 # Documentazione del Metodo registerBladeIcons
 
@@ -18052,22 +14210,7 @@ Il metodo `registerBladeIcons` rappresenta un esempio di come la filosofia zen e
 
 ## Gestione del Tema
 
-Fonte `theme/theme-management.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Gestione del Tema"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, theme]
-qmd: "Gestione del Tema"
-~~~
-
-</details>
+Fonte `theme/theme-management.md` · stato unverified
 
 # Gestione del Tema
 
@@ -18285,19 +14428,6 @@ Dalla cartella del tema con `package-lock.json` eseguire `npm ci` e `npm run bui
 
 Fonte `themes.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Temi in il progetto"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "temi in il progetto xot"
-~~~
-
-</details>
-
 # Temi in il progetto
 
 il progetto utilizza un sistema di temi basato su Filament 3.3. Ogni tema è un pacchetto Laravel indipendente che può essere installato e configurato separatamente.
@@ -18383,7 +14513,7 @@ Per personalizzare un tema:
 7. **Layout**: Mantieni i layout flessibili
 8. **Documentazione**: Documenta tutto accuratamente
 ## Collegamenti tra versioni di themes.md
-* [themes.md](docs/rules/themes.md)
+* [themes.md](docs/agenti-e-operazioni/rules/themes.md)
 * [themes.md](../../../Xot/docs/themes.md)
 * [themes.md](../../../Cms/docs/frontoffice/themes.md)
 
@@ -18395,22 +14525,7 @@ Per personalizzare un tema:
 
 ## Risoluzione Errori Upgrade Filament 4 - Laraxot PTVX
 
-Fonte `troubleshooting/filament4-upgrade-fixes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Risoluzione Errori Upgrade Filament 4 - Laraxot PTVX"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, troubleshooting]
-qmd: "Risoluzione Errori Upgrade Filament 4 - Laraxot PTVX"
-~~~
-
-</details>
+Fonte `troubleshooting/filament4-upgrade-fixes.md` · stato unverified
 
 # Risoluzione Errori Upgrade Filament 4 - Laraxot PTVX
 
@@ -18589,22 +14704,7 @@ Laravel Framework 12.28.1
 
 ## Widget FileUpload Errors - Troubleshooting Guide
 
-Fonte `troubleshooting/widget-fileupload-errors.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Widget FileUpload Errors - Troubleshooting Guide"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, troubleshooting]
-qmd: "Widget FileUpload Errors - Troubleshooting Guide"
-~~~
-
-</details>
+Fonte `troubleshooting/widget-fileupload-errors.md` · stato unverified
 
 # Widget FileUpload Errors - Troubleshooting Guide
 
@@ -18864,19 +14964,6 @@ Questo pattern si applica anche a:
 ## XotComposer - Loop Infinito Fix
 
 Fonte `view-composer-loop-infinite-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotComposer - Loop Infinito Fix"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xotcomposer - loop infinito fix xot"
-~~~
-
-</details>
 
 # XotComposer - Loop Infinito Fix
 
@@ -19490,270 +15577,14 @@ grep -r "auth()->user()" Modules/*/View/Composers/
 
 Fonte `view_composer_loop_infinite_fix.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "XotComposer - Loop Infinito Fix"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xotcomposer - loop infinito fix xot"
-~~~
-
-</details>
-
-# XotComposer - Loop Infinito Fix
-
-## 🚨 Problema Critico Risolto
-
-### Errore
-```
-Xdebug has detected a possible infinite loop, and aborted your script with a stack depth of '256' frames
-Modules\Xot\View\Composers\XotComposer.php :70
-```
-
-### Root Cause
-Il `XotComposer` aveva un **dependency cycle** nel metodo `compose()`:
-
-```php
-// ❌ PROBLEMATICO - Causa loop infinito
-public function compose(View $view): void
-{
-    if (Auth::check()) {  // Scatena risoluzione container
-        $profile = XotData::make()->getProfileModel();
-        $view->with('_profile', $profile);
-        $view->with('_user', auth()->user());
-    }
-}
-```
-
-### Flusso del Loop
-1. View viene renderizzata → `XotComposer->compose()` chiamato
-2. `Auth::check()` cerca di risolvere AuthManager dal container
-3. Container firing callbacks che scatenano rendering di altre view
-4. Altre view attivano di nuovo `XotComposer->compose()`
-5. **LOOP INFINITO** 🔄
-
-## ✅ Soluzione Implementata
-
-### Protezione Anti-Loop
-```php
-// ✅ CORRETTO - Protezione completa contro loop
-public function compose(View $view): void
-{
-    // Protezione anti-loop infinito
-    static $composing = false;
-
-    if ($composing) {
-        return; // Evita chiamate ricorsive
-    }
-
-    $composing = true;
-
-    try {
-        $lang = app()->getLocale();
-        $view->with('lang', $lang);
-        $view->with('_theme', $this);
-
-        // Controllo Auth sicuro
-        if ($this->isAuthenticationSafe()) {
-            try {
-                $profile = XotData::make()->getProfileModel();
-                $view->with('_profile', $profile);
-                $view->with('_user', auth()->user());
-            } catch (\Exception $e) {
-                // Log errore ma non bloccare il rendering
-                if (config('app.debug')) {
-                    logger()->warning('XotComposer profile loading failed', [
-                        'error' => $e->getMessage(),
-                        'view' => $view->getName() ?? 'unknown'
-                    ]);
-                }
-            }
-        }
-    } finally {
-        $composing = false; // Reset flag sempre
-    }
-}
-```
-
-### Controllo Auth Sicuro
-```php
-private function isAuthenticationSafe(): bool
-{
-    try {
-        // Verifica se l'app è completamente inizializzata
-        if (!app()->bound('auth')) {
-            return false;
-        }
-
-        // Verifica se c'è una sessione attiva
-        if (!app()->bound('session') || !session()->isStarted()) {
-            return false;
-        }
-
-        // Verifica Auth senza scatenare risoluzione complessa
-        return Auth::hasUser() || Auth::guest();
-
-    } catch (\Exception $e) {
-        return false; // In caso di errore, considera auth non sicuro
-    }
-}
-```
-
-## 🛡️ Pattern di Protezione
-
-### 1. Static Flag Guard
-```php
-static $composing = false;
-if ($composing) return; // Immediate exit
-```
-
-### 2. Try-Finally Safety
-```php
-try {
-    // Logica del composer
-} finally {
-    $composing = false; // Sempre reset, anche in caso di eccezione
-}
-```
-
-### 3. Safe Auth Check
-```php
-// ❌ PERICOLOSO: Può causare loop
-if (Auth::check()) { ... }
-
-// ✅ SICURO: Verifiche graduali
-if ($this->isAuthenticationSafe()) { ... }
-```
-
-### 4. Graceful Error Handling
-```php
-try {
-    // Operazioni potenzialmente rischiose
-} catch (\Exception $e) {
-    // Log errore, non bloccare rendering
-    if (config('app.debug')) {
-        logger()->warning('Operation failed', ['error' => $e->getMessage()]);
-    }
-}
-```
-
-## 🔧 Testing della Correzione
-
-### Test Loop Prevention
-```php
-public function test_composer_prevents_infinite_loop()
-{
-    $composer = new XotComposer();
-    $view = view('test');
-
-    // Simulazione di chiamate multiple
-    for ($i = 0; $i < 10; $i++) {
-        $composer->compose($view);
-    }
-
-    // Non dovrebbe andare in timeout o stack overflow
-    $this->assertTrue(true);
-}
-```
-
-### Test Auth Safety
-```php
-public function test_composer_handles_auth_errors_gracefully()
-{
-    // Mock Auth per generare eccezioni
-    Auth::shouldReceive('hasUser')->andThrow(new \Exception('Auth error'));
-
-    $composer = new XotComposer();
-    $view = view('test');
-
-    // Non dovrebbe fallire
-    $composer->compose($view);
-    $this->assertTrue(true);
-}
-```
-
-## 📊 Impatto della Correzione
-
-### Prima (Broken)
-- ❌ Loop infinito su ogni view render
-- ❌ Stack overflow dopo 256 frames
-- ❌ Pagine di registrazione crashate
-- ❌ Sistema completamente non funzionale
-- ❌ Query database ripetute inutilmente
-
-### Dopo (Fixed)
-- ✅ View rendering robusto e sicuro
-- ✅ Composer esegue senza loop < 5ms
-- ✅ Pagine di registrazione funzionanti
-- ✅ Error handling graceful
-- ✅ Performance ottimizzate
-
-## 🧬 Analisi Filosofica
-
-### Lezione Epistemologica
-I **View Composers** sono potenti ma pericolosi. La **semplicità** nell'implementazione nasconde la **complessità** delle dependency resolution.
-
-### Principio Zen
-*"La ricorsione è come uno specchio di fronte a un altro specchio - senza limiti diventa infinita"* - Serve sempre una **via d'uscita**.
-
-### Governance del Codice
-La **prevenzione** è superiore alla **cura**. Meglio controlli preventivi che debug post-mortem.
-
-## 🔗 Altri Composer a Rischio
-
-### Pattern da Verificare
-```bash
-# Cerca altri composer che potrebbero avere problemi simili
-grep -r "Auth::check()" Modules/*/View/Composers/
-grep -r "auth()->user()" Modules/*/View/Composers/
-```
-
-### Checklist Sicurezza Composer
-- [ ] Protezione anti-loop con static flag
-- [ ] Try-finally per resource cleanup
-- [ ] Auth check sicuro senza dependency cycles
-- [ ] Error handling graceful
-- [ ] Logging condizionale (solo debug)
-- [ ] Performance monitoring
-
-## 🔗 Collegamenti
-
-- [XotComposer](/var/www/html/base_saluteora/laravel/Modules/Xot/app/View/Composers/XotComposer.php)
-- [View Composer Laravel Docs](https://laravel.com/project_docs/views#view-composers)
-- [Container Resolution Laravel](https://laravel.com/project_docs/container)
-
----
-
-**Risolto**: Dicembre 2024
-**Priorità**: P0 (Critical) - Bloccava sistema completo
-**Impatto**: Sistema completamente non funzionale
-**Tempo di risoluzione**: 15 minuti
-**Pattern**: View Composer Loop Prevention
+Testo uguale o quasi a [XotComposer - Loop Infinito Fix](#view-composer-loop-infinite-fix-f709538a96). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
 
 <a id="views-e8dc470215"></a>
 
 ## Viste
 
-Fonte `views.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Viste"
-type: note
-status: unverified
-created: 2026-09-24
-updated: 2026-10-20
-module: Xot
-tags: [xot, docs]
-qmd: "Viste"
-~~~
-
-</details>
+Fonte `views.md` · stato unverified
 
 # Viste
 
@@ -20063,44 +15894,12 @@ php artisan make:component Alert
 
 Fonte `wiki/architecture/architecture-overview.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "architecture overview"
-issues: []
-discussions: []
-title: "Architecture Overview"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="readme-15e6aade7a"></a>
 
 ## Readme
 
 Fonte `wiki/charts/readme.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Readme"
-type: reference
-tags: [wiki, no-frontmatter-fix]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "xot charts - shared actions & utilities xot"
-~~~
-
-</details>
 
 # 📊 Xot Charts - Shared Actions & Utilities
 
@@ -20824,27 +16623,6 @@ it('exports chart to SVG successfully', function () {
 
 Fonte `wiki/concepts/filament-wizard-architecture-right-way.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "filament wizard architecture right way"
-issues: []
-discussions: []
-title: "Filament Wizard Architecture - The Right Way"
-type: concept
-sources: ["https://github.com/filamentphp/filament/blob/5.x/packages/schemas/src/Components/Wizard.php"]
-confidence: high
-created: 2026-05-05
-updated: 2026-05-05
-tags: [filament, wizard, architecture, haswizard, zen]
-related:
-  - concepts/filament-haswizard-traits-analysis.md
-  - ../../../../../../docs/wiki/concepts/filament-admin-pub-theme-wizard-boundary.md
-status: draft
-~~~
-
-</details>
-
 # Filament Wizard Architecture - The Right Way
 
 ## The Problem with XotBaseWizardWidget (545 lines)
@@ -20929,86 +16707,12 @@ STUDY: Vendor code is documentation
 
 Fonte `wiki/concepts/xot-module-architecture-overview.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [Xot Module Architecture](../argomenti/documentazione-e-agenti.md#architecture-5e411d3374). Originale: `git show f6c6bfbc93:laravel/Modules/Xot/docs/wiki/reference/raccolta-interfaccia.md`.
 
-~~~yaml
-title: "architecture"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "architecture"
-issues: []
-discussions: []
-module: Xot
-concept: Architecture
-last_updated: 2026-04-15
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Xot Module Architecture
-
-The **Xot** module serves as the core foundation for the Laraxot ecosystem. It implements a multi-layered architectural pattern based on DRY, KISS, and SOLID principles.
-
-## 1. Core Layers
-
-The system is organized into four distinct levels of abstraction:
-
-- **Level 0: Laravel Framework**: The base engine (Eloquent, Service Container, Events).
-- **Level 1: Xot Base Layer**: Provides universal base classes (`XotBaseModel`, `XotBaseResource`, `XotBaseServiceProvider`).
-- **Level 2: Business Modules**: Domain-specific modules (e.g., `Incentivi`, `Rating`) that extend Level 1 components.
-- **Level 3: Application Layer**: The final integration (Controllers, Routes, Views).
-
-## 2. Key Base Components
-
-### [[BaseModel]]
-Abstract class that all domain models must extend.
-- **Responsibilities**: Automatic `extra` field management, standard casts, and common traits.
-- **Traits used**: `HasXotTable`, `HasExtra`.
-
-### [[XotBaseResource]]
-Base class for Filament resources.
-- **Responsibilities**: Automatic translation handling, standardized table/form patterns.
-- **Contract**: Requires implementation of `getFormSchemaImplementation()`.
-
-### [[XotBaseServiceProvider]]
-The bootstrap engine for every module.
-- **Responsibilities**: Automatic discovery of Views, Translations, Migrations, and Routes.
-
-## 3. Dependency Management
-
-Xot enforces strict dependency rules via `composer.json`:
-- **Version Constraints**: Use `^` or `~`, never `*`.
-- **Path Repositories**: Supports local module development within the monorepo.
-- **Quality Scripts**: Standardized commands for `analyse`, `test`, and `format`.
-
-## 4. Execution Flow
-
-1. **Laravel Boot**: Basic framework initialization.
-2. **Xot Discovery**: Scanning `Modules/` directory and loading service providers.
-3. **Resource Loading**: Dynamic loading of views and translations.
-4. **Component Registration**: Final registration of Filament and Livewire components.
-
-## 5. Architectural Patterns
-
-The module promotes several design patterns:
-- **Repository Pattern**: Abstracting data access.
-- **Service Layer**: Decoupling business logic from controllers (Note: PTVX prefers [[Actions]] over Services).
-- **Observer Pattern**: Handling model events centrally.
-
-## 6. Verification
-
-Architectural integrity is verified via:
-- **PHPStan Level 10**: Strict static analysis.
-- **Pest Architectural Tests**: Ensuring all models extend `BaseModel`.
-
----
-**Related Pages:**
-- [[Actions Over Services]]
-- [[Filament Integration Guide]]
-- [[BaseModel]]
+**Xot Module Architecture**
 
 
 <a id="header-actions-doppi-filament-a675bbee60"></a>
@@ -21016,25 +16720,6 @@ Architectural integrity is verified via:
 ## Doppi header actions in ogni List page Xot
 
 Fonte `wiki/memories/header-actions-doppi-filament.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Doppi header actions in ogni List page Xot"
-type: memory
-module: Xot
-created: 2026-09-29
-updated: 2026-09-29
-tags: [filament, ui, ux, list-page, header-actions, difetto]
-qmd: "doppio create action list page filament header actions page header table header"
-issues: []
-discussions: []
-related:
-  - "./tabella-appartiene-alla-resource-non-alla-pagina.md"
-status: draft
-~~~
-
-</details>
 
 # Doppi header actions in ogni List page Xot
 
@@ -21093,26 +16778,6 @@ le azioni di contesto della tabella. Ma va deciso con l'utenza aperta.
 ## La tabella appartiene alla Resource, non alla pagina List
 
 Fonte `wiki/memories/tabella-appartiene-alla-resource-non-alla-pagina.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "La tabella appartiene alla Resource, non alla pagina List"
-type: memory
-module: Xot
-created: 2026-09-29
-updated: 2026-09-29
-tags: [filament, table, list-page, dry, phpstan, pest]
-qmd: "tabella resource list page getTableColumns final table hook filamentext"
-issues: []
-discussions: []
-related:
-  - "./merge-marker-spazzatura-worktree.md"
-  - "./xot-table-filters-method-name.md"
-status: draft
-~~~
-
-</details>
 
 # La tabella appartiene alla Resource, non alla pagina List
 
@@ -21304,18 +16969,3 @@ Dalla directory `laravel/` eseguire `php artisan xot:theme-link --dry-run` e `ph
 ## xotbasethemeserviceprovider
 
 Fonte `xotbasethemeserviceprovider.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "xotbasethemeserviceprovider"
-type: note
-status: draft
-updated: 2026-10-18
-tags: [docs, xot]
-qmd: "xotbasethemeserviceprovider xot"
-~~~
-
-</details>
-
-

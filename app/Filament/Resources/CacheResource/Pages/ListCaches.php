@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Filament\Resources\CacheResource\Pages;
 
-use Filament\Actions\Action;
-use Filament\Actions\CreateAction;
+use Filament\Actions\ActionGroup;
 use Modules\UI\Enums\TableLayoutEnum;
 use Modules\Xot\Filament\Actions\Header\ArtisanHeaderAction;
 use Modules\Xot\Filament\Resources\CacheResource;
@@ -28,17 +27,24 @@ class ListCaches extends XotBaseListRecords
     }
 
     /**
-     * @return array<string, Action>
+     * Comandi tecnici sulla cache: un solo menu neutro invece di quattro pulsanti pieni.
+     *
+     * @return array<string, ActionGroup>
      */
     #[\Override]
     protected function getHeaderActions(): array
     {
         return [
-            'create' => CreateAction::make(),
-            'route_list' => ArtisanHeaderAction::make('route:list'),
-            'icons_cache' => ArtisanHeaderAction::make('icons:cache'),
-            'filament_cache_components' => ArtisanHeaderAction::make('filament:cache-components'),
-            'filament_clear_cached_components' => ArtisanHeaderAction::make('filament:clear-cached-components'),
+            'commands' => ActionGroup::make([
+                ArtisanHeaderAction::make('route:list'),
+                ArtisanHeaderAction::make('icons:cache'),
+                ArtisanHeaderAction::make('filament:cache-components'),
+                ArtisanHeaderAction::make('filament:clear-cached-components')->requiresConfirmation(),
+            ])
+                ->label(__('xot::cache.groups.commands'))
+                ->icon('heroicon-o-command-line')
+                ->button()
+                ->color('gray'),
         ];
     }
 }

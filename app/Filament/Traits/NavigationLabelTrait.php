@@ -6,6 +6,7 @@ namespace Modules\Xot\Filament\Traits;
 
 use Modules\Lang\Actions\SaveTransAction;
 use Modules\Xot\Actions\File\SvgExistsAction;
+use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 
 trait NavigationLabelTrait
 {
@@ -57,7 +58,8 @@ trait NavigationLabelTrait
 
         if ($value === 0) {
             $key = static::getKeyTransFunc(__FUNCTION__);
-            $value = rand(1, 100);
+            // In fondo al menu, sempre: un numero casuale cambiava l'ordine a ogni richiesta (#1314).
+            $value = 100;
             app(SaveTransAction::class)->execute($key, $value);
         }
 
@@ -66,11 +68,16 @@ trait NavigationLabelTrait
 
     public static function getNavigationIcon(): \BackedEnum|string|null
     {
-        $default = 'heroicon-o-question-mark-circle';
+        // Senza icona nelle traduzioni: quella del modulo, mai `?` (#1315 lotto A).
+        $default = PanelModuleAdapter::fallbackIconForClass(static::class);
 
         $icon = static::transFunc(__FUNCTION__);
 
-        if (app(SvgExistsAction::class)->execute($icon)) {
+        // Mai il punto interrogativo, anche se una traduzione lo dichiara
+        // esplicitamente: e' il segnaposto "icona mancante", non un'icona
+        // della voce (#1315 lotto icone). Senza icona valida nelle lang
+        // resta quella del modulo.
+        if (! str_contains($icon, 'question-mark') && app(SvgExistsAction::class)->execute($icon)) {
             return $icon;
         }
 

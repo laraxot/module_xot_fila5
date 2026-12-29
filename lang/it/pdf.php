@@ -26,13 +26,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Pdf',
+            'label' => 'Crea PDF',
         ],
         'edit' => [
-            'label' => 'Modifica Pdf',
+            'label' => 'Modifica PDF',
         ],
         'delete' => [
-            'label' => 'Elimina Pdf',
+            'label' => 'Elimina PDF',
         ],
     ],
 ];

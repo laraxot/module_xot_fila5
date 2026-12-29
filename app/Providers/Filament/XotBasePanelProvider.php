@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Providers\Filament;
 
-use Filament\Auth\Pages\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -19,13 +18,14 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Modules\User\Filament\Pages\Auth\ConfirmIdentity;
 use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Filament\Pages\Auth\PasswordExpired;
 use Modules\User\Http\Middleware\PasswordExpiryMiddleware;
 use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
-// Remove if not used elsewhere implicitly
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
+use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
@@ -33,6 +33,8 @@ use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Webmozart\Assert\Assert;
+
+use function Safe\preg_replace;
 
 abstract class XotBasePanelProvider extends PanelProvider
 {
@@ -83,6 +85,23 @@ abstract class XotBasePanelProvider extends PanelProvider
      */
     protected bool $hasTenancy = false;
 
+    /**
+     * Potenza panel uniforme (audit back 2026-12-26): SPA, avviso modifiche
+     * non salvate, gruppi collassabili e dark mode esplicita valgono per ogni
+     * pannello modulo, come gia' per il pannello principale /admin.
+     * Un pannello puo' spegnere la SPA se una sua pagina richiede reload pieni.
+     */
+    protected bool $spa = true;
+
+    protected bool $unsavedChangesAlerts = true;
+
+    /**
+     * Campanella notifiche database: opt-in per pannello (es. Quaeris, dove
+     * recapita l'export in coda). Mai accesa ovunque alla cieca: il polling
+     * costa una richiesta al minuto per scheda aperta.
+     */
+    protected bool $databaseNotifications = false;
+
     public function panel(Panel $panel): Panel
     {
         $moduleNamespace = $this->getModuleNamespace();
@@ -106,7 +125,15 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->profile(EditProfile::class, isSimple: false)
             // avatar predefinito generato in locale: il provider di Filament carica ui-avatars.com a ogni pagina (DCP-139)
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
-            ->sidebarFullyCollapsibleOnDesktop();
+            // Il nonce della CSP (#1295, ADR 0001) non si passa al pannello: Filament e Livewire lo leggono da Vite::cspNonce().
+            ->sidebarFullyCollapsibleOnDesktop()
+            ->collapsibleNavigationGroups()
+            // Dark mode dichiarata, non ereditata per caso dal default Filament:
+            // logo dark e palette PA la supportano (ApplyMetatagToPanelAction).
+            ->darkMode()
+            ->spa($this->spa)
+            // Modifiche non salvate: avvisa prima di lasciare la pagina.
+            ->unsavedChangesAlerts($this->unsavedChangesAlerts);
 
         // MFA scelta dal dominio (xra.php `multi_factor_authentication`): vedi Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
         $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute($panel, $xot->multi_factor_authentication);
@@ -148,39 +175,58 @@ abstract class XotBasePanelProvider extends PanelProvider
             // pannello la registra.
             ->pages([
                 PasswordExpired::class,
+                ConfirmIdentity::class,
             ])
             ->authMiddleware([
                 PasswordExpiryMiddleware::class,
             ])
             // Fix "This page has expired" (Livewire) sulla pagina di login:
-            // riprodotto con evidenza che e' un vero 419 quando il browser
-            // ripresenta (bfcache/"indietro") la pagina di login DOPO che la
-            // sessione e' stata rigenerata altrove (es. login/logout riuscito
-            // in un'altra tab) — il token CSRF/snapshot incorporato nella
-            // pagina in cache non e' piu' valido. Cache-Control/Pragma sono
-            // gia' corretti (Livewire::DisableBackButtonCacheMiddleware), ma
-            // Chrome ripristina comunque le pagine dalla bfcache anche con
-            // `no-store` dal 2021: qui forziamo un reload quando la pagina
-            // viene ripristinata dalla bfcache, cosi' l'utente prende sempre
-            // un token fresco invece di vedere il messaggio fuorviante.
-            // Vedi Modules/Xot/docs/stories/login-page-expired-investigation-2026-09-11.story.md
+            // bfcache/indietro dopo rigenerazione sessione. Cache-Control non basta su Chrome:
+            // forziamo reload. Vedi Modules/Xot/docs/stories/login-page-expired-investigation-2026-09-11.story.md
+            // Nonce obbligatorio (ADR 0001): Filament non lo mette sugli hook.
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => <<<'HTML'
-                    <script>
+                static function (): string {
+                    $nonce = e(app(GetCspNonceAction::class)->execute());
+
+                    return <<<HTML
+                    <script nonce="{$nonce}">
                         window.addEventListener('pageshow', function (event) {
                             if (event.persisted) {
                                 window.location.reload();
                             }
                         });
                     </script>
-                    HTML,
-                scopes: Login::class,
+                    HTML;
+                },
+                // Filament confronta lo scope con la classe esatta della pagina, non con le classi padre:
+                // deve essere la stessa passata a ->login(), altrimenti lo script non esce mai.
+                scopes: PanelLogin::class,
             )
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => app(GetSidebarStateScriptAction::class)->execute(),
+                static function (): string {
+                    $script = app(GetSidebarStateScriptAction::class)->execute();
+                    $nonce = e(app(GetCspNonceAction::class)->execute());
+
+                    // Se l'action gia' restituisce un tag script, inietta il nonce; altrimenti wrappa.
+                    if (str_contains($script, '<script')) {
+                        return preg_replace(
+                            '/<script\b(?![^>]*\bnonce=)/i',
+                            '<script nonce="'.$nonce.'"',
+                            $script,
+                            1,
+                        );
+                    }
+
+                    return '<script nonce="'.$nonce.'">'.$script.'</script>';
+                },
             );
+
+        if ($this->databaseNotifications) {
+            $panel->databaseNotifications()
+                ->databaseNotificationsPollingInterval('60s');
+        }
 
         if ($this->hasTenancy) {
             $panel->tenant(XotData::make()->getTenantClass(), slugAttribute: 'slug');

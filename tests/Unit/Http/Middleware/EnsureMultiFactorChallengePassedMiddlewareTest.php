@@ -49,7 +49,9 @@ function mfaMiddlewareUser(?string $secret = null): AuthUser&HasAppAuthenticatio
             return $this->secret;
         }
 
-        public function saveAppAuthenticationSecret(?string $secret): void {}
+        public function saveAppAuthenticationSecret(?string $secret): void
+        {
+        }
 
         public function getAppAuthenticationHolderName(): string
         {

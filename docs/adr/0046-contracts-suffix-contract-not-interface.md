@@ -13,7 +13,7 @@ related:
   - ./0011-contract-docblock-reference.md
   - ./0050-view-per-convenzione-mai-dichiarata.md
   - ../../../Notify/docs/adr/0005-contracts-use-contract-suffix-not-interface.md
-  - ../../../Notify/docs/stories/0019-merge-laraxot-dev-contract-not-interface.story.md
+  - ../../../Notify/docs/wiki/argomenti/storie-aperte.md
   - ../../../Notify/docs/bmad/stories/0114-contract-suffix-not-interface-fix.story.md
   - ../../../../../bashscripts/ai/wiki/rules/naming-conventions.md
 ---
@@ -138,7 +138,7 @@ sulle interfacce di capacita', su una classe `InterfaceHelper` o su un commento.
 
 * Il `first` di `laraxot/dev` ricrea alberi vecchi: ogni regola di nome deve avere una guardia **statica** e senza allowlist,
   che fallisce con il nome del file anche quando l'app non parte (stessa lezione dell'ADR [0050](0050-view-per-convenzione-mai-dichiarata.md)).
-* Story: [0194](../digests/stories-aperte.md) (fuori da Notify, guardia),
+* Story: [0194](../wiki/digests/stories-aperte.md) (fuori da Notify, guardia),
   Notify [0019](../../../Notify/docs/wiki/reference/raccolta-storie-e-requisiti.md#0019-merge-laraxot-dev-contract-not-interface-story-e117e59dc7),
   [0114](../../../Notify/docs/bmad/stories/0114-contract-suffix-not-interface-fix.story.md) (Notify) e ADR Notify
   [0005](../../../Notify/docs/adr/0005-contracts-use-contract-suffix-not-interface.md).

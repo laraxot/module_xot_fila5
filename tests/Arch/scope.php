@@ -10,6 +10,7 @@ use RuntimeException;
 use function Safe\file_get_contents;
 use function Safe\glob;
 use function Safe\json_decode;
+use function Safe\preg_match;
 
 /*
  * Ambito dei test di architettura (Pest arch()): i namespace di produzione di ogni modulo e tema.
@@ -103,6 +104,282 @@ function production_classes(): array
     sort($classes);
 
     return $classes;
+}
+
+/**
+ * Nome completo => percorso di ogni file PHP sotto `app/` dei pacchetti (PSR-4).
+ *
+ * @return array<string, string>
+ */
+function production_files(): array
+{
+    $laravel = dirname(__DIR__, 4);
+    $files = [];
+    foreach (production_namespaces() as $namespace) {
+        [$kind, $package] = explode('\\', $namespace, 2);
+        $root = $laravel.'/'.$kind.'/'.$package.'/app';
+        if (! is_dir($root)) {
+            continue;
+        }
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $file) {
+            if ($file instanceof \SplFileInfo && $file->getExtension() === 'php' && ! str_ends_with($file->getFilename(), '.blade.php')) {
+                $relative = substr($file->getPathname(), strlen($root) + 1, -4);
+                $files[$namespace.'\\'.str_replace('/', '\\', $relative)] = $file->getPathname();
+            }
+        }
+    }
+    ksort($files);
+
+    return $files;
+}
+
+/**
+ * Il file dichiara declare(strict_types=1)? Scansione token, senza AST: si ferma
+ * alla prima dichiarazione o al primo token che non puo' precederla (namespace, use, class...).
+ */
+function file_declares_strict_types(string $file): bool
+{
+    $tokens = token_get_all(file_get_contents($file));
+    $count = count($tokens);
+    for ($i = 0; $i < $count; $i++) {
+        $token = $tokens[$i];
+        if (! is_array($token)) {
+            continue;
+        }
+        if ($token[0] === T_DECLARE) {
+            $directive = '';
+            for ($j = $i + 1; $j < $count && $tokens[$j] !== ';'; $j++) {
+                $directive .= is_array($tokens[$j]) ? $tokens[$j][1] : $tokens[$j];
+            }
+
+            return preg_match('/strict_types\s*=\s*1/', $directive) === 1;
+        }
+        if (in_array($token[0], [T_NAMESPACE, T_USE, T_CLASS, T_INTERFACE, T_TRAIT, T_ENUM, T_FUNCTION, T_ABSTRACT, T_FINAL, T_READONLY], true)) {
+            return false;
+        }
+    }
+
+    return false;
+}
+
+/**
+ * Nome completo => parent diretto dichiarato (FQCN risolto da namespace e use), null se nessuno.
+ * Scansione token un file alla volta, senza AST: e' cio' che tiene la regola XotBase
+ * dentro memory_limit=2G dopo i preset Pest arch (vedi ArchitectureTest).
+ *
+ * @return array<string, string|null>
+ */
+function production_parent_classes(): array
+{
+    static $parents = null;
+    if (is_array($parents)) {
+        return $parents;
+    }
+
+    $parents = [];
+    foreach (production_files() as $class => $file) {
+        $parents[$class] = file_parent_class($file);
+    }
+
+    return $parents;
+}
+
+function file_parent_class(string $file): ?string
+{
+    $tokens = token_get_all(file_get_contents($file));
+    $count = count($tokens);
+    $namespace = '';
+    $imports = [];
+    $depth = 0;
+
+    for ($i = 0; $i < $count; $i++) {
+        $token = $tokens[$i];
+        if ($token === '{') {
+            $depth++;
+
+            continue;
+        }
+        if ($token === '}') {
+            $depth--;
+
+            continue;
+        }
+        if (! is_array($token)) {
+            continue;
+        }
+        if ($token[0] === T_NAMESPACE) {
+            $namespace = '';
+            for ($j = $i + 1; $j < $count && $tokens[$j] !== ';' && $tokens[$j] !== '{'; $j++) {
+                if (is_array($tokens[$j])) {
+                    $namespace .= $tokens[$j][1];
+                }
+            }
+
+            continue;
+        }
+        // use di importazione: solo a profondita' 0 e prima della dichiarazione del tipo.
+        if ($token[0] === T_USE && $depth === 0) {
+            $statement = '';
+            for ($j = $i + 1; $j < $count && $tokens[$j] !== ';'; $j++) {
+                $statement .= is_array($tokens[$j]) ? $tokens[$j][1] : $tokens[$j];
+            }
+            foreach (explode(',', $statement) as $import) {
+                $import = trim($import);
+                if ($import === '' || str_starts_with($import, 'function ') || str_starts_with($import, 'const ')) {
+                    continue;
+                }
+                if (preg_match('/^(.+?)\s+as\s+(\w+)$/i', $import, $m) === 1 && isset($m[1], $m[2])) {
+                    $imports[strtolower($m[2])] = ltrim(trim($m[1]), '\\');
+                } elseif (preg_match('/^[\w\\\\]+$/', $import) === 1) {
+                    $parts = explode('\\', $import);
+                    $imports[strtolower((string) end($parts))] = ltrim($import, '\\');
+                }
+            }
+
+            continue;
+        }
+        if (in_array($token[0], [T_CLASS, T_INTERFACE, T_TRAIT, T_ENUM], true)) {
+            // Foo::class e new class non dichiarano il tipo del file.
+            $prev = $i > 0 ? $tokens[$i - 1] : null;
+            if (is_array($prev) && in_array($prev[0], [T_DOUBLE_COLON, T_NEW], true)) {
+                continue;
+            }
+            for ($j = $i + 1; $j < $count && $tokens[$j] !== '{'; $j++) {
+                if (is_array($tokens[$j]) && $tokens[$j][0] === T_EXTENDS) {
+                    for ($k = $j + 1; $k < $count; $k++) {
+                        if (is_array($tokens[$k]) && in_array($tokens[$k][0], [T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED, T_NAME_RELATIVE], true)) {
+                            return resolve_class_name($tokens[$k][1], $namespace, $imports);
+                        }
+                    }
+                }
+            }
+
+            return null;
+        }
+    }
+
+    return null;
+}
+
+/**
+ * @param  array<string, string>  $imports  alias minuscolo => FQCN
+ */
+function resolve_class_name(string $name, string $namespace, array $imports): string
+{
+    if (str_starts_with($name, '\\')) {
+        return ltrim($name, '\\');
+    }
+    if (str_starts_with(strtolower($name), 'namespace\\')) {
+        return $namespace.'\\'.substr($name, strlen('namespace\\'));
+    }
+    $first = strtolower(explode('\\', $name)[0]);
+    if (isset($imports[$first])) {
+        return $imports[$first].substr($name, strlen($first));
+    }
+
+    return $namespace === '' ? $name : $namespace.'\\'.$name;
+}
+
+/**
+ * File da scansionare per le regole preset: app/ dei pacchetti, App\ della radice e,
+ * se richiesto, database/ dei moduli e della radice (factory e seeder).
+ *
+ * @return array<string, string> nome completo => percorso
+ */
+function arch_scan_files(bool $includeDatabase): array
+{
+    $laravel = dirname(__DIR__, 4);
+    $files = production_files();
+
+    $roots = ['App' => $laravel.'/app'];
+    if ($includeDatabase) {
+        $roots['Database'] = $laravel.'/database';
+        foreach (production_namespaces('modules') as $namespace) {
+            $package = explode('\\', $namespace, 2)[1];
+            $roots[$namespace.'\\Database'] = $laravel.'/Modules/'.$package.'/database';
+        }
+    }
+    foreach ($roots as $namespace => $root) {
+        if (! is_dir($root)) {
+            continue;
+        }
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $file) {
+            if ($file instanceof \SplFileInfo && $file->getExtension() === 'php' && ! str_ends_with($file->getFilename(), '.blade.php')) {
+                $relative = substr($file->getPathname(), strlen($root) + 1, -4);
+                $files[$namespace.'\\'.str_replace('/', '\\', $relative)] = $file->getPathname();
+            }
+        }
+    }
+    ksort($files);
+
+    return $files;
+}
+
+/**
+ * Chiamate a funzioni vietate nel file, da scansione token: nome (anche qualificato)
+ * seguito da '(', esclusi metodi (->, ?->), statiche (::), dichiarazioni e new.
+ * eval e' un costrutto: si intercetta dal suo token.
+ *
+ * @param  list<string>  $forbidden  nomi minuscoli
+ * @return list<string>
+ */
+function file_forbidden_calls(string $file, array $forbidden): array
+{
+    $forbidden = array_flip($forbidden);
+    $tokens = token_get_all(file_get_contents($file));
+    $count = count($tokens);
+    $calls = [];
+    $prev = null;
+    for ($i = 0; $i < $count; $i++) {
+        $token = $tokens[$i];
+        if (is_array($token) && in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) {
+            continue;
+        }
+        if (is_array($token) && $token[0] === T_EVAL) {
+            $calls['eval'] = true;
+        }
+        if (is_array($token) && in_array($token[0], [T_STRING, T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED], true)) {
+            $parts = explode('\\', $token[1]);
+            $name = strtolower((string) end($parts));
+            $isMethodOrDeclaration = is_array($prev) && in_array($prev[0], [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION, T_NEW], true);
+            if (isset($forbidden[$name]) && ! $isMethodOrDeclaration) {
+                for ($j = $i + 1; $j < $count; $j++) {
+                    if (is_array($tokens[$j]) && in_array($tokens[$j][0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) {
+                        continue;
+                    }
+                    if ($tokens[$j] === '(') {
+                        $calls[$name] = true;
+                    }
+                    break;
+                }
+            }
+        }
+        $prev = $token;
+    }
+
+    return array_keys($calls);
+}
+
+/**
+ * Riferimenti a nomi Themes\... nel file (use, tipi, statiche, ::class), da token.
+ *
+ * @return list<string>
+ */
+function file_theme_references(string $file): array
+{
+    $references = [];
+    foreach (token_get_all(file_get_contents($file)) as $token) {
+        if (is_array($token) && in_array($token[0], [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED], true)) {
+            $name = ltrim($token[1], '\\');
+            if (str_starts_with($name, 'Themes\\')) {
+                $references[$name] = true;
+            }
+        }
+    }
+
+    return array_keys($references);
 }
 
 /**

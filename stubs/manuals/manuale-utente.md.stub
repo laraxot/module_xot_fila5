@@ -1,0 +1,40 @@
+---
+title: "Manuale utente — Pannello {{Modulo}}"
+document_type: guide
+status: active
+module: {{Modulo}}
+updated: {{AAAA-MM-GG}}
+qmd: "manuale utente {{modulo}} pannello admin"
+---
+
+# Manuale utente — Pannello {{Modulo}}
+
+Questo manuale descrive il pannello del modulo **{{Modulo}}**, su `/{{modulo}}/admin`. Ogni schermata è una cattura
+reale, con data e rotta nella didascalia e la sua impronta in `screenshots.json`. Dove una schermata manca, è
+scritto: non ci sono immagini prese da altri prodotti.
+
+## Scopo
+
+{{A cosa serve il pannello, in parole semplici.}}
+
+## Accesso
+
+Pagina di accesso: `/{{modulo}}/admin/login`. {{Campi e link visti nella pagina.}}
+
+<!-- Formato di un'immagine accettato da bin/check-manuals-provenance.py: alt descrittivo, poi una didascalia con data e
+     rotta entro 4 righe. Il nome del file senza estensione è il "name" dello shot in screenshots.json. -->
+![Pagina di accesso al pannello {{Modulo}}](assets/{{modulo}}-admin-login.webp)
+
+*Figura: pagina di accesso — schermata reale del {{GG mese AAAA}} (`/{{modulo}}/admin/login`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+## {{Pagina o risorsa}}
+
+Rotta: `/{{modulo}}/admin/{{percorso}}`.
+
+{{Cosa si vede: colonne, filtri, azioni. Poi i passi per l'operazione più comune, numerati. Solo ciò che il codice o
+la schermata mostrano.}}
+
+## Domande frequenti
+
+{{Le domande vere che arrivano, con risposte verificate. Togliere la sezione se non ce ne sono.}}

@@ -106,7 +106,7 @@ trait HasXotTable
         $actions = [];
         // Niente "Nuovo" se la risorsa non ha la pagina `create` (es. moderazione commenti):
         // il pulsante portava a una rotta inesistente.
-        $createPageResource = $this->resolveCreatePageResource();
+        $createPageResource = $this->getCreatePageResource();
         if ($createPageResource === null || array_key_exists('create', $createPageResource::getPages())) {
             // Rispetta canCreate() della risorsa (es. registri in sola lettura): prima il pulsante compariva
             // sempre e portava a una pagina 403.
@@ -200,9 +200,12 @@ trait HasXotTable
      */
     public function getTableFiltersFormColumns(): int
     {
-        $count = count($this->getTableFilters()) + 1;
+        $count = count($this->getTableFilters());
 
-        return min($count, 6);
+        // Nel pannello a comparsa due colonne al massimo, altrimenti esce dallo schermo.
+        return $this->getTableFiltersLayout() === FiltersLayout::Dropdown
+            ? min(max($count, 1), 2)
+            : min($count + 1, 6);
     }
 
     /**
@@ -262,10 +265,14 @@ trait HasXotTable
 
         $columns = $this->layoutView->getTableColumns($tableColumns, $this->getGridTableColumns());
 
+        // Il cambio griglia/elenco sta nella barra della ricerca: da solo nell'intestazione apriva una riga vuota.
+        $headerActions = $this->getTableHeaderActions();
+        $layoutActions = array_filter($headerActions, static fn (mixed $action): bool => $action instanceof TableLayoutToggleTableAction);
+
         $table = $table
             ->recordTitleAttribute($this->getTableRecordTitleAttribute())
             ->heading($this->getTableHeading())
-            ->headerActions($this->getTableHeaderActions())
+            ->headerActions(array_diff_key($headerActions, $layoutActions))
             ->columns($columns)
             ->contentGrid($this->layoutView->getTableContentGrid())
             ->filters($this->getTableFilters())
@@ -274,7 +281,7 @@ trait HasXotTable
             ->deferFilters($this->shouldDeferTableFilters())
             ->persistFiltersInSession($this->shouldPersistTableFiltersInSession())
             ->recordActions($this->getTableActions())
-            ->toolbarActions($this->getTableBulkActions())
+            ->toolbarActions([...$layoutActions, ...$this->getTableBulkActions()])
             ->recordActionsPosition($this->getTableRecordActionsPosition())
             ->emptyStateActions($this->getTableEmptyStateActions())
             ->striped($this->isTableStriped())
@@ -375,6 +382,7 @@ trait HasXotTable
             $actions['view'] = self::withRecordReturnTo(
                 ViewAction::make()
                     ->iconButton()
+                    ->tooltip((string) __('filament-actions::view.single.label'))
                     ->visible(static fn (mixed $record): bool => $record instanceof Model && (bool) $resource->canView($record)),
                 isAnchor: true,
             );
@@ -384,6 +392,7 @@ trait HasXotTable
             $actions['edit'] = self::withRecordReturnTo(
                 EditAction::make()
                     ->iconButton()
+                    ->tooltip((string) __('filament-actions::edit.single.label'))
                     ->visible(static fn (mixed $record): bool => $record instanceof Model && (bool) $resource->canEdit($record)),
                 isAnchor: ! isset($actions['view']),
             );
@@ -392,12 +401,14 @@ trait HasXotTable
         if (method_exists($resource, 'canDelete')) {
             $actions['delete'] = DeleteAction::make()
                 ->iconButton()
+                ->tooltip((string) __('filament-actions::delete.single.label'))
                 ->visible(static fn (mixed $record): bool => $record instanceof Model && (bool) $resource->canDelete($record));
         }
 
         if ($this->shouldShowReplicateAction()) {
             $actions['replicate'] = ReplicateAction::make()
-                ->iconButton();
+                ->iconButton()
+                ->tooltip((string) __('filament-actions::replicate.single.label'));
         }
 
         // Check if class has the getRelationship method
@@ -487,8 +498,8 @@ trait HasXotTable
     public function getTableBulkActions(): array
     {
         return [
+            // Etichetta di Filament («Elimina selezionati»): senza testo il menu mostrava solo un cestino.
             'delete' => DeleteBulkAction::make()
-                ->label('')
                 ->icon('heroicon-o-trash')
                 ->color('danger')
                 ->requiresConfirmation(),
@@ -627,7 +638,7 @@ trait HasXotTable
      *
      * @return class-string<resource>|null
      */
-    private function resolveCreatePageResource(): ?string
+    private function getCreatePageResource(): ?string
     {
         $resourceClass = null;
         if ($this instanceof ListRecords) {
@@ -680,11 +691,15 @@ trait HasXotTable
     }
 
     /**
-     * Get table filters layout.
+     * Filtri nel pannello del pulsante «Filtra», accanto alla ricerca: i dati partono subito sotto il
+     * titolo e i filtri attivi restano visibili come etichette. Il riquadro sempre aperto occupava circa
+     * 200 px in ogni elenco. Chi lo vuole aperto ridefinisce il metodo con `AboveContent`.
+     *
+     * @see Modules/UI/docs/linee-guida-interfaccia.md
      */
     protected function getTableFiltersLayout(): FiltersLayout
     {
-        return FiltersLayout::AboveContent;
+        return FiltersLayout::Dropdown;
     }
 
     /**
@@ -739,7 +754,8 @@ trait HasXotTable
             $model = app($modelClass);
             Assert::isInstanceOf($model, Model::class);
 
-            return $model->getTable().'.id';
+            // Non tutte le tabelle hanno `id` (cache e cache_locks usano `key`): con la colonna fissa l'elenco dava 500.
+            return $model->getQualifiedKeyName();
         } catch (\Throwable) {
             // modello non ricavabile (es. relation manager senza record proprietario): nessun ordinamento di default,
             // non un errore. Prima catturava solo \Exception e un \Error di PHP rompeva la configurazione della tabella.

@@ -139,13 +139,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Xot Service',
+            'label' => 'Crea Xot service',
         ],
         'edit' => [
-            'label' => 'Modifica Xot Service',
+            'label' => 'Modifica Xot service',
         ],
         'delete' => [
-            'label' => 'Elimina Xot Service',
+            'label' => 'Elimina Xot service',
         ],
     ],
 ];

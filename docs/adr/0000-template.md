@@ -1,4 +1,7 @@
 ---
+title: "MADR 4.0.0 (https://adr.github.io/madr/) — metadati opzionali secondo MADR; qmd obbligatorio nel progetto."
+created: 2026-11-19
+updated: 2026-12-28
 # MADR 4.0.0 (https://adr.github.io/madr/) — metadati opzionali secondo MADR; `qmd` obbligatorio nel progetto.
 status: "proposed" # "proposed | rejected | accepted | deprecated | superseded by ADR-NNNN"
 date: YYYY-MM-DD # data dell'ultimo aggiornamento della decisione

@@ -18,7 +18,7 @@ Ogni modello dei moduli estende una base di Xot, mai `Illuminate\Database\Eloque
 | `XotBaseModel` | modello standard; compone `HasCustomRelations`, `HasXotFactory`, `RelationX`, `Updater`; `$perPage = 30`, `$snakeAttributes = true`, connessione di default `xot` |
 | `XotBaseUuidModel` | chiave stringa non incrementale (`$incrementing = false`, `$keyType = 'string'`) |
 | `XotBaseTreeModel` | alberi / liste di adiacenza (`Staudenmeir\LaravelAdjacencyList\...\HasRecursiveRelationships`: `parent()`, `children()`, `ancestors()`, `descendants()`, `toTree()` arrivano dal trait e non si ridichiarano) |
-| `XotBasePivot`, `XotBaseMorphPivot` | pivot delle many-to-many (vedi [traits/relation-x.md](traits/relation-x.md)) |
+| `XotBasePivot`, `XotBaseMorphPivot` | pivot delle many-to-many (vedi [traits/relation-x.md](dominio/traits/relation-x.md)) |
 
 `HasCommonScopes` (scope `published` su `published_at`) **non** sta su `XotBaseModel`: rompe i modelli con un proprio `scopePublished` (es. su `status`); si
 aggiunge solo ai modelli di dominio che lo vogliono.

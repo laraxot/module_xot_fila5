@@ -98,13 +98,13 @@ Per questo Le chiediamo il permesso di trasmettere i Suoi dati e le Sue risposte
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -112,13 +112,13 @@ Per questo Le chiediamo il permesso di trasmettere i Suoi dati e le Sue risposte
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Xot Base Panel',
+            'label' => 'Crea Xot base panel',
         ],
         'edit' => [
-            'label' => 'Modifica Xot Base Panel',
+            'label' => 'Modifica Xot base panel',
         ],
         'delete' => [
-            'label' => 'Elimina Xot Base Panel',
+            'label' => 'Elimina Xot base panel',
         ],
     ],
 ];

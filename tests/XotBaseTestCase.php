@@ -212,6 +212,10 @@ abstract class XotBaseTestCase extends BaseTestCase
         // i blade con @vite renderizzano senza asset invece di lanciare ViewException.
         $this->withoutVite();
 
+        // Gli utenti dei test entrano con actingAs, senza un accesso: la conferma prima di esportazioni e cambi di ruolo
+        // (User, discussione 605) la accende chi la prova (ReauthenticationTest).
+        config(['user.reauthentication.enabled' => false]);
+
         // I test di copertura chiamano execute() su tutte le Action, anche ExecuteComposerDumpAutoloadAction:
         // un composer vero riscrive vendor/composer/autoload_psr4.php e i test dei moduli successivi non trovano
         // piu' il proprio TestCase. Nei test composer non parte mai: solo quel comando e' finto, gli altri restano veri.
@@ -458,16 +462,14 @@ abstract class XotBaseTestCase extends BaseTestCase
      */
     protected function resolvePestTestFile(): ?string
     {
-        $class = static::class;
+        $reflection = new \ReflectionClass($this);
 
-        if (property_exists($class, '__filename')) {
-            $filename = $class::$__filename;
-            if (is_string($filename) && $filename !== '') {
-                return $filename;
-            }
+        $filename = $reflection->getStaticPropertyValue('__filename', null);
+        if (is_string($filename) && $filename !== '') {
+            return $filename;
         }
 
-        $file = (new \ReflectionClass($this))->getFileName();
+        $file = $reflection->getFileName();
 
         return $file !== false ? $file : null;
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Health;
 
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use Modules\Tenant\Actions\GetTenantNameAction;
 use Monolog\Formatter\FormatterInterface;
 use Monolog\Handler\HandlerInterface;
@@ -881,6 +882,11 @@ final class BackupConfigurationCheck extends Check
                 $problems[] = "il disco «{$disk}» usa il driver «{$driver}», non verificato per il backup fuori dal server in UE";
 
                 continue;
+            }
+            // Senza l'adattatore il disco S3 non si apre e ogni backup muore,
+            // con una configurazione per il resto perfetta (#1284).
+            if (! class_exists(AwsS3V3Adapter::class)) {
+                $problems[] = "il disco «{$disk}» usa S3 ma manca il pacchetto league/flysystem-aws-s3-v3: nessun backup puo' partire";
             }
             if (! $this->present($config['bucket'] ?? null)) {
                 $problems[] = "il disco «{$disk}» non ha un bucket (BACKUP_S3_BUCKET)";

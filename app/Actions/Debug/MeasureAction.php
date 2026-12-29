@@ -44,7 +44,7 @@ class MeasureAction
 
         // Mostriamo una notifica con le metriche
         Notification::make()
-            ->title('Performance Metrics '.($label !== '' ? $label : 'Unnamed'))
+            ->title(__('xot::hardcoded_ui.performance_metrics', ['label' => $label !== '' ? $label : __('xot::hardcoded_ui.unnamed')]))
             ->body($metrics['execution_time'].'  '.$metrics['memory_usage'])
             ->success()
             ->persistent()

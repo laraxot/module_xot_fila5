@@ -7,6 +7,7 @@ namespace Modules\Xot\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 use Modules\Xot\Contracts\ProfileContract;
 use Modules\Xot\Database\Factories\ModuleFactory;
 use Modules\Xot\Models\Traits\HasCommonScopes;
@@ -126,7 +127,7 @@ final class Module extends BaseModel
                 'status' => $module->isEnabled(),
                 'priority' => $module->get('priority'),
                 'path' => $module->getPath(),
-                'icon' => Arr::get($config, 'icon', 'heroicon-o-question-mark-circle'),
+                'icon' => PanelModuleAdapter::iconForModule($module->getName()),
                 'colors' => json_encode($colors),
             ];
         }

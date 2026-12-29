@@ -19,7 +19,6 @@ uses(XotBaseTestCase::class);
  * che il trait passa a RecordAnchor la resource, il record, `return_to` e la pagina precedente giusti.
  *
  * @see Modules/Xot/app/Filament/Traits/ReturnsToListRow.php
- * @see Modules/Ptv/docs/adr/0010-indietro-torna-alla-riga-dell-elenco.md
  */
 
 function returnsToListRowUrl(Probe $record, ?string $returnTo = null, ?string $referer = null): string

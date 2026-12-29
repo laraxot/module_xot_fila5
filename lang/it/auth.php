@@ -31,13 +31,13 @@ return [
             'description' => '',
         ],
         'created_at' => [
-            'label' => 'Data Creazione',
+            'label' => 'Data creazione',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'updated_at' => [
-            'label' => 'Ultima Modifica',
+            'label' => 'Ultima modifica',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -45,13 +45,13 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Auth',
+            'label' => 'Crea auth',
         ],
         'edit' => [
-            'label' => 'Modifica Auth',
+            'label' => 'Modifica auth',
         ],
         'delete' => [
-            'label' => 'Elimina Auth',
+            'label' => 'Elimina auth',
         ],
     ],
     'multi_factor' => [

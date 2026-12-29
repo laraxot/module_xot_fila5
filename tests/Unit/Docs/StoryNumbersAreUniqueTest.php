@@ -48,7 +48,7 @@ function storyNumberCollisions(): array
                 continue;
             }
 
-            if (! str_contains($fileInfo->getPathname(), '/docs/stories/')) {
+            if (preg_match('#/docs/(?:progetto/)?stories/#', $fileInfo->getPathname()) !== 1) {
                 continue;
             }
 

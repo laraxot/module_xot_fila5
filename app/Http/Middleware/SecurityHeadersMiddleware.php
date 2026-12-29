@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Modules\Xot\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Symfony\Component\HttpFoundation\Response;
+
+use function Safe\preg_match;
 
 /**
  * Header di sicurezza (CSP, HSTS, X-Frame-Options, ...) su ogni risposta, e nient'altro.
@@ -20,14 +23,43 @@ use Symfony\Component\HttpFoundation\Response;
  * Niente `Cross-Origin-Embedder-Policy: require-corp`: blocca ogni immagine o font di un'altra
  * origine che non mandi `Cross-Origin-Resource-Policy`, cioe' proprio quello che la CSP ammette
  * (`img-src https:`), e serve solo a chi usa `SharedArrayBuffer`. Era il rischio segnalato in #76.
+ *
+ * CSP nonce: ADR docs/architettura/adr/0001-csp-nonce-filament-livewire.md (#1295).
  */
 class SecurityHeadersMiddleware
 {
+    /**
+     * Attributo della richiesta: URL https a cui un modulo della pagina porta dopo l'invio. Chromium applica
+     * `form-action` anche ai reindirizzamenti, quindi con il solo 'self' il passaggio a un altro host si blocca (#1301).
+     */
+    public const string FORM_TARGET_ATTRIBUTE = 'quaeris.csp.form_target';
+
+    /**
+     * Origini script esterne ammesse, solo pacchetti pinnati con SRI nelle viste
+     * (guard CdnPinningGuardTest) piu' l'host Matomo del gestore cablato nel
+     * pannello admin in produzione (quaeris::matomo): senza, la CSP applicata
+     * lo bloccava. Niente /npm/ generico: qualunque pacchetto pubblicato su
+     * jsdelivr sarebbe stato script eseguibile qui (corsia C sicurezza 2026-12-27).
+     * chartjs-plugin-datalabels senza slash finale: match esatto sul percorso
+     * caricato dal widget Chart standalone.
+     */
+    private const string SCRIPT_HOSTS = 'https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/ '
+        .'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/ '
+        .'https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0 '
+        .'https://cdn.jsdelivr.net/gh/livewire/sortable@v0.2.2/ '
+        .'https://unpkg.com/html5-qrcode@2.3.8/ '
+        .'https://stats.quaerisofficina.it';
+
     /**
      * @param  \Closure(Request): Response  $next
      */
     public function handle(Request $request, \Closure $next): Response
     {
+        // Nonce prima del body cosi' Filament/Vite, i render hook e gli script inline
+        // delle viste (nonce su tutti dal 2026-12-27, guard CspNonceGuardTest) leggono
+        // lo stesso valore.
+        app(GetCspNonceAction::class)->execute();
+
         $response = $next($request);
         self::apply($response, $request);
 
@@ -38,7 +70,26 @@ class SecurityHeadersMiddleware
     {
         $secure = $request->secure();
 
-        $response->headers->set('Content-Security-Policy', self::contentSecurityPolicy($secure));
+        $formTarget = $request->attributes->get(self::FORM_TARGET_ATTRIBUTE);
+        $formTarget = is_string($formTarget) ? $formTarget : null;
+        // Stesso nonce gia' scritto sui tag da handle() prima del body; execute()
+        // lo riusa, e lo genera solo se apply() e' chiamata fuori dal flusso.
+        $nonce = app(GetCspNonceAction::class)->execute();
+        $reportUri = self::validReportUri(config('xra.csp_report_uri'));
+        $enforcement = self::nonceEnforcement();
+        $response->headers->set('Content-Security-Policy', self::contentSecurityPolicy($secure, $formTarget, $enforcement ? $nonce : null, $enforcement ? $reportUri : null));
+        if ($reportUri !== null && ! $request->is('api/*')) {
+            $response->headers->set('Reporting-Endpoints', 'csp="'.$reportUri.'"');
+        }
+
+        // Kill-switch xra.csp_nonce_enforcement=false: la policy strict torna in
+        // Report-Only (censimento senza blocchi, ADR 0001 fase 2) e quella
+        // applicata riapre 'unsafe-inline'. E' la via di rientro immediata se un
+        // pannello o una landing CAWI si rompe in produzione, senza deploy.
+        // Sulle API non serve: niente HTML.
+        if (! $enforcement && ! $request->is('api/*')) {
+            $response->headers->set('Content-Security-Policy-Report-Only', self::reportOnlyContentSecurityPolicy($secure, $formTarget, $nonce, $reportUri));
+        }
 
         // Solo su HTTPS: su HTTP il browser lo ignora, e dietro proxy aggressivi forzerebbe
         // comunque l'upgrade delle richieste.
@@ -56,6 +107,10 @@ class SecurityHeadersMiddleware
         $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
         $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
 
+        // #1295: non esporre lo stack PHP/Laravel al client.
+        $response->headers->remove('X-Powered-By');
+        $response->headers->remove('x-powered-by');
+
         // Risposte API autenticate (aggregati/avanzamento di un gestore,
         // #159/#76 sesto giro): mai in cache, ne' condivisa ne' del
         // browser. Il default `no-cache, private` lascia la copia su
@@ -69,26 +124,79 @@ class SecurityHeadersMiddleware
         }
     }
 
-    public static function contentSecurityPolicy(bool $secure = false): string
+    /** Enforcement nonce attivo salvo kill-switch esplicito del gestore (ADR 0001 fase 2). */
+    public static function nonceEnforcement(): bool
     {
+        return config('xra.csp_nonce_enforcement', true) !== false;
+    }
+
+    public static function contentSecurityPolicy(bool $secure = false, ?string $formTarget = null, ?string $nonce = null, ?string $reportUri = null): string
+    {
+        // Enforcement (2026-12-27, corsia CSP+LCP): il censimento in codice e'
+        // chiuso (guard CspNonceGuardTest: nonce su ogni script inline delle
+        // viste, nessun handler on*=; Filament/Livewire leggono lo stesso nonce
+        // da Vite) e la policy strict gia' viaggiava in Report-Only. Ora il
+        // nonce sta nella policy applicata e 'unsafe-inline' esce da
+        // script-src: uno script inline iniettato senza il nonce della request
+        // e' bloccato. 'unsafe-eval' resta finche' Alpine non e' CSP-safe
+        // (fase 3 ADR). Senza nonce esplicito si riusa/genera quello della
+        // request, salvo kill-switch spento.
+        if ($nonce === null && self::nonceEnforcement()) {
+            $nonce = app(GetCspNonceAction::class)->execute();
+            $reportUri ??= self::validReportUri(config('xra.csp_report_uri'));
+        }
+
+        return self::buildPolicy($secure, $formTarget, $nonce, $reportUri);
+    }
+
+    /** Policy strict in Report-Only: solo col kill-switch spento, per censire senza bloccare. */
+    public static function reportOnlyContentSecurityPolicy(bool $secure, ?string $formTarget, string $nonce, ?string $reportUri = null): string
+    {
+        return self::buildPolicy($secure, $formTarget, $nonce, $reportUri);
+    }
+
+    private static function buildPolicy(bool $secure, ?string $formTarget, ?string $nonce, ?string $reportUri): string
+    {
+        $strict = $nonce !== null && $nonce !== '';
+        $scriptSrc = $strict
+            // unsafe-eval resta anche in strict: Alpine compila x-* con Function (fase 3 ADR).
+            ? "script-src 'self' 'nonce-".$nonce."' 'unsafe-eval' ".self::SCRIPT_HOSTS
+            : "script-src 'self' 'unsafe-inline' 'unsafe-eval' ".self::SCRIPT_HOSTS;
         $csp = [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com",
-            // unpkg anche in style-src: la mappa UI carica leaflet.css da li' e la CSP la
-            // bloccava, mentre script-src gia' ammetteva unpkg (html5-qrcode) (#76).
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com",
-            "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net",
+            // CDN ammesse solo per percorso di pacchetto pinnato con SRI (SCRIPT_HOSTS,
+            // guard CdnPinningGuardTest senza eccezioni dal 2026-12-27).
+            $scriptSrc,
+            // Leaflet CSS della mappa UI da unpkg, solo quel pacchetto e quella versione.
+            // Font da Bunny (UE, nessun IP a Google): le viste lo usano gia', ma la CSP non lo
+            // ammetteva e bloccava i layout che lo caricano (audit sicurezza 2026-12-26).
+            // jsdelivr esce da style/font: nessuna vista web lo carica, solo un layout mail.
+            "style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://unpkg.com/leaflet@1.9.4/",
+            "font-src 'self' https://fonts.bunny.net",
             "img-src 'self' data: https: blob:",
             "media-src 'self' blob:",
-            "connect-src 'self' https: wss:",
+            // Solo stessa origine: tile e geocoding OSM passano dal proxy Geo (ADR Geo 0003),
+            // Livewire/Reverb sono same-origin. https:/wss: nudi lasciavano esfiltrare a
+            // qualunque host uno script iniettato (audit sicurezza/FO 2026-12-26 corsia B).
+            // Matomo del gestore: tracker POST verso il suo host esatto, nient'altro.
+            "connect-src 'self' https://stats.quaerisofficina.it",
             "frame-src 'none'",
             "object-src 'none'",
             "base-uri 'self'",
-            "form-action 'self'",
+            trim("form-action 'self' ".self::httpsOrigin($formTarget)),
             "frame-ancestors 'none'",
             "worker-src 'self' blob:",
             "manifest-src 'self'",
         ];
+
+        if ($strict) {
+            // Handler inline (onclick=...) fuori dalla policy strict: vanno in addEventListener/Alpine.
+            $csp[] = "script-src-attr 'none'";
+            if ($reportUri !== null) {
+                $csp[] = 'report-uri '.$reportUri;
+                $csp[] = 'report-to csp';
+            }
+        }
 
         // Solo in HTTPS: altrimenti il browser aggiornerebbe le sotto-risorse a https:// e il
         // server HTTP locale risponderebbe con connessione chiusa (ERR_CONNECTION_CLOSED).
@@ -98,6 +206,24 @@ class SecurityHeadersMiddleware
         }
 
         return implode('; ', $csp);
+    }
+
+    /** Endpoint report CSP del gestore: solo https senza caratteri che aprirebbero direttive. */
+    private static function validReportUri(mixed $uri): ?string
+    {
+        if (! is_string($uri) || preg_match('#^https://[a-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~!$&\'()*+,=:@%/-]*)?$#iD', trim($uri)) !== 1) {
+            return null;
+        }
+
+        return trim($uri);
+    }
+
+    /** Solo schema, host e porta: nel resto dell'URL ci sono token, e un `;` aprirebbe un'altra direttiva. */
+    private static function httpsOrigin(?string $url): string
+    {
+        preg_match('#^https://[a-z0-9.-]+(?::\d+)?(?=[/?\#]|$)#iD', (string) $url, $matches);
+
+        return $matches[0] ?? '';
     }
 
     public static function permissionsPolicy(): string
