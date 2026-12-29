@@ -22,9 +22,7 @@ use function Safe\preg_match_all;
 const AI_SEMANTIC_GENERIC_CLASS_SUFFIX = '/(?:Manager|Handler|Processor|Helper|Util|Utils|Service)$/';
 
 /** @var list<string> debito storico dichiarato: puo' solo calare, mai aggiungere righe */
-const AI_SEMANTIC_GENERIC_ACTION_DEBT = [
-    'Modules/Notify/app/Actions/NotificationManager.php',
-];
+const AI_SEMANTIC_GENERIC_ACTION_DEBT = [];
 
 /** @return list<string> percorsi assoluti dei file PHP di produzione */
 function aiSemanticProductionPhpFiles(): array

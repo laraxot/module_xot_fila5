@@ -15,7 +15,6 @@ use Modules\Xot\Enums\DayOfWeek;
 use Modules\Xot\Enums\GenderEnum;
 use Modules\Xot\Enums\PdfEngineEnum;
 use Modules\Xot\Enums\YesNoEnum;
-use Modules\Xot\Helpers\XotSeedHelper;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Models\Cache as CacheModel;
@@ -63,16 +62,17 @@ describe('Xot hundred percent coverage', function (): void {
         config(['cache.default' => 'array']);
         Cache::store('array')->flush();
 
-        // Class body (sempre eseguibile) + function già caricata via Helper
-        Assert::assertTrue(class_exists(XotSeedHelper::class));
+        // Funzione globale viva (xot.seed.helper.php, caricata via Helper):
+        // la copia classe XotSeedHelper era morta, senza chiamanti, ed e' stata rimossa.
+        Assert::assertTrue(function_exists('xotSeedModelOnce'));
         Cache::put('xot_seeder:'.CacheModel::class, true, 60);
-        XotSeedHelper::seedModelOnce(CacheModel::class); // cache hit
+        xotSeedModelOnce(CacheModel::class); // cache hit
         Cache::forget('xot_seeder:'.CacheModel::class);
         // non-Model → early return
-        XotSeedHelper::seedModelOnce(\stdClass::class);
+        xotSeedModelOnce(\stdClass::class);
         // Model path: DB può mancare in no-xot-db
         try {
-            XotSeedHelper::seedModelOnce(CacheModel::class);
+            xotSeedModelOnce(CacheModel::class);
         } catch (\Throwable) {
         }
 
