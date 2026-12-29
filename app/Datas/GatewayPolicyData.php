@@ -23,7 +23,7 @@ use Spatie\LaravelData\Data;
  * rispondono vuoto. Le chiavi vietate negano tutta la richiesta: chi dichiara i ruoli dichiari anche quelle.
  *
  * @see ReadsGatewaySchema
- * @see Modules/Xot/docs/wiki/gateway-adapters.md
+ * @see Modules/Xot/docs/actions-and-contracts.md
  */
 final class GatewayPolicyData extends Data
 {
@@ -34,7 +34,8 @@ final class GatewayPolicyData extends Data
     public function __construct(
         public array $roles = [],
         public array $forbiddenPayloadKeys = [],
-    ) {}
+    ) {
+    }
 
     /** Dalla configurazione `xra.gateway`; voci di forma sbagliata scartate (mai un ruolo indovinato). */
     public static function make(): self

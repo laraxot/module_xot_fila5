@@ -23,7 +23,7 @@ use function Safe\preg_match;
  * Qui solo lettura di schema e payload: nessun ruolo, nessuna regola di progetto. Ruoli e chiavi vietate del payload
  * sono configurazione del progetto ({@see GatewayPolicyData}).
  *
- * @see Modules/Xot/docs/wiki/gateway-adapters.md
+ * @see Modules/Xot/docs/actions-and-contracts.md
  */
 trait ReadsGatewaySchema
 {

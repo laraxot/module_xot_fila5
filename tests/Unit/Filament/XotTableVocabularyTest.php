@@ -21,7 +21,7 @@ uses(XotBaseTestCase::class)->group('no-db');
 /*
  * Tabelle XotBase dopo l'audit UI/UX di Roosko (base_roosko_fila5#35): un solo vocabolario di azioni di riga, selettore
  * lista/griglia nella barra della tabella, filtri nel menu a tendina, stato vuoto con titolo e spiegazione dal file di
- * lingua. Vedi Modules/Xot/docs/wiki/filament-table-vocabulary.md
+ * lingua. Vedi Modules/Xot/docs/back-office-internal-pages.md
  */
 
 /**

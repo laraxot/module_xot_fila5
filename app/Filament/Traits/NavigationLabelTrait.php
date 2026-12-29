@@ -56,7 +56,7 @@ trait NavigationLabelTrait
      *
      * Legge soltanto: aprire una pagina non deve scrivere i file di lingua.
      *
-     * @see Modules/Xot/docs/auto-label-write.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function getNavigationSort(): ?int
     {

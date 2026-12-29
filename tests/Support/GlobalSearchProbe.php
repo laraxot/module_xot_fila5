@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Gate;
  * permessi del modulo User. Senza `viewAny` Filament non cerca nella risorsa (`canGloballySearch()`), senza `view` il
  * risultato non ha una pagina da aprire e sparisce.
  *
- * @see Modules/Xot/docs/wiki/filament-panel-features.md
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 final class GlobalSearchProbe
 {

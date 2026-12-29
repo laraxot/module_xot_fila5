@@ -12,7 +12,7 @@ use Modules\Xot\Tests\TestCase;
 uses(TestCase::class);
 
 /*
- * Navigare i pannelli non scrive file di lingua (Modules/Xot/docs/auto-label-write.md): l'ordine del menu non salva piu'
+ * Navigare i pannelli non scrive file di lingua (Modules/Xot/docs/back-office-internal-pages.md): l'ordine del menu non salva piu'
  * un numero casuale, e le chiavi mancanti passano dall'unico interruttore di Lang (`lang.save_missing_translations`,
  * spento di default in ogni ambiente).
  */
@@ -32,7 +32,9 @@ it('writes no language file in the local environment when the switch is not set'
     $target = sys_get_temp_dir().'/auto-label-write-'.bin2hex(random_bytes(4)).'.php';
     $this->app->instance(GetTransPathAction::class, new class($target) extends GetTransPathAction
     {
-        public function __construct(private readonly string $target) {}
+        public function __construct(private readonly string $target)
+        {
+        }
 
         public function execute(string $key): string
         {

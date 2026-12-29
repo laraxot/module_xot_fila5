@@ -43,6 +43,12 @@ class SecurityMiddleware
      */
     private const int MAX_LIVEWIRE_SNAPSHOT_LENGTH = 1048576;
 
+    /** Livelli annidati ammessi in un input ordinario. */
+    private const int MAX_ARRAY_DEPTH = 10;
+
+    /** Livelli ammessi a chi ha fatto l'accesso su Livewire: un elenco annidato nell'editor di testo ne usa piu' di 10. */
+    private const int MAX_LIVEWIRE_ARRAY_DEPTH = 64;
+
     /** Invii al minuto per IP verso indirizzi sensibili. */
     private const array STRICT_LIMITS = [
         'api/tickets/create' => 20,
@@ -343,8 +349,9 @@ class SecurityMiddleware
      *
      * Esenzione mirata, non indebolimento generale:
      * - vale solo per components.<indice>.snapshot su POST livewire/update
-     *   (deciso in validateInputs); updates, calls e ogni altro campo
-     *   restano sotto il controllo ordinario, tetto 10.000 incluso;
+     *   (deciso in validateInputs); calls e ogni altro campo restano sotto
+     *   il controllo ordinario, tetto 10.000 incluso; updates pure, salvo
+     *   per chi ha fatto l'accesso (validateArrayInput);
      * - vale solo se il valore ha la forma di uno snapshot (JSON con data
      *   e memo array e checksum esadecimale di 64 caratteri): un blob
      *   arbitrario con quel nome ricade nel controllo ordinario;
@@ -394,10 +401,10 @@ class SecurityMiddleware
     /**
      * Valida input stringa.
      */
-    private function validateStringInput(string $key, string $value): void
+    private function validateStringInput(string $key, string $value, int $maxLength = self::MAX_STRING_LENGTH): void
     {
         // Controlla lunghezza eccessiva
-        if (strlen($value) > self::MAX_STRING_LENGTH) {
+        if (strlen($value) > $maxLength) {
             Log::warning('Suspicious input length', [
                 // D89 (#76): la chiave e' input attaccante, nel log va
                 // ripulita come lo User-Agent (a-capo/invisibili/tetto).
@@ -430,12 +437,17 @@ class SecurityMiddleware
      */
     private function validateArrayInput(string $key, array $value, bool $isLivewireUpdate = false): void
     {
+        // Il modulo di chi ha fatto l'accesso puo' contenere un modello email lungo o con elenchi annidati: con i tetti
+        // ordinari «Salva» rispondeva 400 e il testo andava perso (#1314). Per chi non ha fatto l'accesso restano quelli.
+        $isTrustedForm = $isLivewireUpdate && auth()->check();
+        $maxDepth = $isTrustedForm ? self::MAX_LIVEWIRE_ARRAY_DEPTH : self::MAX_ARRAY_DEPTH;
+
         // Controlla profondità array
-        if ($this->getArrayDepth($value) > 10) {
+        if ($this->getArrayDepth($value, 1, $maxDepth) > $maxDepth) {
             Log::warning('Suspicious array depth', [
                 // D112 (#76): chiave grezza nel log come per le stringhe (D89).
                 'key' => self::safeUserAgent($key),
-                'depth' => $this->getArrayDepth($value),
+                'depth' => $this->getArrayDepth($value, 1, $maxDepth),
             ]);
             abort(400, 'Array too deep');
         }
@@ -458,6 +470,8 @@ class SecurityMiddleware
             if (is_string($nested)) {
                 if ($isLivewireUpdate && preg_match('/\Acomponents\.\d+\.snapshot\z/', $nestedPath) === 1) {
                     $this->validateLivewireSnapshotInput($nestedPath, $nested);
+                } elseif ($isTrustedForm && preg_match('/\Acomponents\.\d+\.updates\./', $nestedPath) === 1) {
+                    $this->validateStringInput($nestedPath, $nested, self::MAX_LIVEWIRE_SNAPSHOT_LENGTH);
                 } else {
                     $this->validateStringInput($nestedPath, $nested);
                 }
@@ -472,20 +486,20 @@ class SecurityMiddleware
      *
      * @param  array<array-key, mixed>  $array
      */
-    private function getArrayDepth(array $array, int $depth = 1): int
+    private function getArrayDepth(array $array, int $depth = 1, int $limit = self::MAX_ARRAY_DEPTH): int
     {
         // D128 (#76): la misura ricorreva senza tetto prima del
         // controllo di profondita': un array annidato migliaia di
         // livelli faceva ricorrare il middleware invece di chiudere
         // col tetto. Oltre il tetto non serve sapere quanto oltre.
-        if ($depth > 10) {
+        if ($depth > $limit) {
             return $depth;
         }
         $maxDepth = $depth;
 
         foreach ($array as $value) {
             if (is_array($value)) {
-                $childDepth = $this->getArrayDepth($value, $depth + 1);
+                $childDepth = $this->getArrayDepth($value, $depth + 1, $limit);
                 if ($childDepth > $maxDepth) {
                     $maxDepth = $childDepth;
                 }

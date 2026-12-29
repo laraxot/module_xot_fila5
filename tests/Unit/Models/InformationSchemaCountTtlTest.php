@@ -26,7 +26,7 @@ function countTtlModel(): Model
     return $model;
 }
 
-/** Memorizza un conteggio adesso (in cache, vedi docs/navigation-badge-counts.md). */
+/** Memorizza un conteggio adesso (in cache, vedi docs/back-office-internal-pages.md). */
 function storeCount(Model $model, int $rows): void
 {
     InformationSchemaTable::updateModelCount($model::class, $rows);

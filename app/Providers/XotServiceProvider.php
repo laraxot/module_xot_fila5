@@ -20,7 +20,6 @@ use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Columns\Column;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Table;
@@ -131,7 +130,7 @@ class XotServiceProvider extends XotBaseServiceProvider
      * riportano). Prima: 500 e decine di righe ERROR al giorno in laravel.log. Sta nel modulo base, non nel
      * bootstrap/app.php di ogni progetto, perche' vale per tutti.
      *
-     * @see Modules/Xot/docs/locked-property-tampering.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     private function mapLockedPropertyTampering(): void
     {
@@ -154,7 +153,7 @@ class XotServiceProvider extends XotBaseServiceProvider
      * esterno non puo' rimbalzare su un indirizzo interno; solo HTTP/HTTPS. Va definita prima che `tcpdf.php` venga
      * caricato (lo carica la prima `new Html2Pdf`), quindi in register().
      *
-     * @see Modules/Xot/docs/tcpdf-security.md
+     * @see Modules/Xot/docs/actions-and-contracts.md
      */
     private function hardenTcpdfRemoteFetch(): void
     {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Filament\Actions\Concerns;
 
 use Modules\Xot\Enums\RecordActionPlacementEnum;
+use Modules\Xot\Filament\Traits\HasXotTable;
 
 /**
  * Un'azione dichiara da se' dove sta nella riga di una tabella XotBase: icona primaria o voce del menu "⋮".
@@ -18,8 +19,8 @@ use Modules\Xot\Enums\RecordActionPlacementEnum;
  *
  * Fuori dalle tabelle (azioni d'intestazione di una pagina) la posizione non conta.
  *
- * @see \Modules\Xot\Filament\Traits\HasXotTable::normalizeTableRecordActions()
- * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+ * @see HasXotTable::normalizeTableRecordActions()
+ * @see Modules/Xot/docs/back-office-internal-pages.md
  */
 trait HasRecordActionPlacement
 {

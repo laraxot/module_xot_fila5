@@ -19,7 +19,7 @@ uses(XotBaseTestCase::class)->group('no-db');
 
 /*
  * Posizione dichiarata dalle azioni di riga (HasRecordActionPlacement) e colonne da telefono
- * (getTableMobileColumns()). Vedi Modules/Xot/docs/wiki/filament-table-vocabulary.md
+ * (getTableMobileColumns()). Vedi Modules/Xot/docs/back-office-internal-pages.md
  */
 
 final class XotPlacementProbeAction extends XotBaseAction

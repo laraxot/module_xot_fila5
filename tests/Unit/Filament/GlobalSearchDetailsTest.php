@@ -12,7 +12,7 @@ uses(XotBaseTestCase::class)->group('no-db');
 
 /*
  * XotBaseResource::globalSearchDetails(): dettagli dei risultati della ricerca globale con le etichette del file lingua
- * della risorsa (`fields.<campo>.label`), senza valori vuoti. Vedi Modules/Xot/docs/wiki/filament-panel-features.md.
+ * della risorsa (`fields.<campo>.label`), senza valori vuoti. Vedi Modules/Xot/docs/panels-per-tenant.md.
  */
 
 enum GlobalSearchDetailsStatusEnum: string implements HasLabel

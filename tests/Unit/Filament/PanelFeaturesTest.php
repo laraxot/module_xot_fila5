@@ -13,7 +13,7 @@ uses(XotBaseTestCase::class)->group('no-db');
 
 /*
  * Funzioni di Filament come impostazioni di XotBasePanelProvider, scelte dal progetto in `xra.php` (FilamentFeaturesData).
- * Default = comportamento di prima. Vedi Modules/Xot/docs/wiki/filament-panel-features.md
+ * Default = comportamento di prima. Vedi Modules/Xot/docs/panels-per-tenant.md
  */
 
 afterEach(function (): void {

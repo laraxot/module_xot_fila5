@@ -11,7 +11,7 @@ use Spatie\QueueableAction\QueueableAction;
 /**
  * Counts records for a given model class using optimized table information.
  *
- * @see Modules/Xot/docs/navigation-badge-counts.md
+ * @see Modules/Xot/docs/back-office-internal-pages.md
  */
 class UpdateCountAction
 {

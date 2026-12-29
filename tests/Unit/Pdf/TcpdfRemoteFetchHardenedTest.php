@@ -10,7 +10,7 @@ uses(TestCase::class);
  * TCPDF 6 seguiva i redirect delle risorse remote (SSRF, GHSA-w76r-cf73-c2vx): XotServiceProvider definisce
  * K_CURLOPTS prima che TCPDF venga caricato (tcpdf_autoconfig.php la definisce solo se manca, quindi resta la nostra).
  *
- * @see Modules/Xot/docs/tcpdf-security.md
+ * @see Modules/Xot/docs/actions-and-contracts.md
  */
 it('defines K_CURLOPTS without redirects and only for http(s)', function (): void {
     expect(defined('K_CURLOPTS'))->toBeTrue();

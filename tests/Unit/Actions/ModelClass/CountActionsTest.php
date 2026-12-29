@@ -20,7 +20,7 @@ uses(TestCase::class);
  * Il conteggio per i badge dei pannelli e' un dato di runtime in cache: CountAction conta una volta e poi legge la
  * cache, UpdateCountAction la sovrascrive, e nessuno scrive piu' information_schema_tables.json (file del tenant).
  *
- * @see Modules/Xot/docs/navigation-badge-counts.md
+ * @see Modules/Xot/docs/back-office-internal-pages.md
  */
 beforeEach(function (): void {
     Cache::flush();

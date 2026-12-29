@@ -29,7 +29,7 @@ use Modules\Xot\Datas\FilamentFeaturesData;
  * Da un pannello fuori dalla lista (area clienti, pannelli di sistema) resta la ricerca di Filament, solo lì.
  *
  * @see FilamentFeaturesData::$global_search_panels
- * @see Modules/Xot/docs/wiki/filament-panel-features.md
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 final class PanelsGlobalSearchProvider implements GlobalSearchProvider
 {

@@ -20,7 +20,7 @@ use function Safe\json_decode;
  *
  * Il debito puo' solo scendere: una violazione nuova fa fallire il test, e cosi' una voce che non viola piu' (va tolta).
  *
- * @see Modules/Xot/docs/governance-baseline.md
+ * @see Modules/Xot/docs/actions-and-contracts.md
  */
 final class GovernanceBaseline
 {

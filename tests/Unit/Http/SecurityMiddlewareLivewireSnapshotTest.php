@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Auth\GenericUser;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
@@ -126,7 +127,36 @@ test('snapshot senza forma firmata su livewire/update ricade nel controllo ordin
     ]))->toThrow(HttpException::class);
 });
 
-test('updates fratello dello snapshot resta sotto il tetto ordinario', function (): void {
+/**
+ * @return array<string, mixed>
+ */
+function livewireNestedUpdate(int $levels): array
+{
+    $node = ['text' => 'voce'];
+    for ($i = 0; $i < $levels; $i++) {
+        $node = ['content' => [$node]];
+    }
+
+    return ['components' => [['snapshot' => livewireSnapshotPayload('ok'), 'updates' => ['data.body' => $node]]]];
+}
+
+test('chi ha fatto l\'accesso salva testi lunghi ed elenchi annidati', function (): void {
+    $this->actingAs(new GenericUser(['id' => 1]));
+
+    expect(securityMiddlewareLivewirePost('livewire/update', livewireNestedUpdate(12))->getStatusCode())->toBe(200)
+        ->and(securityMiddlewareLivewirePost('livewire/update', [
+            'components' => [['updates' => ['data.body' => str_repeat('x', 50000)]]],
+        ])->getStatusCode())->toBe(200)
+        ->and(fn (): Response => securityMiddlewareLivewirePost('livewire/update', livewireNestedUpdate(40)))
+        ->toThrow(HttpException::class);
+});
+
+test('senza accesso un aggiornamento troppo annidato si chiude ancora con 400', function (): void {
+    expect(fn (): Response => securityMiddlewareLivewirePost('livewire/update', livewireNestedUpdate(12)))
+        ->toThrow(HttpException::class);
+});
+
+test('updates fratello dello snapshot resta sotto il tetto ordinario per chi non ha fatto l\'accesso', function (): void {
     expect(fn (): Response => securityMiddlewareLivewirePost('livewire/update', [
         'components' => [[
             'snapshot' => livewireSnapshotPayload('ok'),

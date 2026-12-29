@@ -17,7 +17,7 @@ use Webmozart\Assert\Assert;
  * modificava in git (con il percorso del database della macchina) e il numero, salvato la prima volta, non si
  * aggiornava piu'.
  *
- * @see Modules/Xot/docs/navigation-badge-counts.md
+ * @see Modules/Xot/docs/back-office-internal-pages.md
  *
  * @phpstan-require-extends InformationSchemaTable
  */
@@ -28,7 +28,7 @@ trait InformationSchemaTableCounters
      *
      * @param  class-string<Model>  $modelClass
      *
-     * @see Modules/Xot/docs/navigation-badge-counts.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function updateModelCount(string $modelClass, int $total): void
     {
@@ -40,7 +40,7 @@ trait InformationSchemaTableCounters
      *
      * @param  class-string<Model>  $modelClass
      *
-     * @see Modules/Xot/docs/navigation-badge-counts.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function getModelCount(string $modelClass): int
     {

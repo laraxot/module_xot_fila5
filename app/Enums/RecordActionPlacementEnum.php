@@ -10,7 +10,7 @@ namespace Modules\Xot\Enums;
  * Un'azione senza posizione dichiarata resta dove la scrive la tabella, tra l'icona primaria e il menu "⋮".
  * Enum puro, senza valori ne' etichette: e' una scelta di codice, non si salva e non si mostra a nessuno.
  *
- * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+ * @see Modules/Xot/docs/back-office-internal-pages.md
  */
 enum RecordActionPlacementEnum
 {

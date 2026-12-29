@@ -39,6 +39,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Modules\UI\Enums\TableLayoutEnum;
@@ -97,7 +98,7 @@ trait HasXotTable
     /**
      * La pagina di elenco mostra gia' un CreateAction in testata?
      *
-     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     * @see Modules/Xot/docs/back-office-internal-pages.md (Etichette e titoli di Filament dai file lingua)
      */
     protected function pageHeaderHasCreateAction(): bool
     {
@@ -527,7 +528,7 @@ trait HasXotTable
      * @param  list<string>  $primary  chiavi delle azioni che restano visibili sulla riga
      * @return array<int|string, Action|ActionGroup>
      *
-     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function groupSecondaryRecordActions(array $actions, array $primary = ['edit']): array
     {
@@ -554,7 +555,7 @@ trait HasXotTable
      *
      * @param  array<int|string, Action|ActionGroup>  $grouped
      *
-     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     private static function recordActionsMenu(array $grouped): ActionGroup
     {
@@ -618,7 +619,7 @@ trait HasXotTable
      * @param  array<int|string, Action|ActionGroup>  $actions
      * @return array<int|string, Action|ActionGroup>
      *
-     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     protected function normalizeTableRecordActions(array $actions): array
     {
@@ -778,7 +779,7 @@ trait HasXotTable
      *
      * @return list<string>
      *
-     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     protected function getTableMobileColumns(): array
     {
@@ -1002,11 +1003,13 @@ trait HasXotTable
         ];
 
         $resource = $this->getCreatePageResource();
-        if ($resource !== null && array_key_exists('create', $resource::getPages())) {
+        // La risorsa correlata puo' stare in un altro pannello (temi e modelli di Notify aperti da un'indagine): li' la
+        // rotta di creazione non esiste e l'elenco vuoto rispondeva 500.
+        if ($resource !== null && array_key_exists('create', $resource::getPages()) && Route::has($resource::getRouteBaseName().'.create')) {
             $create = CreateAction::make('createFromEmptyState')
                 ->icon('heroicon-o-plus')
                 ->visible(fn (Table $table): bool => ! $this->isTableNarrowed($table) && $resource::canCreate())
-                ->url(static fn (): string => RecordAnchor::appendReturnTo($resource::getUrl('create'), RecordAnchor::currentUrl()));
+                ->url(static fn (): string => RecordAnchor::appendReturnTo($resource::getUrl('create', shouldGuessMissingParameters: true), RecordAnchor::currentUrl()));
             $label = is_subclass_of($resource, XotBaseResource::class) ? $resource::createActionLabel() : null;
             if ($label !== null) {
                 $create->label($label);

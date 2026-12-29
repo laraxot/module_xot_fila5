@@ -19,8 +19,8 @@ use Filament\Support\Contracts\HasLabel;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Number;
@@ -53,8 +53,7 @@ abstract class XotBaseResource extends FilamentResource
      * Senza la chiave resta il comportamento di Filament (nome della classe, «Ticket»), che finiva nei titoli
      * («Visualizza Ticket») anche dove il pannello dice «Segnalazioni» (audit laraxot/base_fixcity_fila5#783).
      *
-     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
-     * @see Modules/Xot/docs/back-office-internal-pages.md
+     * @see Modules/Xot/docs/back-office-internal-pages.md (Etichette e titoli di Filament dai file lingua)
      */
     public static function getModelLabel(): string
     {

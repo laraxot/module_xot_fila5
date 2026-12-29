@@ -94,6 +94,7 @@ Le basi Filament sono descritte in [xotbase-classes](../contracts/xotbase-classe
 
 - Livewire 4 risponde su `livewire-<hash di APP_KEY>/update`, non su `livewire/update`. Un middleware lo riconosce con
   `SecurityMiddleware::isLivewireUpdatePath()`; con il percorso scritto a mano i form grandi ricevevano 400 al salvataggio.
+  I tetti su lunghezza e profondità sono più larghi solo per chi ha fatto l'accesso.
 - I comandi di console li registra solo la classe base, leggendo `app/Console/Commands/_components.json`: un provider non
   li elenca a mano ([ADR 0048](argomenti/decisioni-adr.md#0048-console-commands-are-autoregistered-ed9b7fc301)).
 - Un provider che estende la base deve dichiarare `$module_dir` e `$module_ns` con questi nomi esatti: con un altro nome

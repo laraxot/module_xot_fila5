@@ -27,7 +27,7 @@ use Spatie\LaravelData\Data;
  *
  * @see XotBasePanelProvider
  * @see HasXotTable::getTableFiltersLayout()
- * @see Modules/Xot/docs/wiki/filament-panel-features.md
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 final class FilamentFeaturesData extends Data
 {
@@ -51,7 +51,8 @@ final class FilamentFeaturesData extends Data
         public array $global_search_panels = [],
         /** Disposizione dei filtri delle tabelle XotBase: valore di `FiltersLayout` (`dropdown`, `above_content`, ...). */
         public string $table_filters_layout = 'dropdown',
-    ) {}
+    ) {
+    }
 
     public static function make(): self
     {
