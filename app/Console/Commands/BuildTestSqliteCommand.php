@@ -23,6 +23,11 @@ use function Safe\unlink;
  * tredici tabelle incidentali che non contengono `users`, `media` né `activity_log`.
  * Da lì le centinaia di `SQLSTATE[HY000]: General error: 1 no such table` che tenevano
  * rossa la maggior parte delle suite.
+ *
+ * Esce con errore se anche una sola migrazione non passa: prima usciva sempre con successo e la CI costruiva un
+ * database incompleto senza accorgersene.
+ *
+ * @see Modules/Xot/docs/build-test-sqlite-command.md
  */
 class BuildTestSqliteCommand extends Command
 {
@@ -33,20 +38,8 @@ class BuildTestSqliteCommand extends Command
     protected $description = 'Esegue le migration di tutti i moduli sul database SQLite dei test';
 
     /**
-     * Connessioni dichiarate dai model dei moduli (`protected $connection`).
-     *
-     * Non sono tutte in `config/database.php` al bootstrap — alcune le registra il
-     * ServiceProvider del modulo — e senza di loro `migrate` esce con
-     * «Database connection [activity] not configured».
-     *
-     * @var list<string>
+     * @see Modules/Xot/docs/build-test-sqlite-command.md
      */
-    private const array MODULE_CONNECTIONS = [
-        'activity', 'generale', 'incentivi', 'indennita_condizioni_lavoro',
-        'indennita_responsabilita', 'job', 'lang', 'media', 'notify', 'performance',
-        'progressione', 'ptv', 'rating', 'tenant', 'u_i', 'user', 'xot',
-    ];
-
     public function handle(Repository $config): int
     {
         $target = $this->stringOption('path') ?? app(GetSharedSqlitePathAction::class)->execute();
@@ -76,7 +69,7 @@ class BuildTestSqliteCommand extends Command
             $this->line(sprintf('  <fg=yellow>%s</>: %s', $module, $reason));
         }
 
-        return self::SUCCESS;
+        return self::FAILURE;
     }
 
     /**
@@ -91,7 +84,7 @@ class BuildTestSqliteCommand extends Command
         /** @var array<string, mixed> $connections */
         $connections = (array) $config->get('database.connections', []);
 
-        foreach (self::MODULE_CONNECTIONS as $name) {
+        foreach ($this->moduleConnections() as $name) {
             $connections[$name] ??= [];
         }
 
@@ -122,6 +115,18 @@ class BuildTestSqliteCommand extends Command
         $paths = glob(base_path('Modules/*/database/migrations'));
         sort($paths);
         array_unshift($paths, database_path('migrations'));
+
+        // Prima come in produzione: tutte le cartelle insieme, in ordine di data. Con la cartella del progetto per prima, una
+        // migrazione di `database/migrations` che aggiunge una colonna alle tabelle dei moduli non le trovava ancora e
+        // restava segnata come eseguita. Se il passaggio unico inciampa si riparte modulo per modulo.
+        try {
+            $this->callSilent('migrate', ['--force' => true, '--path' => $paths, '--realpath' => true]);
+            $this->line('  tutte le migrazioni in ordine di data <fg=green>ok</>');
+
+            return [];
+        } catch (Throwable $e) {
+            $this->line(sprintf('  passaggio unico <fg=yellow>interrotto</> (%s): modulo per modulo', $this->firstLine($e->getMessage())));
+        }
 
         $failures = [];
 
@@ -192,6 +197,30 @@ class BuildTestSqliteCommand extends Command
         }
 
         return $failed;
+    }
+
+    /**
+     * Connessioni dichiarate dai model dei moduli (`protected $connection`): per convenzione il nome del modulo in
+     * snake_case (`Activity` → `activity`, `UI` → `u_i`), più `user`.
+     *
+     * Non sono tutte in `config/database.php` al bootstrap (alcune le registra il ServiceProvider del modulo) e senza di
+     * loro `migrate` esce con «Database connection [activity] not configured». Ricavate dalle cartelle dei moduli
+     * presenti, non da un elenco fisso copiato da altri progetti.
+     *
+     * @return list<string>
+     *
+     * @see Modules/Xot/docs/build-test-sqlite-command.md
+     */
+    private function moduleConnections(): array
+    {
+        $names = ['user'];
+        foreach (glob(base_path('Modules/*'), GLOB_ONLYDIR) as $dir) {
+            if (is_string($dir)) {
+                $names[] = Str::snake(basename($dir));
+            }
+        }
+
+        return array_values(array_unique($names));
     }
 
     private function countTables(string $target): int

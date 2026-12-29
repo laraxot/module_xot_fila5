@@ -6,6 +6,7 @@ namespace Modules\Xot\Providers;
 
 use Composer\Autoload\ClassLoader;
 use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\Exports\Jobs\CreateXlsxFile;
 use Filament\Actions\Imports\Importer;
@@ -19,12 +20,15 @@ use Filament\Support\Components\Component;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Columns\Column;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Table;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Events\MigrationsEnded;
+use Illuminate\Foundation\Exceptions\Handler;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -32,6 +36,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Maatwebsite\Excel\Writer;
 use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
@@ -45,7 +50,10 @@ use Modules\Xot\Exports\Jobs\XotCreateXlsxFile;
 use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\View\Composers\XotComposer;
 use Spatie\Health\Facades\Health;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Webmozart\Assert\Assert;
+
+use function Safe\define;
 
 /**
  * Class XotServiceProvider.
@@ -68,11 +76,13 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerEvents();
         // $this->registerExceptionHandler(); // guardare come fa sentry
         $this->registerTimezone();
+        $this->registerCreateActionHeading();
         $this->registerFilamentMacros();
         $this->registerPaFilamentColors();
         $this->registerBulkDeleteAuthorization();
         $this->registerSpreadsheetSafety();
         $this->registerXotLivewireComponents();
+        $this->mapLockedPropertyTampering();
         $this->registerProviders();
         $this->registerHealthChecks();
     }
@@ -104,6 +114,7 @@ class XotServiceProvider extends XotBaseServiceProvider
     #[\Override]
     public function register(): void
     {
+        $this->hardenTcpdfRemoteFetch();
         $this->registerRuntimePsr4Autoload();
         parent::register();
         $this->registerConfig();
@@ -112,6 +123,50 @@ class XotServiceProvider extends XotBaseServiceProvider
         // $this->extendExceptionHandler();
         $this->registerExportJobs();
         $this->registerFactoryNameResolver();
+    }
+
+    /**
+     * Un update Livewire su una proprieta' `#[Locked]` arriva solo da un payload manomesso (scanner, bot): e' un
+     * accesso negato, non un errore del server. Diventa 403 e non finisce nel log (le HttpException non si
+     * riportano). Prima: 500 e decine di righe ERROR al giorno in laravel.log. Sta nel modulo base, non nel
+     * bootstrap/app.php di ogni progetto, perche' vale per tutti.
+     *
+     * @see Modules/Xot/docs/locked-property-tampering.md
+     */
+    private function mapLockedPropertyTampering(): void
+    {
+        $handler = $this->app->make(ExceptionHandler::class);
+        if (! $handler instanceof Handler) {
+            return;
+        }
+
+        $handler->dontReport(CannotUpdateLockedPropertyException::class);
+        $handler->map(
+            CannotUpdateLockedPropertyException::class,
+            static fn (CannotUpdateLockedPropertyException $exception): AccessDeniedHttpException => new AccessDeniedHttpException($exception->getMessage(), $exception),
+        );
+    }
+
+    /**
+     * TCPDF 6 (motore di spipu/html2pdf, l'unico motore PDF di Xot) scarica le risorse remote dell'HTML (immagini,
+     * CSS) con cURL e segue i redirect verso qualsiasi host: SSRF (GHSA-w76r-cf73-c2vx, corretto solo in TCPDF 7,
+     * che html2pdf non supporta). `K_CURLOPTS` e' il punto di estensione previsto da TCPDF: senza redirect un URL
+     * esterno non puo' rimbalzare su un indirizzo interno; solo HTTP/HTTPS. Va definita prima che `tcpdf.php` venga
+     * caricato (lo carica la prima `new Html2Pdf`), quindi in register().
+     *
+     * @see Modules/Xot/docs/tcpdf-security.md
+     */
+    private function hardenTcpdfRemoteFetch(): void
+    {
+        if (defined('K_CURLOPTS')) {
+            return;
+        }
+
+        define('K_CURLOPTS', [
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_MAXREDIRS => 0,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
+        ]);
     }
 
     /**
@@ -183,6 +238,19 @@ class XotServiceProvider extends XotBaseServiceProvider
         DB::prohibitDestructiveCommands($this->app->isProduction());
     }
 
+    /**
+     * «Aggiungi cambio di stato», non «Aggiungi Cambio Di Stato»: Filament mette le maiuscole a ogni parola anche in
+     * italiano. Stessa scelta di XotBaseResource::$hasTitleCaseModelLabel, per le finestre dei relation manager.
+     */
+    public function registerCreateActionHeading(): void
+    {
+        CreateAction::configureUsing(
+            fn (CreateAction $action): CreateAction => $action->modalHeading(
+                static fn (CreateAction $action): string => (string) __('filament-actions::create.single.modal.heading', ['label' => $action->getModelLabel()]),
+            ),
+        );
+    }
+
     public function registerTimezone(): void
     {
         Assert::string(
@@ -199,7 +267,10 @@ class XotServiceProvider extends XotBaseServiceProvider
         Carbon::setLocale($locale);
         date_default_timezone_set($timezone);
 
-        DateTimePicker::configureUsing(fn (DateTimePicker $component) => $component->timezone($timezone));
+        // native(false) come sotto: anche data e ora insieme si leggevano mm/dd/yyyy, AM/PM e con i secondi.
+        DateTimePicker::configureUsing(
+            fn (DateTimePicker $component) => $component->timezone($timezone)->displayFormat($date_format.' H:i')->seconds(false)->native(false),
+        );
         DatePicker::configureUsing(
             // native(false): il campo nativo del browser ignora displayFormat e mostra il formato della lingua del
             // browser (mm/dd/yyyy con un browser inglese), anche in una pagina italiana (#114).

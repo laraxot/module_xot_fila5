@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Filament;
 
+use Filament\Facades\Filament;
 use Filament\Navigation\NavigationItem;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Tenant\Actions\Modules\GetTenantModulesAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
+use Modules\Xot\Actions\Module\GetModuleLabelAction;
 use Modules\Xot\Actions\Module\GetModulePathByGeneratorAction;
 use Modules\Xot\Adapters\Filament\PanelModuleAdapter;
 use Spatie\QueueableAction\QueueableAction;
@@ -22,6 +24,8 @@ use function Safe\json_encode;
 /**
  * Classe per gestire gli elementi di navigazione per i moduli.
  * Ottimizzata per ridurre memory usage.
+ *
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 class GetModulesNavigationItems
 {
@@ -31,6 +35,8 @@ class GetModulesNavigationItems
      * Ottiene gli elementi di navigazione per i moduli.
      *
      * @return array<int, NavigationItem> Array di elementi di navigazione
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
      */
     public function execute(): array
     {
@@ -76,12 +82,15 @@ class GetModulesNavigationItems
             $navigation_sort = PanelModuleAdapter::sortForModule($module);
 
             // Il ruolo viene verificato lazy in visible(), per utente corrente
+            // Etichette risolte al render: al boot del provider la lingua dell'utente non e' ancora impostata.
             $nav = NavigationItem::make($module)
+                ->label(static fn (): string => app(GetModuleLabelAction::class)->execute($module))
                 ->url('/'.$module_low.'/admin')
                 ->icon($icon)
                 ->group(PanelModuleAdapter::groupForModule($module))
                 ->sort($navigation_sort)
-                ->visible(static fn (): bool => self::canViewModule(Auth::user(), $module_low));
+                // Un pannello disattivato per il tenant (`xra.disabled_panels`) non e' registrato: niente voce che porta a un 404.
+                ->visible(static fn (): bool => isset(Filament::getPanels()[$module_low.'::admin']) && self::canViewModule(Auth::user(), $module_low));
 
             $navs[] = $nav;
         }
@@ -97,6 +106,16 @@ class GetModulesNavigationItems
         return $user !== null
             && method_exists($user, 'hasRole')
             && ($user->hasRole('super-admin') || $user->hasRole($moduleLow.'::admin'));
+    }
+
+    /**
+     * Stessa regola di {@see canViewModule()} a partire dall'id del pannello (`<modulo>::admin`), per l'hub di `/admin`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public static function canOpenModulePanel(Authenticatable $user, string $panelId): bool
+    {
+        return self::canViewModule($user, Str::beforeLast($panelId, '::admin'));
     }
 
     /**

@@ -15,10 +15,12 @@ use Filament\Resources\Resource as FilamentResource;
 use Filament\Schemas\Components\Wizard\Step;
 use Filament\Schemas\Schema;
 use Filament\Support\Components\Component;
+use Filament\Support\Contracts\HasLabel;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Number;
@@ -45,6 +47,38 @@ abstract class XotBaseResource extends FilamentResource
     private const int NAVIGATION_BADGE_SECONDS = 300;
 
     protected static ?string $model = null;
+
+    /**
+     * Nome del modello dal file lingua della Resource (`<modulo>::<risorsa>.model.label`, es. «segnalazione»).
+     * Senza la chiave resta il comportamento di Filament (nome della classe, «Ticket»), che finiva nei titoli
+     * («Visualizza Ticket») anche dove il pannello dice «Segnalazioni» (audit laraxot/base_fixcity_fila5#783).
+     *
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    public static function getModelLabel(): string
+    {
+        $key = static::getKeyTrans('model.label');
+        $label = trans($key);
+
+        // «<risorsa>.model» e' il valore di comodo che il vecchio salvataggio automatico scriveva: non e' un'etichetta.
+        return is_string($label) && $label !== $key && $label !== '' && ! str_ends_with($label, '.model') ? $label : parent::getModelLabel();
+    }
+
+    /**
+     * Titolo dell'elenco e briciole: `<risorsa>.model.plural` se tradotto («Contatti»), altrimenti la voce di menu
+     * (che in molti file di lingua e' al singolare o e' un titolo di sezione, es. «Gestione Notifiche»).
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    #[\Override]
+    public static function getPluralModelLabel(): string
+    {
+        $key = static::getKeyTrans('model.plural');
+        $label = trans($key);
+
+        return is_string($label) && $label !== $key && $label !== '' ? $label : static::getNavigationLabel();
+    }
 
     protected static ?SubNavigationPosition $subNavigationPosition = SubNavigationPosition::Top;
 
@@ -79,6 +113,30 @@ abstract class XotBaseResource extends FilamentResource
         }
 
         return 'fix:'.$tmp;
+    }
+
+    /**
+     * Etichetta di «Nuovo …» della risorsa (`<modulo>::<risorsa>.actions.create.label`), o `null` per usare quella
+     * di Filament. Una sola regola per il pulsante dell'intestazione dell'elenco e per lo stato vuoto della tabella.
+     *
+     * Chiave mancante: trans() restituisce la chiave stessa (contiene "::"), un segnaposto "fix:" o il nome della
+     * chiave scritto da AutoLabelAction ('create'): in tutti i casi vale l'etichetta di Filament ("Nuovo ...").
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
+     */
+    public static function createActionLabel(): ?string
+    {
+        // `model.create` per il genere giusto («Nuova pagina»: Filament direbbe «Nuovo Pagina»), poi `actions.create.label`.
+        foreach (['model.create', 'actions.create.label'] as $key) {
+            $label = static::trans($key);
+            $isPlaceholder = $label === '' || str_contains($label, '::') || str_starts_with($label, 'fix:')
+                || in_array(mb_strtolower($label), ['create', 'crea', 'new', 'nuovo'], true);
+            if (! $isPlaceholder) {
+                return $label;
+            }
+        }
+
+        return null;
     }
 
     public static function getModuleName(): string
@@ -324,6 +382,12 @@ abstract class XotBaseResource extends FilamentResource
         return [];
     }
 
+    /**
+     * Numero di record come badge della voce di menu, solo se ce n'e' almeno uno: un badge "0" non segnala niente e
+     * aggiunge rumore (dieci voci su tredici nel pannello Utenti).
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public static function getNavigationBadge(): ?string
     {
         try {
@@ -353,8 +417,57 @@ abstract class XotBaseResource extends FilamentResource
         }
     }
 
+    /** Il modello ha un filtro globale diverso dal cestino (SoftDeletes). */
+    protected static function modelHasRowScope(): bool
+    {
+        $model = static::getModel();
+
+        return array_diff(array_keys((new $model)->getGlobalScopes()), [SoftDeletingScope::class]) !== [];
+    }
+
+    /**
+     * Grigio: il conteggio e' un'informazione, non un avviso. Il colore primario (rosso in molti marchi) sembrava
+     * un errore; una resource che vuole segnalare qualcosa da fare lo sovrascrive (`warning`, `danger`).
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public static function getNavigationBadgeColor(): string|array|null
+    {
+        return 'gray';
+    }
+
+    /**
+     * Dettagli di un risultato della ricerca globale ({@see getGlobalSearchResultDetails()}) con le etichette del file
+     * lingua della risorsa (`fields.<campo>.label`), le stesse delle colonne della tabella. I valori vuoti si saltano:
+     * un dettaglio «Targa: » senza targa è solo rumore nel menu dei risultati. Gli enum mostrano la loro etichetta.
+     *
+     *     return static::globalSearchDetails(['fir_number' => $record->fir?->number, 'status' => $record->status]);
+     *
+     * @param  array<string, \BackedEnum|\Stringable|string|int|float|null>  $values  campo => valore
+     * @return array<string, string> etichetta tradotta => valore
+     */
+    public static function globalSearchDetails(array $values): array
+    {
+        $details = [];
+        foreach ($values as $field => $value) {
+            $text = match (true) {
+                $value instanceof HasLabel => $value->getLabel(),
+                $value instanceof \BackedEnum => (string) $value->value,
+                default => $value === null ? null : (string) $value,
+            };
+            $text = $text instanceof Htmlable ? $text->toHtml() : $text;
+            if ($text !== null && $text !== '') {
+                $details[static::trans('fields.'.$field.'.label')] = $text;
+            }
+        }
+
+        return $details;
+    }
+
     /**
      * @return array<string, PageRegistration>
+     *
+     * @see Modules/Xot/docs/back-office-internal-pages.md
      */
     public static function getPages(): array
     {
@@ -377,8 +490,14 @@ abstract class XotBaseResource extends FilamentResource
 
         $pages = [];
         $pages['index'] = $index::route('/');
-        $pages['create'] = $create::route('/create');
-        $pages['edit'] = $edit::route('/{record}/edit');
+        // Solo le pagine la cui classe esiste: una risorsa in sola lettura (registri) toglie Create/Edit e non ha ne'
+        // rotta ne' pulsante (vedi Modules/Xot/docs/back-office-internal-pages.md).
+        if (class_exists($create)) {
+            $pages['create'] = $create::route('/create');
+        }
+        if (class_exists($edit)) {
+            $pages['edit'] = $edit::route('/{record}/edit');
+        }
 
         if (class_exists($view)) {
             $pages['view'] = $view::route('/{record}');

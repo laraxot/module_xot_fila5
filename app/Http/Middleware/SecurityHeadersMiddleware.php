@@ -6,6 +6,7 @@ namespace Modules\Xot\Http\Middleware;
 
 use Illuminate\Http\Request;
 use Modules\Xot\Actions\Security\GetCspNonceAction;
+use Illuminate\Support\Arr;
 use Symfony\Component\HttpFoundation\Response;
 
 use function Safe\preg_match;
@@ -25,6 +26,10 @@ use function Safe\preg_match;
  * (`img-src https:`), e serve solo a chi usa `SharedArrayBuffer`. Era il rischio segnalato in #76.
  *
  * CSP nonce: ADR docs/architettura/adr/0001-csp-nonce-filament-livewire.md (#1295).
+ *
+ * Il progetto puo' cambiare due header da `config/security.php`, senza toccare questa classe:
+ * `headers.permissions_policy` (funzione => origini, es. `camera => '(self)'` per uno scanner QR) e `headers.hsts`
+ * (`max_age`, `include_subdomains`, `preload`). Senza quelle chiavi valgono i valori di sempre.
  */
 class SecurityHeadersMiddleware
 {
@@ -94,7 +99,10 @@ class SecurityHeadersMiddleware
         // Solo su HTTPS: su HTTP il browser lo ignora, e dietro proxy aggressivi forzerebbe
         // comunque l'upgrade delle richieste.
         if ($secure) {
-            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+            $hsts = self::strictTransportSecurity();
+            if ($hsts !== null) {
+                $response->headers->set('Strict-Transport-Security', $hsts);
+            }
         }
 
         $response->headers->set('X-Frame-Options', 'DENY');
@@ -228,22 +236,52 @@ class SecurityHeadersMiddleware
 
     public static function permissionsPolicy(): string
     {
-        return implode(', ', [
-            'camera=()',
-            'microphone=()',
-            'geolocation=(self)',
-            'payment=()',
-            'usb=()',
-            'magnetometer=()',
-            'gyroscope=()',
-            'accelerometer=()',
-            'autoplay=()',
-            'display-capture=()',
-            'fullscreen=(self)',
-            'gamepad=()',
-            'midi=()',
-            'screen-wake-lock=()',
-            'xr-spatial-tracking=()',
-        ]);
+        $policy = [
+            'camera' => '()',
+            'microphone' => '()',
+            'geolocation' => '(self)',
+            'payment' => '()',
+            'usb' => '()',
+            'magnetometer' => '()',
+            'gyroscope' => '()',
+            'accelerometer' => '()',
+            'autoplay' => '()',
+            'display-capture' => '()',
+            'fullscreen' => '(self)',
+            'gamepad' => '()',
+            'midi' => '()',
+            'screen-wake-lock' => '()',
+            'xr-spatial-tracking' => '()',
+        ];
+
+        foreach (Arr::wrap(config('security.headers.permissions_policy')) as $feature => $origins) {
+            if (is_string($feature) && is_string($origins)) {
+                $policy[$feature] = $origins;
+            }
+        }
+
+        return implode(', ', array_map(
+            static fn (string $feature, string $origins): string => $feature.'='.$origins,
+            array_keys($policy),
+            $policy,
+        ));
+    }
+
+    /**
+     * Valore di HSTS, o null se il progetto lo spegne con `max_age` 0. `includeSubDomains` e `preload` impegnano tutto
+     * il dominio per mesi: chi non li vuole li mette a false in `security.headers.hsts`.
+     */
+    public static function strictTransportSecurity(): ?string
+    {
+        $maxAge = config()->integer('security.headers.hsts.max_age', 31536000);
+        if ($maxAge <= 0) {
+            return null;
+        }
+
+        return implode('; ', array_filter([
+            'max-age='.$maxAge,
+            config()->boolean('security.headers.hsts.include_subdomains', true) ? 'includeSubDomains' : null,
+            config()->boolean('security.headers.hsts.preload', true) ? 'preload' : null,
+        ]));
     }
 }

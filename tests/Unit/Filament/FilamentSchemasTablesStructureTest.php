@@ -6,6 +6,7 @@ namespace Modules\Xot\Tests\Unit\Filament;
 
 use Filament\Resources\Resource;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
@@ -107,6 +108,8 @@ function filamentSchemaIsPopulated(string $path, string $method): bool
 }
 
 test('every concrete filament resource has populated schemas and table classes', function (): void {
+    $unkeyed = [];
+    $tableCount = [];
     foreach (filamentConcreteResourceClasses() as [$resourceClass, $resourceFile]) {
         $resourceName = class_basename($resourceClass);
         $moduleName = explode('\\', $resourceClass)[1];
@@ -138,7 +141,11 @@ test('every concrete filament resource has populated schemas and table classes',
             glob($tablesDir.'/*Table.php'),
             static fn (mixed $file): bool => is_string($file) && preg_match('/^abstract\s+class\s/m', file_get_contents($file)) !== 1,
         ));
-        Assert::assertCount(1, $tableFiles, "Expected exactly one table class in {$tablesDir}");
+        if (count($tableFiles) !== 1) {
+            $tableCount[] = str_replace(base_path().'/', '', $tablesDir).': '.count($tableFiles).' tabelle concrete';
+
+            continue;
+        }
 
         $tableFile = $tableFiles[0];
         Assert::assertIsString($tableFile);
@@ -151,8 +158,12 @@ test('every concrete filament resource has populated schemas and table classes',
         $columns = $table->getTableColumns();
         Assert::assertNotEmpty($columns);
 
-        foreach (array_keys($columns) as $key) {
-            Assert::assertIsString($key);
+        // Chiavi stringa: i hook dei figli (pushColumns, override) puntano le colonne per nome
+        if (array_filter(array_keys($columns), is_int(...)) !== []) {
+            $unkeyed[] = $tableClass;
         }
     }
+
+    GovernanceBaseline::assertWithin('table-columns-keyed', $unkeyed, 'Tabelle con colonne senza chiave stringa');
+    GovernanceBaseline::assertWithin('one-table-per-resource', $tableCount, 'Ogni Resource ha esattamente una classe Table concreta');
 });

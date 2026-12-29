@@ -69,6 +69,7 @@ class XotData extends Data implements Wireable
 
     public bool $force_ssl = false;
 
+    /** Vero per un sito senza front office: le pagine Folio di tema e moduli non si montano (Cms `FolioVoltServiceProvider`). */
     public bool $disable_frontend_dynamic_route = false;
 
     public bool $disable_admin_dynamic_route = false;
@@ -93,6 +94,26 @@ class XotData extends Data implements Wireable
     public ?string $super_admin = null;
 
     public string $video_player = 'html5';
+
+    /**
+     * Pannelli Filament da non registrare per questo tenant (id, es. `rating::admin`): il modulo resta installato
+     * ma non espone un pannello. Vuoto = tutti i pannelli, come prima.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     *
+     * @var list<string>
+     */
+    public array $disabled_panels = [];
+
+    /**
+     * Pagine, resource e widget da togliere da un pannello per questo tenant: id del pannello => pattern
+     * `Str::is()` sul nome della classe (corto o completo), es. `['geo::admin' => ['*Map*']]`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     *
+     * @var array<string, list<string>>
+     */
+    public array $hidden_panel_components = [];
 
     private static ?self $instance = null;
 
@@ -293,6 +314,14 @@ class XotData extends Data implements Wireable
 
         if (! in_array('user_id', $profile->getFillable(), true)) {
             throw new \Exception('add user_id to fillable on class '.$profileClass);
+        }
+
+        // Utente non persistito (id vuoto): profilo vuoto in
+        // memoria, nessuna query ne' riga spuria con user_id ''.
+        if ($user_id === '') {
+            Assert::implementsInterface($profile, ProfileContract::class);
+
+            return $profile;
         }
 
         /** @var ProfileContract */

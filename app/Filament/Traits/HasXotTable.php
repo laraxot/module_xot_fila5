@@ -13,8 +13,11 @@ use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\DetachAction;
+use Filament\Actions\DissociateAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\ReplicateAction;
+use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
@@ -24,6 +27,7 @@ use Filament\Tables\Columns\ColumnGroup;
 use Filament\Tables\Columns\Layout\Component as LayoutComponent;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Filters\BaseFilter;
@@ -45,7 +49,11 @@ use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Filament\PlainTextFromFilamentValueAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Actions\Model\ModelHasColumnAction;
+use Modules\Xot\Datas\FilamentFeaturesData;
+use Modules\Xot\Enums\RecordActionPlacementEnum;
+use Modules\Xot\Filament\Actions\XotBaseAction;
 use Modules\Xot\Filament\Links\RecordAnchor;
+use Modules\Xot\Filament\Resources\XotBaseResource;
 use ReflectionMethod;
 use RuntimeException;
 use Webmozart\Assert\Assert;
@@ -66,6 +74,11 @@ trait HasXotTable
 {
     use HasTableLayoutPage;
 
+    /**
+     * Il componente Livewire che mostra la tabella, letto in table(): serve a pageHeaderHasCreateAction().
+     */
+    protected ?HasTable $xotTableLivewire = null;
+
     protected static bool $canReplicate = false;
 
     protected static bool $canView = true;
@@ -79,6 +92,29 @@ trait HasXotTable
         }
 
         $this->mountTableLayoutFromSession();
+    }
+
+    /**
+     * La pagina di elenco mostra gia' un CreateAction in testata?
+     *
+     * @see Modules/Xot/docs/wiki/domain-04.md (Etichette e titoli di Filament dai file lingua)
+     */
+    protected function pageHeaderHasCreateAction(): bool
+    {
+        // La tabella di una Resource (XotBaseResourceTable) non e' la pagina: la pagina e' il componente Livewire che la
+        // mostra, salvato in table().
+        $page = $this instanceof ListRecords ? $this : $this->xotTableLivewire;
+        if (! $page instanceof ListRecords) {
+            return false;
+        }
+
+        foreach ($page->getCachedHeaderActions() as $action) {
+            if ($action instanceof CreateAction) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -107,7 +143,10 @@ trait HasXotTable
         // Niente "Nuovo" se la risorsa non ha la pagina `create` (es. moderazione commenti):
         // il pulsante portava a una rotta inesistente.
         $createPageResource = $this->getCreatePageResource();
-        if ($createPageResource === null || array_key_exists('create', $createPageResource::getPages())) {
+        // Niente secondo "Nuovo" se la pagina lo ha gia' in testata (XotBaseListRecords::getHeaderActions()): sulle liste
+        // comparivano due pulsanti identici uno sopra l'altro (audit UI/UX, laraxot/base_fixcity_fila5#783).
+        if (! $this->pageHeaderHasCreateAction()
+            && ($createPageResource === null || array_key_exists('create', $createPageResource::getPages()))) {
             // Rispetta canCreate() della risorsa (es. registri in sola lettura): prima il pulsante compariva
             // sempre e portava a una pagina 403.
             $actions[] = CreateAction::make()
@@ -127,9 +166,24 @@ trait HasXotTable
                 ->visible(static fn (): bool => (bool) $resource->canAttach());
         }
 
-        $actions[] = TableLayoutToggleTableAction::make('layout');
-
         return $actions;
+    }
+
+    /**
+     * Azioni della barra della tabella che non agiscono sui record selezionati: stanno accanto a ricerca, filtri e
+     * colonne, non in un riquadro d'intestazione proprio.
+     *
+     * Il selettore lista/griglia stava tra le azioni d'intestazione: dove era l'unica (quasi ovunque, perche' "Nuovo"
+     * e' nell'intestazione della pagina) Filament disegnava una card vuota sopra i filtri, e sul telefono era il primo
+     * elemento della pagina (audit UI/UX Roosko, base_roosko_fila5#35).
+     *
+     * @return array<int|string, Action|ActionGroup>
+     */
+    public function getTableToolbarActions(): array
+    {
+        return [
+            'layout' => TableLayoutToggleTableAction::make('layout'),
+        ];
     }
 
     /**
@@ -263,26 +317,53 @@ trait HasXotTable
             static fn (mixed $column): bool => $column instanceof Column || $column instanceof ColumnGroup || $column instanceof LayoutComponent,
         ));
 
+        $mobileColumns = $this->layoutView->isListLayout() ? $this->getTableMobileColumns() : [];
+        if ($mobileColumns !== []) {
+            $tableColumns = self::keepColumnsOnMobile($tableColumns, $mobileColumns);
+        }
+
         $columns = $this->layoutView->getTableColumns($tableColumns, $this->getGridTableColumns());
 
-        // Il cambio griglia/elenco sta nella barra della ricerca: da solo nell'intestazione apriva una riga vuota.
-        $headerActions = $this->getTableHeaderActions();
-        $layoutActions = array_filter($headerActions, static fn (mixed $action): bool => $action instanceof TableLayoutToggleTableAction);
+        // Prima di getTableHeaderActions(), che guarda la testata della pagina.
+        $this->xotTableLivewire = $table->getLivewire();
+
+        // Il cambio griglia/elenco sta nella barra della ricerca (getTableToolbarActions()): da solo nell'intestazione
+        // apriva una riga vuota. Le tabelle che lo mettono ancora tra le azioni d'intestazione non lo mostrano due volte.
+        $headerActions = array_filter(
+            $this->getTableHeaderActions(),
+            static fn (mixed $action): bool => ! $action instanceof TableLayoutToggleTableAction,
+        );
 
         $table = $table
             ->recordTitleAttribute($this->getTableRecordTitleAttribute())
             ->heading($this->getTableHeading())
-            ->headerActions(array_diff_key($headerActions, $layoutActions))
+            ->headerActions($headerActions)
             ->columns($columns)
             ->contentGrid($this->layoutView->getTableContentGrid())
             ->filters($this->getTableFilters())
             ->filtersLayout($this->getTableFiltersLayout())
             ->filtersFormColumns($this->getTableFiltersFormColumns())
             ->deferFilters($this->shouldDeferTableFilters())
+            // «Reimposta» dei filtri: Filament lo colora `danger`, il colore delle eliminazioni, per un'azione che
+            // non distrugge nulla. Grigio, come il trigger dei filtri e lo «x» dei filtri attivi.
+            ->filtersResetAction(static fn (Action $action): Action => $action->color('gray'))
+            // Il trigger porta sempre il numero dei filtri attivi (Filament lo scrive anche quando e' 0): grigio a
+            // riposo, colore primario solo quando la lista e' davvero filtrata.
+            ->filtersTriggerAction(static fn (Action $action): Action => $action->badgeColor(static fn (): string => $table->isFiltered() ? 'primary' : 'gray'))
             ->persistFiltersInSession($this->shouldPersistTableFiltersInSession())
-            ->recordActions($this->getTableActions())
-            ->toolbarActions([...$layoutActions, ...$this->getTableBulkActions()])
+            ->recordActions($this->normalizeTableRecordActions($this->getTableActions()))
+            ->toolbarActions([...$this->getTableToolbarActions(), ...$this->getTableBulkActions()])
             ->recordActionsPosition($this->getTableRecordActionsPosition())
+            // Azioni allineate a sinistra (default): l'icona primaria resta nella stessa colonna anche nelle righe dove
+            // il menu "⋮" non c'e' (nessuna azione secondaria permessa), invece di spostarsi a destra.
+            ->recordActionsAlignment($this->getTableRecordActionsAlignment())
+            ->emptyStateIcon($this->getTableEmptyStateIcon())
+            ->emptyStateHeading(fn (): string => $this->isTableNarrowed($table)
+                ? __('xot::table.empty_state.filtered.heading')
+                : ($this->getTableEmptyStateHeading() ?? __('xot::table.empty_state.heading', ['label' => $table->getPluralModelLabel()])))
+            ->emptyStateDescription(fn (): string => $this->isTableNarrowed($table)
+                ? __('xot::table.empty_state.filtered.description')
+                : ($this->getTableEmptyStateDescription() ?? __('xot::table.empty_state.description')))
             ->emptyStateActions($this->getTableEmptyStateActions())
             ->striped($this->isTableStriped())
             // Mobile: sotto `sm` (640 px) ogni riga diventa una card con etichetta + valore per
@@ -291,6 +372,12 @@ trait HasXotTable
             // Modules/UI/docs/stories/mobile-ux-pass.story.md
             ->stackedOnMobile()
             ->paginated($this->getTablePaginated());
+
+        if ($mobileColumns !== []) {
+            // Riga compatta sotto `sm` (resources/css/panel-shell.css): codice, stato e azioni sulla prima riga, il
+            // resto (gia' ridotto da getTableMobileColumns()) sulla seconda.
+            $table = $table->extraAttributes(['class' => 'fi-ta-compact-on-mobile'], merge: true);
+        }
 
         // Configurazioni opzionali personalizzabili
         $sortColumn = $this->getDefaultTableSortColumn();
@@ -428,6 +515,58 @@ trait HasXotTable
     }
 
     /**
+     * Variante piu' stretta del vocabolario di riga, per le tabelle con molte azioni di dominio: restano in vista solo le
+     * azioni `$primary` (di norma `edit`, grigia) e tutte le altre, di dominio comprese, vanno nel menu "⋮". Le azioni
+     * raggruppate tornano alla vista di voce di menu (etichetta e icona) anche se erano `iconButton()`.
+     *
+     * Si compone con `normalizeTableRecordActions()`, che gira comunque su `getTableActions()`: l'azione primaria
+     * diventa l'icona con tooltip e il menu, gia' fatto, resta com'e'. Il menu e' lo stesso dei due percorsi
+     * (`recordActionsMenu()`).
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     * @param  list<string>  $primary  chiavi delle azioni che restano visibili sulla riga
+     * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    public static function groupSecondaryRecordActions(array $actions, array $primary = ['edit']): array
+    {
+        $visible = array_map(
+            // Matita grigia: sulla riga il colore primario segnala solo cio' che va fatto, non ogni comando.
+            static fn (Action|ActionGroup $action): Action|ActionGroup => $action instanceof Action ? $action->color('gray') : $action,
+            array_intersect_key($actions, array_flip($primary)),
+        );
+        $grouped = [];
+        foreach (array_diff_key($actions, $visible) as $action) {
+            $grouped[] = $action instanceof Action ? $action->grouped() : $action;
+        }
+
+        if ($grouped === []) {
+            return $visible;
+        }
+
+        return [...$visible, 'more' => self::recordActionsMenu($grouped)];
+    }
+
+    /**
+     * Il menu "⋮" delle azioni di riga, uguale per `normalizeTableRecordActions()` e `groupSecondaryRecordActions()`:
+     * icona grigia con etichetta e tooltip tradotti (`xot::actions.more`).
+     *
+     * @param  array<int|string, Action|ActionGroup>  $grouped
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    private static function recordActionsMenu(array $grouped): ActionGroup
+    {
+        return ActionGroup::make($grouped)
+            ->icon('heroicon-m-ellipsis-vertical')
+            ->label((string) __('xot::actions.more'))
+            ->tooltip((string) __('xot::actions.more'))
+            ->color('gray')
+            ->iconButton();
+    }
+
+    /**
      * Azione di riga con `return_to`: dalla pagina view/edit si torna all'elenco sulla stessa riga
      * (`#record-N`, vedi IDColumn). L'URL di destinazione e' quello che Filament assegnerebbe
      * comunque; dove non ce n'e' uno (modale, widget) resta `null`.
@@ -459,6 +598,222 @@ trait HasXotTable
                 ? []
                 : ['id' => RecordAnchor::id($key)];
         });
+    }
+
+    /**
+     * Un solo vocabolario per le azioni di riga di tutte le tabelle XotBase (audit UI/UX Roosko, base_roosko_fila5#35):
+     * - l'azione primaria (vedi, altrimenti modifica) e' un'icona con tooltip;
+     * - le altre azioni CRUD (modifica, elimina, ripristina, duplica, scollega) stanno in un menu "⋮": niente
+     *   cestino rosso ripetuto su ogni riga, e la conferma dell'eliminazione resta quella di Filament;
+     * - le azioni di dominio scritte dalle singole tabelle restano come sono, tra l'icona e il menu, a meno che non
+     *   dichiarino la loro posizione (XotBaseAction + HasRecordActionPlacement): `inRecordActionsMenu()` le mette nel
+     *   menu, in una sezione sopra modifica/elimina; `primaryRecordAction()` ne fa l'icona primaria al posto di
+     *   «vedi»/«modifica», che restano icona sulle righe dove l'azione di dominio non e' visibile e voce di menu sulle
+     *   altre (al massimo un'icona primaria per riga).
+     *
+     * Vale anche per le tabelle che ridefiniscono `getTableActions()` con `EditAction::make()` e `DeleteAction::make()`:
+     * prima ognuna le disegnava a modo suo (pulsanti pieni «Modifica»/«Elimina», icone colorate, «Vedi»). Una tabella
+     * che ha davvero bisogno di un altro schema spegne la regola con `shouldNormalizeTableRecordActions()`.
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     * @return array<int|string, Action|ActionGroup>
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    protected function normalizeTableRecordActions(array $actions): array
+    {
+        if (! $this->shouldNormalizeTableRecordActions()) {
+            return $actions;
+        }
+
+        $crudPrimaryKey = self::primaryRecordActionKey($actions);
+        $domainPrimary = self::domainPrimaryRecordAction($actions);
+        $primary = [];
+        $inline = [];
+        $domainMenu = [];
+        $crudMenu = [];
+
+        foreach ($actions as $key => $action) {
+            if ($action === $domainPrimary) {
+                $primary = [$key => self::asPrimaryRecordAction($action), ...$primary];
+
+                continue;
+            }
+
+            if ($key === $crudPrimaryKey && $action instanceof Action) {
+                if (! $domainPrimary instanceof Action) {
+                    $primary[$key] = self::asPrimaryRecordAction($action);
+
+                    continue;
+                }
+
+                // Con un'azione primaria di dominio «vedi»/«modifica» resta l'icona solo sulle righe dove quella non
+                // c'e' (es. «Riprova» solo sulle trasmissioni fallite); sulle altre righe passa nel menu.
+                $crudMenu[] = $action->getClone()
+                    ->grouped()
+                    ->hidden(static fn (mixed $record): bool => ! self::isRecordActionVisibleFor($domainPrimary, $record));
+                $primary[$key] = self::asPrimaryRecordAction($action)
+                    ->hidden(static fn (mixed $record): bool => self::isRecordActionVisibleFor($domainPrimary, $record));
+
+                continue;
+            }
+
+            if ($action instanceof XotBaseAction && $action->getRecordActionPlacement() === RecordActionPlacementEnum::MENU) {
+                $domainMenu[] = $action->grouped();
+
+                continue;
+            }
+
+            if (self::isSecondaryCrudAction($action)) {
+                $crudMenu[] = $action->grouped();
+
+                continue;
+            }
+
+            $inline[$key] = $action;
+        }
+
+        $result = [...$primary, ...$inline];
+        $grouped = ($domainMenu !== [] && $crudMenu !== [])
+            // Due sezioni separate da una riga: prima le azioni di dominio, poi modifica/elimina.
+            ? [ActionGroup::make($domainMenu)->dropdown(false), ActionGroup::make($crudMenu)->dropdown(false)]
+            : [...$domainMenu, ...$crudMenu];
+
+        if ($grouped !== []) {
+            $result['xot_record_actions'] = self::recordActionsMenu($grouped);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Icona con tooltip (l'etichetta dell'azione): la forma dell'azione primaria di riga.
+     */
+    private static function asPrimaryRecordAction(Action $action): Action
+    {
+        return $action->iconButton()
+            ->tooltip(static fn (Action $action): string => PlainTextFromFilamentValueAction::cast($action->getLabel()));
+    }
+
+    /**
+     * La prima azione che si dichiara primaria (HasRecordActionPlacement::primaryRecordAction()).
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     */
+    private static function domainPrimaryRecordAction(array $actions): ?Action
+    {
+        foreach ($actions as $action) {
+            if ($action instanceof XotBaseAction && $action->getRecordActionPlacement() === RecordActionPlacementEnum::PRIMARY) {
+                return $action;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * L'azione e' visibile (e permessa) per questa riga? Si valuta su una copia, come fa Filament per ogni riga
+     * (`getClone()->record($record)`), per non toccare lo stato dell'azione registrata nella tabella. Le righe senza
+     * modello (`->records()` con array) non hanno azioni di dominio da autorizzare: li' resta «vedi».
+     */
+    private static function isRecordActionVisibleFor(Action $action, mixed $record): bool
+    {
+        if (! $record instanceof Model) {
+            return false;
+        }
+
+        $probe = $action->getClone();
+        $probe->record($record);
+
+        return ! $probe->isHidden();
+    }
+
+    /**
+     * Tabelle che disegnano da se' le azioni di riga (es. un flusso con un pulsante «Conferma» per riga).
+     */
+    protected function shouldNormalizeTableRecordActions(): bool
+    {
+        return true;
+    }
+
+    /**
+     * La chiave dell'azione primaria: la prima «vedi», altrimenti la prima «modifica».
+     *
+     * @param  array<int|string, Action|ActionGroup>  $actions
+     */
+    private static function primaryRecordActionKey(array $actions): int|string|null
+    {
+        foreach ([ViewAction::class, EditAction::class] as $class) {
+            foreach ($actions as $key => $action) {
+                if ($action instanceof $class) {
+                    return $key;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @phpstan-assert-if-true Action $action
+     */
+    private static function isSecondaryCrudAction(Action|ActionGroup $action): bool
+    {
+        foreach ([ViewAction::class, EditAction::class, DeleteAction::class, ForceDeleteAction::class, RestoreAction::class, ReplicateAction::class, DetachAction::class, DissociateAction::class] as $class) {
+            if ($action instanceof $class) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Le colonne che restano sul telefono (sotto `sm`, 640 px), per nome: di norma codice, stato e quantita' o
+     * posizione. Le altre si vedono da `sm` in su e nella pagina di dettaglio. Vuoto (default): la scheda impilata di
+     * `stackedOnMobile()` con tutte le colonne, come prima.
+     *
+     * L'ordine resta quello della tabella: la prima colonna rimasta e' il titolo della riga compatta, i badge le stanno
+     * accanto, le altre vanno a capo con la loro etichetta. Una colonna che ha gia' `visibleFrom()`/`hiddenFrom()` resta com'e'.
+     *
+     * @return list<string>
+     *
+     * @see Modules/Xot/docs/wiki/filament-table-vocabulary.md
+     */
+    protected function getTableMobileColumns(): array
+    {
+        return [];
+    }
+
+    /**
+     * @param  list<Column|ColumnGroup|LayoutComponent>  $columns
+     * @param  list<string>  $mobileColumns
+     * @return list<Column|ColumnGroup|LayoutComponent>
+     */
+    private static function keepColumnsOnMobile(array $columns, array $mobileColumns): array
+    {
+        foreach ($columns as $column) {
+            if ($column instanceof Column
+                && ! in_array($column->getName(), $mobileColumns, true)
+                && $column->getVisibleFrom() === null
+                && $column->getHiddenFrom() === null) {
+                $column->visibleFrom('sm');
+            }
+        }
+
+        return $columns;
+    }
+
+    /**
+     * Lista ristretta da ricerca o filtri: lo stato vuoto parla dei filtri, non della lista.
+     */
+    private function isTableNarrowed(Table $table): bool
+    {
+        $livewire = $table->getLivewire();
+
+        return $table->isFiltered()
+            || $livewire->hasTableSearch()
+            || $livewire->getTableColumnSearchIndicators() !== [];
     }
 
     private static function hasVisibleIdColumn(Action $action): bool
@@ -586,10 +941,18 @@ trait HasXotTable
      */
     protected function getTableHeading(): ?string
     {
+        return $this->translateTableKey('table.heading');
+    }
+
+    /**
+     * Testo dal file di lingua della tabella (`<modulo>::<tabella>.<suffisso>`), o `null` se la chiave manca.
+     */
+    private function translateTableKey(string $suffix): ?string
+    {
         /** @var string $transKey */
         $transKey = app(GetTransKeyAction::class)->execute(static::class);
         $key = Str::of($transKey)
-            ->append('.table.heading')
+            ->append('.'.$suffix)
             ->replace('.cluster.pages.', '.')
             ->toString();
 
@@ -611,7 +974,8 @@ trait HasXotTable
     }
 
     /**
-     * Get table empty state actions.
+     * Azioni dello stato vuoto: con ricerca o filtri attivi «Azzera filtri e ricerca»; a lista davvero vuota il «Nuovo …»
+     * della risorsa, se l'utente puo' creare e la risorsa ha la pagina di creazione.
      *
      * @return array<int|string, Action>
      *
@@ -619,7 +983,70 @@ trait HasXotTable
      */
     protected function getTableEmptyStateActions(): array
     {
-        return [];
+        $actions = [
+            'reset' => Action::make('resetTableFromEmptyState')
+                ->label(__('xot::table.empty_state.filtered.action'))
+                ->icon('heroicon-o-x-mark')
+                ->color('gray')
+                ->visible(fn (Table $table): bool => $this->isTableNarrowed($table))
+                ->action(static function (HasTable $livewire): void {
+                    $livewire->resetTableSearch();
+                    // Metodi di InteractsWithTable, non del contratto HasTable.
+                    if (method_exists($livewire, 'resetTableColumnSearches')) {
+                        $livewire->resetTableColumnSearches();
+                    }
+                    if (method_exists($livewire, 'removeTableFilters')) {
+                        $livewire->removeTableFilters();
+                    }
+                }),
+        ];
+
+        $resource = $this->getCreatePageResource();
+        if ($resource !== null && array_key_exists('create', $resource::getPages())) {
+            $create = CreateAction::make('createFromEmptyState')
+                ->icon('heroicon-o-plus')
+                ->visible(fn (Table $table): bool => ! $this->isTableNarrowed($table) && $resource::canCreate())
+                ->url(static fn (): string => RecordAnchor::appendReturnTo($resource::getUrl('create'), RecordAnchor::currentUrl()));
+            $label = is_subclass_of($resource, XotBaseResource::class) ? $resource::createActionLabel() : null;
+            if ($label !== null) {
+                $create->label($label);
+            }
+            $actions['create'] = $create;
+        }
+
+        return $actions;
+    }
+
+    /**
+     * Titolo dello stato vuoto a lista davvero vuota: dal file di lingua della tabella
+     * (`<modulo>::<tabella>.table.empty_state.heading`), altrimenti «Nessun elemento in «<etichetta>»».
+     *
+     * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
+     */
+    protected function getTableEmptyStateHeading(): ?string
+    {
+        return $this->translateTableKey('table.empty_state.heading');
+    }
+
+    /**
+     * Spiegazione di dominio a lista vuota (es. «I formulari nascono dai conferimenti e dalle uscite»): dal file di
+     * lingua della tabella (`<modulo>::<tabella>.table.empty_state.description`), altrimenti un testo generico.
+     *
+     * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
+     */
+    protected function getTableEmptyStateDescription(): ?string
+    {
+        return $this->translateTableKey('table.empty_state.description');
+    }
+
+    /**
+     * Icona dello stato vuoto: un vassoio, non la «x» di Filament che sembra un errore.
+     *
+     * @not-deprecated Hook di progetto, non il metodo deprecato omonimo di Filament.
+     */
+    protected function getTableEmptyStateIcon(): string
+    {
+        return 'heroicon-o-inbox';
     }
 
     protected function shouldShowAssociateAction(): bool
@@ -641,13 +1068,11 @@ trait HasXotTable
     private function getCreatePageResource(): ?string
     {
         $resourceClass = null;
+        $tableHost = $this->xotTableHostAsObject();
         if ($this instanceof ListRecords) {
             $resourceClass = $this->getResource();
-        } else {
-            $tableHost = $this->xotTableHostAsObject();
-            if (method_exists($tableHost, 'getResource') && (new ReflectionMethod($tableHost, 'getResource'))->isStatic()) {
-                $resourceClass = $tableHost->getResource();
-            }
+        } elseif (method_exists($tableHost, 'getResource') && (new ReflectionMethod($tableHost, 'getResource'))->isStatic()) {
+            $resourceClass = $tableHost->getResource();
         }
 
         return is_string($resourceClass) && is_a($resourceClass, Resource::class, true) ? $resourceClass : null;
@@ -699,7 +1124,7 @@ trait HasXotTable
      */
     protected function getTableFiltersLayout(): FiltersLayout
     {
-        return FiltersLayout::Dropdown;
+        return FilamentFeaturesData::make()->tableFiltersLayout();
     }
 
     /**
@@ -708,6 +1133,14 @@ trait HasXotTable
     protected function getTableRecordActionsPosition(): RecordActionsPosition
     {
         return RecordActionsPosition::BeforeColumns;
+    }
+
+    /**
+     * Allineamento delle azioni di riga (`start`, `center`, `end`, ... di `Alignment`).
+     */
+    protected function getTableRecordActionsAlignment(): string
+    {
+        return 'start';
     }
 
     /**

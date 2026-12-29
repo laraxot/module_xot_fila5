@@ -34,6 +34,16 @@ function runHarnessGuard(string $tool, array $input): array
     return [$process->getExitCode() ?? -1, $process->getErrorOutput()];
 }
 
+/*
+ * L'harness e' adottato progetto per progetto (ADR 0018): dove `.harness/bin/guard` non c'e' non c'e' nulla da
+ * verificare. Prima il test falliva 21 volte con exit 1 ("file non trovato"), che non dice niente sulle regole.
+ */
+beforeEach(function (): void {
+    if (! is_file(dirname(base_path()).'/.harness/bin/guard')) {
+        $this->markTestSkipped('Questo repository non adotta l\'harness agenti (.harness/bin/guard assente).');
+    }
+});
+
 it('blocks what the project rules forbid', function (string $rule, string $tool, array $input): void {
     if (! is_file(dirname(__DIR__, 6).'/.harness/bin/guard')) {
         $this->markTestSkipped('.harness non installato in questo checkout (artefatto locale, non tracciato)');

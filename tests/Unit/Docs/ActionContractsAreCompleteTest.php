@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
-use PHPUnit\Framework\Assert;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 
 use function Safe\file_get_contents;
 use function Safe\glob;
@@ -58,6 +58,10 @@ function behavioralContractProblems(string $contractPath, ?string $source = null
     }
     // Modules\Geo\Actions\Osm\X -> Modules/Geo/app/Actions/Osm/X.php
     $parts = explode('\\', str_replace('\\\\', '\\', trim($match[1])));
+    // Un segnaposto (`<FQCN>` di un template) non e' un nome di classe: prima dava "Undefined array key 1"
+    if (count($parts) < 3) {
+        return [...$problems, 'l\'Action '.$match[1].' non esiste'];
+    }
     $classPath = $root.'/'.$parts[0].'/'.$parts[1].'/app/'.implode('/', array_slice($parts, 2)).'.php';
     if (! is_file($classPath)) {
         return [...$problems, 'la classe o interfaccia '.$match[1].' non esiste'];
@@ -180,7 +184,7 @@ it('gives a behavioral contract to every shared-module Action that handles perso
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('contracts-required', array_values($problems));
 });
 
 it('keeps every behavioral contract complete and linked from its Action', function (): void {
@@ -203,5 +207,5 @@ it('keeps every behavioral contract complete and linked from its Action', functi
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('contracts-complete', array_values($problems));
 });

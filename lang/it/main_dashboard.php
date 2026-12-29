@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 return [
+    'title' => 'Pannello principale',
+    'subheading' => "Scegli l'area in cui lavorare.",
     'sections' => [
         'no_modules' => [
             'description' => 'Nessun modulo da mostrare: al tuo utente non è assegnato il ruolo di alcun modulo.',
@@ -16,19 +18,26 @@ return [
         'il-mio-profilo' => [
             'icon' => 'il-mio-profilo',
         ],
+        'open' => [
+            'label' => 'Apri',
+        ],
+        'open_panel' => [
+            'label' => 'Apri :name',
+        ],
     ],
-    'label' => 'Main Dashboard',
-    'plural_label' => 'Main Dashboard (Plurale)',
+    'label' => 'Pannello principale',
+    'plural_label' => 'Pannelli principali',
     'navigation' => [
-        'name' => 'Main Dashboard',
-        'plural' => 'Main Dashboard',
+        'name' => 'Pannello principale',
+        'plural' => 'Pannelli principali',
         'group' => [
-            'name' => 'General',
-            'description' => 'General Settings',
+            'name' => 'Generale',
+            'description' => 'Impostazioni generali',
         ],
         'label' => 'Dashboard',
         'sort' => 1,
-        'icon' => 'heroicon-o-collection',
+        'icon' => 'heroicon-o-home',
+        'modules_group' => 'Aree di lavoro',
     ],
     'fields' => [
         'id' => [

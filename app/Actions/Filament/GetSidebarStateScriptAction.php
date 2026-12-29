@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Actions\Filament;
 
+use Composer\InstalledVersions;
 use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
- * Script di avvio per lo store `sidebar` di Filament 5.10.3.
+ * Script di avvio per lo store `sidebar` di Filament, solo prima della 5.12.
  *
  * Lo store parte con `collapsedGroups = null` e chiama `.includes()` senza
  * controllo: al primo accesso di un browser (chiave assente in localStorage)
@@ -17,6 +18,9 @@ use Spatie\QueueableAction\QueueableAction;
  * preferenze gia' salvate dall'utente restano intatte.
  *
  * Il tag porta il nonce CSP della richiesta (ADR 0001): senza, la CSP lo blocca.
+ *
+ * Da Filament 5.12 lo store gestisce da solo `null` e, quando la chiave manca, chiude i gruppi dichiarati
+ * `collapsed()`: scrivere `[]` prima glielo impediva e il menu partiva sempre tutto aperto.
  */
 class GetSidebarStateScriptAction
 {
@@ -24,6 +28,11 @@ class GetSidebarStateScriptAction
 
     public function execute(): string
     {
+        $version = InstalledVersions::getVersion('filament/filament');
+        if ($version !== null && version_compare($version, '5.12.0', '>=')) {
+            return '';
+        }
+
         $nonce = e(app(GetCspNonceAction::class)->execute());
 
         return <<<HTML

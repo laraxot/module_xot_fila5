@@ -8,6 +8,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Navigation\NavigationGroup;
+use Filament\Navigation\NavigationItem;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\View\PanelsRenderHook;
@@ -36,6 +37,7 @@ use Modules\Xot\Filament\Pages\MainDashboard;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
+use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 
 abstract class XotBaseMainPanelProvider extends PanelProvider
 {
@@ -133,6 +135,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 // Questo provider non estende XotBasePanelProvider: il panel id `admin`
                 // va elencato qui, nello stesso punto dei pannelli modulo.
                 SecurityHeadersMiddleware::class,
+                // Ditta corrente per ruoli Spatie: prima di Authenticate.
+                SetPermissionsTeamIdMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
@@ -172,7 +176,8 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
                 PanelsRenderHook::HEAD_END,
                 fn (): string => app(GetSidebarStateScriptAction::class)->execute(),
             );
-        $navs = app(GetModulesNavigationItems::class)->execute();
+        // Hook, non chiamata diretta all'action: le basi figlie filtrano i moduli tecnici sovrascrivendolo.
+        $navs = $this->getModulesNavigationItems();
         /*  4 debug
         $navs=[
             NavigationItem::make('Analytics')
@@ -202,5 +207,16 @@ abstract class XotBaseMainPanelProvider extends PanelProvider
         // qui la duplicherebbe/sostituirebbe con l'URL della vecchia pagina.
 
         return $panel;
+    }
+
+    /**
+     * Voci di menu verso i pannelli dei moduli: punto di estensione per le basi, che lo sovrascrivono per filtrare o
+     * raggruppare. Default: tutte quelle accessibili all'utente secondo GetModulesNavigationItems.
+     *
+     * @return array<int, NavigationItem>
+     */
+    protected function getModulesNavigationItems(): array
+    {
+        return app(GetModulesNavigationItems::class)->execute();
     }
 }

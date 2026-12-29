@@ -157,6 +157,8 @@ describe('XotBaseExporter — celle xlsx tipizzate come PhpSpreadsheet (export_x
 });
 
 describe('XotBaseExporter — review 5.165: overflow, testo lungo, UTF-8, CRLF', function (): void {
+    // PhpSpreadsheet (DefaultValueBinder::FIFTEEN_NINES) tiene stringa ogni intero oltre 15 cifre: Excel ne ha 15
+    // significative. XlsxCellFactory delega al binder per restare identico al canale PhpSpreadsheet, quindi segue.
     test('intero oltre 15 nove resta stringa come in PhpSpreadsheet, ne\' saturato a PHP_INT_MAX ne\' arrotondato da float', function (): void {
         $over = XotBaseExporterStub::xlsxCell('9223372036854775808');
         $negOver = XotBaseExporterStub::xlsxCell('-99999999999999999999');

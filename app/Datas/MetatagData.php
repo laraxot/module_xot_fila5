@@ -105,6 +105,19 @@ class MetatagData extends Data implements Wireable
 
     public string $logo_height = '2em';
 
+    /**
+     * Logo dei pannelli Filament, se diverso da quello del sito (es. con il nome accanto all'icona). Vuoto = `logo_header`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public string $panel_logo = '';
+
+    /** Logo dei pannelli nel tema scuro. Vuoto = `logo_header_dark`. */
+    public string $panel_logo_dark = '';
+
+    /** Altezza del logo nei pannelli. Vuoto = `logo_height`. */
+    public string $panel_logo_height = '';
+
     public string $logo_footer = '';
 
     public string $logo_alt = '';
@@ -503,14 +516,64 @@ class MetatagData extends Data implements Wireable
     }
 
     /**
-     * Get the favicon URL.
+     * URL assoluto della favicon. Un valore relativo (`favicon.ico`) finiva nell'attributo `href` cosi' com'era e il
+     * browser lo risolveva sulla pagina corrente: `/meetup/admin/events/favicon.ico`, 404 su ogni pagina interna.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
      */
     public function getFavicon(): string
     {
         try {
-            return app(AssetAction::class)->execute($this->favicon);
+            $url = app(AssetAction::class)->execute($this->favicon);
         } catch (\Throwable $e) {
-            return asset($this->favicon);
+            $url = $this->favicon;
+        }
+
+        if ($url === '' || \Safe\preg_match('#^([a-z][a-z0-9+.-]*:|//)#i', $url) === 1) {
+            return $url;
+        }
+
+        return asset(ltrim($url, '/'));
+    }
+
+    /**
+     * Logo dei pannelli: `panel_logo` se impostato, altrimenti il logo del sito.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public function getPanelBrandLogo(): string
+    {
+        return $this->panel_logo === '' ? $this->getBrandLogo() : $this->assetUrl($this->panel_logo);
+    }
+
+    /**
+     * Logo dei pannelli nel tema scuro: `panel_logo_dark`, poi `panel_logo`, poi il logo scuro del sito.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public function getPanelDarkModeBrandLogo(): string
+    {
+        if ($this->panel_logo_dark !== '') {
+            return $this->assetUrl($this->panel_logo_dark);
+        }
+
+        return $this->panel_logo === '' ? $this->getDarkModeBrandLogo() : $this->getPanelBrandLogo();
+    }
+
+    public function getPanelBrandLogoHeight(): string
+    {
+        return $this->panel_logo_height === '' ? $this->getBrandLogoHeight() : $this->panel_logo_height;
+    }
+
+    private function assetUrl(string $logo): string
+    {
+        try {
+            /** @var string $path */
+            $path = app(AssetAction::class)->execute($logo);
+
+            return $this->normalizeBrandLogoUrl($path);
+        } catch (\Throwable $e) {
+            return $this->fallbackPublicAssetUrl($logo);
         }
     }
 
@@ -548,9 +611,14 @@ class MetatagData extends Data implements Wireable
 
         // Un progetto con un proprio marchio può cambiare il colore primario dei pannelli senza toccare la palette PA:
         // config/local/<tenant>/metatag.php => 'filament_primary' => 'red' (palette Tailwind, consigliata: tonalità
-        // calibrate per il contrasto dei pulsanti) oppure un esadecimale '#dc2626'.
+        // calibrate per il contrasto dei pulsanti), un esadecimale '#dc2626', oppure la palette completa
+        // [50 => '#f0fdfa', ..., 950 => '#042f2e'] quando il colore del marchio deve essere proprio lo shade 600 dei
+        // pulsanti (un esadecimale genera una scala a luminosità fissa: lo shade 600 non è il colore dato).
         $primary = config('metatag.filament_primary');
-        if (\is_string($primary) && $primary !== '') {
+        $shades = \is_array($primary) ? self::filamentShades($primary) : null;
+        if ($shades !== null) {
+            $palette['primary'] = $shades;
+        } elseif (\is_string($primary) && $primary !== '') {
             $constant = Color::class.'::'.ucfirst(strtolower($primary));
             if (\defined($constant)) {
                 /** @var array<int, string> $shades */
@@ -562,6 +630,26 @@ class MetatagData extends Data implements Wireable
         }
 
         return $palette;
+    }
+
+    /**
+     * Palette Filament scritta per esteso: tutti gli shade da 50 a 950, ognuno un colore CSS non vuoto.
+     *
+     * @param  array<array-key, mixed>  $value
+     * @return array<int, string>|null null se manca uno shade o un valore non è una stringa
+     */
+    private static function filamentShades(array $value): ?array
+    {
+        $shades = [];
+        foreach ([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as $shade) {
+            $color = $value[$shade] ?? null;
+            if (! \is_string($color) || $color === '') {
+                return null;
+            }
+            $shades[$shade] = $color;
+        }
+
+        return $shades;
     }
 
     /**

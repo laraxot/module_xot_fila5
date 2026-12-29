@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Providers\Filament;
 
+use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -26,12 +27,16 @@ use Modules\Xot\Actions\Filament\GetSidebarStateScriptAction;
 use Modules\Xot\Actions\Panel\ApplyMetatagToPanelAction;
 use Modules\Xot\Actions\Panel\ApplyMultiFactorAuthenticationToPanelAction;
 use Modules\Xot\Actions\Security\GetCspNonceAction;
+use Modules\Xot\Datas\FilamentFeaturesData;
 use Modules\Xot\Datas\XotData;
 use Modules\Xot\Filament\AvatarProviders\InitialsAvatarProvider;
+use Modules\Xot\Filament\GlobalSearch\PanelsGlobalSearchProvider;
 use Modules\Xot\Filament\Pages\Auth\PanelLogin;
+use Modules\Xot\Filament\Panels\XotPanel;
 use Modules\Xot\Http\Middleware\EnsureMultiFactorChallengePassedMiddleware;
 use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
+use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 use Webmozart\Assert\Assert;
 
 use function Safe\preg_replace;
@@ -102,6 +107,37 @@ abstract class XotBasePanelProvider extends PanelProvider
      */
     protected bool $databaseNotifications = false;
 
+    /**
+     * Il pannello non si registra se il tenant lo elenca in `xra.disabled_panels`: il modulo resta installato, ma niente
+     * rotte, voce di menu, scheda nell'hub o link. L'id si calcola senza costruire il pannello (stessa regola di `panel()`).
+     * Il pannello e' un `XotPanel`, che sa togliere i componenti di `xra.hidden_panel_components`.
+     *
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    #[\Override]
+    public function register(): void
+    {
+        if (! isset($this->module)) {
+            return;
+        }
+        if (\in_array($this->getPanelId(), XotData::make()->disabled_panels, true)) {
+            return;
+        }
+
+        Filament::registerPanel(fn (): Panel => $this->panel(XotPanel::make()));
+    }
+
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
+    public function getPanelId(): string
+    {
+        return $this->panelId ?? Str::lower($this->module).'::admin';
+    }
+
+    /**
+     * @see Modules/Xot/docs/panels-per-tenant.md
+     */
     public function panel(Panel $panel): Panel
     {
         $moduleNamespace = $this->getModuleNamespace();
@@ -122,7 +158,9 @@ abstract class XotBasePanelProvider extends PanelProvider
             // Pagina profilo: e' dove l'utente gestisce il secondo fattore (attivazione, codici
             // di recupero, cambio telefono). Senza, l'MFA obbligatoria non aveva una superficie
             // di gestione (module_quaeris_fila5#118, REQ-02). Una sola pagina per tutti i pannelli.
-            ->profile(EditProfile::class, isSimple: false)
+            // In un pannello con tenancy la rotta del profilo sta fuori dal tenant: con il layout completo il menu chiede
+            // l'URL di un tenant che non c'e' e la pagina risponde 500. Li' serve il layout semplice (default di Filament).
+            ->profile(EditProfile::class, isSimple: $this->hasTenancy)
             // avatar predefinito generato in locale: il provider di Filament carica ui-avatars.com a ogni pagina (DCP-139)
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             // Il nonce della CSP (#1295, ADR 0001) non si passa al pannello: Filament e Livewire lo leggono da Vite::cspNonce().
@@ -130,10 +168,7 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->collapsibleNavigationGroups()
             // Dark mode dichiarata, non ereditata per caso dal default Filament:
             // logo dark e palette PA la supportano (ApplyMetatagToPanelAction).
-            ->darkMode()
-            ->spa($this->spa)
-            // Modifiche non salvate: avvisa prima di lasciare la pagina.
-            ->unsavedChangesAlerts($this->unsavedChangesAlerts);
+            ->darkMode();
 
         // MFA scelta dal dominio (xra.php `multi_factor_authentication`): vedi Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
         $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute($panel, $xot->multi_factor_authentication);
@@ -144,7 +179,7 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->globalSearch($this->globalSearch)
             ->readOnlyRelationManagersOnResourceViewPagesByDefault(false)
             ->navigation($this->navigation)
-            ->id($this->panelId ?? $moduleLow.'::admin')
+            ->id($this->getPanelId())
             ->path($this->panelPath ?? $moduleLow.'/admin')
             ->middleware([
                 EncryptCookies::class,
@@ -159,6 +194,8 @@ abstract class XotBasePanelProvider extends PanelProvider
                 // Header di sicurezza (CSP, HSTS, X-Frame-Options): i pannelli non usano il
                 // gruppo `web`, quindi SecurityMiddleware non li raggiungeva (REQ-33, #76).
                 SecurityHeadersMiddleware::class,
+                // Ditta corrente per ruoli Spatie: prima di Authenticate.
+                SetPermissionsTeamIdMiddleware::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
@@ -223,14 +260,11 @@ abstract class XotBasePanelProvider extends PanelProvider
                 },
             );
 
-        if ($this->databaseNotifications) {
-            $panel->databaseNotifications()
-                ->databaseNotificationsPollingInterval('60s');
-        }
-
         if ($this->hasTenancy) {
             $panel->tenant(XotData::make()->getTenantClass(), slugAttribute: 'slug');
         }
+
+        $panel = $this->applyFeatures($panel, FilamentFeaturesData::make());
 
         if ($this->discoverModuleComponents) {
             $path = base_path('Modules/'.$this->module.'/app/Filament');
@@ -247,7 +281,64 @@ abstract class XotBasePanelProvider extends PanelProvider
                 ->discoverClusters($path.'/Clusters', $namespace.'\\Clusters');
         }
 
+        // Pagine di prova e integrazioni di altri progetti tolte per questo tenant (xra.hidden_panel_components).
+        $hidden = $xot->hidden_panel_components[$this->getPanelId()] ?? [];
+        if ($hidden !== [] && $panel instanceof XotPanel) {
+            $panel->hiddenComponents($hidden);
+        }
+
         return $panel;
+    }
+
+    /**
+     * Funzioni di Filament scelte dal progetto (`xra.filament`, vedi FilamentFeaturesData): campanella delle notifiche,
+     * avviso di modifiche non salvate, SPA, scorciatoia della ricerca globale. Il progetto puo' solo accendere: cio' che il
+     * pannello accende da se' (`$spa`, `$unsavedChangesAlerts`, `$databaseNotifications`) resta acceso.
+     * Un pannello cambia una scelta sovrascrivendo il metodo `has*()`/`get*()` corrispondente.
+     */
+    protected function applyFeatures(Panel $panel, FilamentFeaturesData $features): Panel
+    {
+        if ($this->hasDatabaseNotifications()) {
+            $panel->databaseNotifications()
+                ->databaseNotificationsPollingInterval($features->database_notifications_polling);
+        }
+
+        // Modifiche non salvate: avvisa prima di lasciare la pagina.
+        $panel->unsavedChangesAlerts($this->unsavedChangesAlerts || $features->unsaved_changes_alerts)
+            ->spa($this->spa || $features->spa)
+            ->spaUrlExceptions(fn (): array => [...$features->spa_url_exceptions, ...$this->getSpaUrlExceptions()]);
+
+        if ($this->globalSearch || $features->global_search) {
+            $panel->globalSearch($features->global_search_panels === [] ? true : PanelsGlobalSearchProvider::class);
+            if ($features->global_search_key_bindings !== []) {
+                $panel->globalSearchKeyBindings($features->global_search_key_bindings)
+                    ->globalSearchFieldKeyBindingSuffix();
+            }
+        }
+
+        return $panel;
+    }
+
+    /**
+     * Campanella delle notifiche nel database: accesa dal pannello (`$databaseNotifications`) o, per tutti, quando il
+     * progetto mette `disable_database_notifications` a
+     * `false` in `xra.php`. Prima la montava solo il pannello Notify, con un render hook globale; ora ogni pannello la
+     * dichiara con l'API di Filament (tabella `notifications` della migrazione di Notify).
+     */
+    protected function hasDatabaseNotifications(): bool
+    {
+        return $this->databaseNotifications || ! XotData::make()->disable_database_notifications;
+    }
+
+    /**
+     * Pagine del pannello da aprire sempre a pagina intera con la SPA accesa: quelle che caricano script propri in
+     * `<head>` o aspettano `load`/`alpine:init` (es. una pagina con fotocamera). Accetta `*` come `Str::is()`.
+     *
+     * @return list<string>
+     */
+    protected function getSpaUrlExceptions(): array
+    {
+        return [];
     }
 
     protected function getModuleNamespace(): string

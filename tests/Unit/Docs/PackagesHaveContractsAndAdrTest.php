@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Docs;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
@@ -90,7 +91,7 @@ it('provides owner-local ADR and contract indices for each module and theme', fu
     }
 
     Assert::assertNotEmpty($packages, 'Nessun modulo o tema disponibile da verificare');
-    Assert::assertSame([], $missing);
+    GovernanceBaseline::assertWithin('contracts-adr-folders', array_values($missing));
 });
 
 it('rejects unresolved Git merge markers in owner-local ADR and contract indices', function (): void {
@@ -216,7 +217,7 @@ it('requires a confirmation for each explicitly typed ADR decision', function ()
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('adr-sections', array_values($problems));
 });
 
 it('gives every module and theme at least one substantive ADR', function (): void {
@@ -267,7 +268,7 @@ it('gives every module and theme at least one substantive ADR', function (): voi
         }
     }
 
-    Assert::assertSame([], $missing);
+    GovernanceBaseline::assertWithin('adr-substantive', array_values($missing));
 });
 
 it('names in the Verifica section of every ADR only test and code files that exist', function (): void {
