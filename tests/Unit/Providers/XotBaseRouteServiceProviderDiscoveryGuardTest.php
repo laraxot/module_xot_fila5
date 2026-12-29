@@ -35,3 +35,10 @@ it('la base panel registrata dalla discovery e istanziabile e inerte', function 
         ->and((new ReflectionClass(XotBasePanelProvider::class))->isAbstract())->toBeFalse();
     (new XotBasePanelProvider(new Application))->register();
 });
+
+it('le basi panel non referenziano pagine Auth inesistenti', function (): void {
+    foreach (['XotBasePanelProvider.php', 'XotBaseMainPanelProvider.php'] as $file) {
+        $source = file_get_contents(__DIR__.'/../../../app/Providers/Filament/'.$file);
+        expect($source)->not->toContain('ConfirmIdentity');
+    }
+});

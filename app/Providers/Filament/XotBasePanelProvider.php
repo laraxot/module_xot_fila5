@@ -19,7 +19,6 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Modules\User\Filament\Pages\Auth\ConfirmIdentity;
 use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Filament\Pages\Auth\PasswordExpired;
 use Modules\User\Http\Middleware\PasswordExpiryMiddleware;
@@ -215,7 +214,6 @@ class XotBasePanelProvider extends PanelProvider
             // pannello la registra.
             ->pages([
                 PasswordExpired::class,
-                ConfirmIdentity::class,
             ])
             ->authMiddleware([
                 PasswordExpiryMiddleware::class,

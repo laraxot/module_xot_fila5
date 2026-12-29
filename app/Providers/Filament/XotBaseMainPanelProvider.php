@@ -19,7 +19,6 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use Modules\User\Filament\Pages\Auth\ConfirmIdentity;
 use Modules\User\Filament\Pages\Auth\EditProfile;
 use Modules\User\Filament\Pages\Auth\PasswordExpired;
 use Modules\User\Filament\Pages\MyProfilePage;
@@ -119,7 +118,6 @@ class XotBaseMainPanelProvider extends PanelProvider
             // Solo compatibilita': /admin/my-profile-page reindirizza a /admin/profile.
             MyProfilePage::class,
             PasswordExpired::class,
-            ConfirmIdentity::class,
         ]);
 
         if (is_dir($widgetsPath)) {
