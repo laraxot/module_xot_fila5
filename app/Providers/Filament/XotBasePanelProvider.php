@@ -168,7 +168,10 @@ abstract class XotBasePanelProvider extends PanelProvider
             ->collapsibleNavigationGroups()
             // Dark mode dichiarata, non ereditata per caso dal default Filament:
             // logo dark e palette PA la supportano (ApplyMetatagToPanelAction).
-            ->darkMode();
+            ->darkMode()
+            ->spa($this->spa)
+            // Modifiche non salvate: avvisa prima di lasciare la pagina.
+            ->unsavedChangesAlerts($this->unsavedChangesAlerts);
 
         // MFA scelta dal dominio (xra.php `multi_factor_authentication`): vedi Modules/Xot/docs/adr/0047-mfa-mode-per-domain.md
         $panel = app(ApplyMultiFactorAuthenticationToPanelAction::class)->execute($panel, $xot->multi_factor_authentication);
@@ -303,10 +306,13 @@ abstract class XotBasePanelProvider extends PanelProvider
                 ->databaseNotificationsPollingInterval($features->database_notifications_polling);
         }
 
-        // Modifiche non salvate: avvisa prima di lasciare la pagina.
-        $panel->unsavedChangesAlerts($this->unsavedChangesAlerts || $features->unsaved_changes_alerts)
-            ->spa($this->spa || $features->spa)
-            ->spaUrlExceptions(fn (): array => [...$features->spa_url_exceptions, ...$this->getSpaUrlExceptions()]);
+        if ($features->unsaved_changes_alerts) {
+            $panel->unsavedChangesAlerts();
+        }
+        if ($features->spa) {
+            $panel->spa();
+        }
+        $panel->spaUrlExceptions(fn (): array => [...$features->spa_url_exceptions, ...$this->getSpaUrlExceptions()]);
 
         if ($this->globalSearch || $features->global_search) {
             $panel->globalSearch($features->global_search_panels === [] ? true : PanelsGlobalSearchProvider::class);

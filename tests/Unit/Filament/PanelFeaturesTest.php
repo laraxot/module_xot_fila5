@@ -25,15 +25,16 @@ function xotFeaturesPanel(): Panel
     return (new AdminPanelProvider(app()))->panel(Panel::make());
 }
 
-it('keeps every panel feature off when the project chooses nothing', function (): void {
+it('keeps the panel defaults when the project chooses nothing', function (): void {
     config(['xra.filament' => []]);
     XotData::make()->update(['disable_database_notifications' => true]);
 
     $panel = xotFeaturesPanel();
 
     expect($panel->hasDatabaseNotifications())->toBeFalse()
-        ->and($panel->hasUnsavedChangesAlerts())->toBeFalse()
-        ->and($panel->hasSpaMode())->toBeFalse()
+        // Accese dal pannello base (`$unsavedChangesAlerts`, `$spa`): il progetto puo' solo aggiungere.
+        ->and($panel->hasUnsavedChangesAlerts())->toBeTrue()
+        ->and($panel->hasSpaMode())->toBeTrue()
         ->and($panel->getGlobalSearchProvider())->toBeNull();
 });
 

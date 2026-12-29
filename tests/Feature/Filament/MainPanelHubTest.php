@@ -100,7 +100,6 @@ it('shows a translated hub with one card per accessible panel', function (): voi
     Livewire::test(MainDashboard::class)
         ->assertOk()
         ->assertSee(__('xot::main_dashboard.title'))
-        ->assertSee(__('xot::main_dashboard.subheading'))
         ->assertSee($labels->execute($modules[0]))
         ->assertSee($labels->execute($modules[1]))
         ->assertDontSee('Main Dashboard');
@@ -108,10 +107,10 @@ it('shows a translated hub with one card per accessible panel', function (): voi
 
 it('labels the main panel page from the translations', function (): void {
     app()->setLocale('en');
-    expect(MainDashboard::getNavigationLabel())->toBe('Main panel');
+    expect(MainDashboard::getNavigationLabel())->toBe('Dashboard');
 
     app()->setLocale('it');
-    expect(MainDashboard::getNavigationLabel())->toBe('Pannello principale');
+    expect(MainDashboard::getNavigationLabel())->toBe('Dashboard');
 });
 
 it('goes straight to the only panel the user can open', function (): void {

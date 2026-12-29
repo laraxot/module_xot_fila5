@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'title' => 'Main panel',
     'subheading' => 'Choose the area you want to work in.',
     'sections' => [
         'no_modules' => [
