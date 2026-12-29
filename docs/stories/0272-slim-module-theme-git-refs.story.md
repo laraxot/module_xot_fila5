@@ -6,7 +6,7 @@ module: Xot
 epic: quality-gates
 qmd: "slim git moduli temi refs locali slim-git-repos"
 updated_at: "2026-12-24"
-superseded_by: "../../../../../docs/progetto/stories/4505-git-di-moduli-e-temi-sotto-10-mb.story.md"
+superseded_by: "../../../../../docs/progetto/stories/6298-git-di-moduli-e-temi-sotto-10-mb.story.md"
 related:
   - "bashscripts/docs/stories/0053-restore-slim-git-repos.story.md"
   - "bashscripts/docs/operations/module-theme-git-slim.md"
@@ -59,4 +59,4 @@ Eseguire dry-run sullo script, leggere i totali, poi `--apply` livello 1 sui sol
 
 ## Superseded
 
-Il 2026-12-24 la story della root [4505](../../../../../docs/progetto/stories/4505-git-di-moduli-e-temi-sotto-10-mb.story.md) ha applicato livello 1 e livello 2 (`--shallow`) a tutti i 21 path di `gitmodules.ini`, dopo aver tolto i branch di backup e lo stash (backup tar fuori dal progetto): 16 repo su 21 sotto 10 MB.
+Il 2026-12-24 la story della root [4505](../../../../../docs/progetto/stories/6298-git-di-moduli-e-temi-sotto-10-mb.story.md) ha applicato livello 1 e livello 2 (`--shallow`) a tutti i 21 path di `gitmodules.ini`, dopo aver tolto i branch di backup e lo stash (backup tar fuori dal progetto): 16 repo su 21 sotto 10 MB.

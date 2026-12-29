@@ -24,9 +24,9 @@ Note del modulo su questo argomento. Ogni sezione vale alla data scritta nei met
 - [Avvisi di continuita' in produzione: tre guasti che non hanno sintomo](#210-avvisi-di-continuita-tre-guasti-senza-sintomo-6ab39449ca) · `stories/210-avvisi-di-continuita-tre-guasti-senza-sintomo.story.md` · stato review
 - [Pull del 17/12: la root ha la versione piu' recente, moduli e bashscripts riallineati senza merge](#4100-pull-del-17-12-root-piu-recente-moduli-e-bashscripts-riallineati-bfc5df16dd) · `stories/4100-pull-del-17-12-root-piu-recente-moduli-e-bashscripts-riallineati.story.md` · stato review
 - [I gemelli Resolve tornati accanto ai Get: un solo nome per classe](#4105-gemelli-resolve-tornati-accanto-ai-get-cd9fa6ad2b) · `stories/4105-gemelli-resolve-tornati-accanto-ai-get.story.md` · stato review
-- [Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts](#6030-phpstan-modules-audit-e-conflitti-bashscripts-9596fa8a97) · `stories/6030-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress
+- [Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts](#6030-phpstan-modules-audit-e-conflitti-bashscripts-9596fa8a97) · `stories/6299-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress
 - [Docblock delle Action: lo scopo reale al posto dei rimandi morti](#6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti-6e9137c6e5) · `stories/6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti.story.md` · stato review
-- [Il PHPDoc di id dichiara il tipo che il cast restituisce davvero](#6034-id-phpdoc-coerente-col-cast-0ed6ce4e6d) · `stories/6204-id-phpdoc-coerente-col-cast.story.md` · stato review
+- [Il PHPDoc di id dichiara il tipo che il cast restituisce davvero](#6034-id-phpdoc-coerente-col-cast-0ed6ce4e6d) · `stories/6300-id-phpdoc-coerente-col-cast.story.md` · stato review
 - [BMAD Story 8.1: PHPStan L10 Error Categorization (207 Remaining Errors)](#8.1-phpstan-l10-error-categorization-207-3c534f8657) · `stories/8.1-phpstan-l10-error-categorization-207.story.md` · stato active
 - [Manuali d'uso per attori di moduli e temi](#actor-user-manuals-1118b9513b) · `stories/actor-user-manuals.story.md` · stato complete
 - [Story: No standalone Livewire, usare Filament widget](#adr-0008-no-standalone-livewire-widgets-10bdc8d195) · `stories/adr-0008-no-standalone-livewire-widgets.story.md` · stato accepted
@@ -1208,7 +1208,7 @@ Chosen option: "togliere i nomi vietati e tenere il `Get*` già usato in produzi
 
 ## Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts
 
-Fonte `stories/6030-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress
+Fonte `stories/6299-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress · numero in git: 6030
 
 <details><summary>Metadati della fonte</summary>
 
@@ -1398,7 +1398,7 @@ Regole degli agenti: tolte le meta' doppie da `common/{agents,testing,coding-sty
 
 ## Il PHPDoc di id dichiara il tipo che il cast restituisce davvero
 
-Fonte `stories/6204-id-phpdoc-coerente-col-cast.story.md` · stato review
+Fonte `stories/6300-id-phpdoc-coerente-col-cast.story.md` · stato review · numero in git: 6204
 
 <details><summary>Metadati della fonte</summary>
 

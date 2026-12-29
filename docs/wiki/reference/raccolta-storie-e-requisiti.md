@@ -201,7 +201,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Marker di conflitto committati in bashscripts: resolver annidato e bonifica](#0273-bashscripts-committed-conflict-markers-nested-resolver--807779ce8e) · `stories/0273-bashscripts-committed-conflict-markers-nested-resolver.story.md`
 - [Semantica AI e qualita' del codice: densita' semantica nel Second Brain e enforcement meccanico dei nomi e dei tipi](#4104-semantica-ai-e-qualita-del-codice-story-e801397166) · `stories/4104-semantica-ai-e-qualita-del-codice.story.md`
 - [I gemelli Resolve tornati accanto ai Get: un solo nome per classe](#4105-gemelli-resolve-tornati-accanto-ai-get-story-565d7680ae) · `stories/4105-gemelli-resolve-tornati-accanto-ai-get.story.md`
-- [Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts](#6030-phpstan-modules-audit-e-conflitti-bashscripts-story-b010480074) · `stories/6030-phpstan-modules-audit-e-conflitti-bashscripts.story.md`
+- [Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts](#6030-phpstan-modules-audit-e-conflitti-bashscripts-story-b010480074) · `stories/6299-phpstan-modules-audit-e-conflitti-bashscripts.story.md`
 - [Migliorare semantica AI e qualità del codice: PHPStan ignores documentati, config pulita e Second Brain](#6031-ai-semantics-code-quality-improvements-story-a1b2c04a2c) · `stories/6031-ai-semantics-code-quality-improvements.story.md`
 - [Docblock delle Action: lo scopo reale al posto dei rimandi morti](#6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti--24c040adcf) · `stories/6032-docblock-azioni-scopo-reale-al-posto-dei-rimandi-morti.story.md`
 - [Xot - 7.1-bmad-docs-audit-report.story.md](#7-1-bmad-docs-audit-report-story-afd7cab5d3) · `stories/7.1-bmad-docs-audit-report.story.md`
@@ -17745,7 +17745,7 @@ Righe presenti solo qui:
 
 ## Audit PHPStan Modules e correzione warning PHP e conflitti bashscripts
 
-Fonte `stories/6030-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress
+Fonte `stories/6299-phpstan-modules-audit-e-conflitti-bashscripts.story.md` · stato in-progress · numero in git: 6030
 
 <details><summary>Metadati della fonte</summary>
 
