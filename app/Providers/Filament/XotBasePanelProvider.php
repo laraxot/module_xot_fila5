@@ -41,7 +41,7 @@ use Webmozart\Assert\Assert;
 
 use function Safe\preg_replace;
 
-abstract class XotBasePanelProvider extends PanelProvider
+class XotBasePanelProvider extends PanelProvider
 {
     protected string $module;
 

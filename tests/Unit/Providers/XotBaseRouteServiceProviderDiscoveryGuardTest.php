@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Foundation\Application;
 use Modules\Xot\Providers\Filament\XotBaseMainPanelProvider;
+use Modules\Xot\Providers\Filament\XotBasePanelProvider;
 use Modules\Xot\Providers\RouteServiceProvider;
 use Modules\Xot\Providers\XotBaseRouteServiceProvider;
 
@@ -30,5 +31,7 @@ it('la base panel registrata dalla discovery e istanziabile e inerte', function 
     $provider = new XotBaseMainPanelProvider(new Application);
     $provider->register();
 
-    expect((new ReflectionClass(XotBaseMainPanelProvider::class))->isAbstract())->toBeFalse();
+    expect((new ReflectionClass(XotBaseMainPanelProvider::class))->isAbstract())->toBeFalse()
+        ->and((new ReflectionClass(XotBasePanelProvider::class))->isAbstract())->toBeFalse();
+    (new XotBasePanelProvider(new Application))->register();
 });
