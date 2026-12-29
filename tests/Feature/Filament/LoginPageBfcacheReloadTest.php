@@ -25,8 +25,9 @@ test('la pagina di login ricarica dalla bfcache con uno script ammesso dalla CSP
     'pannello modulo' => '/notify/admin/login',
 ]);
 
-test('lo script della sidebar porta il nonce della CSP in entrambi i pannelli', function (string $path): void {
+// Da Filament 5.12 lo script non esce piu' (GetSidebarStateScriptAction): se torna, deve portare il nonce.
+test('lo script della sidebar non esce mai senza il nonce della CSP', function (string $path): void {
     $html = (string) $this->get($path)->assertOk()->getContent();
 
-    expect(preg_match('/<script nonce="[^"]+">\s*\(function \(\) \{\s*try \{\s*var stored/', $html))->toBe(1);
+    expect(preg_match('/<script(?! nonce="[^"]+")[^>]*>\s*\(function \(\) \{\s*try \{\s*var stored/', $html))->toBe(0);
 })->with(['/admin/login', '/notify/admin/login']);

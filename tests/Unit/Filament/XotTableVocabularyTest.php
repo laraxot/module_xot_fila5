@@ -44,7 +44,9 @@ function xotTableHost(bool $normalize = true): object
 
         public string $tableSearch = '';
 
-        public function __construct(private bool $normalize) {}
+        public function __construct(private bool $normalize)
+        {
+        }
 
         /** @return array<string, Column> */
         public function getTableColumns(): array
@@ -122,13 +124,13 @@ it('puts the list/grid toggle in the table toolbar, not among the header actions
         ->and($toolbar)->toHaveCount(1);
 });
 
-it('opens the filters in the native dropdown with at most three columns', function (): void {
+it('opens the filters in the native dropdown with at most two columns', function (): void {
     $host = xotTableHost();
     $layout = (new ReflectionMethod($host, 'getTableFiltersLayout'))->invoke($host);
 
     expect($layout)->toBe(FiltersLayout::Dropdown);
     assert(method_exists($host, 'getTableFiltersFormColumns'));
-    expect($host->getTableFiltersFormColumns())->toBe(3);
+    expect($host->getTableFiltersFormColumns())->toBe(2);
 
     config(['xra.filament.table_filters_layout' => 'above_content']);
     expect($host->getTableFiltersFormColumns())->toBe(6);

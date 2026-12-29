@@ -106,6 +106,8 @@ function boUploadChains(array $allowlist): array
 test('ogni upload Filament attivo dichiara maxSize nella catena', function (): void {
     $chains = boUploadChains([
         'Modules/User/app/Filament/Clusters/Appearance/',
+        // Mette lui limite e tipi, in apply(): la catena parte dal suo make().
+        'Modules/UI/app/Filament/Components/SafeImageUpload.php',
     ]);
     $violations = [];
     foreach ($chains as $upload) {
@@ -121,6 +123,8 @@ test('ogni upload Filament attivo dichiara maxSize nella catena', function (): v
 test('ogni upload Filament attivo dichiara i tipi accettati nella catena', function (): void {
     $chains = boUploadChains([
         'Modules/User/app/Filament/Clusters/Appearance/',
+        // Mette lui limite e tipi, in apply(): la catena parte dal suo make().
+        'Modules/UI/app/Filament/Components/SafeImageUpload.php',
         'Modules/Media/app/Filament/Clusters/Test/Pages/S3Test.php',
     ]);
     $violations = [];

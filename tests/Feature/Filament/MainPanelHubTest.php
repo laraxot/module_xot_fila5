@@ -6,10 +6,12 @@ use Filament\Facades\Filament;
 use Livewire\Livewire;
 use Modules\User\Database\Factories\UserFactory;
 use Modules\User\Models\Role;
+use Modules\User\Models\User;
 use Modules\Xot\Actions\Filament\GetAccessibleModulePanelsAction;
 use Modules\Xot\Actions\Filament\GetModulesNavigationItems;
 use Modules\Xot\Actions\Module\GetModuleLabelAction;
 use Modules\Xot\Filament\Pages\MainDashboard;
+use Modules\Xot\Filament\Widgets\ModulesOverviewWidget;
 use Modules\Xot\Tests\TestCase;
 
 use function Pest\Laravel\actingAs;
@@ -40,7 +42,7 @@ function hubModulesWithPanel(): array
     return array_slice($modules, 0, 2);
 }
 
-function hubUserWithModuleRoles(string ...$modules): Modules\User\Models\User
+function hubUserWithModuleRoles(string ...$modules): User
 {
     $user = UserFactory::new()->createOne();
     foreach ($modules as $module) {
@@ -86,7 +88,7 @@ it('lists only the module panels the user holds the role for', function (): void
         ->and($panels[0]->url)->toBe('/'.Filament::getPanels()[strtolower($modules[0]).'::admin']->getPath());
 });
 
-it('shows a translated hub with one card per accessible panel', function (): void {
+it('shows one card per accessible panel', function (): void {
     $modules = hubModulesWithPanel();
     if (count($modules) < 2) {
         $this->markTestSkipped('Servono due moduli con un pannello <modulo>::admin.');
@@ -95,14 +97,16 @@ it('shows a translated hub with one card per accessible panel', function (): voi
     actingAs(hubUserWithModuleRoles(...$modules));
     Filament::setCurrentPanel(Filament::getPanel('admin'));
 
-    $labels = app(GetModuleLabelAction::class);
-
     Livewire::test(MainDashboard::class)
         ->assertOk()
         ->assertSee(__('xot::main_dashboard.title'))
-        ->assertSee($labels->execute($modules[0]))
-        ->assertSee($labels->execute($modules[1]))
         ->assertDontSee('Main Dashboard');
+
+    // Le schede stanno nel widget, che la pagina carica dopo.
+    Livewire::test(ModulesOverviewWidget::class)
+        ->assertOk()
+        ->assertSee('/'.strtolower($modules[0]).'/admin')
+        ->assertSee('/'.strtolower($modules[1]).'/admin');
 });
 
 it('labels the main panel page from the translations', function (): void {
