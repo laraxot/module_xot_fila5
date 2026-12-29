@@ -31,6 +31,18 @@ class XotBaseRouteServiceProvider extends RouteServiceProvider
     /**
      * Undocumented function.
      */
+    public function register(): void
+    {
+        // La discovery dei moduli registra anche questa base (nome vuoto):
+        // senza guard, RouteServiceProvider::register() aggancia map() al
+        // booted callback e mapWebRoutes() invia il toast Error a ogni pagina.
+        if (static::class === self::class) {
+            return;
+        }
+
+        parent::register();
+    }
+
     public function boot(): void
     {
         if (static::class === self::class) {
@@ -45,6 +57,10 @@ class XotBaseRouteServiceProvider extends RouteServiceProvider
      */
     public function map(): void
     {
+        if (static::class === self::class) {
+            return;
+        }
+
         $this->mapApiRoutes();
         $this->mapWebRoutes();
         $this->mapAiRoutes();
