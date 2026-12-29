@@ -5,7 +5,7 @@ title: "I moduli del back office salvano ciò che chiedono"
 type: story
 status: review
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-29
 module: Xot
 related:
   - ../../../../../docs/wiki/backoffice-audit.md
@@ -91,3 +91,15 @@ PHPStan sui file toccati: 0 errori. Suite verdi: Chart, Gdpr, Geo, Lang, Limesur
 presenti e non di questa story: guardie di Xot su documenti e migrazioni, `EnvWidgetTest`, due prove di
 `OauthClientCanBeCreatedTest` su pagine ritirate, due di Tenant che scrivono in `/tmp`. Le suite complete di Quaeris non
 sono concluse; eseguiti `Feature/Filament` e `Unit/Filament`.
+
+### Creazione del tenant segnalata dalla produzione (29/12)
+
+`/user/admin/tenants/create` rispondeva 500: `Table '….tenants' doesn't exist`, su
+`select count(*) … from tenants where name = …`. E' il difetto gia' corretto qui: `CustomerForm` controllava nome e slug
+su `tenants` nella connessione predefinita, mentre il tenant del progetto e' `Customer` (`customers`, connessione
+`quaeris_data`). La produzione gira su una versione precedente a questa correzione.
+
+Mancava la prova su quella pagina: `BackofficeFormsSaveTest` creava il gestore solo da `CreateCustomer`. Aggiunti due casi
+su `CreateTenant` (creazione, nome gia' usato). Col modulo di prima falliscono entrambi con lo stesso errore SQL della
+produzione. Su `dev` ne hanno trovato un secondo, nato dall'unione del 29/12 e corretto nella story
+[6292](../../../../../docs/progetto/stories/6292-allineamento-radice-moduli-e-tema-con-unione-a-tre-vie.story.md).

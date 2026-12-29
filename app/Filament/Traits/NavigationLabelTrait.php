@@ -51,27 +51,20 @@ trait NavigationLabelTrait
 
     /**
      * Ordine della voce nel menu: il valore tradotto `<chiave>.navigation.sort` se e' un intero diverso da zero,
-     * altrimenti `null` (Filament ordina allora per gruppo e per ordine di registrazione, sempre uguale).
+     * altrimenti 100, cioe' in fondo e sempre nello stesso posto (#1314). Non `null`: Filament lo legge come -1 e la
+     * voce salirebbe in cima.
      *
-     * Prima, senza traduzione, si salvava nel file di lingua un numero casuale da 1 a 100: il menu cambiava ordine da
-     * un'installazione all'altra e ogni visita al pannello scriveva file nel repository.
+     * Legge soltanto: aprire una pagina non deve scrivere i file di lingua.
      *
      * @see Modules/Xot/docs/auto-label-write.md
      */
     public static function getNavigationSort(): ?int
     {
-        $res = static::transFunc(__FUNCTION__);
+        // resolveTransFuncValue() e non transFunc(): quest'ultimo, a chiave mancante, scriverebbe un'etichetta di comodo.
+        $trans = static::resolveTransFuncValue(static::getKeyTransFunc(__FUNCTION__));
+        $value = is_numeric($trans) ? (int) $trans : 0;
 
-        $value = intval($res);
-
-        if ($value === 0) {
-            $key = static::getKeyTransFunc(__FUNCTION__);
-            // In fondo al menu, sempre: un numero casuale cambiava l'ordine a ogni richiesta (#1314).
-            $value = 100;
-            app(SaveTransAction::class)->execute($key, $value);
-        }
-
-        return $value === 0 ? null : $value;
+        return $value === 0 ? 100 : $value;
     }
 
     public static function getNavigationIcon(): \BackedEnum|string|null

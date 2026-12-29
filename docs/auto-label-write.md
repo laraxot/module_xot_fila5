@@ -41,9 +41,9 @@ Lang era un doppione, ed è stato lasciato fuori.
 ## Ordine del menu
 
 `getNavigationSort()` legge `<chiave>.navigation.sort` **senza scrivere** (`resolveTransFuncValue()`, non `transFunc()`):
-un intero diverso da zero è l'ordine, altrimenti `null`. Con `null` Filament ordina per gruppo e per ordine di
-registrazione, che è sempre lo stesso. Per fissare un ordine si aggiunge la chiave nel file di lingua
-(`'navigation' => ['sort' => 10]`).
+un intero diverso da zero è l'ordine, altrimenti vale 100, cioè in fondo al menu e sempre nello stesso posto. Non
+`null`: Filament lo tratta come -1 e la voce salirebbe in cima. Per fissare un ordine si aggiunge la chiave nel file di
+lingua (`'navigation' => ['sort' => 10]`).
 
 ## Codice rimosso
 
