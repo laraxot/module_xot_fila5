@@ -34,6 +34,7 @@ use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Filament\Widgets\Widget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -466,7 +467,10 @@ trait HasXotTable
 
         // Le tabelle con record array (`->records()`, es. riepiloghi nei widget) non hanno un modello da
         // autorizzare: con `Model $record` la closure lanciava TypeError e la pagina andava in 500.
-        if (method_exists($resource, 'canView')) {
+        //
+        // In un widget `canView()` dice se il widget si vede, non se una riga si puo' aprire: preso per il permesso sulla
+        // riga aggiungeva un «Vedi» che apriva una finestra vuota (quaeris-tv/base_quaeris_fila5#1368).
+        if (! $resource instanceof Widget && method_exists($resource, 'canView')) {
             $actions['view'] = self::withRecordReturnTo(
                 ViewAction::make()
                     ->iconButton()
