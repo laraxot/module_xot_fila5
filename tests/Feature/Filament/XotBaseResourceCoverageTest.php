@@ -1,11 +1,13 @@
 <?php
 
 declare(strict_types=1);
+use Filament\Facades\Filament;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\HtmlString;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\GetTransKeyAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Modules\Xot\Tests\Fixtures\Filament\Resources\ProbeResource;
@@ -144,6 +146,18 @@ it('counts the navigation badge with the resource query, once every few minutes'
     } finally {
         Schema::dropIfExists('probes');
     }
+});
+
+it('formats a navigation badge count cached as a numeric string', function (): void {
+    app()->setLocale('it');
+    $badgeKey = 'navigation-badge:'
+        .SafeStringCastAction::cast(Filament::getCurrentPanel()?->getId()).':'
+        .SafeStringCastAction::cast(Filament::getTenant()?->getKey()).':'
+        .SafeStringCastAction::cast(auth()->id()).':'
+        .ProbeResource::class;
+    Cache::put($badgeKey, '1234', 300);
+
+    Assert::assertSame('1.234', ProbeResource::getNavigationBadge());
 });
 
 it('covers get attachments schema branches', function (): void {

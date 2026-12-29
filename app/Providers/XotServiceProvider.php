@@ -35,7 +35,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
-use Livewire\Features\SupportLockedProperties\CannotUpdateLockedPropertyException;
 use Maatwebsite\Excel\Writer;
 use Modules\Xot\Actions\Composer\RegisterRuntimePsr4NamespacesAction;
 use Modules\Xot\Actions\Factory\GetFactoryAction;
@@ -49,7 +48,6 @@ use Modules\Xot\Exports\Jobs\XotCreateXlsxFile;
 use Modules\Xot\Filament\Traits\HasXotTable;
 use Modules\Xot\View\Composers\XotComposer;
 use Spatie\Health\Facades\Health;
-use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Webmozart\Assert\Assert;
 
 use function Safe\define;
@@ -81,7 +79,6 @@ class XotServiceProvider extends XotBaseServiceProvider
         $this->registerBulkDeleteAuthorization();
         $this->registerSpreadsheetSafety();
         $this->registerXotLivewireComponents();
-        $this->mapLockedPropertyTampering();
         $this->registerProviders();
         $this->registerHealthChecks();
     }
@@ -122,28 +119,6 @@ class XotServiceProvider extends XotBaseServiceProvider
         // $this->extendExceptionHandler();
         $this->registerExportJobs();
         $this->registerFactoryNameResolver();
-    }
-
-    /**
-     * Un update Livewire su una proprieta' `#[Locked]` arriva solo da un payload manomesso (scanner, bot): e' un
-     * accesso negato, non un errore del server. Diventa 403 e non finisce nel log (le HttpException non si
-     * riportano). Prima: 500 e decine di righe ERROR al giorno in laravel.log. Sta nel modulo base, non nel
-     * bootstrap/app.php di ogni progetto, perche' vale per tutti.
-     *
-     * @see Modules/Xot/docs/back-office-internal-pages.md
-     */
-    private function mapLockedPropertyTampering(): void
-    {
-        $handler = $this->app->make(ExceptionHandler::class);
-        if (! $handler instanceof Handler) {
-            return;
-        }
-
-        $handler->dontReport(CannotUpdateLockedPropertyException::class);
-        $handler->map(
-            CannotUpdateLockedPropertyException::class,
-            static fn (CannotUpdateLockedPropertyException $exception): AccessDeniedHttpException => new AccessDeniedHttpException($exception->getMessage(), $exception),
-        );
     }
 
     /**

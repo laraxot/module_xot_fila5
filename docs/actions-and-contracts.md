@@ -125,6 +125,13 @@ debito.
 | `module-code-host-names`, `module-code-sqlite-name` | `tests/Unit/Docs/ModuleCodeIsProjectAgnosticTest.php` |
 | `contracts-*`, `adr-*`, `actor-manuals-*`, `bmad-stories-*`, `manual-screenshots-provenance` | `tests/Unit/Docs/*` |
 | `filament-direct-extends`, `list-page-table-columns`, `form-schema-*`, `table-columns-keyed`, `one-table-per-resource` | `tests/Unit/Filament/*` |
+| `migrations-not-create-owner`, `migrations-duplicate-create` | `tests/Unit/Architecture/MigrationsOnlyCreateOwnerTest.php` |
+| `http-controllers`, `http-controller-routes` | `tests/Unit/Architecture/NoHttpControllersTest.php` |
+| `contract-invariants-orphan`, `docs-ceiling:<cartella>` | `tests/Unit/Docs/ContractInvariantsAreProvenTest.php`, `DocsCeilingTest.php` |
+| `story-filenames`, `story-numbers-reused` | `tests/Unit/Docs/StoryFilenamesAreNumberedTest.php` |
+| `view-declared-in-leaf` | `tests/Unit/Filament/ViewIsResolvedByClassGuardTest.php` |
+| `mcp-inline-values`, `mcp-unpinned-commands`, `mcp-remote-hosts`, `mcp-servers-missing` | `tests/Unit/Harness/McpConfigIsSafeTest.php` |
+| `modules-without-manifest` | `tests/Unit/ModuleRootHygieneTest.php`, `ModulesDirContainsOnlyModulesTest.php` |
 | `setting-page-missing`, `setting-page-empty`, `setting-readers` | `tests/Unit/Filament/Pages/EveryModuleHasSettingPageTest.php` |
 
 Il debito di classe dei test `arch()` di Pest resta in `tests/Arch/debt.php` di ogni pacchetto (ADR 0020).

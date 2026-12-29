@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\File;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 
 use function Safe\file;
 use function Safe\file_get_contents;
 use function Safe\glob;
+use function Safe\scandir;
 
 uses(TestCase::class);
 
@@ -54,4 +57,23 @@ it('builds the Geo assets inside the module', function (): void {
         $vite,
     );
     Assert::assertFileExists(base_path('Modules/Geo/public/manifest.json'));
+});
+
+it('symlink:publish usa per i moduli lo stesso nome minuscolo degli URL', function (): void {
+    // Installazione finta: il docroot si ricava dal percorso base (app/Application.php), i link veri non si toccano.
+    $root = storage_path('framework/testing/symlink-publish-'.bin2hex(random_bytes(4)));
+    File::ensureDirectoryExists($root.'/laravel/Modules/Demo/public');
+    File::ensureDirectoryExists($root.'/public_html/assets');
+    File::put($root.'/laravel/Modules/Demo/public/demo.css', '');
+    $previous = base_path();
+    app()->setBasePath($root.'/laravel');
+
+    try {
+        Assert::assertSame(0, Artisan::call('symlink:publish'));
+        Assert::assertSame(['demo'], array_values(array_diff(scandir($root.'/public_html/assets'), ['.', '..'])));
+        Assert::assertFileExists($root.'/public_html/assets/demo/demo.css');
+    } finally {
+        app()->setBasePath($previous);
+        File::deleteDirectory($root);
+    }
 });

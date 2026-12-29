@@ -148,7 +148,6 @@ test('every concrete filament resource has populated schemas and table classes',
         }
 
         $tableFile = $tableFiles[0];
-        Assert::assertIsString($tableFile);
         $tableClass = "Modules\\{$moduleName}\\Filament\\Resources\\{$resourceName}\\Tables\\".basename($tableFile, '.php');
         Assert::assertTrue(class_exists($tableClass));
 

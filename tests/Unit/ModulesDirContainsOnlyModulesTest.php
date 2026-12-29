@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit;
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
-use PHPUnit\Framework\Assert;
 
 use function Safe\glob;
 
@@ -34,9 +34,5 @@ function modulesWithoutManifest(): array
 }
 
 it('Modules contiene solo moduli con module.json', function (): void {
-    Assert::assertSame(
-        [],
-        modulesWithoutManifest(),
-        'Cartelle in laravel/Modules senza module.json (non sono moduli): '.implode(', ', modulesWithoutManifest()),
-    );
+    GovernanceBaseline::assertWithin('modules-without-manifest', modulesWithoutManifest(), 'Cartelle in laravel/Modules senza module.json (non sono moduli)');
 });

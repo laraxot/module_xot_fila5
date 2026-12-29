@@ -21,9 +21,6 @@ use function Safe\preg_match_all;
 
 const AI_SEMANTIC_GENERIC_CLASS_SUFFIX = '/(?:Manager|Handler|Processor|Helper|Util|Utils|Service)$/';
 
-/** @var list<string> debito storico dichiarato: puo' solo calare, mai aggiungere righe */
-const AI_SEMANTIC_GENERIC_ACTION_DEBT = [];
-
 /** @return list<string> percorsi assoluti dei file PHP di produzione */
 function aiSemanticProductionPhpFiles(): array
 {
@@ -91,9 +88,6 @@ test('nessuna nuova classe generica nasce sotto app/Actions', function (): void 
             continue;
         }
         $relative = substr($path, strlen($root) + 1);
-        if (in_array($relative, AI_SEMANTIC_GENERIC_ACTION_DEBT, true)) {
-            continue;
-        }
         foreach (aiSemanticClassNames(file_get_contents($path)) as $class) {
             if (aiSemanticIsGenericName($class)) {
                 $offenders[] = $relative.': '.$class;
@@ -103,11 +97,4 @@ test('nessuna nuova classe generica nasce sotto app/Actions', function (): void 
     sort($offenders);
 
     expect($offenders)->toBe([]);
-})->group('XOT-AI-SEMANTIC-INV-2');
-
-test('il debito dichiarato non contiene voci inesistenti', function (): void {
-    $root = dirname(__DIR__, 5);
-    foreach (AI_SEMANTIC_GENERIC_ACTION_DEBT as $relative) {
-        expect(is_file($root.'/'.$relative))->toBeTrue($relative.' non esiste piu: rimuoverlo dal debito');
-    }
 })->group('XOT-AI-SEMANTIC-INV-2');

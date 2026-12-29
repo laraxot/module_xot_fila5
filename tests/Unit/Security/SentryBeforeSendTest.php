@@ -4,16 +4,20 @@ declare(strict_types=1);
 
 use Modules\Xot\Logging\SentryBeforeSend;
 use Modules\Xot\Tests\TestCase;
+use PHPUnit\Framework\Assert;
 use Sentry\Breadcrumb;
 use Sentry\Event;
 use Sentry\ExceptionDataBag;
 use Sentry\Frame;
 use Sentry\Logs\Log;
 use Sentry\Logs\LogLevel;
+use Sentry\SentrySdk;
 use Sentry\Stacktrace;
-use Sentry\Tracing\Span;
 use Sentry\Tracing\SpanContext;
+use Sentry\Tracing\TransactionContext;
 use Sentry\UserDataBag;
+
+use function Safe\json_encode;
 
 uses(TestCase::class);
 
@@ -78,8 +82,8 @@ test('policy spenta: before_send e transaction scartano tutto', function (): voi
 test('before_send rimuove dati personali e maschera segreti', function (): void {
     $event = SentryBeforeSend::beforeSend(quaerisSentryEventConDatiSensibili());
 
-    expect($event)->not->toBeNull();
-    $encoded = (string) json_encode([
+    Assert::assertInstanceOf(Event::class, $event);
+    $encoded = json_encode([
         'request' => $event->getRequest(),
         'extra' => $event->getExtra(),
         'tags' => $event->getTags(),
@@ -103,7 +107,8 @@ test('before_send rimuove dati personali e maschera segreti', function (): void 
         ->and($encoded)->not->toContain('RSSMRA80A01H501U')
         ->and($encoded)->not->toContain('203.0.113.10');
 
-    $frame = $event->getExceptions()[0]->getStacktrace()->getFrames()[0];
+    $frame = $event->getExceptions()[0]->getStacktrace()?->getFrames()[0] ?? null;
+    Assert::assertInstanceOf(Frame::class, $frame);
     expect($frame->getVars())->toBe([])
         ->and($frame->getPreContext())->toBe([])
         ->and($frame->getContextLine())->toBeNull()
@@ -115,7 +120,8 @@ test('transaction scartata con traces_sample_rate 0, ripulita se riacceso entro 
 
     config()->set('sentry.traces_sample_rate', 0.05);
     $event = quaerisSentryEventConDatiSensibili();
-    $span = new Span(new SpanContext());
+    $transaction = SentrySdk::getCurrentHub()->startTransaction(new TransactionContext);
+    $span = $transaction->startChild(new SpanContext);
     $span->setDescription('SELECT * FROM users WHERE email = mario.rossi@example.invalid');
     $span->setData(['db.statement' => 'SELECT 1', 'password' => 'segreto']);
     $span->setTags(['authorization' => 'Bearer segreto']);
@@ -123,8 +129,8 @@ test('transaction scartata con traces_sample_rate 0, ripulita se riacceso entro 
 
     $clean = SentryBeforeSend::beforeSendTransaction($event);
 
-    expect($clean)->not->toBeNull()
-        ->and($clean->getUser())->toBeNull()
+    Assert::assertInstanceOf(Event::class, $clean);
+    expect($clean->getUser())->toBeNull()
         ->and($clean->getSpans()[0]->getDescription())->not->toContain('mario.rossi')
         ->and($clean->getSpans()[0]->getData()['password'])->toBe('[redatto]')
         ->and($clean->getSpans()[0]->getTags()['authorization'])->toBe('[redatto]');
@@ -133,7 +139,16 @@ test('transaction scartata con traces_sample_rate 0, ripulita se riacceso entro 
 test('breadcrumb, log e check-in sempre scartati', function (): void {
     $breadcrumb = new Breadcrumb(Breadcrumb::LEVEL_INFO, Breadcrumb::TYPE_DEFAULT, 'log', 'messaggio');
 
-    expect(SentryBeforeSend::beforeBreadcrumb($breadcrumb))->toBeNull()
-        ->and(SentryBeforeSend::beforeSendLog(new Log(microtime(true), 'trace-sintetico', LogLevel::error(), 'messaggio')))->toBeNull()
-        ->and(SentryBeforeSend::beforeSendCheckIn(Event::createEvent()))->toBeNull();
+    $scartati = [
+        'sentry.before_breadcrumb' => $breadcrumb,
+        'sentry.before_send_log' => new Log(microtime(true), 'trace-sintetico', LogLevel::error(), 'messaggio'),
+        'sentry.before_send_check_in' => Event::createEvent(),
+    ];
+
+    // Si passa dalla configurazione, come fa Sentry: prova anche che il filtro sia collegato.
+    foreach ($scartati as $chiave => $dato) {
+        $filtro = config($chiave);
+        Assert::assertIsCallable($filtro, $chiave);
+        Assert::assertNull($filtro($dato), $chiave);
+    }
 });

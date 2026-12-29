@@ -81,5 +81,5 @@ it('ogni immagine di un manuale con screenshots.json ha una cattura registrata e
         }
     }
 
-    GovernanceBaseline::assertWithin('manual-screenshots-provenance', array_values($offenders));
+    GovernanceBaseline::assertWithin('manual-screenshots-provenance', $offenders);
 });

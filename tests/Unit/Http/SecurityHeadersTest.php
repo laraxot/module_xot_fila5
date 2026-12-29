@@ -232,8 +232,12 @@ function cspWithViteHotFile(string $environment, string $hot): string
 {
     $hotFile = tempnam(sys_get_temp_dir(), 'vite-hot-');
     File::put($hotFile, $hot);
+    // Il Vite finto di withoutVite() (setUp) ignora useHotFile(): qui serve quello vero.
+    Vite::swap(new Illuminate\Foundation\Vite);
     $previousEnvironment = app()->environment();
-    $previousHotFile = Vite::hotFile();
+    // La base dei test sostituisce Vite con un finto che ignora il file hot: qui serve quello vero.
+    $fakeVite = Vite::getFacadeRoot();
+    Vite::swap(new Illuminate\Foundation\Vite);
 
     try {
         app()->detectEnvironment(static fn (): string => $environment);
@@ -244,7 +248,7 @@ function cspWithViteHotFile(string $environment, string $hot): string
         return (string) $response->headers->get('Content-Security-Policy');
     } finally {
         app()->detectEnvironment(static fn (): string => $previousEnvironment);
-        Vite::useHotFile($previousHotFile);
+        Vite::swap($fakeVite);
         File::delete($hotFile);
     }
 }

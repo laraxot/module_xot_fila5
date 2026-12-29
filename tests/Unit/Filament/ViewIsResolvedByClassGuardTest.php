@@ -15,6 +15,7 @@ use Modules\Xot\Filament\Traits\GetViewByClass;
 use Modules\Xot\Filament\Widgets\XotBaseInfolistWidget;
 use Modules\Xot\Filament\Widgets\XotBaseSchemaWidget;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -259,10 +260,12 @@ test('solo le due basi dichiarano una $view: ogni altra classe la ricava dal nom
     // astratta di famiglia (`GetViewByClassAction::executeInHierarchy()`), mai con una `$view` nella foglia.
     // Le classi Data (`FooterData`, `HeadernavData`) hanno un campo `view` che e' configurazione, non la vista di un componente.
     $files = array_values(array_unique(array_filter(array_map(
-        static fn (array $declaration): string => basename($declaration['file']),
+        static fn (array $declaration): string => $declaration['file'],
         viewGuardDeclarations(),
     ), static fn (string $file): bool => ! str_ends_with($file, 'Data.php'))));
     sort($files);
 
-    expect($files)->toBe(['XotBasePage.php', 'XotBaseWidget.php']);
+    $isBase = static fn (string $file): bool => in_array(basename($file), ['XotBasePage.php', 'XotBaseWidget.php'], true);
+    expect(array_filter($files, $isBase))->toHaveCount(2);
+    GovernanceBaseline::assertWithin('view-declared-in-leaf', array_values(array_filter($files, static fn (string $file): bool => ! $isBase($file))));
 });

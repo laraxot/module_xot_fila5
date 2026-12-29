@@ -45,6 +45,10 @@ test('nessun file php dei moduli nomina un progetto ospite', function (): void {
         $source = file_get_contents($file);
 
         foreach ($forbidden as $name) {
+            // Il modulo che porta il nome del progetto (`Modules/<Progetto>`) e' il progetto, non codice condiviso.
+            if (preg_match('#/Modules/'.preg_quote($name, '#').'/#i', $file) === 1) {
+                continue;
+            }
             if (preg_match('/'.preg_quote($name, '/').'/i', $source) === 1) {
                 $offenders[] = str_replace(base_path().'/', '', $file).' → '.$name;
 

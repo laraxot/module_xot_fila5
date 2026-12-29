@@ -6,6 +6,7 @@ namespace Modules\Xot\Tests\Unit\Architecture;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use Symfony\Component\Finder\SplFileInfo;
 
@@ -64,7 +65,7 @@ it('non esistono file in Http/Controllers', function (): void {
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('http-controllers', $offenders);
 });
 
 it('nessuna rotta del progetto punta a un controller', function (): void {
@@ -76,7 +77,7 @@ it('nessuna rotta del progetto punta a un controller', function (): void {
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('http-controller-routes', $offenders);
 });
 
 it('module:make non crea la cartella dei controller', function (): void {

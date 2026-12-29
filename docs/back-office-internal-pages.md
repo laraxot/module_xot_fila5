@@ -319,17 +319,15 @@ Test: `Modules/Xot/tests/Feature/EnvWidgetSecretsTest.php`.
 
 <a id="locked-property-tampering-5b9c251b76"></a>
 
-## Proprieta' Livewire `#[Locked]` manomesse: 403, non 500
+## Proprieta' Livewire `#[Locked]` manomesse: 419, non 500
 
 Livewire lancia `CannotUpdateLockedPropertyException` quando un update prova a cambiare una proprieta' `#[Locked]`
 (es. `pageSlug` delle pagine CMS). Il client legittimo non lo fa mai: arriva solo da un payload manomesso.
 
 - **Prima**: risposta 500 e una riga `ERROR` in `laravel.log` per ogni tentativo (decine al giorno da scanner).
-- **Ora**: `XotServiceProvider::mapLockedPropertyTampering()` mappa l'eccezione su
-  `AccessDeniedHttpException` (risposta **403**) e la mette in `dontReport` (nessuna riga nel log).
-
-Sta in Xot perche' vale per ogni progetto: prima la regola era attesa in `bootstrap/app.php` di ciascun host
-(e in questo progetto mancava, quindi `LockedPropertyTamperingTest` falliva).
+- **Ora**: Livewire 4 chiude da solo la richiesta quando il debug e' spento: risposta **419** senza corpo e nessuna
+  riga nel log. La mappatura su 403 che stava in `XotServiceProvider` e' stata tolta il 29/12/2026 (#1313): ripeteva il
+  lavoro del framework.
 
 Guardia: `Modules/Xot/tests/Feature/LockedPropertyTamperingTest.php`.
 

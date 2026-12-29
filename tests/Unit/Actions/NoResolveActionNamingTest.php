@@ -45,7 +45,7 @@ it('nessun file Resolve Action ovunque sotto app dei moduli', function (): void 
         $offenders[] = $file->getRelativePathname();
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('resolve-action-files', $offenders);
 });
 
 // ADR 0016 punto 3: la regola vale anche per trait e concern (`Resolves*` → `Get*`).

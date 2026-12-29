@@ -184,7 +184,7 @@ it('gives a behavioral contract to every shared-module Action that handles perso
         }
     }
 
-    GovernanceBaseline::assertWithin('contracts-required', array_values($problems));
+    GovernanceBaseline::assertWithin('contracts-required', $problems);
 });
 
 it('keeps every behavioral contract complete and linked from its Action', function (): void {
@@ -207,5 +207,5 @@ it('keeps every behavioral contract complete and linked from its Action', functi
         }
     }
 
-    GovernanceBaseline::assertWithin('contracts-complete', array_values($problems));
+    GovernanceBaseline::assertWithin('contracts-complete', $problems);
 });

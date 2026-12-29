@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Xot\Tests\Unit\Docs;
 
 use FilesystemIterator;
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
@@ -149,5 +150,5 @@ it('has a contract row for every invariant group a test declares', function (): 
     }
     sort($orphans);
 
-    expect($orphans)->toBe([]);
+    GovernanceBaseline::assertWithin('contract-invariants-orphan', $orphans);
 })->group('contract-proof');

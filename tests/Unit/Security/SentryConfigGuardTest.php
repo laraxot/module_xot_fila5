@@ -5,6 +5,9 @@ declare(strict_types=1);
 use Modules\Xot\Logging\SentryBeforeSend;
 use Modules\Xot\Tests\TestCase;
 
+use function Safe\file_get_contents;
+use function Safe\json_decode;
+
 uses(TestCase::class);
 
 /*
@@ -15,10 +18,9 @@ uses(TestCase::class);
  */
 
 test('config sentry minimizzata e fail-closed senza gate completo', function (): void {
-    $sentry = config('sentry');
+    $sentry = config()->array('sentry');
 
-    expect($sentry)->toBeArray()
-        ->and($sentry['send_default_pii'])->toBeFalse()
+    expect($sentry['send_default_pii'])->toBeFalse()
         ->and($sentry['max_request_body_size'])->toBe('never')
         ->and($sentry['context_lines'])->toBe(0)
         ->and($sentry['server_name'])->toBeNull()
@@ -59,13 +61,13 @@ test('data_collection ogni categoria spenta esplicitamente', function (): void {
 });
 
 test('breadcrumbs, tracing e cron monitor tutti spenti', function (): void {
-    foreach (config('sentry.breadcrumbs') as $enabled) {
+    foreach (config()->array('sentry.breadcrumbs') as $enabled) {
         expect($enabled)->toBeFalse();
     }
 
-    foreach (config('sentry.tracing') as $key => $enabled) {
+    foreach (config()->array('sentry.tracing') as $key => $enabled) {
         if (is_bool($enabled)) {
-            expect($enabled)->toBeFalse("tracing.{$key} deve restare spento");
+            expect($enabled)->toBeFalse('tracing.'.$key.' deve restare spento');
         }
     }
 
@@ -76,9 +78,9 @@ test('breadcrumbs, tracing e cron monitor tutti spenti', function (): void {
 });
 
 test('bootstrap registra Integration::handles e composer richiede SDK stabile', function (): void {
-    $bootstrap = (string) file_get_contents(base_path('bootstrap/app.php'));
-    $composer = json_decode((string) file_get_contents(base_path('composer.json')), true);
+    $bootstrap = file_get_contents(base_path('bootstrap/app.php'));
+    $composer = json_decode(file_get_contents(base_path('composer.json')), true);
 
     expect($bootstrap)->toContain('Integration::handles($exceptions)')
-        ->and($composer['require']['sentry/sentry-laravel'] ?? null)->toBe('^4.32');
+        ->and(data_get($composer, 'require.sentry/sentry-laravel'))->toBe('^4.32');
 });

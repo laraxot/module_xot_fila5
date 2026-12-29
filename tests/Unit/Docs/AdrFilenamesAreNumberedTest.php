@@ -85,7 +85,7 @@ it('ogni ADR in root, Modules e Themes ha prefisso numerico NNNN-', function ():
         }
     }
 
-    GovernanceBaseline::assertWithin('adr-numbered', array_values($offenders));
+    GovernanceBaseline::assertWithin('adr-numbered', $offenders);
 });
 
 /**

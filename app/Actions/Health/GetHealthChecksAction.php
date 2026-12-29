@@ -8,6 +8,8 @@ use Laravel\Horizon\Horizon;
 use Laraxot\SmtpHealthCheck\SmtpCheck;
 use Modules\Xot\Checks\BackupAgeCheck;
 use Modules\Xot\Checks\ContinuityAlertingCheck;
+use Modules\Xot\Checks\MemorySwapCheck;
+use Safe\Exceptions\FilesystemException;
 use Spatie\CpuLoadHealthCheck\CpuLoadCheck;
 use Spatie\Health\Checks\Check;
 use Spatie\Health\Checks\Checks\CacheCheck;
@@ -27,6 +29,9 @@ use Spatie\Health\Checks\Checks\ScheduleCheck;
 use Spatie\Health\Checks\Checks\UsedDiskSpaceCheck;
 use Spatie\QueueableAction\QueueableAction;
 use Spatie\SecurityAdvisoriesHealthCheck\SecurityAdvisoriesCheck;
+
+use function Safe\file_get_contents;
+use function Safe\preg_match_all;
 
 /**
  * I controlli di salute dell'applicazione, in un posto solo.
@@ -55,6 +60,9 @@ class GetHealthChecksAction
             DebugModeCheck::new(),
             EnvironmentCheck::new()->expectEnvironment(\is_string(config('health.expected_environment')) ? config('health.expected_environment') : 'production'),
             UsedDiskSpaceCheck::new(),
+            // Memoria/swap del server (audit carico 2026-12-29): prima nessuno
+            // li guardava, swap al 90% invisibile su /health.
+            MemorySwapCheck::new(),
             DatabaseCheck::new(),
             CacheCheck::new(),
             // Checks\MeiliSearchCheck::new(),
@@ -70,7 +78,7 @@ class GetHealthChecksAction
         $checks = [...$checks, ...$this->databaseChecks(), ...$this->queueAndScheduleChecks(), ...$this->redisChecks(), ...$this->flareChecks(), ...$this->continuityChecks()];
 
         if (class_exists(CpuLoadCheck::class)) {
-            $checks[] = CpuLoadCheck::new();
+            $checks[] = $this->cpuLoadCheck();
         }
         if (class_exists(SecurityAdvisoriesCheck::class)) {
             $checks[] = SecurityAdvisoriesCheck::new();
@@ -93,6 +101,61 @@ class GetHealthChecksAction
         }
 
         return $filteredChecks;
+    }
+
+    /**
+     * Carico CPU con soglie vere (audit carico Ploi 2026-12-29).
+     *
+     * `CpuLoadCheck::new()` senza `failWhenLoadIsHigher...` registra solo i
+     * numeri e risponde sempre `ok`: su Ploi diceva `ok` con load 46 su
+     * 8 CPU (5,8 volte i core, CPU satura e 48-51 processi runnable), cosi'
+     * il monitor esterno vedeva un server sano mentre le pagine aspettavano
+     * in coda. Le soglie di difetto sono per-core (load 1,0 per core =
+     * saturazione): fallisce oltre 2,0/core sull'ultimo minuto (picco
+     * sostenuto, non un transiente), 1,5/core su 5 minuti, 1,0/core su
+     * 15 minuti. Su un server condiviso il carico dei vicini conta lo
+     * stesso: e' il carico che le richieste Quaeris subiscono davvero.
+     *
+     * Override assoluti in `config/health.php` (`cpu_load`, env
+     * `HEALTH_CPU_LOAD_FAIL_1M/5M/15M`); un valore non valido ricade sul
+     * difetto per-core, mai su nessuna soglia.
+     */
+    private function cpuLoadCheck(): CpuLoadCheck
+    {
+        $cores = $this->cpuCores();
+
+        return CpuLoadCheck::new()
+            ->failWhenLoadIsHigherInTheLastMinute($this->cpuLoadThreshold('fail_1m', $cores * 2.0))
+            ->failWhenLoadIsHigherInTheLast5Minutes($this->cpuLoadThreshold('fail_5m', $cores * 1.5))
+            ->failWhenLoadIsHigherInTheLast15Minutes($this->cpuLoadThreshold('fail_15m', $cores * 1.0));
+    }
+
+    private function cpuLoadThreshold(string $key, float $default): float
+    {
+        $value = config('health.cpu_load.'.$key);
+
+        return is_numeric($value) && (float) $value > 0 ? (float) $value : $default;
+    }
+
+    /**
+     * Core logici da `/proc/cpuinfo`; fuori Linux (sviluppo) 1, cosi' le
+     * soglie restano le piu' strette e non spariscono.
+     */
+    private function cpuCores(): int
+    {
+        if (! is_readable('/proc/cpuinfo')) {
+            return 1;
+        }
+
+        try {
+            $cpuinfo = file_get_contents('/proc/cpuinfo');
+        } catch (FilesystemException) {
+            return 1;
+        }
+
+        $cores = preg_match_all('/^processor\s*:/m', $cpuinfo);
+
+        return $cores > 0 ? $cores : 1;
     }
 
     /**

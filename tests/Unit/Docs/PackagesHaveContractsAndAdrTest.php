@@ -91,7 +91,7 @@ it('provides owner-local ADR and contract indices for each module and theme', fu
     }
 
     Assert::assertNotEmpty($packages, 'Nessun modulo o tema disponibile da verificare');
-    GovernanceBaseline::assertWithin('contracts-adr-folders', array_values($missing));
+    GovernanceBaseline::assertWithin('contracts-adr-folders', $missing);
 });
 
 it('rejects unresolved Git merge markers in owner-local ADR and contract indices', function (): void {
@@ -217,7 +217,7 @@ it('requires a confirmation for each explicitly typed ADR decision', function ()
         }
     }
 
-    GovernanceBaseline::assertWithin('adr-sections', array_values($problems));
+    GovernanceBaseline::assertWithin('adr-sections', $problems);
 });
 
 it('gives every module and theme at least one substantive ADR', function (): void {
@@ -268,7 +268,7 @@ it('gives every module and theme at least one substantive ADR', function (): voi
         }
     }
 
-    GovernanceBaseline::assertWithin('adr-substantive', array_values($missing));
+    GovernanceBaseline::assertWithin('adr-substantive', $missing);
 });
 
 it('names in the Verifica section of every ADR only test and code files that exist', function (): void {

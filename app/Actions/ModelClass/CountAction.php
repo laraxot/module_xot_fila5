@@ -24,6 +24,8 @@ class CountAction
      * @return int The total count of records
      *
      * @throws \InvalidArgumentException If model class is invalid or not found
+     *
+     * @phpstan-impure legge cache e database: due chiamate uguali possono dare numeri diversi
      */
     public function execute(string $modelClass): int
     {

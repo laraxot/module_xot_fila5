@@ -20,7 +20,8 @@ uses(TestCase::class);
  */
 test('ogni canale di log in uscita redige segreti e dati personali', function (): void {
     $channels = config('logging.channels');
-    expect($channels)->toBeArray();
+    expect($channels)->toBeArray()->not->toBeEmpty();
+    assert(is_array($channels));
 
     $excluded = ['stack', 'null', 'emergency'];
 
@@ -34,6 +35,7 @@ test('ogni canale di log in uscita redige segreti e dati personali', function ()
             is_array($channel['processors'] ?? null) ? $channel['processors'] : [],
         );
 
-        expect($guards)->toContain(RedactSensitiveContextProcessor::class, "canale {$name} senza redazione");
+        // `toContain()` e' variadico: un secondo argomento sarebbe un altro valore da cercare, non un messaggio.
+        expect(in_array(RedactSensitiveContextProcessor::class, $guards, true))->toBeTrue("canale {$name} senza redazione");
     }
 });

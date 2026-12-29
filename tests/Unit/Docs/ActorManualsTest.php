@@ -62,7 +62,7 @@ test('ogni modulo e tema ha il manuale d uso per gli attori', function (): void 
         }
     }
 
-    GovernanceBaseline::assertWithin('actor-manuals-missing', array_values($missing));
-    GovernanceBaseline::assertWithin('actor-manuals-incomplete', array_values($incomplete));
-    GovernanceBaseline::assertWithin('actor-manuals-artifacts', array_values($missingArtifacts));
+    GovernanceBaseline::assertWithin('actor-manuals-missing', $missing);
+    GovernanceBaseline::assertWithin('actor-manuals-incomplete', $incomplete);
+    GovernanceBaseline::assertWithin('actor-manuals-artifacts', $missingArtifacts);
 });

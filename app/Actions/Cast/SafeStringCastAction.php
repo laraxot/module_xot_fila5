@@ -24,11 +24,13 @@ class SafeStringCastAction
         if (is_string($value)) {
             return $value;
         }
-        /*
-         * if ($value instanceof \BackedEnum) {
-         * return $value->value;
-         * }
-         */
+        // I campi Filament con opzioni enum (Radio/Select `->options(Enum::class)`)
+        // restituiscono l'istanza enum, non la stringa: senza questo ramo il cast
+        // la azzerava e la pagina Export rispondeva «Seleziona tipo export» per
+        // qualunque tipo scelto (guida pagine e pulsanti, difetto 1, #1279).
+        if ($value instanceof \BackedEnum) {
+            return (string) $value->value;
+        }
 
         if (is_null($value)) {
             return '';

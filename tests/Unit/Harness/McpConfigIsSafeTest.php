@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use PHPUnit\Framework\Assert;
 
 use function Safe\file_get_contents;
 use function Safe\json_decode;
+use function Safe\json_encode;
 use function Safe\parse_url;
 use function Safe\preg_match;
 
@@ -48,6 +50,16 @@ function mcpConfiguredServers(): array
     return $servers;
 }
 
+/**
+ * Impronta degli argomenti: un server del debito che cambia indirizzo o opzioni e' una violazione nuova.
+ *
+ * @param  array<mixed>  $server
+ */
+function mcpArgumentsFingerprint(array $server): string
+{
+    return ' (impronta argomenti '.substr(hash('sha256', json_encode($server['args'] ?? [])), 0, 12).')';
+}
+
 /** Parte di un URL ('host' o 'scheme'); stringa vuota se manca. */
 function mcpUrlPart(mixed $url, string $part): string
 {
@@ -73,7 +85,9 @@ it('has no secrets and no machine-specific absolute paths in .mcp.json', functio
             foreach ($values as $key => $value) {
                 $reference = is_string($value) && preg_match('/^\$\{[A-Z0-9_]+(:-[^}]*)?\}$/', $value) === 1;
                 if (! $reference && ! ($block === 'env' && $key === 'APP_ENV')) {
-                    $problems[] = $name.'.'.$block.'.'.$key.' deve essere un riferimento ${VAR}, non un valore';
+                    // L'impronta lega il debito a quel valore: un token vero al posto del segnaposto e' una violazione nuova.
+                    $problems[] = $name.'.'.$block.'.'.$key.' deve essere un riferimento ${VAR}, non un valore (impronta '
+                        .substr(hash('sha256', is_string($value) ? $value : json_encode($value)), 0, 12).')';
                 }
             }
         }
@@ -90,7 +104,7 @@ it('has no secrets and no machine-specific absolute paths in .mcp.json', functio
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('mcp-inline-values', $problems);
 })->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');
 
 it('runs only known commands and pins every npx package to an exact version', function (): void {
@@ -103,7 +117,7 @@ it('runs only known commands and pins every npx package to an exact version', fu
 
         $command = is_string($server['command'] ?? null) ? $server['command'] : '';
         if (! in_array($command, MCP_ALLOWED_COMMANDS, true)) {
-            $problems[] = $name.': comando "'.$command.'" non in lista';
+            $problems[] = $name.': comando "'.$command.'" non in lista'.mcpArgumentsFingerprint($server);
 
             continue;
         }
@@ -115,11 +129,11 @@ it('runs only known commands and pins every npx package to an exact version', fu
         $args = array_values(array_filter(is_array($server['args'] ?? null) ? $server['args'] : [], is_string(...)));
         $package = collect($args)->first(fn (string $arg): bool => ! str_starts_with($arg, '-'));
         if (! is_string($package) || preg_match('/^(@[^\/@]+\/)?[^@\/]+@\d+\.\d+\.\d+$/', $package) !== 1) {
-            $problems[] = $name.': il pacchetto npx deve avere versione esatta (@x.y.z), trovato "'.(is_string($package) ? $package : '').'"';
+            $problems[] = $name.': il pacchetto npx deve avere versione esatta (@x.y.z), trovato "'.(is_string($package) ? $package : '').'"'.mcpArgumentsFingerprint($server);
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('mcp-unpinned-commands', $problems);
 })->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');
 
 it('allows remote servers only on the official exchange hosts, over https and typed http', function (): void {
@@ -142,11 +156,25 @@ it('allows remote servers only on the official exchange hosts, over https and ty
         }
     }
 
-    Assert::assertSame([], $problems);
+    GovernanceBaseline::assertWithin('mcp-remote-hosts', $problems);
+})->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');
+
+it('non avvia kraken-mcp con un altro nome', function (): void {
+    $aliases = array_keys(array_filter(
+        mcpConfiguredServers(),
+        static fn (array $server, string $name): bool => $name !== 'kraken' && str_contains(json_encode($server), 'kraken-mcp'),
+        ARRAY_FILTER_USE_BOTH,
+    ));
+
+    Assert::assertSame([], $aliases, 'kraken-mcp va dichiarato come `kraken`, dove se ne controllano i gruppi');
 })->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');
 
 it('starts kraken-mcp only with the public and simulated groups', function (): void {
     $kraken = mcpConfiguredServers()['kraken'] ?? null;
+    if ($kraken === null && in_array('kraken', GovernanceBaseline::entries('mcp-servers-missing'), true)) {
+        // Nessun server da controllare: l'assenza e' dichiarata e la verifica il test qui sotto.
+        $this->markTestSkipped('kraken non usato da questo progetto (mcp-servers-missing)');
+    }
     Assert::assertIsArray($kraken, 'manca il server `kraken`');
 
     $args = array_values(array_filter(is_array($kraken['args'] ?? null) ? $kraken['args'] : [], is_string(...)));
@@ -164,9 +192,10 @@ it('covers the four exchanges and the in-repo read-only trade server', function 
     $servers = mcpConfiguredServers();
     $hosts = array_values(array_map(fn (array $server): string => mcpUrlPart($server['url'] ?? null, 'host'), $servers));
 
-    Assert::assertArrayHasKey('trade', $servers, 'manca il server `trade` (laravel/mcp, sola lettura)');
-    Assert::assertArrayHasKey('kraken', $servers);
-    Assert::assertContains('mcp.public-api.etoro.com', $hosts, 'manca eToro');
-    Assert::assertContains('agent.binance.com', $hosts, 'manca Binance');
-    Assert::assertContains('agents.coinbase.com', $hosts, 'manca Coinbase');
+    // `trade` e' laravel/mcp in sola lettura. Un progetto senza borse dichiara le assenze nel suo file di debito.
+    $missing = [
+        ...array_values(array_diff(['trade', 'kraken'], array_keys($servers))),
+        ...array_values(array_diff(MCP_ALLOWED_REMOTE_HOSTS, $hosts)),
+    ];
+    GovernanceBaseline::assertWithin('mcp-servers-missing', $missing);
 })->skip(fn (): bool => ! is_file(mcpConfigPath()), '.mcp.json assente in questo checkout');

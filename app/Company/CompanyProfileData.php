@@ -14,7 +14,8 @@ final readonly class CompanyProfileData
         public string $address = '',
         public string $phone = '',
         public string $email = '',
-    ) {}
+    ) {
+    }
 
     /** @return array<string, string> */
     public function toSupplierArray(): array

@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Modules\Xot\Logging\ErrorTrackingPolicy;
 use Modules\Xot\Tests\TestCase;
 
+use function Safe\json_encode;
+
 uses(TestCase::class);
 
 /*
@@ -76,7 +78,7 @@ test('scrub rimuove user/request/cookie/header/body/query e maschera segreti a o
         'level' => 'error',
     ]);
 
-    $encoded = (string) json_encode($clean);
+    $encoded = json_encode($clean);
 
     expect($clean)->not->toHaveKeys(['user', 'request'])
         ->and($encoded)->not->toContain('mario.rossi')
@@ -84,8 +86,8 @@ test('scrub rimuove user/request/cookie/header/body/query e maschera segreti a o
         ->and($encoded)->not->toContain('RSSMRA80A01H501U')
         ->and($encoded)->not->toContain('3331234567')
         ->and($encoded)->not->toContain('chiave-sintetica')
-        ->and($clean['extra']['api_token'])->toBe('[redatto]')
-        ->and($clean['extra']['annidato']['ok'])->toBe('visibile')
+        ->and(data_get($clean, 'extra.api_token'))->toBe('[redatto]')
+        ->and(data_get($clean, 'extra.annidato.ok'))->toBe('visibile')
         ->and($clean['level'])->toBe('error');
 });
 

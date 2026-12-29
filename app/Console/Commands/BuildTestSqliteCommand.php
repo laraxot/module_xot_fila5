@@ -27,7 +27,7 @@ use function Safe\unlink;
  * Esce con errore se anche una sola migrazione non passa: prima usciva sempre con successo e la CI costruiva un
  * database incompleto senza accorgersene.
  *
- * @see Modules/Xot/docs/build-test-sqlite-command.md
+ * @see Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md
  */
 class BuildTestSqliteCommand extends Command
 {
@@ -38,7 +38,7 @@ class BuildTestSqliteCommand extends Command
     protected $description = 'Esegue le migration di tutti i moduli sul database SQLite dei test';
 
     /**
-     * @see Modules/Xot/docs/build-test-sqlite-command.md
+     * @see Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md
      */
     public function handle(Repository $config): int
     {
@@ -209,7 +209,7 @@ class BuildTestSqliteCommand extends Command
      *
      * @return list<string>
      *
-     * @see Modules/Xot/docs/build-test-sqlite-command.md
+     * @see Modules/Xot/docs/wiki/reference/raccolta-funzionalita.md
      */
     private function moduleConnections(): array
     {

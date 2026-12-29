@@ -6,7 +6,10 @@ namespace Modules\Xot\Tests\Unit\Health;
 
 use Laravel\Horizon\Horizon;
 use Modules\Xot\Actions\Health\GetHealthChecksAction;
+use Modules\Xot\Checks\MemorySwapCheck;
 use Modules\Xot\Tests\TestCase;
+use PHPUnit\Framework\Assert;
+use Spatie\CpuLoadHealthCheck\CpuLoadCheck;
 use Spatie\Health\Checks\Check;
 use Spatie\Health\Checks\Checks\DatabaseCheck;
 use Spatie\Health\Checks\Checks\DatabaseConnectionCountCheck;
@@ -145,4 +148,49 @@ test('su MySQL registra controlli dimensioni e connessioni database', function (
     expect($classes)->toContain(DatabaseSizeCheck::class)
         ->and($classes)->toContain(DatabaseTableSizeCheck::class)
         ->and($classes)->toContain(DatabaseConnectionCountCheck::class);
+});
+
+/*
+ * Audit carico Ploi 2026-12-29: CpuLoadCheck senza soglie rispondeva ok a
+ * load 46 su 8 CPU e nessun controllo guardava memoria/swap. Le soglie non
+ * devono mai tornare assenti (controllo cieco) ne' per config vuota ne' per
+ * config sbagliata.
+ */
+
+/** La soglia registrata sul controllo del carico: Spatie la tiene protetta e senza lettore. */
+function cpuLoadThreshold(string $property): float
+{
+    $cpuLoad = collect(app(GetHealthChecksAction::class)->execute())
+        ->first(static fn (Check $check): bool => $check instanceof CpuLoadCheck);
+    Assert::assertInstanceOf(CpuLoadCheck::class, $cpuLoad);
+    $threshold = (new \ReflectionProperty($cpuLoad, $property))->getValue($cpuLoad);
+    Assert::assertIsFloat($threshold);
+
+    return $threshold;
+}
+
+test('il controllo carico CPU ha sempre soglie, anche senza configurazione', function (): void {
+    config(['health.cpu_load' => ['fail_1m' => null, 'fail_5m' => null, 'fail_15m' => null]]);
+
+    foreach (['failWhenLoadIsHigherInTheLastMinute', 'failWhenLoadIsHigherInTheLast5Minutes', 'failWhenLoadIsHigherInTheLast15Minutes'] as $property) {
+        $value = cpuLoadThreshold($property);
+        expect($value)->toBeGreaterThan(0.0);
+    }
+
+    // Ordine decrescente: il picco di 1 minuto tollera piu' della media di 15.
+    $oneMinute = cpuLoadThreshold('failWhenLoadIsHigherInTheLastMinute');
+    $fifteenMinutes = cpuLoadThreshold('failWhenLoadIsHigherInTheLast15Minutes');
+    expect($oneMinute)->toBeGreaterThan($fifteenMinutes);
+});
+
+test('le soglie CPU di configurazione valgono, quelle non valide ricadono sul difetto', function (): void {
+    config(['health.cpu_load' => ['fail_1m' => '24', 'fail_5m' => 'banana', 'fail_15m' => 0]]);
+
+    expect(cpuLoadThreshold('failWhenLoadIsHigherInTheLastMinute'))->toBe(24.0)
+        ->and(cpuLoadThreshold('failWhenLoadIsHigherInTheLast5Minutes'))->toBeGreaterThan(0.0)
+        ->and(cpuLoadThreshold('failWhenLoadIsHigherInTheLast15Minutes'))->toBeGreaterThan(0.0);
+});
+
+test('il controllo memoria/swap e\' registrato', function (): void {
+    expect(healthRegisteredCheckClasses())->toContain(MemorySwapCheck::class);
 });

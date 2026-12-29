@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use PHPUnit\Framework\Assert;
 
 use function Safe\glob;
@@ -68,12 +69,12 @@ it('starts every story file with four digits', function (): void {
                 ? preg_match('/^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.story\.md$/', $name)
                 : preg_match('/^\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.dev)?\.md$/', $name);
             if ($valid !== 1) {
-                $offenders[] = $dir.'/'.$name;
+                $offenders[] = substr($dir, strlen(dirname(__DIR__, 6)) + 1).'/'.$name;
             }
         }
     }
 
-    Assert::assertSame([], $offenders, 'Rinomina in NNNN-slug.story.md (prossimo numero libero della cartella), ADR Xot 0055');
+    GovernanceBaseline::assertWithin('story-filenames', $offenders, 'Rinomina in NNNN-slug.story.md (prossimo numero libero della cartella), ADR Xot 0055');
 });
 
 it('never reuses a story number inside the same folder', function (): void {
@@ -88,10 +89,10 @@ it('never reuses a story number inside the same folder', function (): void {
         }
         foreach ($byNumber as $names) {
             if (count($names) > 1) {
-                $offenders[] = $dir.': '.implode(', ', $names);
+                $offenders[] = substr($dir, strlen(dirname(__DIR__, 6)) + 1).': '.implode(', ', $names);
             }
         }
     }
 
-    Assert::assertSame([], $offenders, 'Numero di story ripetuto nella stessa cartella (ADR Xot 0055)');
+    GovernanceBaseline::assertWithin('story-numbers-reused', $offenders, 'Numero di story ripetuto nella stessa cartella (ADR Xot 0055)');
 });

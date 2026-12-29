@@ -76,7 +76,8 @@ describe('Xot enum and provider coverage', function (): void {
                 continue;
             }
             $ref = new \ReflectionClass($class);
-            if ($ref->isAbstract()) {
+            // Le basi XotBase* non sono di un modulo: il nome lo dichiara chi le estende.
+            if ($ref->isAbstract() || str_starts_with($ref->getShortName(), 'XotBase')) {
                 continue;
             }
             $provider = new $class(app());

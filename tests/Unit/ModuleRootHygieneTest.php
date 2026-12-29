@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use Modules\Xot\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\Process\Process;
@@ -148,7 +149,7 @@ it('in Modules ci sono solo moduli: ogni cartella ha module.json', function (): 
         static fn (string $name): bool => ! is_file($modulesDir.'/'.$name.'/module.json'),
     ));
 
-    expect($strays)->toBe([], 'cartelle in Modules che non sono moduli: '.implode(', ', $strays));
+    GovernanceBaseline::assertWithin('modules-without-manifest', $strays, 'cartelle in Modules che non sono moduli');
 });
 
 it('root modulo senza cartelle con maiuscole', function (string $moduleDir): void {

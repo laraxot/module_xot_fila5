@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Mockery\MockInterface;
 use Modules\Xot\Tests\TestCase;
@@ -17,6 +18,7 @@ uses(TestCase::class);
  */
 function stubTableChain(MockInterface $tableMock): MockInterface
 {
+    $tableMock->allows(['getLivewire' => Mockery::mock(HasTable::class)]);
     $chainMethods = [
         'recordTitleAttribute',
         'heading',

@@ -113,9 +113,10 @@ class SymlinkPublishCommand extends Command
                 continue;
             }
 
-            // Modules go under the assets base, themes under public_html/themes/
+            // Modules go under the assets base, themes under public_html/themes/.
+            // Asset URLs are always lowercase for modules (AssetAction): on Linux assets/Xot is not assets/xot.
             $targetDir = $type === 'modules' ? $targetBase : public_path('themes');
-            $targetPath = $targetDir.'/'.$name;
+            $targetPath = $targetDir.'/'.($type === 'modules' ? strtolower($name) : $name);
 
             // A dry run must leave the filesystem untouched, target directory included.
             if (! $dryRun && ! is_dir($targetDir)) {

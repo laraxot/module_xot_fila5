@@ -21,6 +21,8 @@ uses(TestCase::class);
 
 // Chi non ha ruoli riceve 403 dal pannello: senza moduli ci arriva chi ha solo `admin`.
 beforeEach(function (): void {
+    // Prima di entrare: chi e' solo `admin` non puo' creare il ruolo super-admin (#104).
+    Role::findOrCreate('super-admin', 'web');
     $user = UserFactory::new()->createOne();
     $user->assignRole(Role::findOrCreate('admin', 'web'));
     actingAs($user);

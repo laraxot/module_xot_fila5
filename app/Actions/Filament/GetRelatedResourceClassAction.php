@@ -9,6 +9,8 @@ use Illuminate\Support\Str;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Spatie\QueueableAction\QueueableAction;
 
+use function Safe\class_parents;
+
 /**
  * Risolve la XotBaseResource del model MOSTRATO da una pagina
  * XotBaseManageRelatedRecords (il model della relazione, mai quello della
@@ -52,6 +54,9 @@ class GetRelatedResourceClassAction
 
         /** @var class-string<Model> $modelClass */
         $modelClass = $page->getModelClass();
+        if (! class_exists($modelClass)) {
+            return null;
+        }
         $modelName = class_basename($modelClass);
 
         // Il model della relazione puo' essere la sottoclasse di progetto di un
@@ -63,7 +68,7 @@ class GetRelatedResourceClassAction
         // per le pagine che gia' risolvono), poi i moduli delle classi antenate
         // con lo stesso nome di model. Mai il nome dell'antenato: per User
         // darebbe la Resource base astratta, che non e' la Resource utente.
-        $candidates = [$modelClass, ...array_values(class_parents($modelClass) ?: [])];
+        $candidates = [$modelClass, ...array_values(class_parents($modelClass))];
 
         foreach ($candidates as $candidate) {
             $moduleName = Str::between($candidate, 'Modules\\', '\Models\\');

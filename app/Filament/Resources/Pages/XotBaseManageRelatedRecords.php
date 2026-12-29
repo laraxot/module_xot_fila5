@@ -138,6 +138,12 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
     public array $data = [];
 
     /**
+     * Relazione inversa sul model correlato, come nei RelationManager di Filament (`ManageRelatedRecords`
+     * non la prevede). Null: Filament la ricava dal nome del model proprietario.
+     */
+    protected static ?string $inverseRelationship = null;
+
+    /**
      * Tabella della Resource CORRELATA, gia' costruita da table() sotto —
      * unica fonte dei default dei 5 hook di contenuto, mai ricalcolata da
      * loro.
@@ -252,6 +258,10 @@ abstract class XotBaseManageRelatedRecords extends FilamentManageRelatedRecords
         $resourceClass = $this->getRelatedResourceClass();
         $this->relatedResourceTable = $resourceClass::table($table)
             ->modifyQueryUsing(fn (Builder $query): Builder => $this->modifyRelatedQuery($query));
+
+        if (static::$inverseRelationship !== null) {
+            $this->relatedResourceTable->inverseRelationship(static::$inverseRelationship);
+        }
 
         return $this->relatedResourceTable
             ->columns($this->getTableColumns())

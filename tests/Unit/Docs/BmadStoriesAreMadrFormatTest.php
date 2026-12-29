@@ -141,7 +141,7 @@ it('ogni BMAD story ha le sezioni MADR obbligatorie', function (): void {
         }
     }
 
-    GovernanceBaseline::assertWithin('bmad-stories-madr', array_map(static fn (string $o): string => str_replace(dirname(base_path()).'/', '', $o), array_values($offenders)));
+    GovernanceBaseline::assertWithin('bmad-stories-madr', array_map(static fn (string $o): string => str_replace(dirname(base_path()).'/', '', $o), $offenders));
 });
 
 it('ogni BMAD story ha basename numerato-slug.story.md', function (): void {
@@ -177,5 +177,5 @@ it('ogni BMAD story ha basename numerato-slug.story.md', function (): void {
         }
     }
 
-    GovernanceBaseline::assertWithin('bmad-stories-filename', array_map(static fn (string $o): string => str_replace(dirname(base_path()).'/', '', $o), array_values($offenders)));
+    GovernanceBaseline::assertWithin('bmad-stories-filename', array_map(static fn (string $o): string => str_replace(dirname(base_path()).'/', '', $o), $offenders));
 });

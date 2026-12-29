@@ -95,6 +95,7 @@ function technicalEnums(): array
         'Modules\User\Enums\DefaultRoleId' => 'id di ruolo',
         'Modules\User\Enums\Enums\LanguageEnum' => 'doppione senza chiamanti di Modules\User\Enums\LanguageEnum',
         'Modules\User\Enums\FetchUserApiTokenExitCode' => 'exit code di un comando',
+        'Modules\User\Enums\UserNavigationGroup' => 'gruppi del menu: con un\'icona sul gruppo Filament rifiuta le voci che hanno gia\' la loro',
         'Modules\User\Enums\NameSearchEnum' => 'chiave di configurazione Socialite',
         'Modules\Xot\Enums\ArtisanActEnum' => 'nomi di comandi',
         'Modules\Xot\Enums\MultiFactorAuthenticationModeEnum' => 'valore di config/local/<dominio>/xra.php',

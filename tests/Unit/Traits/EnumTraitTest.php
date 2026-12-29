@@ -25,9 +25,9 @@ it('gets color via translation', function (): void {
     Assert::assertSame('string', gettype($color));
 });
 
-it('gets icon via translation', function (): void {
-    $icon = TestEnum::ALPHA->getIcon();
-    Assert::assertSame('string', gettype($icon));
+it('has no icon when the translation is missing', function (): void {
+    // Senza traduzione la chiave torna col prefisso `fix:`: Filament la cercherebbe come icona e la pagina andrebbe in errore.
+    Assert::assertNull(TestEnum::ALPHA->getIcon());
 });
 
 it('gets description via translation', function (): void {
@@ -70,7 +70,7 @@ it('adds columns to blueprint in update context with hasColumn check', function 
     TestEnum::columns($table, $migration);
 
     // Le aspettative Mockery (beta aggiunta, alpha gia' presente saltata) sono le asserzioni del test
-    $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
+    expect(Mockery::getContainer()->mockery_getExpectationCount())->toBeGreaterThan(0);
 });
 
 it('updates columns calls columns', function (): void {
@@ -89,7 +89,7 @@ it('updates columns calls columns', function (): void {
 
     TestEnum::updateColumns($table, $migration);
 
-    $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
+    expect(Mockery::getContainer()->mockery_getExpectationCount())->toBeGreaterThan(0);
 });
 
 it('drops columns', function (): void {
@@ -99,7 +99,7 @@ it('drops columns', function (): void {
 
     TestEnum::dropColumns($table);
 
-    $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
+    expect(Mockery::getContainer()->mockery_getExpectationCount())->toBeGreaterThan(0);
 });
 
 it('gets column names', function (): void {

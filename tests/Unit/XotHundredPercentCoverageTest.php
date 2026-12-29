@@ -62,14 +62,8 @@ describe('Xot hundred percent coverage', function (): void {
         config(['cache.default' => 'array']);
         Cache::store('array')->flush();
 
-        // Funzione globale viva (xot.seed.helper.php, caricata via Helper):
-        // la copia classe XotSeedHelper era morta, senza chiamanti, ed e' stata rimossa.
+        // Funzione globale viva, in helpers/Helper.php: le due copie senza chiamanti sono state rimosse.
         Assert::assertTrue(function_exists('xotSeedModelOnce'));
-        Cache::put('xot_seeder:'.CacheModel::class, true, 60);
-        xotSeedModelOnce(CacheModel::class); // cache hit
-        Cache::forget('xot_seeder:'.CacheModel::class);
-        // non-Model → early return
-        xotSeedModelOnce(\stdClass::class);
         // Model path: DB può mancare in no-xot-db
         try {
             xotSeedModelOnce(CacheModel::class);

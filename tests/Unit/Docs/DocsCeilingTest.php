@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
 use PHPUnit\Framework\Assert;
 
 use function Safe\glob;
@@ -58,8 +59,9 @@ it('keeps at most 100 markdown files, recursively, in each package folder %s', f
     foreach ($directories as $directory) {
         $relative = substr($directory, strlen($laravel) + 1);
         $count = countMarkdownFiles($directory);
-        if ($count > PACKAGE_MARKDOWN_CEILING) {
-            $over[] = $relative.': '.$count.' file .md (massimo '.PACKAGE_MARKDOWN_CEILING.')';
+        $ceiling = GovernanceBaseline::number('docs-ceiling:'.$relative, PACKAGE_MARKDOWN_CEILING);
+        if ($count > $ceiling) {
+            $over[] = $relative.': '.$count.' file .md (massimo '.$ceiling.')';
         }
     }
 

@@ -23,12 +23,12 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\HtmlString;
-use Illuminate\Support\Number;
 use Illuminate\Support\Str;
 use Modules\Media\Actions\GetAttachmentsSchemaAction;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Filament\GetResourceClassNameByModelClassAction;
 use Modules\Xot\Actions\GetTransKeyAction;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
@@ -406,7 +406,15 @@ abstract class XotBaseResource extends FilamentResource
                 static fn (): int => static::getEloquentQuery()->count(),
             );
 
-            return (string) Number::format($count, locale: app()->getLocale());
+            // Alcuni store cache restituiscono il conteggio come stringa numerica:
+            // Number::format() accetta solo int|float, quindi normalizza prima.
+            if (! is_numeric($count)) {
+                Cache::forget($badgeKey);
+                $count = static::getEloquentQuery()->count();
+                Cache::put($badgeKey, $count, self::NAVIGATION_BADGE_SECONDS);
+            }
+
+            return app(FormatNumberAction::class)->execute(is_string($count) ? $count : (int) $count);
         } catch (\Throwable $e) {
             if (Cache::add('navigation-badge-error:'.hash('sha256', static::class), true, 3600)) {
                 report($e);

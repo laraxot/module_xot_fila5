@@ -18,7 +18,7 @@ use Spatie\QueueableAction\QueueableAction;
  * Facoltativa `panels.<tipo>` (es. `panels.customer` => «Area clienti»): il nome dell'area sul login del pannello
  * `<modulo>::<tipo>` (vedi XotBaseLogin::getSubheading()).
  *
- * @see ../../../docs/filament/main-panel-hub.md
+ * @see Modules/Xot/docs/panels-per-tenant.md
  */
 class GetModuleLabelAction
 {

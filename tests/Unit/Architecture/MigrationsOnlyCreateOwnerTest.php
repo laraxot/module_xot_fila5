@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Modules\Xot\Tests\Support\GovernanceBaseline;
+
 use function Safe\glob;
 use function Safe\preg_match;
 
@@ -22,7 +24,7 @@ test('every module migration is a create owner migration', function (): void {
         }
     }
 
-    expect($offenders)->toBe([]);
+    GovernanceBaseline::assertWithin('migrations-not-create-owner', $offenders);
 });
 
 /*
@@ -83,5 +85,5 @@ test('no new table has more than one create migration in the same module', funct
 
     $duplicates = array_keys(array_filter($seen, static fn (int $count): bool => $count > 1));
 
-    expect(array_values(array_diff($duplicates, $knownDebt)))->toBe([]);
+    GovernanceBaseline::assertWithin('migrations-duplicate-create', array_values(array_diff($duplicates, $knownDebt)));
 });

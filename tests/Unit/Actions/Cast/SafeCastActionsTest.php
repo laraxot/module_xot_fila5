@@ -110,3 +110,21 @@ test('safe boolean cast action works', function (): void {
     Assert::assertTrue($action->canCast(true));
     Assert::assertTrue(SafeBooleanCastAction::cast('on'));
 });
+
+test('safe string cast action reads the value of a backed enum', function (): void {
+    // I campi Filament con opzioni enum restituiscono l'istanza: il cast la
+    // azzerava e la pagina Export rispondeva «Seleziona tipo export» per
+    // qualunque tipo scelto (guida pagine e pulsanti, difetto 1, #1279).
+    Assert::assertSame('alfa', SafeStringCastAction::cast(SafeCastStringEnum::Alfa));
+    Assert::assertSame('7', SafeStringCastAction::cast(SafeCastIntEnum::Sette));
+});
+
+enum SafeCastStringEnum: string
+{
+    case Alfa = 'alfa';
+}
+
+enum SafeCastIntEnum: int
+{
+    case Sette = 7;
+}

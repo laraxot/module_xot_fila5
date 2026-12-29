@@ -13,7 +13,7 @@ uses(TestCase::class)->group('architecture', 'issue-93');
  * Le viste vivono solo in `resources/views` (namespace `xot::`). Il vecchio `app/Resources/views` conteneva quattro
  * copie identiche di file gia' presenti nel percorso canonico e nessuno lo registrava: rimosso in #621, non torna.
  *
- * @see Modules/Xot/docs/architecture/canonical-blade-view-path.md
+ * @see Modules/Xot/docs/wiki/argomenti/altri-argomenti-1.md
  */
 it('tiene le viste solo in resources/views', function (): void {
     $moduleRoot = base_path('Modules/Xot');
