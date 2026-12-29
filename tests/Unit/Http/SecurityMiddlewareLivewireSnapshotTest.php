@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
+use Livewire\Mechanisms\HandleRequests\HandleRequests;
 use Modules\Xot\Http\Middleware\SecurityMiddleware;
 use Modules\Xot\Tests\TestCase;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Webmozart\Assert\Assert;
 
 /*
  * Regressione P1 audit 2026-12-29: validateInputs segnalava ogni snapshot
@@ -79,6 +81,19 @@ test('snapshot Livewire firmato oltre 10000 caratteri passa senza warning', func
             'updates' => ['field' => 'valore'],
             'calls' => [],
         ]],
+    ]);
+
+    expect($response->getStatusCode())->toBe(200);
+});
+
+test('il percorso vero di Livewire, con il prefisso legato ad APP_KEY, riceve la stessa esenzione', function (): void {
+    // Dalla rotta registrata, non da una stringa: se Livewire cambia percorso questo test lo dice.
+    $uri = app(HandleRequests::class)->getUpdateUri();
+    Assert::string($uri);
+    $path = ltrim($uri, '/');
+
+    $response = securityMiddlewareLivewirePost($path, [
+        'components' => [['snapshot' => livewireSnapshotPayload(livewireSnapshotLongValue())]],
     ]);
 
     expect($response->getStatusCode())->toBe(200);

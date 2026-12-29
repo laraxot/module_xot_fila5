@@ -7,6 +7,7 @@ namespace Modules\Xot\Http\Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
+use Livewire\Mechanisms\HandleRequests\EndpointResolver;
 use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Actions\Security\GetCspNonceAction;
 use Safe\Exceptions\JsonException;
@@ -308,8 +309,7 @@ class SecurityMiddleware
         $inputs = $request->all();
         // Solo l'endpoint di aggiornamento Livewire porta snapshot firmati:
         // la stessa chiave su qualunque altra rotta resta input ordinario.
-        $isLivewireUpdate = $request->isMethod('POST')
-            && ($request->is('livewire/update') || $request->is('*/livewire/update'));
+        $isLivewireUpdate = $request->isMethod('POST') && self::isLivewireUpdatePath($request);
 
         foreach ($inputs as $key => $value) {
             // D112 (#76): chiave numerica (corpo JSON lista) passata a
@@ -322,6 +322,17 @@ class SecurityMiddleware
                 $this->validateArrayInput($key, $value, $isLivewireUpdate);
             }
         }
+    }
+
+    /**
+     * Livewire 4 non risponde su `livewire/update` ma su `livewire-<hash di APP_KEY>/update`: con il solo percorso
+     * storico l'esenzione dello snapshot non scattava mai e ogni form oltre 10.000 caratteri chiudeva con 400 (#1314).
+     */
+    public static function isLivewireUpdatePath(Request $request): bool
+    {
+        $path = ltrim(EndpointResolver::updatePath(), '/');
+
+        return $request->is($path, '*/'.$path, 'livewire/update', '*/livewire/update');
     }
 
     /**

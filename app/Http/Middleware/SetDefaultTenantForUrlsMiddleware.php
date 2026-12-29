@@ -57,11 +57,11 @@ class SetDefaultTenantForUrlsMiddleware
      */
     private function isFrontOfficeRegistrationRequest(Request $request): bool
     {
-        if ($this->isRegistrationPath($request->path())) {
+        if ($this->isRegistrationPath('/'.ltrim($request->path(), '/'))) {
             return true;
         }
 
-        if (! $request->is('livewire/update')) {
+        if (! SecurityMiddleware::isLivewireUpdatePath($request)) {
             return false;
         }
 
