@@ -73,6 +73,7 @@ class GetHealthChecksAction
             // Configurazione di produzione che altrimenti non ha sintomo; fuori produzione rispondono `ok`.
             HealthAlertConfigurationCheck::new(),   // avvisi a un indirizzo vero (module_quaeris_fila5#167)
             SessionCookieConfigurationCheck::new(), // cookie di sessione Secure e HttpOnly (module_quaeris_fila5#76)
+            QueueConnectionConfigurationCheck::new(), // coda predefinita non `sync` (#1310)
             PassportKeysCheck::new(),               // senza chiavi l'API risponde 500 invece di 401 (#1315)
         ];
         $checks = [...$checks, ...$this->databaseChecks(), ...$this->queueAndScheduleChecks(), ...$this->redisChecks(), ...$this->flareChecks(), ...$this->continuityChecks()];

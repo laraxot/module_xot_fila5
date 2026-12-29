@@ -37,7 +37,7 @@ dataset('laraxot modules', function (): array {
 });
 
 /**
- * Moduli che il progetto dichiara ancora senza pagina impostazioni (debito in docs/quality/governance-baseline.json,
+ * Moduli che il progetto dichiara ancora senza pagina impostazioni (debito in docs/qualita/governance-baseline.json,
  * regola setting-page-missing). Per loro si verifica che la pagina manchi davvero: quando arriva, la voce va tolta.
  */
 function settingPageDeclaredMissing(string $module): bool
@@ -47,7 +47,7 @@ function settingPageDeclaredMissing(string $module): bool
     }
 
     expect(File::exists(base_path("Modules/{$module}/app/Filament/Pages/SettingPage.php")))
-        ->toBeFalse("{$module} ha ora la SettingPage: toglilo da setting-page-missing in docs/quality/governance-baseline.json");
+        ->toBeFalse("{$module} ha ora la SettingPage: toglilo da setting-page-missing in docs/qualita/governance-baseline.json");
 
     return true;
 }

@@ -101,7 +101,7 @@ test('il tetto resta allineato al debito, cosi la guardia continua a misurare', 
 
     expect(count($hits))->toBeGreaterThan(
         GovernanceBaseline::number('module-docs-host-names', MODULE_DOCS_HOST_NAME_FILE_BASELINE) - 100,
-        'Sono stati bonificati più di 100 file: abbassa MODULE_DOCS_HOST_NAME_FILE_BASELINE (o la soglia module-docs-host-names in docs/quality/governance-baseline.json) '
+        'Sono stati bonificati più di 100 file: abbassa MODULE_DOCS_HOST_NAME_FILE_BASELINE (o la soglia module-docs-host-names in docs/qualita/governance-baseline.json) '
         .'al numero attuale ('.count($hits).').'
     );
 });

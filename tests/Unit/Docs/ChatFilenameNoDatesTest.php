@@ -68,7 +68,7 @@ test('il tetto e allineato al debito reale, cosi il test resta utile', function 
 
     expect(count($offenders))->toBeGreaterThan(
         GovernanceBaseline::number('chat-files-with-date', CHAT_FILES_WITH_DATE_BASELINE) - 10,
-        'Sono stati rinominati piu'."'".' di 10 file: abbassa CHAT_FILES_WITH_DATE_BASELINE (o la soglia chat-files-with-date in docs/quality/governance-baseline.json) '
+        'Sono stati rinominati piu'."'".' di 10 file: abbassa CHAT_FILES_WITH_DATE_BASELINE (o la soglia chat-files-with-date in docs/qualita/governance-baseline.json) '
         .'al numero attuale ('.count($offenders).').'
     );
 });

@@ -95,7 +95,7 @@ test('nessuna story nuova riusa un numero gia preso', function (): void {
 test('il tetto resta allineato, cosi la guardia continua a misurare', function (): void {
     expect(count(storyNumberCollisions()))->toBeGreaterThan(
         GovernanceBaseline::number('story-number-collisions', STORY_NUMBER_COLLISION_BASELINE) - 10,
-        'Sono state rinumerate più di 10 story: abbassa STORY_NUMBER_COLLISION_BASELINE (o la soglia story-number-collisions in docs/quality/governance-baseline.json) '
+        'Sono state rinumerate più di 10 story: abbassa STORY_NUMBER_COLLISION_BASELINE (o la soglia story-number-collisions in docs/qualita/governance-baseline.json) '
         .'al numero attuale ('.count(storyNumberCollisions()).').'
     );
 });

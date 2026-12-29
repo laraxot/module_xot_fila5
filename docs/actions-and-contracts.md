@@ -100,7 +100,7 @@ Prima i test contenevano liste e soglie misurate in un progetto (cicli tra modul
 
 ### Decisione
 
-`Modules\Xot\Tests\Support\GovernanceBaseline` legge `docs/quality/governance-baseline.json` alla radice del
+`Modules\Xot\Tests\Support\GovernanceBaseline` legge `docs/qualita/governance-baseline.json` alla radice del
 repository ospite:
 
 - `rules.<regola>.entries`: le violazioni ammesse, voce per voce, con `reason`.

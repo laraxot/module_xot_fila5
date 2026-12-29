@@ -118,7 +118,7 @@ function classesExtendingFilamentDirectly(): array
 
 /*
  * Nei repository condivisi il residuo e' zero (wave qualita' Notify+UI XotBase*). Un progetto con copie dei moduli
- * indietro elenca le sue classi, una per una, in docs/quality/governance-baseline.json (regola filament-direct-extends).
+ * indietro elenca le sue classi, una per una, in docs/qualita/governance-baseline.json (regola filament-direct-extends).
  */
 
 test('nessuna classe nuova estende Filament al posto della sua XotBase', function (): void {

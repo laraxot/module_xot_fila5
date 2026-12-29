@@ -15,7 +15,7 @@ use function Safe\json_decode;
  * I test di governance di Xot (niente Services, niente Livewire nei moduli, docs agnostiche, ADR numerati...) girano in
  * ogni progetto che usa i moduli condivisi. Dove la copia dei moduli di un progetto e' indietro rispetto ai repository
  * `module_*_fila5`, le violazioni sono debito noto di quel progetto: si elencano, voce per voce, in
- * `docs/quality/governance-baseline.json` alla radice del repository ospite. Senza quel file vale il default scritto nel
+ * `docs/qualita/governance-baseline.json` alla radice del repository ospite. Senza quel file vale il default scritto nel
  * test (di solito zero): i progetti che non dichiarano nulla si comportano come prima.
  *
  * Il debito puo' solo scendere: una violazione nuova fa fallire il test, e cosi' una voce che non viola piu' (va tolta).
@@ -29,7 +29,7 @@ final class GovernanceBaseline
 
     public static function path(): string
     {
-        return dirname(__DIR__, 5).'/docs/quality/governance-baseline.json';
+        return dirname(__DIR__, 5).'/docs/qualita/governance-baseline.json';
     }
 
     /**
@@ -76,8 +76,8 @@ final class GovernanceBaseline
         sort($new);
         sort($fixed);
 
-        Assert::assertSame([], $new, trim($message."\nViolazioni nuove (regola {$rule}); il debito noto e' in docs/quality/governance-baseline.json"));
-        Assert::assertSame([], $fixed, "Voci risolte: toglile da docs/quality/governance-baseline.json (regola {$rule})");
+        Assert::assertSame([], $new, trim($message."\nViolazioni nuove (regola {$rule}); il debito noto e' in docs/qualita/governance-baseline.json"));
+        Assert::assertSame([], $fixed, "Voci risolte: toglile da docs/qualita/governance-baseline.json (regola {$rule})");
     }
 
     /**

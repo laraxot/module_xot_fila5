@@ -168,7 +168,7 @@ test('il tetto resta allineato al debito, cosi la guardia continua a misurare', 
 
     expect($total)->toBeGreaterThan(
         GovernanceBaseline::number('trait-shadowing', TRAIT_SHADOWING_BASELINE) - 200,
-        'Sono stati rimossi piu\' di 200 override: abbassa TRAIT_SHADOWING_BASELINE (o la soglia trait-shadowing in docs/quality/governance-baseline.json) '
+        'Sono stati rimossi piu\' di 200 override: abbassa TRAIT_SHADOWING_BASELINE (o la soglia trait-shadowing in docs/qualita/governance-baseline.json) '
         .'al numero attuale ('.$total.').'
     );
 });

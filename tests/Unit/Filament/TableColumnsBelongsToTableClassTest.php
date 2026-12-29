@@ -215,7 +215,7 @@ test('nessuna List page dichiara getTableColumns()', function (): void {
 test('XotBaseListRecords::getTableColumns() e\' final', function (): void {
     // Finche' il progetto dichiara List page che lo ridefiniscono, renderlo final ne romperebbe il caricamento
     if (GovernanceBaseline::entries('list-page-table-columns') !== []) {
-        $this->markTestSkipped('List page che dichiarano getTableColumns() ancora nel debito del progetto (docs/quality/governance-baseline.json).');
+        $this->markTestSkipped('List page che dichiarano getTableColumns() ancora nel debito del progetto (docs/qualita/governance-baseline.json).');
     }
     $method = new \ReflectionMethod(XotBaseListRecords::class, 'getTableColumns');
 
