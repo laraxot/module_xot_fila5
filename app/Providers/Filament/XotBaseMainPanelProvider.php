@@ -39,9 +39,21 @@ use Modules\Xot\Http\Middleware\SecurityHeadersMiddleware;
 use Modules\Xot\Http\Middleware\SetPanelLocaleFromUserMiddleware;
 use Modules\Xot\Http\Middleware\SetPermissionsTeamIdMiddleware;
 
-abstract class XotBaseMainPanelProvider extends PanelProvider
+class XotBaseMainPanelProvider extends PanelProvider
 {
     protected bool $topNavigation = false;
+
+    public function register(): void
+    {
+        // La discovery Coolsam registra anche questa base: astratta
+        // causava 500 (Cannot instantiate abstract class), concreta
+        // senza guard registrerebbe un panel duplicato.
+        if (static::class === self::class) {
+            return;
+        }
+
+        parent::register();
+    }
 
     public function panel(Panel $panel): Panel
     {

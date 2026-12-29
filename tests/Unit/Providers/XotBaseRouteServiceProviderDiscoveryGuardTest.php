@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Application;
+use Modules\Xot\Providers\Filament\XotBaseMainPanelProvider;
 use Modules\Xot\Providers\RouteServiceProvider;
 use Modules\Xot\Providers\XotBaseRouteServiceProvider;
 
@@ -23,4 +24,11 @@ it('la base registrata dalla discovery resta inerte e non invia il toast Error',
 
 it('la sottoclasse Xot dichiara il nome del modulo', function (): void {
     expect((new RouteServiceProvider(new Application))->name)->toBe('Xot');
+});
+
+it('la base panel registrata dalla discovery e istanziabile e inerte', function (): void {
+    $provider = new XotBaseMainPanelProvider(new Application);
+    $provider->register();
+
+    expect((new ReflectionClass(XotBaseMainPanelProvider::class))->isAbstract())->toBeFalse();
 });
