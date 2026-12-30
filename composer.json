@@ -19,7 +19,6 @@
         }
     ],
     "require": {
-        "php": "^8.3",
         "awobaz/compoships": "^3.0",
         "calebporzio/sushi": "^2.5",
         "coolsam/panel-modules": "*",
@@ -37,7 +36,9 @@
         "livewire/volt": "^1.0",
         "maatwebsite/excel": "^3.1 || ^4.0",
         "nwidart/laravel-modules": "^13.0",
+        "php": "^8.3",
         "predis/predis": "*",
+        "sentry/sentry-laravel": "^4.32",
         "spatie/cpu-load-health-check": "^1.0",
         "spatie/laravel-data": "*",
         "spatie/laravel-health": "^1.29",
@@ -57,9 +58,7 @@
         "thecodingmachine/safe": "*",
         "tightenco/parental": "*"
     },
-    "require_comment": {
-
-    },
+    "require_comment": {},
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.2",
         "fakerphp/faker": "^1.24",
@@ -123,7 +122,9 @@
         "psr-4": {
             "Modules\\Xot\\Tests\\": "tests/"
         },
-        "classmap": ["tests/"],
+        "classmap": [
+            "tests/"
+        ],
         "files": [
             "tests/Support/helpers.php"
         ]
