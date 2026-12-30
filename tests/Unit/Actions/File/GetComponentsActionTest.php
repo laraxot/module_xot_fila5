@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Xot\Tests\Unit\Actions\File;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Modules\Xot\Actions\File\GetComponentsAction;
@@ -87,3 +88,9 @@ it('rigenera una cache vuota o illeggibile invece di fermarsi', function (string
     'file vuoto' => '',
     'marcatori di conflitto' => str_repeat('<', 7)." HEAD\n[]\n",
 ]);
+
+it('risolve il namespace reale del file anche se il chiamante passa un altro modulo', function (): void {
+    Cache::flush();
+    $components = app(GetComponentsAction::class)->execute(base_path('Modules/Comment/app/View/Components'), 'Modules\Xot\View\Components', '');
+    expect(collect($components->toArray())->pluck('ns'))->toContain('Modules\\Comment\\View\\Components\\Styles');
+});

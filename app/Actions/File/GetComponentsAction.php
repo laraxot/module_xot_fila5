@@ -107,6 +107,13 @@ class GetComponentsAction
                 $class_name = $relative_path.'\\'.$class_name;
             }
 
+            // Il namespace reale sta nel file: la cartella puo' appartenere a un altro modulo
+            // (es. Styles in Modules/Comment registrato come Modules\Xot\...).
+            $contents = (string) file_get_contents($file->getPathname());
+            if (preg_match('/^namespace\s+([^;]+);/m', $contents, $m) === 1) {
+                $comp_ns = trim($m[1]).'\\'.basename(str_replace('\\', '/', $comp_ns));
+            }
+
             // Un file che non dichiara la classe attesa (copia, prova, namespace sbagliato) si salta con un avviso:
             // prima l'eccezione fermava l'avvio di tutta l'applicazione (sito e artisan in 500).
             if (! class_exists($comp_ns)) {
